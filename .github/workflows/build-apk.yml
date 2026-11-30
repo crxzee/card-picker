@@ -15,7 +15,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
       - name: Install packages
         run: npm install --legacy-peer-deps
       - name: Create Android project
