@@ -1,0 +1,22 @@
+{
+  "name": "card-picker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Credit card recommender, stored on the phone",
+  "scripts": {
+    "prepare-www": "node scripts/prepare.js",
+    "android:add": "cap add android && node scripts/patch-android.js",
+    "android:sync": "node scripts/prepare.js && cap sync android && node scripts/patch-android.js",
+    "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "capacitor-native-biometric": "^4.2.2",
+    "jsqr": "1.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
