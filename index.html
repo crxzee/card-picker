@@ -842,6 +842,11 @@ html.rail .gnav .gb{width:58px!important}
 .dimp{display:flex;align-items:center;gap:12px}.dimp span{color:#ff6b74;font-weight:900;font-size:20px;letter-spacing:.06em}
 .infr:hover{background:rgba(224,80,90,.28)}.infr:focus-visible{outline:2px solid #e0505a;outline-offset:2px}
 #prof .popbox{max-width:min(560px,calc(env(viewport-segment-width 0 0,100vw) - 24px));padding:18px 22px 20px}
+.adres .adin{display:flex;gap:12px;align-items:stretch}.adbody{flex:1;min-width:0}
+.adimg{flex:none;width:56px;height:88px;border-radius:8px;overflow:hidden;align-self:center;box-shadow:0 4px 14px rgba(0,0,0,.45)}.adimg.h{width:88px;height:56px}.adimg svg{width:100%;height:100%;display:block}
+.adtag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--tx);color:var(--bg);font-weight:900;font-size:12px;letter-spacing:.04em}
+.adcta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}.adcta .btn{margin:0;width:auto;text-decoration:none;display:inline-flex}
+.adset label{display:block}.adset select,.adset input[type=text]{width:100%;box-sizing:border-box}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1281,9 +1286,9 @@ const typeBadge=c=>{const t=typeOf(c);return t==='miles'?`<span class="tb miles"
 const MM={};/* merchant -> [{c:category,m:'5411, 5499'}, ...]; the first entry is the default */
 const mccs=e=>String(e&&e.m||'').match(/\d{4}/g)||[];
 const DEF=JSON.stringify({cards:CARDS,excl:EXCL,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL,mccx:MCCX});
-function applyDBObj(d){CARDS.splice(0,CARDS.length,...d.cards);try{bankNorm()}catch(e){}Object.keys(EXCL).forEach(k=>delete EXCL[k]);Object.assign(EXCL,d.excl);if(Array.isArray(d.cats)&&d.cats.length)CATS.splice(0,CATS.length,...d.cats);if(Array.isArray(d.merch)&&d.merch.length)MERCH.splice(0,MERCH.length,...d.merch);if(d.mcat){Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.assign(MCAT,d.mcat);Object.keys(MM).forEach(k=>delete MM[k]);Object.assign(MM,d.mm||{});applyIM(d.im)}if(d.bcol)Object.assign(BCOL,d.bcol);if(d.mccx)setTimeout(()=>applyMCCX(d.mccx),0);if(d.rpdb&&d.rpdb.ok)RPDB=d.rpdb}
+function applyDBObj(d){CARDS.splice(0,CARDS.length,...d.cards);try{bankNorm()}catch(e){}Object.keys(EXCL).forEach(k=>delete EXCL[k]);Object.assign(EXCL,d.excl);if(Array.isArray(d.cats)&&d.cats.length)CATS.splice(0,CATS.length,...d.cats);if(Array.isArray(d.merch)&&d.merch.length)MERCH.splice(0,MERCH.length,...d.merch);if(d.mcat){Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.assign(MCAT,d.mcat);Object.keys(MM).forEach(k=>delete MM[k]);Object.assign(MM,d.mm||{});applyIM(d.im)}if(d.bcol)Object.assign(BCOL,d.bcol);if(d.mccx)setTimeout(()=>applyMCCX(d.mccx),0);if(d.rpdb&&d.rpdb.ok)RPDB=d.rpdb;if(d.ads)ADS=Object.assign({},ADS,d.ads)}
 try{const d=JSON.parse(localStorage.getItem('cardpicker_db')||'null');if(d&&d.cards&&d.excl)applyDBObj(d)}catch(e){}
-const saveDB=()=>{try{localStorage.setItem('cardpicker_db',JSON.stringify({cards:CARDS,excl:EXCL,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL,mccx:MCCX,rpdb:RPDB}))}catch(e){}};
+const saveDB=()=>{try{localStorage.setItem('cardpicker_db',JSON.stringify({cards:CARDS,excl:EXCL,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL,mccx:MCCX,rpdb:RPDB,ads:ADS}))}catch(e){}};
 let S={members:[],active:0,auth:false,hist:[],tab:'pick',form:{m:'Swiggy',ch:'online',c:'Food Delivery'},res:null,saved:false,side:false,sec:'cards',editId:null,open:{},mode:'login',msg:'',cdel:false,other:{n:'',c:'',mcc:''},oerr:'',note:'',eff:'',q:'',oshow:false,useOther:false,amt:'',amtUsed:0,sel:0};
 try{const x=localStorage.getItem('cardpicker');if(x)Object.assign(S,JSON.parse(x),{auth:false,res:null,saved:false,side:false,editId:null,msg:'',cdel:false})}catch(e){}
 S.tab='home';
@@ -1420,6 +1425,29 @@ async function chgPw(){const cp=$('cp').value,p=$('np').value;if(!(await okPw(cp
   const m=me(),nv={};try{for(const id of Object.keys(m.vault||{})){const o=await vopen(cp,m.vault[id]),v=await vlock(p,o);v.l4=m.vault[id].l4;nv[id]=v}}catch(e){return err('Could not re-lock your saved card details, so the password was not changed.','pm')}
   m.s=Math.random().toString(36).slice(2);m.h=await hp(p,m.s);if(m.vault)m.vault=nv;PW=p;save();$('cp').value='';$('np').value='';err('Password updated.','pm')}
 
+
+/* ---------- referral ads: a clearly labelled #Ad result, shown every few searches ----------
+   Settings live in the shared catalog (Admin → Ads). Shown only when: ads are on, a referral link is set,
+   the person doesn't already have that card, and the card would earn something on this purchase. */
+let ADS={on:false,id:'scapia',url:'',every:4,cta:'Apply with our referral link'};
+function adPick(){const A=ADS,m=me();S.ad=null;if(!A.on||!/^https:\/\//i.test(A.url||'')||!m)return;const c=cardById(A.id);if(!c||m.cards.includes(c.id))return;
+  m.adN=(m.adN||0)+1;if(m.adN%Math.max(2,+A.every||4))return;
+  const f={...S.form,m:effM()},x={c,...score(c,f)};if(x.x||!(x.r>0))return;const a=S.amtUsed>0?S.amtUsed:0;let v=null;
+  if(a>0){const e0=earn(c,x.r,a);v=e0.v;try{v=capApply(c,x,a,v,f,[])}catch(e){}}
+  S.ad={id:c.id,r:x.r,n:x.n,v,a}}
+function adHTML(){const A=S.ad,c=A&&cardById(A.id);if(!c)return'';
+  return `<div class="res adres${S.fresh?' rin':''}" role="article" aria-label="Advertisement for ${esc(cname(c))}"><div class="band" style="background:${c.col}"></div><div class="in adin">
+  <div class="adimg${FACEIMG[c.id]&&FACEIMG[c.id].v?'':' h'}" aria-hidden="true">${faceSVG(c)}</div><div class="adbody">
+  <div class="trow">${typeBadge(c)}<span class="adtag">#Ad</span></div>
+  <div class="row"><div><b>${esc(cname(c))}</b><div class="mu">${A.v!=null&&A.a>0?'You could have earned this on this purchase':'What this card earns here'}</div></div>
+  <div class="rwd"><div class="rate">${rr(A.r)}%</div>${A.v!=null&&A.a>0?`<div class="gain">${inr2(A.v)}</div><div class="mu">on ${inr2(A.a)}</div>`:''}</div></div>
+  <div class="adcta"><a class="btn sm" href="${esc(ADS.url)}" target="_blank" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()">${esc(ADS.cta||'Apply with our referral link')}</a><button type="button" class="lnkb inl" onclick="adWhy()">Why am I seeing this?</button></div></div></div></div>`}
+function adWhy(){let d=$('discov');if(d)d.remove();const c=cardById((S.ad||{}).id);d=document.createElement('div');d.id='discov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
+  d.innerHTML=`<div class="popbox delbox" role="dialog" aria-modal="true" aria-labelledby="adwh"><div class="dimp"><div class="delic" aria-hidden="true">#</div><span>AD</span></div><h2 id="adwh">This is an ad</h2>
+  <p>It’s a referral for ${c?esc(cname(c)):'this card'}. If you apply using this link, <b>PiKa may get a referral reward</b>. It costs you nothing extra and doesn’t change your rankings, which stay the same with or without ads.</p>
+  <p>The earning shown uses the same reward rates as your other results, so it may not be exact. Check the card’s fees, eligibility and terms with the bank before applying.</p>
+  <p class="mu small">You see an ad like this only every few searches, and never for a card you already have.</p>
+  <button type="button" class="btn" id="discok" onclick="$('discov').remove()">Got it</button></div>`;document.body.appendChild(d);$('discok').focus()}
 /* accuracy disclaimer popup */
 function discOpen(){let d=$('discov');if(d)d.remove();d=document.createElement('div');d.id='discov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
   d.innerHTML=`<div class="popbox delbox" role="dialog" aria-modal="true" aria-labelledby="dsch"><div class="dimp"><div class="delic" aria-hidden="true">i</div><span>IMPORTANT!</span></div><h2 id="dsch">Please double-check before you pay</h2>
@@ -1470,7 +1498,7 @@ function render(){
       if(S.pur){const P=S.pur,pt=[`<b>${esc(P.t)}</b>`,esc(P.c)];{const lc=String(P.c).toLowerCase(),tm=(MCCT[P.m]||[''])[0],sb=P.s&&P.s.toLowerCase()!==lc?P.s:(tm&&tm.toLowerCase()!==lc?tm:'');if(sb)pt.push(esc(sb))}if(P.m)pt.push('MCC '+esc(P.m));h+=`<p class="pur${S.fresh?' rin':''}" aria-label="Purchase: ${esc(pt.join(', ').replace(/<[^>]+>/g,''))}">${pt.join('<i class="dot" aria-hidden="true">·</i>')}<button type="button" class="infr" aria-label="Accuracy disclaimer" onclick="discOpen()">i</button></p>`}
       const le=S.saved&&S.hist.find(q=>q.id===S.lastId),SWX=S.saved?`<p class="mu">Marked as used. ${le&&le.amt?`<button type="button" class="lnkb inl" onclick="payOpen('${le.id}','pay')">Pay now</button> or `:''}<button type="button" class="lnkb inl" onclick="tab('history')">see History</button>.</p>`:swipeHTML();
       h+=S.res.map((x,i)=>`<div class="res${i===S.sel?' sel':''}${S.fresh?' rin':''}" style="--i:${i+1}" role="button" tabindex="0" aria-pressed="${i===S.sel}" onclick="selCard(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selCard(${i})}"><div class="band" style="background:${x.c.col}"></div><div class="in">
-      <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.hp?'<span class="tag" style="background:none;border:1px solid var(--ac);color:var(--ac)">Higher priority</span>':''}${typeBadge(x.c)}${msTag(x)}</div>${msPopHTML(x)}<div class="row"><div><b>${esc(cname(x.c))}</b><div class="mu">${x.x?'<b>Excluded.</b> ':''}${esc(x.n)}</div>${aboutHTML(x.c)}${limHTML(x.c.id)}<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div></div><div class="rwd"><div class="rate">${rr(x.r)}%</div>${S.amtUsed>0?(()=>{const e={v:x.v!=null?x.v:earn(x.c,x.r,S.amtUsed).v},e0={pt:x.v!=null?x.pt:earn(x.c,x.r,S.amtUsed).pt};return `<div class="gain">${inr2(e.v)}</div>${e0.pt!=null?`<div class="mu">${fpt(e0.pt)} ${ptu(x.c)}</div>`:''}<div class="mu">on ${inr2(S.amtUsed)}</div>`})():''}</div></div></div></div><div class="cddrop" id="cdd${i}">${i===S.sel?cdDrop(x.c.id):''}</div>${i===S.sel?SWX:''}`).join('');
+      <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.hp?'<span class="tag" style="background:none;border:1px solid var(--ac);color:var(--ac)">Higher priority</span>':''}${typeBadge(x.c)}${msTag(x)}</div>${msPopHTML(x)}<div class="row"><div><b>${esc(cname(x.c))}</b><div class="mu">${x.x?'<b>Excluded.</b> ':''}${esc(x.n)}</div>${aboutHTML(x.c)}${limHTML(x.c.id)}<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div></div><div class="rwd"><div class="rate">${rr(x.r)}%</div>${S.amtUsed>0?(()=>{const e={v:x.v!=null?x.v:earn(x.c,x.r,S.amtUsed).v},e0={pt:x.v!=null?x.pt:earn(x.c,x.r,S.amtUsed).pt};return `<div class="gain">${inr2(e.v)}</div>${e0.pt!=null?`<div class="mu">${fpt(e0.pt)} ${ptu(x.c)}</div>`:''}<div class="mu">on ${inr2(S.amtUsed)}</div>`})():''}</div></div></div></div><div class="cddrop" id="cdd${i}">${i===S.sel?cdDrop(x.c.id):''}</div>${i===S.sel?SWX:''}`).reduce((A,h1,i)=>A+h1+(i===0&&S.ad?adHTML():''),'');
     }
   }
   if(S.tab==='home')h+=homeTab();
@@ -1493,7 +1521,7 @@ function countUps(root){if(calm()||!root)return;root.querySelectorAll('[data-v]'
 function pageIn(){if(calm())return;const a=$('app');if(!a)return;a.classList.remove('tabin');void a.offsetWidth;a.classList.add('tabin');clearTimeout(a._ti);a._ti=setTimeout(()=>a.classList.remove('tabin'),1400);countUps(a)}
 new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList&&n.classList.contains('popbg')&&!calm()){n.classList.add('in');setTimeout(()=>n.classList.remove('in'),600)}}))}).observe(document.body,{childList:true,subtree:true});
 function tab(t){if((t==='help'||t==='contact')&&S.tab!=='help'&&S.tab!=='contact')S.hpPrev=S.tab;if(t==='scan'&&S.tab==='scan'&&!S.scan&&!document.getElementById('stut')){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});if(!CAMS)camToggle();return}if(t==='scan'&&S.tab==='scan'&&S.scan){scanReset();setTimeout(()=>{if(!CAMS)camToggle()},250);return}clearCd();stopCam();S.tab=t;save();render();pageIn();if(t==='scan'&&!me().scanTut)setTimeout(stutOpen,250)}
-function resetForm(){clearCd();S.pur=null;S.q='';S.iq='';S.eff='';S.useOther=false;S.other={n:'',c:'',mcc:''};S.oerr='';S.amt='';S.amtUsed=0;S.res=null;S.note='';S.saved=false;S.sel=0;S.ipop=null;S.form={m:'Swiggy',ch:'online',c:'Food Delivery'};save();render();window.scrollTo({top:0});const q=$('mq');if(q)q.focus()}
+function resetForm(){clearCd();S.ad=null;S.pur=null;S.q='';S.iq='';S.eff='';S.useOther=false;S.other={n:'',c:'',mcc:''};S.oerr='';S.amt='';S.amtUsed=0;S.res=null;S.note='';S.saved=false;S.sel=0;S.ipop=null;S.form={m:'Swiggy',ch:'online',c:'Food Delivery'};save();render();window.scrollTo({top:0});const q=$('mq');if(q)q.focus()}
 function setCh(v){clearCd();S.form.ch=v;S.res=null;save();render()}
 async function guessCat(n,h){
   const known=MERCH.find(x=>x.toLowerCase()===n.toLowerCase());if(known&&known!=='Other')return{c:MCAT[known]||'Other',ai:false,m:known};
@@ -1514,7 +1542,7 @@ async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';
   const[r]=await Promise.all([guessCat(q,hint),wait]);S.form.m=r.m||'Other';S.eff=r.m||q;S.form.c=r.c;let NM='';if(!S.form.i&&String(S.iq||'').trim()){const f=itemFind(S.iq)[0];if(f)S.form.i=f;else NM=`No item matched "${S.iq.trim()}", so this was treated as a regular purchase. `}let IT=ITEMS[S.form.i],IT0=IT,AL=null,PU=null;const nt=x=>String(x||'').toLowerCase().trim();if(r.m&&MM[r.m]){const x=MM[r.m].find((e,k)=>k&&((e.i&&e.i===S.form.i)||(nt(e.t)&&(nt(e.t)===nt(IT&&IT.t)||nt(e.t)===nt(S.iq)))));if(x){AL=x;PU=x;if(!IT0)NM=''}if(AL&&AL.c===r.c){AL=null;IT=null}}
   if(IT&&!AL&&(IT.c===r.c||(IT.c==='Dining'&&r.c==='Food Delivery')))IT=null;S.form.ov=!!(IT||AL);S.form.ova=!!AL;S.form.itc=!!(IT&&!AL);if(AL)S.form.c=CATS.includes(AL.c)?AL.c:'Other';else if(IT)S.form.c=IT.c;const AT=AL&&AL.t||(IT0&&IT0.t);{const dm=(S.useOther&&S.other.mcc)||mccs((MM[r.m]||[])[0])[0]||'',it=PU?{t:PU.t,s:PU.s||PU.c,m:mccs(PU)[0]}:IT0?{t:IT0.t,s:IT0.s||IT0.c,m:IT0.mcc}:{t:S.eff||q,s:(MCCT[dm]||[''])[0],m:dm};S.pur={...it,c:S.form.c}}
   S.note=NM+(AL?`${S.eff} codes ${AT.toLowerCase()} as ${S.form.c}${mccs(AL)[0]?' (MCC '+mccs(AL)[0]+')':''}, so ${S.eff} offers are not applied. This is how the merchant is set up in the app. Your bank may code it differently.`:IT?`${IT.c==='Gift Cards'?'Gift cards have their own category code, separate from wallet top-ups':IT.t+' usually counts as '+IT.c+(IT.mcc?' (MCC '+IT.mcc+')':'')+' whatever the store'}, so card offers for ${S.eff||q} still apply, except on cards that exclude ${IT.c}. This is a general rule. Your bank may code it differently.`:r.m?'':(S.useOther&&S.other.mcc)?`${q} was treated as ${r.c} (MCC ${S.other.mcc} from the scanned QR code).`:r.hint?`${q} was treated as ${r.c}.`:`${q} was treated as ${r.c}${r.ai?' (AI guess)':' (best estimate)'}.`);S.other.mcc='';
-  S.loading=false;if(S.auth&&me())S.res=recommend();S.fresh=true;save();render()}
+  S.loading=false;if(S.auth&&me()){S.res=recommend();adPick()}S.fresh=true;save();render()}
 const inr2=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 function selCard(i){if(!S.res||!S.res[i])return;if(S.sel!==i)clearCd();S.sel=i;if(S.saved){S.saved=false;render();return}
   document.querySelectorAll('.res').forEach((e,j)=>{e.classList.toggle('sel',j===i);e.setAttribute('aria-pressed',j===i)});
@@ -1533,7 +1561,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 177</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 178</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -1679,6 +1707,7 @@ function applyCat(x){
   if(x.mcat){Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.assign(MCAT,x.mcat);Object.keys(MM).forEach(k=>delete MM[k]);Object.assign(MM,x.mm||{});applyIM(x.im)}
   if(x.bcol)Object.assign(BCOL,x.bcol)
   if(x.mccx)applyMCCX(x.mccx);
+  if(x.ads&&typeof x.ads==='object')ADS=Object.assign({},ADS,x.ads);
   if(x.rpdb&&x.rpdb.ok)RPDB={ok:x.rpdb.ok||{},no:x.rpdb.no||{}};
   bankNorm();saveDB()}
 function applyShared(d){try{const x=JSON.parse(d.json);if(x&&Array.isArray(x.cards))applyCat(x)}catch(e){}}
@@ -1690,7 +1719,7 @@ function applyCatalog(docs){try{const m=docs.main;if(!m)return;if(!Array.isArray
   applyCat(x)}catch(e){}}
 async function pushShared(){if(!SH.db||!SH.admin)return false;
   try{const cs=CARDS.filter(c=>!c.own),enc=new TextEncoder();
-  const meta={cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,mccx:MCCX,rpdb:RPDB,bcol:Object.fromEntries(Object.entries(BCOL).filter(([b])=>cs.some(c=>c.bank===b)))};
+  const meta={cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,mccx:MCCX,rpdb:RPDB,ads:ADS,bcol:Object.fromEntries(Object.entries(BCOL).filter(([b])=>cs.some(c=>c.bank===b)))};
   const parts=[];let cur={cards:[],excl:{}},sz=0;
   cs.forEach(c=>{const e=EXCL[c.id]||{z:[],o:{}},n=enc.encode(JSON.stringify([c,e])).length;
     if(cur.cards.length&&sz+n>140000){parts.push(cur);cur={cards:[],excl:{}};sz=0}
@@ -1714,7 +1743,7 @@ async function initShared(){
 let ADM=null,ADMC=null;
 let ADMI=null;
 function admInit(){if(!ADM)ADM=MERCH.map(n=>({n,e:(MM[n]&&MM[n].length?MM[n]:[{c:MCAT[n]||'Other',m:''}]).map((x,k)=>k?{t:x.t||(ITEMS[x.i]&&ITEMS[x.i].t)||'',i:x.i||'',m:x.m||'',s:x.s||'',c:x.c||'Other'}:{c:x.c,m:x.m||''})}));if(ADMC==null)ADMC=CATS.join('\n');if(!ADMI){ADMI={};Object.keys(ITEMS).forEach(k=>ADMI[k]={c:ITEMS[k].c,mcc:ITEMS[k].mcc||'',s:ITEMS[k].s||ITEMS[k].c})}}
-function openAdmin(){ADMX=null;ADMR=null;ADMREP=null;clearCd();stopCam();if(S.tab!=='admin')S.prevTab=S.tab;S.tab='admin';S.side=false;S.editId=null;ED=null;S.at=S.at||'merch';ADM=null;ADMC=null;ADMI=null;S.admDirty=false;S.admq='';S.admiq='';S.abk=0;renderSide();render();window.scrollTo(0,0);pageIn()}
+function openAdmin(){ADMX=null;ADMR=null;ADMREP=null;ADMA=null;clearCd();stopCam();if(S.tab!=='admin')S.prevTab=S.tab;S.tab='admin';S.side=false;S.editId=null;ED=null;S.at=S.at||'merch';ADM=null;ADMC=null;ADMI=null;S.admDirty=false;S.admq='';S.admiq='';S.abk=0;renderSide();render();window.scrollTo(0,0);pageIn()}
 function admBack(){if(S.admDirty)toast('Unsaved changes were not published.');
   S.tab=S.prevTab&&S.prevTab!=='admin'?S.prevTab:'pick';ADM=null;ADMC=null;S.admDirty=false;S.abk=0;render();window.scrollTo(0,0)}
 function admTouch(){S.admDirty=true;S.abk=0;document.querySelectorAll('.admsv').forEach(b=>b.classList.add('dirty'))}
@@ -1742,12 +1771,22 @@ function admRp(){admRpInit();if(ADMREP===null){if(SH.db)setTimeout(admRpLoad,0);
   ${ADMREP===null?'<p class="mu">Loading reports…</p>':R.length?R.map(([k,o])=>k.startsWith('fb:')?`<div class="rprep"><b>Feedback</b> <span class="mu">${esc(o.who||'')}</span><p>${esc(o.fb)}</p><button type="button" class="ed" onclick="delete ADMREP[${jsq(k)}];renderAdm()">Dismiss</button></div>`
     :`<div class="rprep"><div><b>${esc(o.n||'Unnamed')}</b> <span class="mu">${esc(o.pa)}${o.mc?' · MCC '+esc(o.mc):''}</span></div><div class="mu">${o.ok} said accepts · ${o.no} said doesn’t · ${o.wr} said our note was wrong${o.fb?' ('+esc(o.fb)+')':''}${rpStatusTxt(k)}</div><div class="rpbt"><button type="button" class="btn sm" onclick="admRpTake(${jsq(k)},true)">Mark accepts</button><button type="button" class="btn ghost sm" onclick="admRpTake(${jsq(k)},false)">Mark doesn’t</button><button type="button" class="ed" onclick="delete ADMREP[${jsq(k)}];renderAdm()">Dismiss</button></div></div>`).join(''):'<p class="mu">No reports yet.</p>'}`}
 function rpStatusTxt(k){return RPDB.ok[k]!=null?' · listed now as accepts':RPDB.no[k]!=null?' · listed now as doesn’t accept':''}
-function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants']];
+
+let ADMA=null;
+function admAds(){if(!ADMA)ADMA=Object.assign({},ADS);const A=ADMA,cs=CARDS.filter(c=>!c.own&&c.id!=='any').sort((a,b)=>cname(a).localeCompare(cname(b)));
+  return `<p class="mu">A referral ad appears as a result labelled <b>#Ad</b>, right under the recommended card, every few searches. It shows what that card would have earned on the purchase. It’s never shown to someone who already has the card, or when the card earns nothing there.</p>
+  <div class="adset"><label class="chk"><input type="checkbox" ${A.on?'checked':''} onchange="ADMA.on=this.checked;admTouch()"><span>Show referral ads</span></label>
+  <label for="ada">Card to advertise</label><select id="ada" onchange="ADMA.id=this.value;admTouch()">${cs.map(c=>`<option value="${esc(c.id)}"${c.id===A.id?' selected':''}>${esc(cname(c))}</option>`).join('')}</select>
+  <label for="adu">Your referral link</label><input type="text" id="adu" inputmode="url" placeholder="https://…" value="${esc(A.url||'')}" oninput="ADMA.url=this.value.trim();admTouch()">
+  <label for="adc">Button text</label><input type="text" id="adc" maxlength="40" value="${esc(A.cta||'')}" oninput="ADMA.cta=this.value;admTouch()">
+  <label for="ade">Show once every</label><select id="ade" onchange="ADMA.every=+this.value;admTouch()">${[3,4,5,6,8,10].map(n=>`<option value="${n}"${+A.every===n?' selected':''}>${n} searches</option>`).join('')}</select>
+  ${A.on&&!/^https:\/\//i.test(A.url||'')?'<p class="err">Add a referral link starting with https:// or the ad won’t show.</p>':''}</div>`}
+function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants'],['ads','Ads']];
   return `<header class="admbar"><button type="button" class="ed" id="admback" onclick="admBack()">← Back</button><h1>Admin</h1></header>
   <p class="err" id="lmsg" role="alert"></p>
   <p class="mu" style="margin:0 0 10px">Changes you publish here update the card and merchant lists for everyone who opens this app.</p>
   <div class="admtabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${at===k}" class="${at===k?'on':''}" onclick="S.at='${k}';renderAdm()">${l}</button>`).join('')}</div>
-  ${at==='merch'?admMerch():at==='items'?admItems():at==='mcc'?admMcc():at==='cards'?admCards():at==='rupay'?admRp():admCats()}
+  ${at==='merch'?admMerch():at==='items'?admItems():at==='mcc'?admMcc():at==='cards'?admCards():at==='rupay'?admRp():at==='ads'?admAds():admCats()}
   ${at!=='merch'?`<div class="admsvbar"><button type="button" class="btn admsv${S.admDirty?' dirty':''}" data-l="Save and publish" onclick="admSave(this)">Save and publish</button></div>`:''}`}
 function admMerch(){return `<p class="mu">Each merchant has a main category. To code something differently at one merchant, add the thing they buy and its MCC code, then press Calculate sub category. The app works out the sub category for you. When someone buys that item at this merchant, this is used instead of the normal rules; anything not listed uses the normal rules.</p>
   <div class="admtool"><input type="search" id="admq" placeholder="Search merchants" aria-label="Search merchants" value="${esc(S.admq||'')}" oninput="admFilter(this.value)"><button type="button" class="btn sm" onclick="addM()">+ Add merchant</button><span class="mu" id="admc">${ADM.length} merchants</span></div>
@@ -1794,7 +1833,7 @@ function admCards(){const banks=[...new Set(CARDS.filter(c=>!c.own).map(c=>c.ban
   return `<p class="mu">These are the cards everyone sees. Edit opens the full card editor.</p><button type="button" class="btn sm" onclick="admEdit()">Add a card for everyone</button>
   <div class="bgrid">${banks.map(b=>{const L=CARDS.filter(c=>!c.own&&c.bank===b);return `<div class="bcol"><div class="bh">${logo(b)}<span class="mu">${L.length} card${L.length===1?'':'s'}</span></div>${L.map(c=>`<div class="crow"><div class="chk" style="cursor:default"><span style="width:10px;height:28px;border-radius:4px;background:${c.col}"></span><span><b>${esc(c.name)}</b><small>Base ${bt(c)}</small></span></div><button type="button" class="ed" onclick="admEdit('${c.id}')" aria-label="Edit ${esc(c.name)}">Edit</button></div>`).join('')}</div>`}).join('')}</div>`}
 function admCats(){return `<p class="mu">One category per line. Merchants can only use categories from this list.</p><textarea id="lc" aria-label="Categories" class="admta" oninput="ADMC=this.value;admTouch()">${esc(ADMC)}</textarea>`}
-async function saveLists(){if(ADMR){const ok={},no={};ADMR.forEach(r=>{const k=(r.pa||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+$/.test(k))return;(r.ok?ok:no)[k]=(r.n||'').trim()});RPDB={ok,no}}admInit();
+async function saveLists(){if(ADMA){ADS=Object.assign({},ADS,{on:!!ADMA.on,id:ADMA.id,url:/^https:\/\//i.test(ADMA.url||'')?ADMA.url:'',cta:(ADMA.cta||'').trim().slice(0,40)||'Apply with our referral link',every:+ADMA.every||4});ADMA=null}if(ADMR){const ok={},no={};ADMR.forEach(r=>{const k=(r.pa||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+$/.test(k))return;(r.ok?ok:no)[k]=(r.n||'').trim()});RPDB={ok,no}}admInit();
   const c=[...new Set(ADMC.split('\n').map(x=>x.trim()).filter(Boolean))];if(!c.includes('Other'))c.push('Other');
   const seen=new Set(),rows=[],bad=[],noi=[],dupi=[];
   ADM.forEach(r=>{const n=r.n.trim();if(!n||seen.has(n))return;seen.add(n);
