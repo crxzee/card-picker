@@ -793,6 +793,15 @@ html.rail .gnav .gb{width:58px!important}
 .hsrow{margin:22px 0 10px;align-items:center;flex-wrap:nowrap}.hsrow .hs{margin:0!important;min-width:0}.hsrow .seg.rng{margin:0!important}
 .scrub{touch-action:pan-y;cursor:crosshair;outline:none;border-radius:8px}.scrub:focus-visible{box-shadow:0 0 0 2px var(--ac)}
 .scrd{margin:0 0 4px;min-height:42px;font-size:14px;line-height:1.5}.scrd .scc{display:block;font-size:12.5px;color:var(--mu)}.scrd .scc i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.faqs{width:100%;box-sizing:border-box;padding:12px;font:inherit;background:var(--rs);color:var(--tx);border:1px solid var(--ln2);border-radius:var(--r1);min-height:46px;margin-bottom:6px}
+.faqh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac);margin:18px 0 8px}
+.faq{border:1px solid var(--ln);border-radius:12px;background:var(--bg);margin:0 0 8px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:12px 40px 12px 14px;font-weight:700;font-size:14.5px;position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--ac);font-weight:400;transition:transform .2s}
+.faq[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq p{margin:0;padding:0 14px 14px;color:var(--mu);font-size:14px;line-height:1.55}
+.faq summary:focus-visible{outline:2px solid var(--ac);outline-offset:-2px;border-radius:12px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1460,7 +1469,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 160</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 161</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -1492,15 +1501,16 @@ function renderSide0(){
   const m=me();
   const sv=(p,t)=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const row=(on,ic,t,sub)=>`<button type="button" class="sdlink" onclick="${on}">${ic}<span>${t}<small class="mu">${sub}</small></span><b aria-hidden="true">›</b></button>`;
-  const ttl={cards:'Cards',profile:'Profile',upi:'UPI'}[S.sec];
+  const ttl={cards:'Cards',profile:'Profile',upi:'UPI',help:'Help'}[S.sec];
   if(!ttl){sd.innerHTML=`<div class="sh"><h2>Menu</h2><button class="ed" onclick="closeSide()">Close</button></div><nav class="sdnav" aria-label="Menu">`
     +row("sec('profile')",sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>'),'Profile',esc(m.name)+' · theme, repayment, login')
     +row("sec('cards')",sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Cards',m.cards.length+' card'+(m.cards.length===1?'':'s')+' · limits, rewards, exclusions')
     +row("S.side=false;tab('ms')",sv(NAVI.ms),'Milestones','Spend goals like fee waivers')
     +row("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI','Shops that take RuPay credit cards')
-    +(SH.admin&&SH.on?row("openAdmin()",sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),'Admin','Cards, merchants and lists for everyone'):'')+`</nav>${fbBox()}`;return}
+    +row("sec('help')",sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),'Help','FAQs and contact us')
+    +(SH.admin&&SH.on?row("openAdmin()",sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),'Admin','Cards, merchants and lists for everyone'):'')+`</nav>`;return}
   sd.innerHTML=`<div class="sh"><button type="button" class="ed" onclick="sec('')" aria-label="Back to menu">‹ Menu</button><h2 style="flex:1;margin:0 0 0 10px">${ttl}</h2><button class="ed" onclick="closeSide()">Close</button></div>`
-  +(S.sec==='upi'?upiSec():S.sec==='cards'?`<p class="mu" style="margin-top:0">Your selected cards. Use the switch to include a card in results, and the gear to change its limit, rewards, exclusions and details.</p>${selList()}${me().cards.length>1?prioSw():''}
+  +(S.sec==='help'?helpSec():S.sec==='upi'?upiSec():S.sec==='cards'?`<p class="mu" style="margin-top:0">Your selected cards. Use the switch to include a card in results, and the gear to change its limit, rewards, exclusions and details.</p>${selList()}${me().cards.length>1?prioSw():''}
   <button class="btn" onclick="openSel()">Select new cards</button><button class="btn ghost" onclick="newCard()">Create a custom card</button>`
   :S.prof?'<p class="mu">Your profile is open in a window.</p>':profBody(m));
 }
@@ -2436,9 +2446,52 @@ function upiSec(){const M=rpMine(),t=S.rpt||'ok',L=Object.entries(M).filter(([,o
   <div class="rpl">${L.length?L.map(([k,o])=>`<div class="rprow"><span class="rpi ${o.ok?'ok':'no'}" aria-hidden="true">${o.ok?'✓':'!'}</span><div class="rpt"><b>${esc(o.n||'Unnamed merchant')}</b><span class="mu">${esc(k)}</span></div><button type="button" class="ed" onclick="rpMove(${jsq(k)},${!o.ok})">${o.ok?'Doesn’t accept':'Accepts'}</button><button type="button" class="ed" aria-label="Remove ${esc(o.n||k)}" onclick="rpDel(${jsq(k)})">Remove</button></div>`).join(''):`<p class="mu">${t==='ok'?'No shops yet. They show up here after you pay one with a RuPay credit card.':'No shops here yet.'}</p>`}</div>
   <p class="mu small rpdis">Shops you mark here may be shared with PiKa (only the shop’s UPI ID, name and category) to build a more accurate list for everyone.</p>`}
 
+
+/* ---------- Help: FAQs by topic, then the contact form ---------- */
+const FAQ=[
+ ['Getting started',[
+  ['What is PiKa Miles?','PiKa Miles helps you pick which of your credit cards earns the most for a purchase. Tell it where you’re paying, or scan the shop’s QR, and it ranks your cards by the rewards you’d get. It also keeps track of what you spend, what you owe on each card and your spend goals.'],
+  ['How do I add my cards?','Open the menu, tap Cards, then Select new cards and tick the cards you have. You can change them any time.'],
+  ['My card isn’t in the list. What do I do?','Go to Menu → Cards → Create a custom card. Enter its reward rates, and it’s compared just like the others. You can also tell us through the form below and we’ll try to add it for everyone.'],
+  ['Can I install it like an app?','Yes. On iPhone, open the site in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the menu, then Install app. It then opens full screen and works offline.']]],
+ ['Picking the best card',[
+  ['How does PiKa decide which card is best?','It looks at what kind of shop it is (its category), whether you’re paying online or in a shop, and each card’s reward rates, limits and exclusions. Cards are then ranked by what you’d earn on that purchase.'],
+  ['What is an MCC?','A Merchant Category Code is a 4-digit code the shop’s bank gives it, like 5411 for grocery stores. Card companies use it to decide what rewards you get, so PiKa uses it too.'],
+  ['Why does a card say “Excluded”?','Some cards give no rewards on certain categories, such as fuel, rent, wallet top-ups or gift cards. PiKa shows these cards so you know not to use them for that purchase.'],
+  ['What does “What are you buying?” do?','Some things are coded differently from the shop they’re bought at, like gold coins or gift cards on a grocery app. Adding the item lets PiKa use the right category.'],
+  ['Are the rewards shown exact?','They’re close estimates based on each bank’s published rates. Banks change their terms and some have caps or special rules, so always check your bank’s terms for big purchases. If a rate looks wrong, tell us below.'],
+  ['Can I change a card’s reward rates?','Yes. Menu → Cards, then tap the gear next to the card. You can set its rates, limits, exclusions and its rate on UPI.']]],
+ ['Scan QR and UPI',[
+  ['What happens when I scan a QR?','The QR is read on your phone. PiKa shows the shop’s name, its category and the amount if the QR has one, then lists your best cards. Lite shows just the basics; Pro shows the UPI ID, MCC and business type.'],
+  ['What’s the difference between Swipe / Tap CC and UPI CC?','Swipe / Tap CC is for paying with your card at the shop’s card machine. It shows all your cards at their normal rates. UPI CC is for paying by scanning the QR with a RuPay credit card linked to a UPI app. It shows only your RuPay cards, at their UPI rates.'],
+  ['Which should I use?','Pay by card whenever there’s a card machine, because cards usually earn the most that way. If there’s no machine, pay with your best RuPay credit card on UPI.'],
+  ['Why are only RuPay cards shown on UPI?','In India, only RuPay credit cards can be linked to UPI apps. Visa, Mastercard and Amex cards can’t be used to pay a QR.'],
+  ['Why is the reward lower on UPI?','Many banks pay less, or nothing, on UPI spends, and some only pay above a minimum amount. You can set a card’s UPI rate and minimum in its settings.'],
+  ['The camera isn’t scanning. What can I do?','Allow camera access when asked, hold steady and pinch to zoom until the QR fills most of the view. You can also use Take or choose a photo, or paste the UPI link.'],
+  ['What do the green and red notes on a shop mean?','Green means the shop is known to accept RuPay credit cards on UPI. Red means it’s known not to. These come from your own payments and from reports by other people. Tap “Not right? Tell us” if a note is wrong.'],
+  ['What if the shop doesn’t accept RuPay credit cards?','Your UPI app will tell you. Come back and tap “Merchant doesn’t take RuPay credit cards” so PiKa remembers it. Then ask the shop for its card machine, or pay from your bank account on UPI.'],
+  ['What does PiKa share when I mark a shop?','Only the shop’s UPI ID, name and category, so we can build a better list for everyone. Nothing about you or your cards is sent.']]],
+ ['History, repayments and milestones',[
+  ['How do my spends get into History?','After you pay, swipe on the card you used. The spend is saved to History with its amount and the rewards you earned.'],
+  ['What is the To pay list?','Spends you haven’t paid back to your card yet. Use Pay now to pay the card bill through a UPI app, or Mark as paid if you’ve already paid it.'],
+  ['What are Milestones?','Spend goals on your cards, like spending a set amount in a year to get the annual fee waived or a bonus. PiKa tracks how close you are. Find them in the menu.'],
+  ['How far back can I see?','The chart shows this month day by day, or the last 6 months. Your full list of spends is under Statement in History.']]],
+ ['Your data and privacy',[
+  ['Where is my information stored?','On your phone, in this app. Your cards, spends and settings aren’t uploaded to PiKa. Saved card numbers stay locked behind your password.'],
+  ['Does PiKa connect to my bank or make payments?','No. PiKa never logs in to your bank and never makes payments itself. When you pay, it only opens your UPI app with the details filled in.'],
+  ['Can I use it on two phones?','Not yet. Each phone keeps its own data, so spends added on one won’t show on the other.'],
+  ['I forgot my password. Can you reset it?','Your password is only stored on your phone, so we can’t see or reset it. If you turned on fingerprint or Face ID login, use that to get in.'],
+  ['How do I delete my data?','Go to Menu → Profile → Card data to export or delete it. Clearing your browser’s data for this site, or removing the app from your home screen, also deletes it.']]],
+ ['Contacting us',[
+  ['How do I report a wrong rate or a bug?','Use the Contact us form below. Tell us the card, the shop and what looked wrong.'],
+  ['Will I get a reply?','If you leave your name and email, we can reply to you. If you send anonymously, we still read it but can’t write back.']]]];
+function helpSec(){const q=(S.fq||'').trim().toLowerCase(),hit=x=>!q||(x[0]+' '+x[1]).toLowerCase().includes(q);let n=0;
+  const body=FAQ.map(([t,L])=>{const f=L.filter(hit);n+=f.length;return f.length?`<h3 class="faqh">${esc(t)}</h3>${f.map(([qq,a])=>`<details class="faq"${q?' open':''}><summary>${esc(qq)}</summary><p>${esc(a)}</p></details>`).join('')}`:''}).join('');
+  return `<input type="search" id="fq" class="faqs" placeholder="Search questions" aria-label="Search questions" value="${esc(S.fq||'')}" oninput="S.fq=this.value;const p=this.selectionStart;renderSide();const e=$('fq');if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}">
+  ${body||`<p class="mu">No questions match “${esc(S.fq)}”. Ask us below.</p>`}${fbBox()}`}
 /* feedback box in the menu: name and email so PiKa can reply, unless sent anonymously */
 function fbBox(){const m=me()||{},an=!!S.fbAnon,q=rpQ().length;
-  return `<section class="fbbox" aria-labelledby="fbh"><h2 id="fbh" class="hi" style="margin:0 0 6px">Report a problem or send feedback</h2>
+  return `<section class="fbbox" aria-labelledby="fbh"><h2 id="fbh" class="hi" style="margin:0 0 4px">Contact us</h2><p class="mu" style="margin:0 0 10px;font-size:13.5px">Report a problem, a wrong rate or a shop that’s listed wrongly, or just tell us what you think.</p>
   <div class="fbanon"><label for="fban" class="tglab" style="font-size:14px">Send anonymously</label><button type="button" class="info" aria-label="Why we ask for your name and email" aria-expanded="${!!S.fbTip}" onclick="fbKeep();S.fbTip=!S.fbTip;renderSide()">i</button><input type="checkbox" role="switch" id="fban" class="sw" ${an?'checked':''} onchange="fbKeep();S.fbAnon=this.checked;renderSide()"></div>
   ${S.fbTip?`<p class="ihelp" style="margin:4px 0 10px">Your name and email help PiKa reach back to you to understand the problem and fix it. If you send anonymously, we can’t reply or ask for details.</p>`:''}
   ${an?'':`<label for="fbn">Name <span class="req" aria-hidden="true">*</span></label><input type="text" id="fbn" autocomplete="name" required aria-required="true" maxlength="80" value="${esc(S.fbN??m.fbName??'')}" oninput="S.fbN=this.value">
