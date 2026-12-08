@@ -817,13 +817,15 @@ html.rail .gnav .gb{width:58px!important}
 .q5p{animation:q5p 5s infinite}@keyframes q5p{0%{opacity:0;transform:translate(20px,30px)}12%{opacity:1;transform:none}18%{opacity:1;transform:scale(.85)}26%,100%{opacity:0}}
 .q5r{animation:q5r 5s infinite backwards}@keyframes q5r{0%,22%{opacity:0;transform:translateY(14px)}32%,92%{opacity:1;transform:none}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.q1t,.q1c,.q1s,.q1p,.q1h,.q2a,.q2b,.q3k,.q4r,.q5b,.q5p,.q5r{animation:none!important;clip-path:none!important;opacity:1!important}}
-.whlbox{padding:14px 0 10px;overflow:hidden}
-.whl{position:relative;height:170px;perspective:1000px;perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;outline:none;-webkit-user-select:none;user-select:none}
+.whlbox{padding:16px 0 10px;overflow:hidden}
+.whlh{margin:0 16px 4px;font-size:26px}
+.whl{position:relative;height:190px;perspective:900px;perspective-origin:50% 50%;transform-style:preserve-3d;touch-action:pan-y;cursor:grab;outline:none;-webkit-user-select:none;user-select:none}
 .whl:active{cursor:grabbing}.whl:focus-visible{box-shadow:inset 0 0 0 2px var(--ac);border-radius:14px}
-.whl-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.whl-c{position:absolute;width:150px;height:95px;left:-75px;top:-47.5px;border-radius:9px;overflow:hidden;background:#111;transform:rotateY(var(--a)) translateZ(var(--r));backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 22px rgba(0,0,0,.55);transition:box-shadow .3s}
-.whl-c.v{width:60px;left:-30px}
-.whl-c.front{box-shadow:0 0 26px var(--glow,rgba(245,197,66,.45)),0 10px 26px rgba(0,0,0,.6)}
+
+.whl-c{position:absolute;left:50%;top:50%;width:150px;height:95px;margin:-47.5px 0 0 -75px;transform:translateZ(calc(var(--r) * -1)) rotateY(calc(var(--a) + var(--rot,0deg))) translateZ(var(--r));transform-style:preserve-3d;will-change:transform,filter}
+.whl-f{width:100%;height:100%;border-radius:8px;overflow:hidden;background:#111;box-shadow:0 8px 22px rgba(0,0,0,.55);transition:box-shadow .3s}
+.whl-c.v{width:60px;margin-left:-30px}
+.whl-c.front .whl-f{box-shadow:0 0 26px var(--glow,rgba(245,197,66,.45)),0 10px 26px rgba(0,0,0,.6)}
 .whl-c svg{display:block;width:100%;height:100%;pointer-events:none}
 .whl-cap{text-align:center;margin:6px 16px 0;font-weight:700;font-size:15px;min-height:22px}
 </style></head>
@@ -1495,7 +1497,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 165</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 167</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -2422,21 +2424,30 @@ function scpNoRupay(){if(!SCP)return;rpSet(SCP.r,false);scpClose();toast('Noted.
 
 
 
-/* ---------- Home: 3D wheel of the person's cards (drag to spin, turns slowly by itself) ---------- */
-function homeWheel(){const base=myCards().filter(c=>!(me().off||[]).includes(c.id));if(!base.length)return'';const cs=[...base];while(cs.length<8)cs.push(...base);
-  const N=cs.length,W=150,R=Math.max(150,Math.round(N*(W+18)/(2*Math.PI)));
-  return `<div class="box whlbox"><div class="whl" id="whl" style="--r:${R}px" role="group" aria-label="Your cards. Drag to spin." data-n="${N}" data-names="${esc(JSON.stringify(cs.map(c=>cname(c))))}"><div class="whl-ring" id="whlr">${cs.map((c,i)=>`<div class="whl-c${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" data-i="${i}" style="--a:${(i*360/N).toFixed(3)}deg;--glow:${glowOf(c)}" title="${esc(cname(c))}">${faceSVG(c)}</div>`).join('')}</div></div>
-  <p class="whl-cap" id="whlcap" aria-live="polite">${esc(cname(cs[0]))}</p></div>`}
-let WHL=null;
+/* ---------- Home: 3D wheel of the person's cards (drag to spin, turns slowly by itself) ----------
+   8 slots go round a full circle; a slot gets the next card while it passes behind, so any number of cards fits. */
+const WSL=8;
+function homeWheel(){const base=myCards().filter(c=>!(me().off||[]).includes(c.id));if(!base.length)return'';WHC=base;
+  return `<div class="box whlbox"><h2 class="whlh">Your Cards.</h2><div class="whl" id="whl" role="group" aria-label="Your cards. Drag to spin.">${Array.from({length:WSL},(_,k)=>`<div class="whl-c" data-k="${k}" style="--a:${k*360/WSL}deg"><div class="whl-f"></div></div>`).join('')}</div>
+  <p class="whl-cap" id="whlcap" aria-live="polite"></p></div>`}
+let WHL=null,WHC=[];
 function wheelInit(){const w=$('whl');if(!w){if(WHL){cancelAnimationFrame(WHL.raf);WHL=null}return}if(WHL&&WHL.el===w)return;if(WHL)cancelAnimationFrame(WHL.raf);
-  const ring=$('whlr'),N=+w.dataset.n,step=360/N,cap=$('whlcap');let names=[];try{names=JSON.parse(w.dataset.names)}catch(e){}
-  const st=WHL={el:w,rot:0,v:calm()?0:-.12,drag:false,last:0,lx:0,idle:0,raf:0,front:-1};
-  const draw=()=>{ring.style.transform=`translateZ(calc(var(--r) * -1)) rotateY(${st.rot}deg)`;let f=Math.round(-st.rot/step)%N;if(f<0)f+=N;
-    if(f!==st.front){st.front=f;if(cap&&names[f])cap.textContent=names[f];w.querySelectorAll('.whl-c').forEach((c,i)=>c.classList.toggle('front',i===f))}};
-  const loop=t=>{if(!document.body.contains(w)){WHL=null;return}if(!st.drag){if(st.idle&&t-st.idle>2200&&!calm()){st.v+=(-.12-st.v)*.03}else{st.v*=.95}st.rot+=st.v}draw();st.raf=requestAnimationFrame(loop)};
+  const cs=WHC.slice(),N=cs.length,step=360/WSL,cap=$('whlcap'),slots=[...w.querySelectorAll('.whl-c')],FACE_=cs.map(c=>faceSVG(c)),V=cs.map(c=>!!(FACEIMG[c.id]&&FACEIMG[c.id].v)),cur=slots.map(()=>-1),lv=slots.map(()=>-1),fl=slots.map(()=>null);
+  const SPD=-.05,md=(x,n)=>((x%n)+n)%n;
+  const fit=()=>{const cw=w.clientWidth||w.parentElement.clientWidth||340,R=Math.max(160,Math.min(300,Math.round(cw*.58)));w.style.setProperty('--r',R+'px')};fit();requestAnimationFrame(fit);addEventListener('resize',fit);
+  const st=WHL={el:w,rot:0,v:calm()?0:SPD,drag:false,last:0,lx:0,idle:0,raf:0,front:-1};
+  const draw=()=>{let fk=0,fb=-2;
+    slots.forEach((c,k)=>{const u=k*step+st.rot,t=Math.floor((u+180)/360),a=u-t*360,idx=md(k-t*WSL,N),kc=Math.cos(a*Math.PI/180),L=Math.round((1-kc)/2*5),back=Math.abs(a)>90;
+      if(idx!==cur[k]){cur[k]=idx;c.firstElementChild.innerHTML=FACE_[idx];c.classList.toggle('v',V[idx]);c.style.setProperty('--glow',glowOf(cs[idx]))}
+      if(L!==lv[k]){lv[k]=L;c.style.filter=L?`blur(${(L*1.4).toFixed(1)}px) brightness(${(1-L*.12).toFixed(2)})`:'';c.style.opacity=(1-L*.1).toFixed(2)}
+      if(back!==fl[k]){fl[k]=back;c.firstElementChild.style.transform=back?'rotateY(180deg)':''}
+      if(kc>fb){fb=kc;fk=k}});
+    const fi=cur[fk];if(fi!==st.front){st.front=fi;if(cap)cap.textContent=cname(cs[fi]);slots.forEach((c,k)=>c.classList.toggle('front',k===fk))}
+    w.style.setProperty('--rot',st.rot+'deg')};
+  const loop=t=>{if(!document.body.contains(w)){WHL=null;return}if(!st.drag){if(st.idle&&t-st.idle>2200&&!calm()){st.v+=(SPD-st.v)*.03}else if(st.idle||calm()){st.v*=.95}st.rot+=st.v}draw();st.raf=requestAnimationFrame(loop)};
   w.addEventListener('pointerdown',e=>{st.drag=true;st.lx=e.clientX;st.last=performance.now();st.v=0;try{w.setPointerCapture(e.pointerId)}catch(x){}});
-  w.addEventListener('pointermove',e=>{if(!st.drag)return;const dx=e.clientX-st.lx,now=performance.now();st.lx=e.clientX;const d=dx*.35;st.rot+=d;st.v=d/Math.max(1,(now-st.last)/16);st.last=now});
-  const up=()=>{if(!st.drag)return;st.drag=false;st.idle=performance.now();st.v=Math.max(-6,Math.min(6,st.v))};
+  w.addEventListener('pointermove',e=>{if(!st.drag)return;const dx=e.clientX-st.lx,now=performance.now();st.lx=e.clientX;const d=dx*.3;st.rot+=d;st.v=d/Math.max(1,(now-st.last)/16);st.last=now});
+  const up=()=>{if(!st.drag)return;st.drag=false;st.idle=performance.now();st.v=Math.max(-5,Math.min(5,st.v))};
   w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
   w.tabIndex=0;w.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();st.rot+=(e.key==='ArrowLeft'?1:-1)*step;st.v=0;st.idle=performance.now();draw()}});
   draw();st.raf=requestAnimationFrame(loop)}
