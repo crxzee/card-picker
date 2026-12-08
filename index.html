@@ -988,6 +988,11 @@ const opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function hp(pw,salt){try{return hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw)))}catch(e){let h=5381;for(const ch of salt+pw)h=((h*33)^ch.charCodeAt(0))>>>0;return 'x'+h}}
 const BCOL={};
+/* full bank names for display and grouping ("Axis" -> "Axis Bank") */
+const BANKN={Axis:'Axis Bank',HDFC:'HDFC Bank',ICICI:'ICICI Bank',RBL:'RBL Bank',AU:'AU Bank',Kotak:'Kotak Bank','IDFC FIRST':'IDFC FIRST Bank',IndusInd:'IndusInd Bank',Federal:'Federal Bank',SBI:'SBI Card'};
+const bshort=b=>String(b||'').replace(/\s+(Bank|Card)$/i,'');
+function cname(c){if(!c)return'';const b=c.bank;if(!b||b==='Other')return c.name;return String(c.name).toLowerCase().includes(bshort(b).toLowerCase())?c.name:b+' '+c.name}
+function bankNorm(){CARDS.forEach(c=>{if(BANKN[c.bank])c.bank=BANKN[c.bank]});Object.keys(BANKN).forEach(k=>{if(BCOL[k]&&!BCOL[BANKN[k]])BCOL[BANKN[k]]=BCOL[k]})}
 const TYPES={atlas:'miles',magnus:'miles',burgundy:'miles',c1795443162442:'miles',sbicb:'cashback',amzicici:'cashback',flipaxis:'cashback',swiggy:'cashback',millennia:'cashback',airtel:'cashback',ace:'cashback'};
 const typeOf=c=>c.type!==undefined?c.type:(TYPES[c.id]||'');
 const PLANE='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
@@ -1001,7 +1006,7 @@ const typeBadge=c=>{const t=typeOf(c);return t==='miles'?`<span class="tb miles"
 const MM={};/* merchant -> [{c:category,m:'5411, 5499'}, ...]; the first entry is the default */
 const mccs=e=>String(e&&e.m||'').match(/\d{4}/g)||[];
 const DEF=JSON.stringify({cards:CARDS,excl:EXCL,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL});
-function applyDBObj(d){CARDS.splice(0,CARDS.length,...d.cards);Object.keys(EXCL).forEach(k=>delete EXCL[k]);Object.assign(EXCL,d.excl);if(Array.isArray(d.cats)&&d.cats.length)CATS.splice(0,CATS.length,...d.cats);if(Array.isArray(d.merch)&&d.merch.length)MERCH.splice(0,MERCH.length,...d.merch);if(d.mcat){Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.assign(MCAT,d.mcat);Object.keys(MM).forEach(k=>delete MM[k]);Object.assign(MM,d.mm||{});applyIM(d.im)}if(d.bcol)Object.assign(BCOL,d.bcol)}
+function applyDBObj(d){CARDS.splice(0,CARDS.length,...d.cards);try{bankNorm()}catch(e){}Object.keys(EXCL).forEach(k=>delete EXCL[k]);Object.assign(EXCL,d.excl);if(Array.isArray(d.cats)&&d.cats.length)CATS.splice(0,CATS.length,...d.cats);if(Array.isArray(d.merch)&&d.merch.length)MERCH.splice(0,MERCH.length,...d.merch);if(d.mcat){Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.assign(MCAT,d.mcat);Object.keys(MM).forEach(k=>delete MM[k]);Object.assign(MM,d.mm||{});applyIM(d.im)}if(d.bcol)Object.assign(BCOL,d.bcol)}
 try{const d=JSON.parse(localStorage.getItem('cardpicker_db')||'null');if(d&&d.cards&&d.excl)applyDBObj(d)}catch(e){}
 const saveDB=()=>{try{localStorage.setItem('cardpicker_db',JSON.stringify({cards:CARDS,excl:EXCL,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL}))}catch(e){}};
 let S={members:[],active:0,auth:false,hist:[],tab:'pick',form:{m:'Swiggy',ch:'online',c:'Food Delivery'},res:null,saved:false,side:false,sec:'cards',editId:null,open:{},mode:'login',msg:'',cdel:false,other:{n:'',c:'',mcc:''},oerr:'',note:'',eff:'',q:'',oshow:false,useOther:false,amt:'',amtUsed:0,sel:0};
@@ -1075,7 +1080,7 @@ const recommend=()=>{const m=me(),pr=m.prio!==false,ids=m.cards.filter(id=>!(m.o
   if(pr)L.forEach((x,i)=>{const nx=L[i+1];if(nx&&nx.r===x.r&&pos(x)<pos(nx))x.hp=true});
   return L};
 
-const BL={HDFC:['HDFC','#004c8f'],Axis:['AXIS','#97144d'],ICICI:['ICICI','#b02a30'],SBI:['SBI','#1d6fd8'],RBL:['RBL','#e4572e'],Kotak:['KOTAK','#d8232a'],Federal:['FEDERAL','#3a86ff'],Other:['OTHER','#7a8a87']};
+const BL={'HDFC Bank':['HDFC BANK','#004c8f'],'Axis Bank':['AXIS BANK','#97144d'],'ICICI Bank':['ICICI BANK','#b02a30'],'SBI Card':['SBI CARD','#1d6fd8'],'RBL Bank':['RBL BANK','#e4572e'],'Kotak Bank':['KOTAK BANK','#d8232a'],'Federal Bank':['FEDERAL BANK','#3a86ff'],Other:['OTHER','#7a8a87']};
 const fg=h=>{const n=parseInt(String(h).slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(.299*r+.587*g+.114*b)>150?'#111':'#fff'};
 const logo=b=>{const[t,c0]=BL[b]||[String(b).toUpperCase(),'#5b6b69'],c=BCOL[b]||c0;return `<span class="logo" style="background:${c};color:${fg(c)}">${esc(t)}</span>`};
 function cardPicker(sel,ed,q){q=(q||'').trim().toLowerCase();const mt=c=>!q||(c.name+' '+c.bank+' '+c.bank+' '+c.name).toLowerCase().includes(q);
@@ -1168,7 +1173,7 @@ function render(){
       if(S.pur){const P=S.pur,pt=[`<b>${esc(P.t)}</b>`,esc(P.c)];{const lc=String(P.c).toLowerCase(),tm=(MCCT[P.m]||[''])[0],sb=P.s&&P.s.toLowerCase()!==lc?P.s:(tm&&tm.toLowerCase()!==lc?tm:'');if(sb)pt.push(esc(sb))}if(P.m)pt.push('MCC '+esc(P.m));h+=`<p class="pur${S.fresh?' rin':''}" aria-label="Purchase: ${esc(pt.join(', ').replace(/<[^>]+>/g,''))}">${pt.join('<i class="dot" aria-hidden="true">·</i>')}</p>`}
       const le=S.saved&&S.hist.find(q=>q.id===S.lastId),SWX=S.saved?`<p class="mu">Marked as used. ${le&&le.amt?`<button type="button" class="lnkb inl" onclick="payOpen('${le.id}','pay')">Pay now</button> or `:''}<button type="button" class="lnkb inl" onclick="tab('history')">see History</button>.</p>`:swipeHTML();
       h+=S.res.map((x,i)=>`<div class="res${i===S.sel?' sel':''}${S.fresh?' rin':''}" style="--i:${i+1}" role="button" tabindex="0" aria-pressed="${i===S.sel}" onclick="selCard(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selCard(${i})}"><div class="band" style="background:${x.c.col}"></div><div class="in">
-      <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.hp?'<span class="tag" style="background:none;border:1px solid var(--ac);color:var(--ac)">Higher priority</span>':''}${typeBadge(x.c)}${msTag(x)}</div>${msPopHTML(x)}<div class="row"><div><b>${x.c.bank==='Other'?'':esc(x.c.bank)+' '}${esc(x.c.name)}</b><div class="mu">${x.x?'<b>Excluded.</b> ':''}${esc(x.n)}</div>${aboutHTML(x.c)}${limHTML(x.c.id)}<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div></div><div class="rwd"><div class="rate">${rr(x.r)}%</div>${S.amtUsed>0?(()=>{const e={v:x.v!=null?x.v:earn(x.c,x.r,S.amtUsed).v},e0={pt:x.v!=null?x.pt:earn(x.c,x.r,S.amtUsed).pt};return `<div class="gain">${inr2(e.v)}</div>${e0.pt!=null?`<div class="mu">${fpt(e0.pt)} ${ptu(x.c)}</div>`:''}<div class="mu">on ${inr2(S.amtUsed)}</div>`})():''}</div></div></div></div><div class="cddrop" id="cdd${i}">${i===S.sel?cdDrop(x.c.id):''}</div>${i===S.sel?SWX:''}`).join('');
+      <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.hp?'<span class="tag" style="background:none;border:1px solid var(--ac);color:var(--ac)">Higher priority</span>':''}${typeBadge(x.c)}${msTag(x)}</div>${msPopHTML(x)}<div class="row"><div><b>${esc(cname(x.c))}</b><div class="mu">${x.x?'<b>Excluded.</b> ':''}${esc(x.n)}</div>${aboutHTML(x.c)}${limHTML(x.c.id)}<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div></div><div class="rwd"><div class="rate">${rr(x.r)}%</div>${S.amtUsed>0?(()=>{const e={v:x.v!=null?x.v:earn(x.c,x.r,S.amtUsed).v},e0={pt:x.v!=null?x.pt:earn(x.c,x.r,S.amtUsed).pt};return `<div class="gain">${inr2(e.v)}</div>${e0.pt!=null?`<div class="mu">${fpt(e0.pt)} ${ptu(x.c)}</div>`:''}<div class="mu">on ${inr2(S.amtUsed)}</div>`})():''}</div></div></div></div><div class="cddrop" id="cdd${i}">${i===S.sel?cdDrop(x.c.id):''}</div>${i===S.sel?SWX:''}`).join('');
     }
   }
   if(S.tab==='details')h+=detailsTab();
@@ -1303,15 +1308,19 @@ function editorHTML(){
   return `<datalist id="ml">${MERCH.map(m=>`<option value="${esc(m)}">`).join('')}</datalist><datalist id="bl">${banks.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
   <div class="sh"><h2>${ED.isNew?(ED.shared?'New card for everyone':'Custom card'):'Edit card'}</h2><button class="ed" onclick="S.editId=null;ED=null;renderSide()">Back</button></div>
   <label style="margin-top:0">Card name</label><input type="text" value="${esc(c.name)}" placeholder="e.g. My travel card" oninput="ED.card.name=this.value">
-  <label>Bank</label><input type="text" list="bl" value="${esc(c.bank)}" oninput="ED.card.bank=this.value">
+  <label for="ebank">Bank</label><div class="ac sugl0" style="width:100%"><input type="text" id="ebank" value="${esc(c.bank)}" autocomplete="off" placeholder="Pick a bank or type a new one" style="width:100%" onfocus="bkList(this,1)" onclick="bkList(this,1)" oninput="ED.card.bank=this.value;bkList(this)" onblur="setTimeout(bkHide,150)" onkeydown="if(event.key==='Escape')bkHide()"><div class="acl sugl" id="bkl" hidden style="right:0"></div></div>
   <label>Bank colour</label><input type="color" value="${ED.bcol||BCOL[c.bank]||(BL[c.bank]||['','#5b6b69'])[1]}" style="width:56px;height:36px;border:0;background:none" oninput="ED.bcol=this.value"><p class="mu" style="margin:6px 0 0">The colour of this bank’s logo on the card list.</p>
   <label>Reward type</label><div class="seg" role="group" aria-label="Reward type">${[['','Not set'],['miles','Miles'],['cashback','Cashback'],['points','Points']].map(([v,t])=>`<button type="button" class="${(c.type||'')===v?'on':''}" onclick="ED.card.type='${v}';renderSide()">${t}</button>`).join('')}</div>
   <label>Card colour</label><input type="color" value="${c.col}" style="width:56px;height:36px;border:0;background:none" oninput="ED.card.col=this.value">
   <label>Credit limit (₹)</label><input type="text" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(ED.lim))}" placeholder="e.g. 1,00,000" oninput="ED.lim=nf(this)"><p class="mu" style="margin:6px 0 0">Only you see your own limit.${lim(c.id)?` Last updated ${ago(lim(c.id).t)}.`:''}</p>
   <label for="eupi">UPI ID for paying this card</label><input type="text" id="eupi" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ED.upi||'')}" placeholder="e.g. name@okhdfcbank" oninput="ED.upi=this.value.trim()"><p class="mu" style="margin:6px 0 0">Used by Pay card now, after you confirm a spend. Use your spare account's UPI ID to move money across, or the card's own bill-payment UPI ID to pay the card directly. Only you see it.</p>
   ${ED.isNew||!me().cards.includes(c.id)?'':acc('cd','Card details',detSec(),false,(me().vault||{})[c.id]?'Saved •••• '+esc(me().vault[c.id].l4):'')}
-  ${acc('pts','Points per spend',`<p class="mu" style="margin-top:0">Cards pay in blocks. If a card earns 4 points for every ₹100, only whole blocks count, so ₹190 earns 4 points, not 7.6. The reward % above is not changed. Leave blank if the card pays on every rupee.</p><div class="cg2"><span>Earns (points)</span><input type="number" step="any" min="0" value="${c.pts??''}" placeholder="e.g. 4" oninput="ED.card.pts=this.value"></div><div class="cg2"><span>Every (₹ spend)</span><input type="text" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(c.per??''))}" placeholder="e.g. 100" oninput="ED.card.per=nf(this)"></div>`,false,(+c.per>0&&+c.pts>0)?c.pts+' per ₹'+c.per:'Optional')}
-  ${acc('cap','Cashback or points limit',`<p class="mu" style="margin-top:0">The most this card pays in rewards. Results never show more than this for one purchase. Leave blank if there is no limit. Results assume none of the limit is used up yet.</p><div class="cg2"><span>Limit (₹ of rewards)</span><input type="text" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(c.cap??''))}" placeholder="e.g. 1,500" oninput="ED.card.cap=nf(this)"></div><div class="cg2"><span>Per</span><select onchange="ED.card.capPer=this.value"><option value="month"${(c.capPer||'month')==='month'?' selected':''}>Month</option><option value="year"${c.capPer==='year'?' selected':''}>Year</option><option value="txn"${c.capPer==='txn'?' selected':''}>Transaction</option></select></div>`,false,+c.cap>0?inr2(c.cap)+' '+(CAPW[c.capPer]||'monthly'):'Optional')}
+  ${(()=>{const T=c.type==='cashback'?{t:'Cashback per spend',u:'cashback',ex:'₹4 cashback for every ₹100, only whole blocks count, so ₹190 earns ₹4, not ₹7.60',e:'Earns (₹ cashback)'}:c.type==='miles'?{t:'Miles per spend',u:'miles',ex:'4 miles for every ₹100, only whole blocks count, so ₹190 earns 4 miles, not 7.6',e:'Earns (miles)'}:{t:'Points per spend',u:'points',ex:'4 points for every ₹100, only whole blocks count, so ₹190 earns 4 points, not 7.6',e:'Earns (points)'};
+  const CB=true,FL=!!c.flat,fr=c.baseOff??c.base??'';
+  const flatSw=CB?`<div class="swr" style="margin:0 0 10px"><label for="flsw" style="margin:0">Flat %<small class="mu" style="display:block;font-weight:400">Pays a straight % on every rupee, no blocks</small></label><input type="checkbox" role="switch" id="flsw" class="sw" ${FL?'checked':''} onchange="ED.card.flat=this.checked;if(this.checked){ED.card.pts='';ED.card.per=''}renderSide()"></div>`:'';
+  const flatBody=`<div class="cg2"><span>${c.type==='cashback'?'Flat cashback (%)':c.type==='miles'?'Flat value back (%)':c.type==='points'?'Flat value back (%)':'Flat reward (%)'}</span><input type="number" step="0.05" min="0" value="${esc(String(fr))}" placeholder="e.g. 2" onchange="ED.card.baseOn=this.value;ED.card.baseOff=this.value;renderSide()"></div><p class="mu" style="margin:8px 0 0">Sets the base reward % for online and offline spends. Category rates below still apply where higher.</p>`;
+  return acc('pts',T.t,flatSw+(FL?flatBody:`<p class="mu" style="margin-top:0">Cards pay in blocks. If a card earns ${T.ex}. The reward % above is not changed. Leave blank if the card pays on every rupee.</p><div class="cg2"><span>${T.e}</span><input type="number" step="any" min="0" value="${c.pts??''}" placeholder="e.g. 4" oninput="ED.card.pts=this.value"></div><div class="cg2"><span>Every (₹ spend)</span><input type="text" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(c.per??''))}" placeholder="e.g. 100" oninput="ED.card.per=nf(this)"></div>`),false,FL?'Flat '+rr(+fr||0)+'%':(+c.per>0&&+c.pts>0)?(c.type==='cashback'?'₹'+c.pts:c.pts+' '+T.u)+' per ₹'+c.per:'Optional')})()}
+  ${acc('cap',c.type==='cashback'?'Cashback limit':c.type==='miles'?'Miles limit':c.type==='points'?'Points limit':'Cashback or points limit',`<p class="mu" style="margin-top:0">The most this card pays in rewards. Results never show more than this for one purchase. Leave blank if there is no limit. Results assume none of the limit is used up yet.</p><div class="cg2"><span>Limit (₹ of rewards)</span><input type="text" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(c.cap??''))}" placeholder="e.g. 1,500" oninput="ED.card.cap=nf(this)"></div><div class="cg2"><span>Per</span><select onchange="ED.card.capPer=this.value"><option value="month"${(c.capPer||'month')==='month'?' selected':''}>Month</option><option value="year"${c.capPer==='year'?' selected':''}>Year</option><option value="txn"${c.capPer==='txn'?' selected':''}>Transaction</option></select></div>`,false,+c.cap>0?inr2(c.cap)+' '+(CAPW[c.capPer]||'monthly'):'Optional')}
   ${acc('on','Online rewards',`<label style="margin-top:0">Base reward % (online)</label><input type="number" step="0.05" min="0" value="${c.baseOn}" oninput="ED.card.baseOn=this.value">
   <p class="mu" style="margin-top:10px">Category rates for online spends. Leave blank to use the online base rate.</p>${gr('catOn')}`,false,c.baseOn+'% base')}
   ${acc('off','Offline rewards',`<label style="margin-top:0">Base reward % (offline)</label><input type="number" step="0.05" min="0" value="${c.baseOff}" oninput="ED.card.baseOff=this.value">
@@ -1358,7 +1367,7 @@ function applyCat(x){
   if(Array.isArray(x.merch)&&x.merch.length)MERCH.splice(0,MERCH.length,...x.merch);
   if(x.mcat){Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.assign(MCAT,x.mcat);Object.keys(MM).forEach(k=>delete MM[k]);Object.assign(MM,x.mm||{});applyIM(x.im)}
   if(x.bcol)Object.assign(BCOL,x.bcol)
-  saveDB()}
+  bankNorm();saveDB()}
 function applyShared(d){try{const x=JSON.parse(d.json);if(x&&Array.isArray(x.cards))applyCat(x)}catch(e){}}
 /* One database document can hold 256 KB, so the catalog is split: "main" holds the lists and names its parts; each part holds some cards. */
 function applyCatalog(docs){try{const m=docs.main;if(!m)return;if(!Array.isArray(m.parts))return applyShared(m);
@@ -1603,8 +1612,8 @@ let PAY=null;
 const payEnt=()=>PAY&&S.hist.find(h=>h.id===PAY.id);
 function payOpen(id,stage){PAY={id,stage,op:false,ed:false};payRender();countUps($('payov'));if(stage==='done')confetti()}
 function payClose(){PAY=null;const d=$('payov');if(d)d.remove();stopConfetti()}
-function upiQuery(e){const c=entCard(e),pn=c?(c.bank&&c.bank!=='Other'?c.bank+' ':'')+c.name:e.card;return 'pa='+encodeURIComponent(upiOf(e.cid||(c&&c.id)))+'&pn='+encodeURIComponent(pn)+'&am='+Number(e.amt).toFixed(2)+'&cu=INR&tn='+encodeURIComponent('Card bill '+pn)}
-function payRender(){const e=payEnt();if(!e){payClose();return}const c=entCard(e),cid=e.cid||(c&&c.id)||'',nm=c?(c.bank&&c.bank!=='Other'?c.bank+' ':'')+c.name:e.card,upi=upiOf(cid);let body='',ttl='';
+function upiQuery(e){const c=entCard(e),pn=c?cname(c):e.card;return 'pa='+encodeURIComponent(upiOf(e.cid||(c&&c.id)))+'&pn='+encodeURIComponent(pn)+'&am='+Number(e.amt).toFixed(2)+'&cu=INR&tn='+encodeURIComponent('Card bill '+pn)}
+function payRender(){const e=payEnt();if(!e){payClose();return}const c=entCard(e),cid=e.cid||(c&&c.id)||'',nm=c?cname(c):e.card,upi=upiOf(cid);let body='',ttl='';
   const close=`<button type="button" class="popx" onclick="payClose()" aria-label="Close">×</button>`;
   if(PAY.stage==='done'){ttl='Card marked as used';
     body=`<div class="payok" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div><h2 id="payt" class="payh">${ttl}</h2><p class="mu payc">${esc(nm)} · ${esc(e.m)}</p>${e.amt?`<div class="payamt" data-v="${e.amt}">${inr2(e.amt)}</div>`:''}${e.rw?`<p class="mu payc">You earn about <b>${inr2(e.rw)}</b> in rewards.</p>`:''}
@@ -1660,7 +1669,7 @@ function halftoneChart(ser,months,sel,mx){const W=600,H=190,T=14,pad=W/months.le
   <div class="mch" role="group" aria-label="Pick a month">${months.map((k,i)=>`<button type="button" class="mcol${k===sel?' on':''}" onclick="S.hm='${k}';render()" aria-pressed="${k===sel}" aria-label="${mLab(k,1)}: ${tot[i]?inr2(tot[i]):'no spend'}"><span class="mv">${tot[i]?kfmt(tot[i]):'–'}</span><span class="mt">${mLab(k)}</span></button>`).join('')}</div>
   <div class="leg">${ser.filter(x=>x.v.some(v=>v>0)).map(x=>`<span><i style="background:${x.col}"></i>${esc(x.n)}</span>`).join('')}</div>`}
 function historyTab(){const all=histMine(),months=histMonths(),cur=months[months.length-1];if(!S.hm||!months.includes(S.hm))S.hm=cur;
-  const cname=e=>{const c=entCard(e);return c?(c.bank&&c.bank!=='Other'?c.bank+' ':'')+c.name:e.card},PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],names=[...new Set(all.map(cname))].sort(),ccol=e=>PAL[names.indexOf(cname(e))%PAL.length];
+  const cname=e=>{const c=entCard(e);return c?cname(c):e.card},PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],names=[...new Set(all.map(cname))].sort(),ccol=e=>PAL[names.indexOf(cname(e))%PAL.length];
   if(!all.length)return `<h2 class="hi" style="margin-top:0">${SI('clock')}History</h2><div class="box"><p style="margin-top:0"><b>Nothing here yet.</b></p><p class="mu">Pick a card, then swipe to confirm you used it. Your statement, monthly spend per card and repayments show up here.</p><button class="btn" onclick="tab('pick')">Pick a card</button></div>`;
   const byM={};months.forEach(k=>byM[k]={});all.forEach(e=>{const k=mKey(e.ts);if(byM[k]&&e.amt>0){const n=cname(e);(byM[k][n]=byM[k][n]||{n,col:ccol(e),v:0}).v+=+e.amt}});
   const tot=k=>Object.values(byM[k]).reduce((a,x)=>a+x.v,0),mx=Math.max(1,...months.map(tot));
@@ -1776,7 +1785,7 @@ function popDet(id){const v=(me().vault||{})[id],cd=S.cd&&S.cd.id===id?S.cd:null
   if(!on)return `<div class="plr"><b>Card details</b>${eye}</div><div class="cdp"><div class="cdr"><span class="mu">Card number</span><b>•••• •••• •••• ${esc(v.l4)}</b></div><div class="cdr"><span class="mu">Expiry</span><b>••/••</b></div><div class="cdr"><span class="mu">CVV</span><b>•••</b></div></div>`;
   return `<div class="plr"><b>Card details</b>${eye}</div>${cdDrop(id)}`}
 function popRender(){const id=S.pop,c=cardById(id);let d=$('pop');if(!id||!c){if(d)d.remove();return}
-  const h=`<div class="popbox" role="dialog" aria-modal="true" aria-label="${esc(c.bank+' '+c.name)}"><div class="poph"><b>${esc(c.bank+' '+c.name)}</b><button type="button" class="popx" onclick="popClose()" aria-label="Close">×</button></div>${cardArt(c,false)}<div class="popsec"><b class="popt">Limit usage</b>${popLim(id)}</div><div class="popsec" id="pcd">${popDet(id)}</div></div>`;
+  const h=`<div class="popbox" role="dialog" aria-modal="true" aria-label="${esc(cname(c))}"><div class="poph"><b>${esc(cname(c))}</b><button type="button" class="popx" onclick="popClose()" aria-label="Close">×</button></div>${cardArt(c,false)}<div class="popsec"><b class="popt">Limit usage</b>${popLim(id)}</div><div class="popsec" id="pcd">${popDet(id)}</div></div>`;
   if(!d){d=document.createElement('div');d.id='pop';d.className='popbg';d.onclick=e=>{if(e.target===d)popClose()};document.body.appendChild(d)}
   d.innerHTML=h}
 function openPop(id){S.pop=id;S.popEd=false;popRender()}
@@ -1803,7 +1812,7 @@ function covPaint(cv){const r=cv.getBoundingClientRect(),mid=r.left+r.width/2,it
     if(k){k.style.transform='rotateY('+(-Math.sign(d)*Math.min(ad*34,58)).toFixed(1)+'deg) scale('+(1-ad*.1).toFixed(3)+')';k.style.opacity=(1-ad*.22).toFixed(2)}
     it.style.zIndex=String(10-Math.round(ad*3));
     if(raw<bd){bd=raw;best=it}}
-  const n=cv.parentNode.querySelector('.covn');if(best&&n&&best!==cv._best){cv._best=best;const c=cardById(best.dataset.id);if(c)n.textContent=c.bank+' '+c.name+'  ·  tap to open'}}
+  const n=cv.parentNode.querySelector('.covn');if(best&&n&&best!==cv._best){cv._best=best;const c=cardById(best.dataset.id);if(c)n.textContent=cname(c)+'  ·  tap to open'}}
 function covMid(cv,i){const b=cv.children[i].getBoundingClientRect(),r=cv.getBoundingClientRect();return cv.scrollLeft+(b.left+b.width/2)-(r.left+r.width/2)}
 function covJump(cv,x){cv.scrollLeft=x;covPaint(cv)}
 function covWrap(cv,hard){const per=+cv.dataset.loop;if(!per||cv.children.length<per*2||covBusy(cv))return;const w=covMid(cv,per)-covMid(cv,0),mid=Math.floor(+cv.dataset.sets/2)*w,c0=covMid(cv,0),x=cv.scrollLeft,k=Math.round((x-(c0+mid))/w);
@@ -1875,7 +1884,7 @@ function faceSVG(c){const fi=faceImg(c);if(fi)return fi;const f=FACE[c.id];let n
    <text x="313" y="192" fill="#fff" fill-opacity=".75" font-size="8.5" letter-spacing="1.4" text-anchor="end">${esc(sub.toUpperCase())}</text></svg>`}
 const glowOf=c=>(FACEIMG[c.id]&&FACEIMG[c.id].glow)||c.col||'#888';
 function cardArt(c,idle){const a=FACEIMG[c.id]?{bg:'#050505',edge:'#000'}:artOf(c),V=FACEIMG[c.id]&&FACEIMG[c.id].v;
-  return `<div class="cart${idle===false?'':' idle'}${V?' vert':''}" style="--glow:${glowOf(c)}" data-art="${c.id}" aria-label="${esc(c.bank+' '+c.name)} card, tilts when you move over it" role="img"><div class="cart-in">${[4,3,2,1].map(i=>`<div class="cart-edge" style="transform:translateZ(-${i*1.5}px)"></div>`).join('')}<div class="cart-face sv" style="--ca-bg:${a.bg};--ca-edge:${a.edge}">${faceSVG(c)}<div class="cart-sheen"></div></div></div></div>`}
+  return `<div class="cart${idle===false?'':' idle'}${V?' vert':''}" style="--glow:${glowOf(c)}" data-art="${c.id}" aria-label="${esc(cname(c))} card, tilts when you move over it" role="img"><div class="cart-in">${[4,3,2,1].map(i=>`<div class="cart-edge" style="transform:translateZ(-${i*1.5}px)"></div>`).join('')}<div class="cart-face sv" style="--ca-bg:${a.bg};--ca-edge:${a.edge}">${faceSVG(c)}<div class="cart-sheen"></div></div></div></div>`}
 const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 function artDraw(root){(root||document).querySelectorAll('.cart:not([data-done])').forEach(el=>{const cc=cardById(el.dataset.art),a=cc?artOf(cc):ART[el.dataset.art];if(!a)return;el.dataset.done='1';
   const cv=el.querySelector('canvas');if(!cv){return}const w=Math.max(200,Math.round(el.clientWidth||320)),h=Math.round(w/1.586),dpr=Math.min(window.devicePixelRatio||1,3),cell=Math.max(2,Math.round(w/110));
@@ -2002,7 +2011,7 @@ function car3Init(){const el=$('car3');if(!el||el.dataset.on)return;el.dataset.o
   let cs=C3IDS.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean);if(cs.length<3)cs=CARDS.slice(0,8);
   const fin=el.querySelector('.f3in'),ff=el.querySelector('.f3f'),fb=el.querySelector('.f3b'),dock=el.querySelector('.f3dock');
   dock.innerHTML=cs.map(c=>`<i style="background:${c.col}"></i>`).join('');const dots=[...dock.children];
-  const nm=c=>(c.bank&&c.bank!=='Other'&&!String(c.name).toLowerCase().includes(String(c.bank).toLowerCase())?c.bank+' ':'')+c.name;
+  const nm=cname;
   const back=c=>{const h=/^#?([0-9a-f]{6})$/i.exec(glowOf(c)||''),rgb=h?[0,2,4].map(i=>parseInt(h[1].substr(i,2),16)):[60,60,70],mx=t=>'rgb('+rgb.map(v=>Math.round(v*(1-t))).join(',')+')';
     fb.style.background=`linear-gradient(135deg,${mx(.35)},${mx(.75)})`;fb.classList.remove('on');
     fb.innerHTML=`<div class="bh"><img src="${LOGO}" alt="">PiKa picks</div><div class="bn">${esc(nm(c))}</div>${c3top(c).map(r=>`<div class="rw"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}<div class="pk">PiKa Miles</div>`};
@@ -2015,6 +2024,12 @@ function car3Init(){const el=$('car3');if(!el||el.dataset.on)return;el.dataset.o
       rot+=180;fin.style.transform=`rotateY(${rot}deg)`;setTimeout(()=>{if(!alive())return;shape(c);ff.innerHTML=faceSVG(c);dots.forEach((d,j)=>d.classList.toggle('on',j===i))},300);
       setTimeout(()=>{if(!alive())return;back(c);setTimeout(step,1700)},950)},2600)};
   setTimeout(step,1800)}
+/* bank picker in the card editor (custom dropdown; browser datalists often show nothing on phones) */
+function bkList(inp,all){const l=$('bkl');if(!l)return;const q=all?'':String(inp.value||'').trim().toLowerCase(),bs=[...new Set(CARDS.map(c=>c.bank).filter(b=>b&&b!=='Other'))].sort((a,b)=>a.localeCompare(b));
+  const m=bs.filter(b=>!q||b.toLowerCase().includes(q));const exact=bs.some(b=>b.toLowerCase()===q);
+  l.innerHTML=(m.length?m.map(b=>`<button type="button" class="sgr" onmousedown="event.preventDefault()" onclick="bkPick(this.dataset.b)" data-b="${esc(b)}">${esc(b)}</button>`).join(''):'')+(q&&!m.length?`<div class="sgr acn">New bank: “${esc(inp.value.trim())}” will be added</div>`:'');l.hidden=!l.innerHTML}
+function bkPick(b){if(ED&&ED.card)ED.card.bank=b;const i=$('ebank');if(i)i.value=b;bkHide()}
+function bkHide(){const l=$('bkl');if(l)l.hidden=true}
 /* ---------- sync: linked milestones share one spend total ---------- */
 function msPush(t){if(!t.sync)return;(me().ms||[]).forEach(x=>{if(x!==t&&x.sync===t.sync&&x.card===t.card&&x.unit===t.unit){x.cur=t.cur;x.upd=t.upd}})}
 function msClean(){const m=me(),n={};(m.ms||[]).forEach(x=>{if(x.sync){const k=x.sync+'|'+x.card;n[k]=(n[k]||0)+1}});(m.ms||[]).forEach(x=>{if(x.sync&&n[x.sync+'|'+x.card]<2)delete x.sync})}
@@ -2117,7 +2132,7 @@ async function camToggle(){if(CAMS){stopCam();return}
   const v=$('cam');if(!v){stopCam();return}v.srcObject=CAMS;v.style.display='block';await v.play().catch(()=>{});$('camb').textContent='Stop camera';err('','scm');
   const cv=document.createElement('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true});
   CAMT=setInterval(async()=>{if(CAMB||!v.videoWidth)return;CAMB=true;try{const sc=Math.min(1,640/v.videoWidth);cv.width=Math.round(v.videoWidth*sc);cv.height=Math.round(v.videoHeight*sc);ctx.drawImage(v,0,0,cv.width,cv.height);const t=await decodeCanvas(cv);if(t){stopCam();qrDone(t)}}finally{CAMB=false}},350)}
-render();
+bankNorm();render();
 initShared();
 </script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body></html>
