@@ -802,6 +802,8 @@ html.rail .gnav .gb{width:58px!important}
 .faq[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq p{margin:0;padding:0 14px 14px;color:var(--mu);font-size:14px;line-height:1.55}
 .faq summary:focus-visible{outline:2px solid var(--ac);outline-offset:-2px;border-radius:12px}
+.pgh{display:flex;align-items:center;gap:12px;margin:0 0 14px}.pgh h2{margin:0;font-size:22px}
+.hpc{margin-top:22px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1412,6 +1414,8 @@ function render(){
     }
   }
   if(S.tab==='home')h+=homeTab();
+  if(S.tab==='help')h+=helpPage();
+  if(S.tab==='contact')h+=contactPage();
   if(S.tab==='details')h+=detailsTab();
   if(S.tab==='history')h+=historyTab();
   if(S.tab==='ms')h+=msTab();
@@ -1428,7 +1432,7 @@ const calm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matche
 function countUps(root){if(calm()||!root)return;root.querySelectorAll('[data-v]').forEach(el=>{const v=+el.dataset.v;if(!(v>0))return;const t0=performance.now(),D=800,f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=inr2(k<1?Math.round(v*e):v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 function pageIn(){if(calm())return;const a=$('app');if(!a)return;a.classList.remove('tabin');void a.offsetWidth;a.classList.add('tabin');clearTimeout(a._ti);a._ti=setTimeout(()=>a.classList.remove('tabin'),1400);countUps(a)}
 new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList&&n.classList.contains('popbg')&&!calm()){n.classList.add('in');setTimeout(()=>n.classList.remove('in'),600)}}))}).observe(document.body,{childList:true,subtree:true});
-function tab(t){if(t==='scan'&&S.tab==='scan'&&!S.scan&&!document.getElementById('stut')){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});if(!CAMS)camToggle();return}if(t==='scan'&&S.tab==='scan'&&S.scan){scanReset();setTimeout(()=>{if(!CAMS)camToggle()},250);return}clearCd();stopCam();S.tab=t;save();render();pageIn();if(t==='scan'&&!me().scanTut)setTimeout(stutOpen,250)}
+function tab(t){if((t==='help'||t==='contact')&&S.tab!=='help'&&S.tab!=='contact')S.hpPrev=S.tab;if(t==='scan'&&S.tab==='scan'&&!S.scan&&!document.getElementById('stut')){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});if(!CAMS)camToggle();return}if(t==='scan'&&S.tab==='scan'&&S.scan){scanReset();setTimeout(()=>{if(!CAMS)camToggle()},250);return}clearCd();stopCam();S.tab=t;save();render();pageIn();if(t==='scan'&&!me().scanTut)setTimeout(stutOpen,250)}
 function resetForm(){clearCd();S.pur=null;S.q='';S.iq='';S.eff='';S.useOther=false;S.other={n:'',c:'',mcc:''};S.oerr='';S.amt='';S.amtUsed=0;S.res=null;S.note='';S.saved=false;S.sel=0;S.ipop=null;S.form={m:'Swiggy',ch:'online',c:'Food Delivery'};save();render();window.scrollTo({top:0});const q=$('mq');if(q)q.focus()}
 function setCh(v){clearCd();S.form.ch=v;S.res=null;save();render()}
 async function guessCat(n,h){
@@ -1469,7 +1473,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 161</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 162</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -1501,16 +1505,17 @@ function renderSide0(){
   const m=me();
   const sv=(p,t)=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const row=(on,ic,t,sub)=>`<button type="button" class="sdlink" onclick="${on}">${ic}<span>${t}<small class="mu">${sub}</small></span><b aria-hidden="true">›</b></button>`;
-  const ttl={cards:'Cards',profile:'Profile',upi:'UPI',help:'Help'}[S.sec];
+  const ttl={cards:'Cards',profile:'Profile',upi:'UPI'}[S.sec];
   if(!ttl){sd.innerHTML=`<div class="sh"><h2>Menu</h2><button class="ed" onclick="closeSide()">Close</button></div><nav class="sdnav" aria-label="Menu">`
     +row("sec('profile')",sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>'),'Profile',esc(m.name)+' · theme, repayment, login')
     +row("sec('cards')",sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Cards',m.cards.length+' card'+(m.cards.length===1?'':'s')+' · limits, rewards, exclusions')
     +row("S.side=false;tab('ms')",sv(NAVI.ms),'Milestones','Spend goals like fee waivers')
     +row("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI','Shops that take RuPay credit cards')
-    +row("sec('help')",sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),'Help','FAQs and contact us')
+    +row("S.side=false;tab('help')",sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),'Help','Answers to common questions')
+    +row("S.side=false;tab('contact')",sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),'Contact us','Report a problem or send feedback')
     +(SH.admin&&SH.on?row("openAdmin()",sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),'Admin','Cards, merchants and lists for everyone'):'')+`</nav>`;return}
   sd.innerHTML=`<div class="sh"><button type="button" class="ed" onclick="sec('')" aria-label="Back to menu">‹ Menu</button><h2 style="flex:1;margin:0 0 0 10px">${ttl}</h2><button class="ed" onclick="closeSide()">Close</button></div>`
-  +(S.sec==='help'?helpSec():S.sec==='upi'?upiSec():S.sec==='cards'?`<p class="mu" style="margin-top:0">Your selected cards. Use the switch to include a card in results, and the gear to change its limit, rewards, exclusions and details.</p>${selList()}${me().cards.length>1?prioSw():''}
+  +(S.sec==='upi'?upiSec():S.sec==='cards'?`<p class="mu" style="margin-top:0">Your selected cards. Use the switch to include a card in results, and the gear to change its limit, rewards, exclusions and details.</p>${selList()}${me().cards.length>1?prioSw():''}
   <button class="btn" onclick="openSel()">Select new cards</button><button class="btn ghost" onclick="newCard()">Create a custom card</button>`
   :S.prof?'<p class="mu">Your profile is open in a window.</p>':profBody(m));
 }
@@ -2477,22 +2482,27 @@ const FAQ=[
   ['What are Milestones?','Spend goals on your cards, like spending a set amount in a year to get the annual fee waived or a bonus. PiKa tracks how close you are. Find them in the menu.'],
   ['How far back can I see?','The chart shows this month day by day, or the last 6 months. Your full list of spends is under Statement in History.']]],
  ['Your data and privacy',[
+  ['Are my saved card details safe?','Yes. Card numbers, expiry dates and CVVs you save in Card details stay on your phone and are locked with your password using strong encryption (AES-256). They’re never sent to PiKa or anyone else, and they only show after you enter your password, then hide again after a short time. Even PiKa can’t see them. Because only your password can unlock them, keep it safe: if you forget it, the saved details can’t be recovered.'],
   ['Where is my information stored?','On your phone, in this app. Your cards, spends and settings aren’t uploaded to PiKa. Saved card numbers stay locked behind your password.'],
   ['Does PiKa connect to my bank or make payments?','No. PiKa never logs in to your bank and never makes payments itself. When you pay, it only opens your UPI app with the details filled in.'],
   ['Can I use it on two phones?','Not yet. Each phone keeps its own data, so spends added on one won’t show on the other.'],
-  ['I forgot my password. Can you reset it?','Your password is only stored on your phone, so we can’t see or reset it. If you turned on fingerprint or Face ID login, use that to get in.'],
+  ['I forgot my password. Can you reset it?','Your password is only stored on your phone, so we can’t see or reset it. If you turned on fingerprint or Face ID login, use that to get in. Saved card details still need the password itself to open.'],
   ['How do I delete my data?','Go to Menu → Profile → Card data to export or delete it. Clearing your browser’s data for this site, or removing the app from your home screen, also deletes it.']]],
  ['Contacting us',[
   ['How do I report a wrong rate or a bug?','Use the Contact us form below. Tell us the card, the shop and what looked wrong.'],
   ['Will I get a reply?','If you leave your name and email, we can reply to you. If you send anonymously, we still read it but can’t write back.']]]];
+const hpR=()=>{if(S.tab==='help'||S.tab==='contact')render();else renderSide()};
+const pgBack=()=>{const t=S.hpPrev&&!['help','contact'].includes(S.hpPrev)?S.hpPrev:'home';tab(t)};
+function contactPage(){return `<div class="pgh"><button type="button" class="ed" onclick="pgBack()">← Back</button><h2>Contact us</h2></div>${fbBox()}<p class="mu small" style="margin-top:14px">Looking for a quick answer? <button type="button" class="lnkb inl" onclick="tab('help')">See the FAQs</button></p>`}
+function helpPage(){return `<div class="pgh"><button type="button" class="ed" onclick="pgBack()">← Back</button><h2>Help</h2></div>`+helpSec()}
 function helpSec(){const q=(S.fq||'').trim().toLowerCase(),hit=x=>!q||(x[0]+' '+x[1]).toLowerCase().includes(q);let n=0;
   const body=FAQ.map(([t,L])=>{const f=L.filter(hit);n+=f.length;return f.length?`<h3 class="faqh">${esc(t)}</h3>${f.map(([qq,a])=>`<details class="faq"${q?' open':''}><summary>${esc(qq)}</summary><p>${esc(a)}</p></details>`).join('')}`:''}).join('');
-  return `<input type="search" id="fq" class="faqs" placeholder="Search questions" aria-label="Search questions" value="${esc(S.fq||'')}" oninput="S.fq=this.value;const p=this.selectionStart;renderSide();const e=$('fq');if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}">
-  ${body||`<p class="mu">No questions match “${esc(S.fq)}”. Ask us below.</p>`}${fbBox()}`}
+  return `<input type="search" id="fq" class="faqs" placeholder="Search questions" aria-label="Search questions" value="${esc(S.fq||'')}" oninput="S.fq=this.value;const p=this.selectionStart;hpR();const e=$('fq');if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}">
+  ${body||`<p class="mu">No questions match “${esc(S.fq)}”.</p>`}<div class="box hpc"><b>Still need help?</b><p class="mu" style="margin:4px 0 10px">Send us a message and we’ll get back to you.</p><button type="button" class="btn" style="margin:0" onclick="tab('contact')">Contact us</button></div>`}
 /* feedback box in the menu: name and email so PiKa can reply, unless sent anonymously */
 function fbBox(){const m=me()||{},an=!!S.fbAnon,q=rpQ().length;
-  return `<section class="fbbox" aria-labelledby="fbh"><h2 id="fbh" class="hi" style="margin:0 0 4px">Contact us</h2><p class="mu" style="margin:0 0 10px;font-size:13.5px">Report a problem, a wrong rate or a shop that’s listed wrongly, or just tell us what you think.</p>
-  <div class="fbanon"><label for="fban" class="tglab" style="font-size:14px">Send anonymously</label><button type="button" class="info" aria-label="Why we ask for your name and email" aria-expanded="${!!S.fbTip}" onclick="fbKeep();S.fbTip=!S.fbTip;renderSide()">i</button><input type="checkbox" role="switch" id="fban" class="sw" ${an?'checked':''} onchange="fbKeep();S.fbAnon=this.checked;renderSide()"></div>
+  return `<section class="fbbox" aria-labelledby="fbh"><h2 id="fbh" class="hi" style="margin:0 0 4px">Send us a message</h2><p class="mu" style="margin:0 0 10px;font-size:13.5px">Report a problem, a wrong rate or a shop that’s listed wrongly, or just tell us what you think.</p>
+  <div class="fbanon"><label for="fban" class="tglab" style="font-size:14px">Send anonymously</label><button type="button" class="info" aria-label="Why we ask for your name and email" aria-expanded="${!!S.fbTip}" onclick="fbKeep();S.fbTip=!S.fbTip;hpR()">i</button><input type="checkbox" role="switch" id="fban" class="sw" ${an?'checked':''} onchange="fbKeep();S.fbAnon=this.checked;hpR()"></div>
   ${S.fbTip?`<p class="ihelp" style="margin:4px 0 10px">Your name and email help PiKa reach back to you to understand the problem and fix it. If you send anonymously, we can’t reply or ask for details.</p>`:''}
   ${an?'':`<label for="fbn">Name <span class="req" aria-hidden="true">*</span></label><input type="text" id="fbn" autocomplete="name" required aria-required="true" maxlength="80" value="${esc(S.fbN??m.fbName??'')}" oninput="S.fbN=this.value">
   <label for="fbe">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="fbe" autocomplete="email" inputmode="email" required aria-required="true" maxlength="120" value="${esc(S.fbE??m.fbEmail??'')}" oninput="S.fbE=this.value">`}
@@ -2505,7 +2515,7 @@ function fbSend(){fbKeep();const an=!!S.fbAnon,n=(S.fbN??(me()||{}).fbName??'').
   if(!an&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e))return bad('fbe','Add a valid email so we can reply, or turn on Send anonymously.');
   if(!v)return bad('fbt','Write your message first.');
   const m=me();if(m&&!an){m.fbName=n;m.fbEmail=e;save()}
-  rpReport({kind:'feedback',note:v.slice(0,1000),name:an?'':n,email:an?'':e},true);S.fbT='';err('','fberr');renderSide();toast(an?'Sent anonymously. Thank you!':'Sent. We’ll reply by email if we need to.')}
+  rpReport({kind:'feedback',note:v.slice(0,1000),name:an?'':n,email:an?'':e},true);S.fbT='';err('','fberr');hpR();toast(an?'Sent anonymously. Thank you!':'Sent. We’ll reply by email if we need to.')}
 /* ---------- Scan QR tutorial: shown once, the first time Scan QR is opened; it can't be skipped ---------- */
 const STUT=[
  {t:'Scan the shop’s QR',d:'Point your camera at any UPI QR. When it reads, the edges of your screen flash gold and your phone gives a little buzz. That means it’s scanned.',v:`<svg viewBox="0 0 300 220" font-family="inherit"><rect x="0" y="0" width="300" height="220" style="fill:var(--sf)"/>
