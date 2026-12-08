@@ -828,6 +828,9 @@ html.rail .gnav .gb{width:58px!important}
 .whl-c.front .whl-f{box-shadow:0 0 26px var(--glow,rgba(245,197,66,.45)),0 10px 26px rgba(0,0,0,.6)}
 .whl-c svg{display:block;width:100%;height:100%;pointer-events:none}
 .whl-cap{display:block;width:calc(100% - 32px);text-align:center;margin:6px 16px 0;padding:6px 8px;font:inherit;font-weight:700;font-size:15px;min-height:34px;background:none;border:0;border-radius:10px;color:var(--tx);cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ac) 60%,transparent);text-underline-offset:4px}.whl-cap:hover{color:var(--ac)}.whl-cap:focus-visible{outline:2px solid var(--ac)}
+.bkl{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mu);margin:0 0 10px}.bkl b{color:var(--tx)}
+.bkw{border:1px solid #e0505a;background:rgba(224,80,90,.1);border-radius:12px;padding:12px;margin:0 0 10px}.bkw b{color:#ff8f97}.bkw p{margin:6px 0 0;font-size:13.5px;line-height:1.5}
+.bkf{display:flex;align-items:center;justify-content:center;cursor:pointer}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1497,12 +1500,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 169</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 170</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
   ${`<h2 class="hi" style="margin-top:24px">${SI('finger')}Fingerprint or Face ID</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="bsw" style="margin:0">Log in with fingerprint or Face ID</label><input type="checkbox" role="switch" id="bsw" class="sw" ${m.bio?'checked':''} onchange="bioTog(this)"></div><p class="mu" style="margin-top:6px">Off by default. Works on this device only. Saved card numbers still ask for your password.${bioOK?'':' This browser did not confirm support, but you can still try.'}</p>`}
-  ${!SH.on||SH.admin?`<h2 class="hi" style="margin-top:24px">${SI('db')}Card data</h2><button class="btn ghost" style="margin-top:0" onclick="S.editId='__data';S.dm=null;renderSide()">Export or delete card data</button>`:''}
+  ${!SH.on||SH.admin?`<h2 class="hi" style="margin-top:24px">${SI('db')}App data and backup</h2><button class="btn ghost" style="margin-top:0" onclick="S.editId='__data';S.dm=null;renderSide()">Export or import app data</button>`:''}
   <h2 class="hi" style="margin-top:24px">${SI('user')}Account</h2><button class="btn ghost dng" style="margin-top:0" onclick="delAcct()">${S.cdel?'Tap again to delete my account':'Delete my account'}</button>`}
 function saveName(){const m=me(),v=$('pn').value.trim().replace(/\s+/g,' ');if(!v)return err('Enter a name.','pnm');
   if(S.members.some(x=>x!==m&&x.name.toLowerCase()===v.toLowerCase()))return err('Someone else already uses that name.','pnm');
@@ -2541,7 +2544,8 @@ const FAQ=[
   ['Does PiKa connect to my bank or make payments?','No. PiKa never logs in to your bank and never makes payments itself. When you pay, it only opens your UPI app with the details filled in.'],
   ['Can I use it on two phones?','Not yet. Each phone keeps its own data, so spends added on one won’t show on the other.'],
   ['I forgot my password. Can you reset it?','Your password is only stored on your phone, so we can’t see or reset it. If you turned on fingerprint or Face ID login, use that to get in. Saved card details still need the password itself to open.'],
-  ['How do I delete my data?','Go to Menu → Profile → Card data to export or delete it. Clearing your browser’s data for this site, or removing the app from your home screen, also deletes it.']]],
+  ['How do I back up or move my data?','Go to Menu → Profile → App data and backup. Export app data saves a backup file with everything except saved card details. On a new phone, use Import app data to restore it. Importing replaces everything that’s already on that phone.'],
+  ['How do I delete my data?','Go to Menu → Profile → App data and backup to delete card data. Clearing your browser’s data for this site, or removing the app from your home screen, deletes everything, so export a backup first.']]],
  ['Contacting us',[
   ['How do I report a wrong rate or a bug?','Use the Contact us form below. Tell us the card, the shop and what looked wrong.'],
   ['Will I get a reply?','If you leave your name and email, we can reply to you. If you send anonymously, we still read it but can’t write back.']]]];
@@ -2690,13 +2694,38 @@ function msUp(id,mode){const i=$('up-'+id),v=parseFloat(i&&String(i.value).repla
   const t=(me().ms||[]).find(x=>x.id===id);if(!t)return;t.cur=Math.max(0,mode==='add'?(+t.cur||0)+v:v);t.upd=Date.now();msPush(t);save();render()}
 /* ---------- export / delete card data ---------- */
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(x){return false}}}
-function dataView(){const adm=SH.on&&SH.admin;
-  return `<div class="sh"><h2>Card data</h2><button class="ed" onclick="S.editId=null;S.dm=null;renderSide()">Back</button></div>
-  <div class="rr"><h2 style="margin-top:0">Export card data</h2><p class="mu">Copies all card data as text: cards, rewards, exclusions, merchants and categories. It does not include accounts, passwords or saved card numbers.</p>
-  ${S.dm==='export'?`<p><b>Copy all card data to your clipboard?</b></p><button class="btn" onclick="doExport()">Yes, copy it</button><button class="btn ghost" onclick="S.dm=null;renderSide()">Cancel</button>`:`<button class="btn" style="margin-top:0" onclick="S.dm='export';renderSide()">Export card data</button>`}</div>
+function dataView(){const adm=SH.on&&SH.admin,M=bkMeta(),P=S.bkPend;
+  return `<div class="sh"><h2>App data and backup</h2><button class="ed" onclick="S.editId=null;S.dm=null;S.bkPend=null;renderSide()">Back</button></div>
+  <div class="rr"><h2 style="margin-top:0">Export app data</h2><p class="mu">Saves a backup file of everything in the app: profiles, cards and their settings, spend history, repayments, milestones, UPI shop lists and your preferences. <b>Saved card details (card numbers, expiry, CVV) are never included.</b></p>
+  <p class="bkl">${SI('clock')}Last exported: <b>${M.ex?esc(bkWhen(M.ex)):'Never'}</b></p>
+  <button class="btn" style="margin-top:0" onclick="bkExport()">Export app data</button></div>
+  <div class="rr"><h2 style="margin-top:0">Import app data</h2><p class="mu">Restore a PiKa Miles backup file on this phone or a new one.</p>
+  <p class="bkl">${SI('clock')}Last imported: <b>${M.im?esc(bkWhen(M.im)):'Never'}</b></p>
+  ${P?`<div class="bkw" role="alert"><b>This will reset the whole app</b><p>Everything on this phone, including all profiles, cards, history and saved card details, will be deleted and replaced by this backup${P.at?' from '+esc(bkWhen(P.at)):''} (${P.np} profile${P.np===1?'':'s'}, ${P.nh} spend${P.nh===1?'':'s'}). Card details aren’t in backups, so you’ll need to add them again. This can’t be undone.</p></div>
+    <button class="btn ghost dng" onclick="bkApply()">Yes, replace everything</button><button class="btn ghost" onclick="S.bkPend=null;renderSide()">Cancel</button>`
+  :`<label class="btn ghost bkf" style="margin-top:0">Import app data<input type="file" accept=".json,application/json" onchange="bkPick(this)" hidden></label>`}<p class="err" id="bkerr" role="alert"></p></div>
   <div class="rr"><h2 style="margin-top:0">Delete all card data</h2><p class="mu">Deletes every card with its rewards and exclusions on this device. It also clears each person’s selected cards, saved card details, credit limits and milestones here. Accounts and spend history stay. This can’t be undone.</p>
   ${S.dm==='delete'?`<p><b>Delete all card data on this device?</b></p>${adm?`<label class="chk"><input type="checkbox" id="dsh"><span>Also delete the shared card list for everyone</span></label>`:''}<button class="btn ghost dng" onclick="doDeleteAll()">Yes, delete everything</button><button class="btn ghost" onclick="S.dm=null;renderSide()">Cancel</button>`:`<button class="btn ghost dng" style="margin-top:0" onclick="S.dm='delete';renderSide()">Delete all card data</button>`}</div>
   <button class="ed" style="width:100%" onclick="loadDB(JSON.parse(DEF))">Restore the starting card list</button>`}
+/* ---------- backup: everything except saved card details (the encrypted vault) ---------- */
+function bkMeta(){try{return JSON.parse(localStorage.getItem('pika_meta')||'{}')}catch(e){return{}}}
+function bkMetaSet(k,v){const m=bkMeta();m[k]=v;try{localStorage.setItem('pika_meta',JSON.stringify(m))}catch(e){}}
+const bkWhen=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+async function bkSaveFile(name,text){
+  if(window.claude&&window.claude.use){try{const d=await claude.use('downloads');if(d){await d.save({filename:name,data:new Blob([text],{type:'application/json'})});return true}}catch(e){if(e&&e.code==='declined')return false}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return true}catch(e){return false}}
+async function bkExport(){save();saveDB();let st={},db=null;try{st=JSON.parse(localStorage.getItem('cardpicker')||'{}')}catch(e){}try{db=JSON.parse(localStorage.getItem('cardpicker_db')||'null')}catch(e){}
+  (st.members||[]).forEach(m=>{delete m.vault;delete m.bio});st.auth=false;
+  let th=null;try{th=localStorage.getItem('cardpicker_theme')}catch(e){}
+  const at=Date.now(),out={app:'PiKa Miles',kind:'backup',v:1,at,state:st,db,theme:th},d=new Date(at),nm=`PiKa-Miles-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  const ok=await bkSaveFile(nm,JSON.stringify(out));if(ok){bkMetaSet('ex',at);renderSide();toast('Backup saved. Card details weren’t included.')}else toast('Backup not saved.')}
+function bkPick(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)return;if(f.size>20e6){err('That file is too big to be a PiKa Miles backup.','bkerr');return}
+  const r=new FileReader();r.onload=()=>{let o=null;try{o=JSON.parse(r.result)}catch(e){}
+    if(!o||o.app!=='PiKa Miles'||o.kind!=='backup'||!o.state||!Array.isArray(o.state.members)){err('That isn’t a PiKa Miles backup file.','bkerr');return}
+    S.bkPend={o,at:o.at,np:o.state.members.length,nh:(o.state.hist||[]).length};renderSide()};r.onerror=()=>err('Couldn’t read that file.','bkerr');r.readAsText(f)}
+function bkApply(){const P=S.bkPend;if(!P)return;const o=P.o,st=o.state;(st.members||[]).forEach(m=>{delete m.vault;delete m.bio});st.auth=false;st.tab='home';
+  try{localStorage.setItem('cardpicker',JSON.stringify(st));if(o.db)localStorage.setItem('cardpicker_db',JSON.stringify(o.db));else localStorage.removeItem('cardpicker_db');if(o.theme)localStorage.setItem('cardpicker_theme',o.theme);localStorage.removeItem('pika_rq')}catch(e){err('Couldn’t restore: this phone’s storage is full or blocked.','bkerr');return}
+  bkMetaSet('im',Date.now());S.bkPend=null;location.reload()}
 async function doExport(){const cs=CARDS.filter(vis),ex={};cs.forEach(c=>{if(EXCL[c.id])ex[c.id]=EXCL[c.id]});
   const ok=await copyText(JSON.stringify({cards:cs,excl:ex,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL},null,1));S.dm=null;renderSide();toast(ok?'All card data copied.':'Could not copy. Try again.')}
 async function doDeleteAll(){const sh=!!($('dsh')&&$('dsh').checked)&&SH.on&&SH.admin;
