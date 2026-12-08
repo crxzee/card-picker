@@ -649,6 +649,11 @@ html.rail .gnav .gb{width:58px!important}
 .upit{flex-direction:row!important;justify-content:flex-start;gap:10px!important;padding:8px 10px!important;font-size:14px!important;text-align:left!important}
 .upit .upic{width:36px!important;height:36px!important;border-radius:10px!important;font-size:16px!important;flex:none}
 .upit:last-child:nth-child(odd){grid-column:1/-1}
+
+.xhd,.xrow{display:grid;grid-template-columns:76px minmax(160px,2fr) minmax(110px,1fr) minmax(120px,1fr) minmax(120px,1fr) 80px;gap:8px;align-items:center;max-width:1000px}
+.xhd{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin:6px 0}.xrow{margin-bottom:8px}.xrow input,.xrow select{margin:0;min-width:0}
+.xfind{border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin-top:8px;max-width:800px}.xfind div{padding:5px 0;border-bottom:1px solid var(--ln);font-size:14px}.xfind div:last-child{border:0}
+@media (max-width:700px){.xhd{display:none}.xrow{grid-template-columns:76px 1fr 70px;border:1px solid var(--ln);border-radius:12px;padding:8px}.xrow input:nth-child(2),.xrow input:nth-child(3){grid-column:span 2}.xrow select{grid-column:span 1}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -945,7 +950,8 @@ const MCCD=`5411|Grocery stores and supermarkets|Supermarkets|Grocery
 7911|Dance halls, studios and schools|Dance|Education
 6300|Insurance sales, underwriting and premiums|Insurance|Insurance
 6513|Real estate agents and managers: rentals|Rent|Rent
-6540|Wallet and prepaid funding (top-ups)|Wallet top-up|Wallet Load
+6540|Wallet and prepaid funding (top-ups); before June 2026 UPI gift cards used this too|Wallet top-up|Wallet Load
+7016|Gift cards and vouchers bought on UPI (NPCI code since 31 May 2026)|Gift cards|Gift Cards
 9399|Government services (not elsewhere classified)|Government|Government & Tax
 9311|Tax payments|Tax|Government & Tax
 9211|Court costs, including alimony and child support|Court costs|Government & Tax
@@ -1045,10 +1051,15 @@ const MCCD=`5411|Grocery stores and supermarkets|Supermarkets|Grocery
 9950|Intra-company purchases|Intra-company|Other`.split('\n').map(l=>l.split('|'));
 const MCCT={};MCCD.forEach(r=>MCCT[r[0]]=[r[2],r[3]]);
 const MCCDESC={};MCCD.forEach(r=>MCCDESC[r[0]]=r[1]);
+const okCat=c=>CATS.includes(c)||c==='Gift Cards';
+/* MCC codes added in Admin (for example network-specific codes such as RuPay/UPI 7016). They win over the built-in list. */
+let MCCX=[];
+function applyMCCX(list){MCCX=Array.isArray(list)?list.filter(x=>x&&/^\d{4}$/.test(x.m)):[];
+  MCCX.forEach(x=>{const d=(x.d||'Custom code')+(x.n&&x.n!=='All'?' ('+x.n+')':''),row=[x.m,d,x.s||x.c||'Other',x.c||'Other'],i=MCCD.findIndex(r=>r[0]===x.m);if(i>=0)MCCD[i]=row;else MCCD.push(row);MCCT[x.m]=[row[2],row[3]];MCCDESC[x.m]=d;try{MCCM.set(+x.m,[d,row[3]])}catch(e){}})}
 const MCC_COMMON=['5411','5812','5814','5541','5732','5094','5944','5311','5999','4511','7011','4814','5912','7997'];
 async function calcSub(t,m){const code=(String(m||'').match(/\d{4}/)||[])[0],loc=code&&MCCT[code];
   try{const sm=await claude.use('sample');if(sm){const r=await sm(`Help label a credit card purchase.\nItem being bought: ${t||'(not given)'}\nMCC code: ${m||'(not given)'}${loc&&MCCDESC[code]?' ('+MCCDESC[code]+')':''}\nGive the sub category for this item and MCC in 1 to 3 plain words (for example Jewellery, Supermarkets, Electronics stores), and the closest reward category from this list: ${CATS.join(', ')}.\nReply with JSON only: {"sub":"<name>","category":"<one allowed category>"}`,{modelTier:'quick'});const j=JSON.parse(r.text.match(/\{[\s\S]*\}/)[0]),c=CATS.find(x=>x.toLowerCase()===String(j.category).toLowerCase()),sb=String(j.sub||'').replace(/[<>]/g,'').trim().slice(0,32);if(sb&&c)return{s:sb,c}}}catch(e){}
-  if(loc)return{s:loc[0],c:CATS.includes(loc[1])?loc[1]:'Other'};
+  if(loc)return{s:loc[0],c:okCat(loc[1])?loc[1]:'Other'};
   const f=itemFind(t)[0];if(f)return{s:ITEMS[f].s||ITEMS[f].c,c:ITEMS[f].c};return{s:'Other',c:'Other'}}
 const effM=()=>S.form.ova?'Item purchase':(S.eff||S.form.m);
 function itemType(v){S.iq=v;const k=Object.keys(ITEMS).find(x=>ITEMS[x].t.toLowerCase()===v.trim().toLowerCase());if(k)S.form.i=k;else delete S.form.i;const e=$('isug');if(e)e.innerHTML=itemSug();save()}
@@ -1081,10 +1092,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ipop!=null){S.ipo
 const typeBadge=c=>{const t=typeOf(c);return t==='miles'?`<span class="tb miles">${PLANE} Miles</span>`:t==='cashback'?`<span class="tb cash"><span class="cur" aria-hidden="true">₹</span> Cashback</span>`:t==='points'?`<span class="tb points">${STAR} Points</span>`:''};
 const MM={};/* merchant -> [{c:category,m:'5411, 5499'}, ...]; the first entry is the default */
 const mccs=e=>String(e&&e.m||'').match(/\d{4}/g)||[];
-const DEF=JSON.stringify({cards:CARDS,excl:EXCL,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL});
-function applyDBObj(d){CARDS.splice(0,CARDS.length,...d.cards);try{bankNorm()}catch(e){}Object.keys(EXCL).forEach(k=>delete EXCL[k]);Object.assign(EXCL,d.excl);if(Array.isArray(d.cats)&&d.cats.length)CATS.splice(0,CATS.length,...d.cats);if(Array.isArray(d.merch)&&d.merch.length)MERCH.splice(0,MERCH.length,...d.merch);if(d.mcat){Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.assign(MCAT,d.mcat);Object.keys(MM).forEach(k=>delete MM[k]);Object.assign(MM,d.mm||{});applyIM(d.im)}if(d.bcol)Object.assign(BCOL,d.bcol)}
+const DEF=JSON.stringify({cards:CARDS,excl:EXCL,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL,mccx:MCCX});
+function applyDBObj(d){CARDS.splice(0,CARDS.length,...d.cards);try{bankNorm()}catch(e){}Object.keys(EXCL).forEach(k=>delete EXCL[k]);Object.assign(EXCL,d.excl);if(Array.isArray(d.cats)&&d.cats.length)CATS.splice(0,CATS.length,...d.cats);if(Array.isArray(d.merch)&&d.merch.length)MERCH.splice(0,MERCH.length,...d.merch);if(d.mcat){Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.assign(MCAT,d.mcat);Object.keys(MM).forEach(k=>delete MM[k]);Object.assign(MM,d.mm||{});applyIM(d.im)}if(d.bcol)Object.assign(BCOL,d.bcol);if(d.mccx)setTimeout(()=>applyMCCX(d.mccx),0)}
 try{const d=JSON.parse(localStorage.getItem('cardpicker_db')||'null');if(d&&d.cards&&d.excl)applyDBObj(d)}catch(e){}
-const saveDB=()=>{try{localStorage.setItem('cardpicker_db',JSON.stringify({cards:CARDS,excl:EXCL,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL}))}catch(e){}};
+const saveDB=()=>{try{localStorage.setItem('cardpicker_db',JSON.stringify({cards:CARDS,excl:EXCL,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL,mccx:MCCX}))}catch(e){}};
 let S={members:[],active:0,auth:false,hist:[],tab:'pick',form:{m:'Swiggy',ch:'online',c:'Food Delivery'},res:null,saved:false,side:false,sec:'cards',editId:null,open:{},mode:'login',msg:'',cdel:false,other:{n:'',c:'',mcc:''},oerr:'',note:'',eff:'',q:'',oshow:false,useOther:false,amt:'',amtUsed:0,sel:0};
 try{const x=localStorage.getItem('cardpicker');if(x)Object.assign(S,JSON.parse(x),{auth:false,res:null,saved:false,side:false,editId:null,msg:'',cdel:false})}catch(e){}
 if(!['pick','details','history','ms','scan'].includes(S.tab))S.tab='pick';
@@ -1309,7 +1320,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 141</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 142</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -1444,6 +1455,7 @@ function applyCat(x){
   if(Array.isArray(x.merch)&&x.merch.length)MERCH.splice(0,MERCH.length,...x.merch);
   if(x.mcat){Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.assign(MCAT,x.mcat);Object.keys(MM).forEach(k=>delete MM[k]);Object.assign(MM,x.mm||{});applyIM(x.im)}
   if(x.bcol)Object.assign(BCOL,x.bcol)
+  if(x.mccx)applyMCCX(x.mccx);
   bankNorm();saveDB()}
 function applyShared(d){try{const x=JSON.parse(d.json);if(x&&Array.isArray(x.cards))applyCat(x)}catch(e){}}
 /* One database document can hold 256 KB, so the catalog is split: "main" holds the lists and names its parts; each part holds some cards. */
@@ -1454,7 +1466,7 @@ function applyCatalog(docs){try{const m=docs.main;if(!m)return;if(!Array.isArray
   applyCat(x)}catch(e){}}
 async function pushShared(){if(!SH.db||!SH.admin)return false;
   try{const cs=CARDS.filter(c=>!c.own),enc=new TextEncoder();
-  const meta={cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:Object.fromEntries(Object.entries(BCOL).filter(([b])=>cs.some(c=>c.bank===b)))};
+  const meta={cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,mccx:MCCX,bcol:Object.fromEntries(Object.entries(BCOL).filter(([b])=>cs.some(c=>c.bank===b)))};
   const parts=[];let cur={cards:[],excl:{}},sz=0;
   cs.forEach(c=>{const e=EXCL[c.id]||{z:[],o:{}},n=enc.encode(JSON.stringify([c,e])).length;
     if(cur.cards.length&&sz+n>140000){parts.push(cur);cur={cards:[],excl:{}};sz=0}
@@ -1478,18 +1490,18 @@ async function initShared(){
 let ADM=null,ADMC=null;
 let ADMI=null;
 function admInit(){if(!ADM)ADM=MERCH.map(n=>({n,e:(MM[n]&&MM[n].length?MM[n]:[{c:MCAT[n]||'Other',m:''}]).map((x,k)=>k?{t:x.t||(ITEMS[x.i]&&ITEMS[x.i].t)||'',i:x.i||'',m:x.m||'',s:x.s||'',c:x.c||'Other'}:{c:x.c,m:x.m||''})}));if(ADMC==null)ADMC=CATS.join('\n');if(!ADMI){ADMI={};Object.keys(ITEMS).forEach(k=>ADMI[k]={c:ITEMS[k].c,mcc:ITEMS[k].mcc||'',s:ITEMS[k].s||ITEMS[k].c})}}
-function openAdmin(){clearCd();stopCam();if(S.tab!=='admin')S.prevTab=S.tab;S.tab='admin';S.side=false;S.editId=null;ED=null;S.at=S.at||'merch';ADM=null;ADMC=null;ADMI=null;S.admDirty=false;S.admq='';S.admiq='';S.abk=0;renderSide();render();window.scrollTo(0,0);pageIn()}
+function openAdmin(){ADMX=null;clearCd();stopCam();if(S.tab!=='admin')S.prevTab=S.tab;S.tab='admin';S.side=false;S.editId=null;ED=null;S.at=S.at||'merch';ADM=null;ADMC=null;ADMI=null;S.admDirty=false;S.admq='';S.admiq='';S.abk=0;renderSide();render();window.scrollTo(0,0);pageIn()}
 function admBack(){if(S.admDirty&&!S.abk){S.abk=1;const b=$('admback');if(b)b.textContent='Discard changes?';return}
   S.tab=S.prevTab&&S.prevTab!=='admin'?S.prevTab:'pick';ADM=null;ADMC=null;S.admDirty=false;S.abk=0;render();window.scrollTo(0,0)}
 function admTouch(){S.admDirty=true;S.abk=0;const d=$('admd');if(d)d.hidden=false;const b=$('admback');if(b&&b.textContent!=='← Back')b.textContent='← Back'}
 function renderAdm(){const y=window.scrollY;$('app').innerHTML=adminPage();window.scrollTo(0,y)}
 function admEdit(id){S.side=true;if(id)editCard(id);else newCard(true)}
-function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['cards','Cards'],['cats','Categories']];
+function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories']];
   return `<header class="admbar"><button type="button" class="ed" id="admback" onclick="admBack()">← Back</button><h1>Admin</h1><span class="admd" id="admd"${S.admDirty?'':' hidden'}>Unpublished changes</span><button type="button" class="btn sm" onclick="saveLists()">Publish changes</button></header>
   <p class="err" id="lmsg" role="alert"></p>
   <p class="mu" style="margin:0 0 10px">Changes you publish here update the card and merchant lists for everyone who opens this app.</p>
   <div class="admtabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${at===k}" class="${at===k?'on':''}" onclick="S.at='${k}';renderAdm()">${l}</button>`).join('')}</div>
-  ${at==='merch'?admMerch():at==='items'?admItems():at==='cards'?admCards():admCats()}`}
+  ${at==='merch'?admMerch():at==='items'?admItems():at==='mcc'?admMcc():at==='cards'?admCards():admCats()}`}
 function admMerch(){return `<p class="mu">Each merchant has a main category. To code something differently at one merchant, add the thing they buy and its MCC code, then press Calculate sub category. The app works out the sub category for you. When someone buys that item at this merchant, this is used instead of the normal rules; anything not listed uses the normal rules.</p>
   <div class="admtool"><input type="search" id="admq" placeholder="Search merchants" aria-label="Search merchants" value="${esc(S.admq||'')}" oninput="admFilter(this.value)"><button type="button" class="btn sm" onclick="addM()">+ Add merchant</button><span class="mu" id="admc">${ADM.length} merchants</span></div>
   <div id="mlist">${ADM.map((r,i)=>mcard(r,i)).join('')}</div>`}
@@ -1546,6 +1558,7 @@ async function saveLists(){admInit();
   if(dupi.length)return err('A thing can only be listed once per merchant: '+dupi.slice(0,3).join(', '),'lmsg');
   if(bad.length)return err('MCC codes are 4 digits. Please fix: '+bad.slice(0,4).join(', ')+(bad.length>4?' and more':''),'lmsg');
   if(ibad.length)return err('Item MCC codes are 4 digits. Please fix: '+ibad.slice(0,4).join(', '),'lmsg');
+  if(ADMX){const xb=ADMX.filter(x=>String(x.m||'').trim()&&!/^\d{4}$/.test(String(x.m).trim()));if(xb.length)return err('MCC codes are 4 digits. Please fix: '+xb.slice(0,4).map(x=>'"'+x.m+'"').join(', '),'lmsg');applyMCCX(ADMX.filter(x=>/^\d{4}$/.test(String(x.m||'').trim())).map(x=>({m:String(x.m).trim(),d:String(x.d||'').trim(),s:String(x.s||'').trim(),c:x.c||'Other',n:x.n||'All'})))}
   if(!rows.length||!c.length)return err('Each list needs at least one entry.','lmsg');
   const lm=$('lmsg');if(lm)lm.textContent='Working out sub categories…';
   for(const r of rows)for(const e of r.e.slice(1)){if(!e.s){const x=await calcSub(e.t,e.m);e.s=x.s;e.c=x.c}}
@@ -2119,9 +2132,9 @@ function bkPick(b){if(ED&&ED.card)ED.card.bank=b;const i=$('ebank');if(i)i.value
 function bkHide(){const l=$('bkl');if(l)l.hidden=true}
 /* ---------- scan & pay with a RuPay credit card on UPI ---------- */
 const isRupay=c=>{if(!c)return false;const o=(me()||{}).rupay||{};if(c.id in o)return!!o[c.id];return /rupay/i.test(c.name+' '+(c.note||''))};
-function scanList(r,i){const cat=i&&CATS.includes(i.cat)?i.cat:'Other',a=+S.scanAmt>0?+S.scanAmt:0,f={m:r.pn||'',c:cat,ch:'offline'};
+function scanList(r,i){const cat=i&&okCat(i.cat)?i.cat:'Other',a=+S.scanAmt>0?+S.scanAmt:0,f={m:r.pn||'',c:cat,ch:'offline'};
   const U=me().upiR||{};return myCards().filter(c=>!(me().off||[]).includes(c.id)&&isRupay(c)).map(c=>{const x=score(c,f),u=U[c.id]||{};let r=+x.r||0,n=x.n;if(u.r!=null){r=+u.r;n=rr(r)+'% on UPI (your setting)'}if(u.min>0&&a&&a<u.min){r=0;n='Earns nothing on UPI under '+inr2(u.min)}else if(u.min>0)n+=' · from '+inr2(u.min);return{c,r,n,v:a?earn(c,r,a).v:null}}).sort((p,q)=>q.r-p.r)}
-function scanCards(r,i){const L=scanList(r,i),cat=i&&CATS.includes(i.cat)?i.cat:'Other';if(S.scSel==null||S.scSel>=L.length)S.scSel=0;const no=((me().noRupay)||[]).includes(r.pa);
+function scanCards(r,i){const L=scanList(r,i),cat=i&&okCat(i.cat)?i.cat:'Other';if(S.scSel==null||S.scSel>=L.length)S.scSel=0;const no=((me().noRupay)||[]).includes(r.pa);
   return `<div class="box scbox"><label for="scam" class="big" style="margin-top:0">Amount (₹)</label><input type="text" inputmode="decimal" id="scam" autocomplete="off" value="${esc(fmtRaw(S.scanAmt??''))}" placeholder="${r.am?esc(r.am):'e.g. 500'}" oninput="S.scanAmt=nf(this);scanRefresh()">
    ${no?`<p class="ihelp" style="margin-top:10px"><b>Heads up:</b> last time this merchant didn’t accept RuPay credit cards.</p>`:''}
    <h2 class="hi" style="margin:16px 0 4px">Best RuPay cards on UPI</h2><p class="mu" style="margin:0 0 10px">Only your RuPay credit cards linked to UPI are shown. Category: ${esc(cat)}${i?' (MCC '+esc(r.mc)+')':''}.</p>
@@ -2131,7 +2144,7 @@ function scanCards(r,i){const L=scanList(r,i),cat=i&&CATS.includes(i.cat)?i.cat:
 function scanRefresh(){const e=$('scres');if(!e)return;const ae=document.activeElement&&document.activeElement.id==='scam',pos=ae?document.activeElement.selectionStart:null;e.innerHTML=scanRes();swInit();if(ae){const n=$('scam');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}}}
 let SCP=null;
 function scanSwiped(){const r=S.scan;if(!r)return;const has=r.mc&&/^\d{4}$/.test(r.mc)&&r.mc!=='0000',i=has?mccInfo(r.mc):null,L=scanList(r,i),x=L[S.scSel||0];if(!x)return;
-  SCP={r,i,cid:x.c.id,rate:x.r,cat:i&&CATS.includes(i.cat)?i.cat:'Other',amt:+S.scanAmt>0?+S.scanAmt:(+r.am>0?+r.am:0),ts:Date.now(),op:false};scpRender();setTimeout(()=>{const sw=$('swp');if(sw){sw.classList.remove('done');sw.style.setProperty('--f','0');const t=$('swt');if(t)t.style.transform=''}},400)}
+  SCP={r,i,cid:x.c.id,rate:x.r,cat:i&&okCat(i.cat)?i.cat:'Other',amt:+S.scanAmt>0?+S.scanAmt:(+r.am>0?+r.am:0),ts:Date.now(),op:false};scpRender();setTimeout(()=>{const sw=$('swp');if(sw){sw.classList.remove('done');sw.style.setProperty('--f','0');const t=$('swt');if(t)t.style.transform=''}},400)}
 function scpNote(){const c=cardById(SCP.cid);return fitNote('PiKa',c?cname(c):'',upiDT(SCP.ts))}
 function scpQuery(){const r=SCP.r;return 'pa='+encodeURIComponent(r.pa)+'&pn='+encodeURIComponent(r.pn||'Merchant')+(SCP.amt>0?'&am='+Number(SCP.amt).toFixed(2):'')+'&cu=INR'+(r.mc&&/^\d{4}$/.test(r.mc)?'&mc='+r.mc:'')}
 function scpRender(){if(!SCP)return;const c=cardById(SCP.cid),r=SCP.r;let d=$('scpov');
@@ -2156,6 +2169,18 @@ function scpNoRupay(){if(!SCP)return;const m=me();m.noRupay=[...new Set([...(m.n
     const RAIL_ON=false; /* side rail turned off: bottom bar everywhere (a web page cannot use the iPhone Duo side column) */
     document.documentElement.classList.toggle('rail',RAIL_ON&&innerWidth>=300&&(duo||mq.matches||(touch&&sr>=0.6)||(side>=40&&innerHeight>innerWidth)))};
   chk();addEventListener('resize',chk);addEventListener('orientationchange',()=>setTimeout(chk,200));try{mq.addEventListener('change',chk)}catch(e){}})();
+/* Admin: your own MCC codes */
+let ADMX=null;
+const NETS=['All','UPI / RuPay','Visa / Mastercard'];
+function admMcc(){if(!ADMX)ADMX=MCCX.map(x=>({...x}));const cats=[...CATS,'Gift Cards'];
+  return `<p class="mu">Add MCC codes the built-in list doesn’t know, or override one. For example RuPay and UPI use <b>7016</b> for gift cards and vouchers, where Visa and Mastercard use 5947. Codes you add here win over the built-in list everywhere: Scan QR, the item and merchant pickers, and Calculate sub category.</p>
+  <div class="admtool"><button type="button" class="btn sm" onclick="ADMX.push({m:'',d:'',s:'',c:'Other',n:'UPI / RuPay'});admTouch();renderAdm()">+ Add MCC code</button><span class="mu">${ADMX.length} added · ${MCCD.length} codes known in total</span></div>
+  ${ADMX.length?`<div class="xhd"><span>MCC</span><span>Description</span><span>Sub category</span><span>Reward category</span><span>Network</span><span></span></div>`:''}
+  <div id="xlist">${ADMX.map((x,i)=>`<div class="xrow"><input type="text" inputmode="numeric" maxlength="4" value="${esc(x.m)}" placeholder="7016" aria-label="MCC code" oninput="ADMX[${i}].m=this.value.replace(/\\D/g,'');admTouch()"><input type="text" value="${esc(x.d)}" placeholder="e.g. Gift cards and vouchers" aria-label="Description" oninput="ADMX[${i}].d=this.value;admTouch()"><input type="text" value="${esc(x.s)}" placeholder="e.g. Gift cards" aria-label="Sub category" oninput="ADMX[${i}].s=this.value;admTouch()"><select aria-label="Reward category" onchange="ADMX[${i}].c=this.value;admTouch()">${opts(cats,x.c||'Other')}</select><select aria-label="Network" onchange="ADMX[${i}].n=this.value;admTouch()">${opts(NETS,x.n||'All')}</select><button type="button" class="ed" onclick="ADMX.splice(${i},1);admTouch();renderAdm()" aria-label="Remove MCC ${esc(x.m)}">Remove</button></div>`).join('')}</div>
+  <label for="xq" style="margin-top:22px">Look up a code in the full list</label><input type="search" id="xq" placeholder="Type a code or a word, e.g. 7016 or gift" value="${esc(S.xq||'')}" oninput="S.xq=this.value;xFind()"><div id="xres">${xRes()}</div>`}
+function xRes(){const q=String(S.xq||'').trim().toLowerCase();if(!q)return'';const L=MCCD.filter(r=>r[0].startsWith(q)||(r[1]+' '+r[2]+' '+r[3]).toLowerCase().includes(q)).slice(0,15);
+  return L.length?`<div class="xfind">${L.map(r=>`<div><b>${r[0]}</b> ${esc(r[1])} <span class="mu">· ${esc(r[2])} · ${esc(r[3])}</span></div>`).join('')}</div>`:'<p class="mu">Not in the list. Add it above.</p>'}
+function xFind(){const e=$('xres');if(e)e.innerHTML=xRes()}
 /* ---------- sync: linked milestones share one spend total ---------- */
 function msPush(t){if(!t.sync)return;(me().ms||[]).forEach(x=>{if(x!==t&&x.sync===t.sync&&x.card===t.card&&x.unit===t.unit){x.cur=t.cur;x.upd=t.upd}})}
 function msClean(){const m=me(),n={};(m.ms||[]).forEach(x=>{if(x.sync){const k=x.sync+'|'+x.card;n[k]=(n[k]||0)+1}});(m.ms||[]).forEach(x=>{if(x.sync&&n[x.sync+'|'+x.card]<2)delete x.sync})}
@@ -2209,7 +2234,7 @@ const MCCL=[
 [4784,'Tolls and bridge fees','Tolls'],
 [4511,'Airlines','Travel'],[4111,'Local commuter transport','Travel'],[4112,'Passenger railways','Travel'],[4121,'Taxis and limousines','Travel'],[4131,'Bus lines','Travel'],[4722,'Travel agencies','Travel'],[4789,'Transportation services','Travel'],[7011,'Hotels and motels','Travel'],[7512,'Car rental','Travel'],[4582,'Airports','Travel'],[4411,'Cruise lines','Travel'],
 [7832,'Movie theatres','Entertainment'],[7922,'Theatrical producers and ticketing','Entertainment'],[7941,'Sports clubs','Entertainment'],[7991,'Tourist attractions','Entertainment'],[7993,'Video game supplies','Entertainment'],[7994,'Video game arcades','Entertainment'],[7996,'Amusement parks','Entertainment'],[7997,'Clubs and memberships','Entertainment'],[7999,'Recreation services','Entertainment'],[5815,'Digital media and books','Entertainment'],[5816,'Digital games','Entertainment'],[5818,'Digital goods','Entertainment'],
-[6538,'Money transfer (funding)','Wallet Load'],[6539,'Stored value load','Wallet Load'],[6540,'Stored value card load','Wallet Load'],[6541,'Stored value load','Wallet Load'],[6542,'Stored value load','Wallet Load'],[6543,'Stored value load','Wallet Load'],
+[6538,'Money transfer (funding)','Wallet Load'],[6539,'Stored value load','Wallet Load'],[6540,'Stored value card load','Wallet Load'],[7016,'Gift cards and vouchers (UPI)','Gift Cards'],[6541,'Stored value load','Wallet Load'],[6542,'Stored value load','Wallet Load'],[6543,'Stored value load','Wallet Load'],
 [5511,'Car and truck dealers','Other'],[5533,'Auto parts stores','Other'],[7523,'Parking lots and garages','Other'],[7538,'Auto service shops','Other'],[7542,'Car washes','Other'],[7211,'Laundries','Other'],[7216,'Dry cleaners','Other'],[7349,'Cleaning and maintenance','Other'],[8398,'Charitable organisations','Other'],[8661,'Religious organisations','Other'],[8641,'Associations and clubs','Other'],[7995,'Betting and gambling','Other']];
 const MCCM=new Map(MCCL.map(([c,n,k])=>[c,[n,k]]));
 function mccInfo(mc){const n=+mc;let h=MCCM.get(n);if(h)return{name:h[0],cat:h[1]};
