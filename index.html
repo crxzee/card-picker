@@ -351,7 +351,7 @@ details.bank>summary{min-height:44px;padding:2px 0}
 .gsp{height:104px}
 .box label.big{font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--tx)}.box label.big .opt{font-size:14px;font-weight:500;color:var(--mu)}
 .lnk{background:none;border:0;padding:6px 0;margin:2px 0 4px;color:var(--ac);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.gnav{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;justify-content:center;align-items:stretch;gap:10px;padding:0 14px;pointer-events:none}
+html{overscroll-behavior-y:none}.gnav{will-change:transform;position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;justify-content:center;align-items:stretch;gap:10px;padding:0 14px;pointer-events:none}
 .gpill,.gcirc{pointer-events:auto;position:relative;display:flex;align-items:stretch;border-radius:999px;padding:6px;isolation:isolate;
   background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 55%,rgba(255,255,255,.12)),rgba(14,14,14,.52);
   -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
@@ -1112,7 +1112,7 @@ const fpt=n=>(Math.round(n*100)/100).toLocaleString('en-IN');
 const rr=n=>+(+n).toFixed(2);
 const bt=c=>{const a=rr(c.baseOn??c.base),b=rr(c.baseOff??c.base);return a===b?a+'%':a+'% online, '+b+'% offline'};
 function score(card,f){
-  const e=EXCL[card.id]||{z:[],o:{}},xc=f.c==='Gift Cards'&&!e.z.includes('Gift Cards')&&!(e.o||{})['Gift Cards']?'Wallet Load':f.c,ex=e.z.includes(xc),mn=String(f.m).toLowerCase();let best=null,mb=null;
+  const e=EXCL[card.id]||{z:[],o:{}},xc=f.c,ex=e.z.includes(xc),mn=String(f.m).toLowerCase();let best=null,mb=null;
   for(const k of card.rules){
     if(k.ch&&k.ch!==f.ch)continue;
     if(k.ex&&[].concat(k.ex).some(x=>x.toLowerCase()===mn))continue;
@@ -1320,7 +1320,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 142</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 143</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -2319,5 +2319,6 @@ async function camToggle(){if(CAMS){stopCam();return}
   v.ontouchmove=e=>{if(e.touches.length===2&&pd){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoomSet(pz*d/pd)}};v.ontouchend=()=>{pd=0}}
 bankNorm();render();
 initShared();
-</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</script><script>(function(){const vv=window.visualViewport;function fix(){const n=document.querySelector('.gnav');if(!n)return;let off=0;if(vv){off=window.innerHeight-vv.height-vv.offsetTop;if(off<0||off>window.innerHeight*.6)off=0}n.style.transform=off?`translateY(${-off}px)`:'';const mx=document.documentElement.scrollHeight-window.innerHeight;if(window.scrollY>mx+2)window.scrollTo(0,Math.max(0,mx))}let t=0;function q(){cancelAnimationFrame(t);t=requestAnimationFrame(fix)}if(vv){vv.addEventListener('resize',q);vv.addEventListener('scroll',q)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('focusout',()=>setTimeout(()=>{fix();window.scrollBy(0,0)},120));new MutationObserver(q).observe(document.body,{childList:true,subtree:false})})()</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body></html>
