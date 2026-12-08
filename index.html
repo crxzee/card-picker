@@ -827,7 +827,7 @@ html.rail .gnav .gb{width:58px!important}
 .whl-c.v{width:60px;margin-left:-30px}
 .whl-c.front .whl-f{box-shadow:0 0 26px var(--glow,rgba(245,197,66,.45)),0 10px 26px rgba(0,0,0,.6)}
 .whl-c svg{display:block;width:100%;height:100%;pointer-events:none}
-.whl-cap{text-align:center;margin:6px 16px 0;font-weight:700;font-size:15px;min-height:22px}
+.whl-cap{display:block;width:calc(100% - 32px);text-align:center;margin:6px 16px 0;padding:6px 8px;font:inherit;font-weight:700;font-size:15px;min-height:34px;background:none;border:0;border-radius:10px;color:var(--tx);cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ac) 60%,transparent);text-underline-offset:4px}.whl-cap:hover{color:var(--ac)}.whl-cap:focus-visible{outline:2px solid var(--ac)}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1497,7 +1497,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 168</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 169</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -2429,7 +2429,7 @@ function scpNoRupay(){if(!SCP)return;rpSet(SCP.r,false);scpClose();toast('Noted.
 const WSL=8;
 function homeWheel(){const base=myCards().filter(c=>!(me().off||[]).includes(c.id));if(!base.length)return'';WHC=base;
   return `<div class="box whlbox"><h2 class="whlh">Your Cards.</h2><div class="whl" id="whl" role="group" aria-label="Your cards. Drag to spin, tap a card for its details.">${Array.from({length:WSL},(_,k)=>`<div class="whl-c" data-k="${k}" style="--a:${k*360/WSL}deg"><div class="whl-f"></div></div>`).join('')}</div>
-  <p class="whl-cap" id="whlcap" aria-live="polite"></p></div>`}
+  <button type="button" class="whl-cap" id="whlcap" aria-live="polite" onclick="if(this.dataset.id)openPop(this.dataset.id)"></button></div>`}
 let WHL=null,WHC=[];
 function wheelInit(){const w=$('whl');if(!w){if(WHL){cancelAnimationFrame(WHL.raf);WHL=null}return}if(WHL&&WHL.el===w)return;if(WHL)cancelAnimationFrame(WHL.raf);
   const cs=WHC.slice(),N=cs.length,step=360/WSL,cap=$('whlcap'),slots=[...w.querySelectorAll('.whl-c')],FACE_=cs.map(c=>faceSVG(c)),V=cs.map(c=>!!(FACEIMG[c.id]&&FACEIMG[c.id].v)),cur=slots.map(()=>-1),lv=slots.map(()=>-1),fl=slots.map(()=>null);
@@ -2442,13 +2442,13 @@ function wheelInit(){const w=$('whl');if(!w){if(WHL){cancelAnimationFrame(WHL.ra
       if(L!==lv[k]){lv[k]=L;c.style.filter=L?`blur(${(L*1.2).toFixed(1)}px) brightness(${(1-L*.07).toFixed(2)})`:'';c.style.opacity=(1-L*.08).toFixed(2)}
       if(back!==fl[k]){fl[k]=back;c.firstElementChild.style.transform=back?'rotateY(180deg)':''}
       if(kc>fb){fb=kc;fk=k}});
-    const fi=cur[fk];if(fi!==st.front){st.front=fi;if(cap)cap.textContent=cname(cs[fi]);slots.forEach((c,k)=>c.classList.toggle('front',k===fk))}
+    const fi=cur[fk];if(fi!==st.front){st.front=fi;if(cap){cap.textContent=cname(cs[fi]);cap.dataset.id=cs[fi].id;cap.setAttribute('aria-label','Open details for '+cname(cs[fi]))}slots.forEach((c,k)=>c.classList.toggle('front',k===fk))}
     w.style.setProperty('--rot',st.rot+'deg')};
-  const loop=t=>{if(!document.body.contains(w)){WHL=null;return}if(!st.drag){if(st.idle&&t-st.idle>2200&&!calm()){st.v+=(SPD-st.v)*.03}else if(st.idle||calm()){st.v*=.95}st.rot+=st.v}draw();st.raf=requestAnimationFrame(loop)};
-  w.addEventListener('pointerdown',e=>{st.drag=true;st.mv=0;st.sx=e.clientX;st.tgt=e.target.closest('.whl-c');st.lx=e.clientX;st.last=performance.now();st.v=0;try{w.setPointerCapture(e.pointerId)}catch(x){}});
-  w.addEventListener('pointermove',e=>{if(!st.drag)return;const dx=e.clientX-st.lx,now=performance.now();st.lx=e.clientX;const d=dx*.3;st.rot+=d;st.v=d/Math.max(1,(now-st.last)/16);st.last=now});
-  const up=e=>{if(!st.drag)return;st.drag=false;st.idle=performance.now();st.v=Math.max(-5,Math.min(5,st.v));
-    if(e&&e.type==='pointerup'&&Math.abs(e.clientX-st.sx)<6){const k=st.tgt?slots.indexOf(st.tgt):-1,fk=slots.findIndex(c=>c.classList.contains('front')),i=cur[k>=0?k:fk];st.v=0;if(cs[i])openPop(cs[i].id)}};
+  const loop=t=>{if(!document.body.contains(w)){WHL=null;return}const paused=!!S.pop;if(!st.drag&&!paused){st.v+=((calm()?0:SPD)-st.v)*.03;st.rot+=st.v}draw();st.raf=requestAnimationFrame(loop)};
+  w.addEventListener('pointerdown',e=>{st.pd=true;st.drag=false;st.sx=e.clientX;st.tgt=e.target.closest('.whl-c');st.lx=e.clientX;st.last=performance.now();try{w.setPointerCapture(e.pointerId)}catch(x){}});
+  w.addEventListener('pointermove',e=>{if(!st.pd)return;if(!st.drag){if(Math.abs(e.clientX-st.sx)<6)return;st.drag=true;st.lx=e.clientX;st.last=performance.now();return}const dx=e.clientX-st.lx,now=performance.now();st.lx=e.clientX;const d=dx*.3;st.rot+=d;st.v=d/Math.max(1,(now-st.last)/16);st.last=now});
+  const up=e=>{if(!st.pd)return;st.pd=false;if(st.drag){st.drag=false;st.v=Math.max(-5,Math.min(5,st.v));return}
+    if(e&&e.type==='pointerup'){const k=st.tgt?slots.indexOf(st.tgt):-1,fk=slots.findIndex(c=>c.classList.contains('front')),i=cur[k>=0?k:fk];if(cs[i])openPop(cs[i].id)}};
   w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
   w.tabIndex=0;w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const fk=slots.findIndex(c=>c.classList.contains('front'));if(cs[cur[fk]])openPop(cs[cur[fk]].id);return}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();st.rot+=(e.key==='ArrowLeft'?1:-1)*step;st.v=0;st.idle=performance.now();draw()}});
   draw();st.raf=requestAnimationFrame(loop)}
