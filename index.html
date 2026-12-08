@@ -831,6 +831,10 @@ html.rail .gnav .gb{width:58px!important}
 .bkl{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mu);margin:0 0 10px}.bkl b{color:var(--tx)}
 .bkw{border:1px solid #e0505a;background:rgba(224,80,90,.1);border-radius:12px;padding:12px;margin:0 0 10px}.bkw b{color:#ff8f97}.bkw p{margin:6px 0 0;font-size:13.5px;line-height:1.5}
 .bkf{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.delbox{max-width:400px;text-align:left}.delbox h2{margin:6px 0 10px;font-size:22px}
+.delbox p,.delbox li{font-size:14px;line-height:1.55;color:var(--mu)}.delbox b{color:var(--tx)}.delbox ul{margin:6px 0 10px;padding-left:20px}
+.delic{width:44px;height:44px;border-radius:50%;background:rgba(224,80,90,.15);border:1px solid #e0505a;color:#ff6b74;display:grid;place-items:center;font-weight:900;font-size:22px}
+.btn.dngf{background:#c92f3a;color:#fff;border:0;margin-top:12px}.btn.dngf:disabled{background:rgba(201,47,58,.35);color:rgba(255,255,255,.75);cursor:not-allowed}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1408,8 +1412,20 @@ async function chgPw(){const cp=$('cp').value,p=$('np').value;if(!(await okPw(cp
   if(p.length<4)return err('Use a password of at least 4 characters.','pm');
   const m=me(),nv={};try{for(const id of Object.keys(m.vault||{})){const o=await vopen(cp,m.vault[id]),v=await vlock(p,o);v.l4=m.vault[id].l4;nv[id]=v}}catch(e){return err('Could not re-lock your saved card details, so the password was not changed.','pm')}
   m.s=Math.random().toString(36).slice(2);m.h=await hp(p,m.s);if(m.vault)m.vault=nv;PW=p;save();$('cp').value='';$('np').value='';err('Password updated.','pm')}
-function delAcct(){if(!S.cdel){S.cdel=true;renderSide();return}
-  const id=me().id;S.members.splice(S.active,1);CARDS.splice(0,CARDS.length,...CARDS.filter(c=>c.own!==id));S.active=0;S.cdel=false;saveDB();logout()}
+/* delete my account = factory reset: everything on this phone is erased; only an earlier backup can bring it back */
+let DELT=null;
+function delOpen(){const n=S.members.length;let d=$('delov');if(d)d.remove();d=document.createElement('div');d.id='delov';d.className='popbg';d.onclick=e=>{if(e.target===d)delClose()};
+  d.innerHTML=`<div class="popbox delbox" role="alertdialog" aria-modal="true" aria-labelledby="delh" aria-describedby="delp"><div class="delic" aria-hidden="true">!</div><h2 id="delh">Delete my account?</h2>
+  <div id="delp"><p>This <b>can’t be undone</b>. PiKa Miles will be <b>factory reset</b> on this phone:</p>
+  <ul><li>Your profile${n>1?` and the ${n-1} other profile${n>2?'s':''} on this phone`:''} will be deleted</li><li>All cards, custom cards, spend history, To pay, milestones and UPI shop lists will be erased</li><li>Saved card details will be permanently deleted</li></ul>
+  <p>Your profile can’t be used again unless you import it from an earlier backup (Profile → App data and backup). If you haven’t exported one, everything will be gone for good.</p></div>
+  <button type="button" class="btn dngf" id="delgo" disabled onclick="delAcct()">Delete my account (10)</button><button type="button" class="btn ghost" id="delno" onclick="delClose()">Cancel</button></div>`;
+  document.body.appendChild(d);$('delno').focus();let t=10;clearInterval(DELT);DELT=setInterval(()=>{t--;const b=$('delgo');if(!b){clearInterval(DELT);return}if(t<=0){clearInterval(DELT);b.disabled=false;b.textContent='Delete my account'}else b.textContent=`Delete my account (${t})`},1000);
+  d.addEventListener('keydown',e=>{if(e.key==='Escape')delClose()})}
+function delClose(){clearInterval(DELT);const d=$('delov');if(d)d.remove()}
+function delAcct(){const b=$('delgo');if(!b||b.disabled)return;clearInterval(DELT);
+  try{['cardpicker','cardpicker_db','pika_rq','pika_meta','cardpicker_theme'].forEach(k=>localStorage.removeItem(k));sessionStorage.clear()}catch(e){}
+  location.reload()}
 
 /* ---------- main page ---------- */
 function render(){
@@ -1500,13 +1516,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 170</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 171</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
   ${`<h2 class="hi" style="margin-top:24px">${SI('finger')}Fingerprint or Face ID</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="bsw" style="margin:0">Log in with fingerprint or Face ID</label><input type="checkbox" role="switch" id="bsw" class="sw" ${m.bio?'checked':''} onchange="bioTog(this)"></div><p class="mu" style="margin-top:6px">Off by default. Works on this device only. Saved card numbers still ask for your password.${bioOK?'':' This browser did not confirm support, but you can still try.'}</p>`}
   ${!SH.on||SH.admin?`<h2 class="hi" style="margin-top:24px">${SI('db')}App data and backup</h2><button class="btn ghost" style="margin-top:0" onclick="S.editId='__data';S.dm=null;renderSide()">Export or import app data</button>`:''}
-  <h2 class="hi" style="margin-top:24px">${SI('user')}Account</h2><button class="btn ghost dng" style="margin-top:0" onclick="delAcct()">${S.cdel?'Tap again to delete my account':'Delete my account'}</button>`}
+  <button class="btn ghost dng" style="margin-top:28px" onclick="delOpen()">Delete my account</button>`}
 function saveName(){const m=me(),v=$('pn').value.trim().replace(/\s+/g,' ');if(!v)return err('Enter a name.','pnm');
   if(S.members.some(x=>x!==m&&x.name.toLowerCase()===v.toLowerCase()))return err('Someone else already uses that name.','pnm');
   if(v===m.name)return err('That is already your name.','pnm');
@@ -2545,7 +2561,7 @@ const FAQ=[
   ['Can I use it on two phones?','Not yet. Each phone keeps its own data, so spends added on one won’t show on the other.'],
   ['I forgot my password. Can you reset it?','Your password is only stored on your phone, so we can’t see or reset it. If you turned on fingerprint or Face ID login, use that to get in. Saved card details still need the password itself to open.'],
   ['How do I back up or move my data?','Go to Menu → Profile → App data and backup. Export app data saves a backup file with everything except saved card details. On a new phone, use Import app data to restore it. Importing replaces everything that’s already on that phone.'],
-  ['How do I delete my data?','Go to Menu → Profile → App data and backup to delete card data. Clearing your browser’s data for this site, or removing the app from your home screen, deletes everything, so export a backup first.']]],
+  ['How do I delete my account?','Go to Menu → Profile → Delete my account. This factory resets PiKa Miles on your phone and erases everything, including saved card details. It can’t be undone, so export a backup first if you might want your data back. Clearing your browser’s data for this site, or removing the app from your home screen, also erases everything.']]],
  ['Contacting us',[
   ['How do I report a wrong rate or a bug?','Use the Contact us form below. Tell us the card, the shop and what looked wrong.'],
   ['Will I get a reply?','If you leave your name and email, we can reply to you. If you send anonymously, we still read it but can’t write back.']]]];
@@ -2706,7 +2722,7 @@ function dataView(){const adm=SH.on&&SH.admin,M=bkMeta(),P=S.bkPend;
   :`<label class="btn ghost bkf" style="margin-top:0">Import app data<input type="file" accept=".json,application/json" onchange="bkPick(this)" hidden></label>`}<p class="err" id="bkerr" role="alert"></p></div>
   <div class="rr"><h2 style="margin-top:0">Delete all card data</h2><p class="mu">Deletes every card with its rewards and exclusions on this device. It also clears each person’s selected cards, saved card details, credit limits and milestones here. Accounts and spend history stay. This can’t be undone.</p>
   ${S.dm==='delete'?`<p><b>Delete all card data on this device?</b></p>${adm?`<label class="chk"><input type="checkbox" id="dsh"><span>Also delete the shared card list for everyone</span></label>`:''}<button class="btn ghost dng" onclick="doDeleteAll()">Yes, delete everything</button><button class="btn ghost" onclick="S.dm=null;renderSide()">Cancel</button>`:`<button class="btn ghost dng" style="margin-top:0" onclick="S.dm='delete';renderSide()">Delete all card data</button>`}</div>
-  <button class="ed" style="width:100%" onclick="loadDB(JSON.parse(DEF))">Restore the starting card list</button>`}
+`}
 /* ---------- backup: everything except saved card details (the encrypted vault) ---------- */
 function bkMeta(){try{return JSON.parse(localStorage.getItem('pika_meta')||'{}')}catch(e){return{}}}
 function bkMetaSet(k,v){const m=bkMeta();m[k]=v;try{localStorage.setItem('pika_meta',JSON.stringify(m))}catch(e){}}
