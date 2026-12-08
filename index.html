@@ -1562,7 +1562,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 180</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 181</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -1671,7 +1671,7 @@ function editorHTML(){
   ${acc('mo','Merchant offers',`<p class="mu">For deals tied to a merchant, like 5% on Amazon. These also work on excluded categories.</p>${adv}
   <button class="ed" style="width:100%" onclick="aa()">Add a merchant offer</button>`,false,ED.adv.length?ED.adv.length+' offers':'Optional')}
   <p class="err" id="em"></p><button class="btn" onclick="saveEd()">${ED.isNew?(ED.shared?'Publish card for everyone':'Save and add to my wallet'):'Save changes'}</button>
-  ${ED.isNew?'':`<button class="btn ghost dng" onclick="delEd()">${ED.del?'Tap again to delete this card':'Delete card'}</button>`}`;
+  ${ED.isNew?'':(()=>{const own=!!c.own,adm=!!ED.adm&&SH.on&&SH.admin,lab=own?'Delete card':adm?'Delete card for everyone':'Remove from my wallet',cf=own?'Tap again to delete this card':adm?'Tap again: this removes it for every user':'Tap again to remove from your wallet';return `<button class="btn ghost dng" onclick="delEd()">${ED.del?cf:lab}</button>${adm&&!own?'<p class="mu small" style="margin-top:6px">This deletes the card from the shared list, so nobody can pick it any more.</p>':''}`})()}`;
 }
 async function saveEd(){const c=ED.card;c.name=String(c.name).trim();if(!c.name)return err('Give the card a name.','em');
   if(ED.upi&&!UPIRE.test(ED.upi))return err('That UPI ID does not look right. It should look like name@bank.','em');
@@ -1686,9 +1686,13 @@ async function saveEd(){const c=ED.card;c.name=String(c.name).trim();if(!c.name)
   const i=CARDS.findIndex(x=>x.id===c.id);if(i<0){CARDS.push(c);me().cards.push(c.id);if(me().setup&&S.pick)S.pick=[...new Set([...S.pick,c.id])]}else CARDS[i]=c;
   const o={};ED.z.forEach(k=>{if(+ED.o[k])o[k]=+ED.o[k]});EXCL[c.id]={z:ED.z,o};
   const sh=!c.own&&SH.on&&SH.admin;saveDB();save();S.open[c.bank]=true;S.editId=null;ED=null;S.res=null;render();if(sh)await pushShared()}
+/* Delete card: a custom card is deleted on this phone; a shared card is only removed from this person's wallet.
+   Only Admin → Cards can delete a shared card for everyone. */
 function delEd(){if(!ED.del){ED.del=true;renderSide();return}
-  const sh=!ED.card.own&&SH.on&&SH.admin,id=ED.card.id;CARDS.splice(CARDS.findIndex(x=>x.id===id),1);delete EXCL[id];S.members.forEach(m=>{m.cards=m.cards.filter(x=>x!==id);if(m.vault)delete m.vault[id]});
-  saveDB();save();S.editId=null;ED=null;S.res=null;render();if(sh)pushShared()}
+  const id=ED.card.id,own=!!ED.card.own,adm=!!ED.adm&&SH.on&&SH.admin;
+  if(own||adm){CARDS.splice(CARDS.findIndex(x=>x.id===id),1);delete EXCL[id];S.members.forEach(m=>{m.cards=m.cards.filter(x=>x!==id);if(m.vault)delete m.vault[id]})}
+  else{const m=me();m.cards=m.cards.filter(x=>x!==id);if(m.vault)delete m.vault[id];if(m.off)m.off=m.off.filter(x=>x!==id)}
+  saveDB();save();S.editId=null;ED=null;S.res=null;render();if(adm&&!own){pushShared()}else toast(own?'Custom card deleted.':'Removed from your wallet. Add it back any time from Select new cards.')}
 function dbHTML(){return `<div class="sh"><h2 class="hi">${SI('db')}Backup or reset</h2><button class="ed" onclick="S.editId=null;renderSide()">Back</button></div>
   <p class="mu">The full card database as JSON. Copy it to keep a backup, or paste an edited version and apply it.</p>
   <textarea id="dbj" aria-label="Card database JSON" style="width:100%;height:260px;font:12px monospace;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:8px">${esc(JSON.stringify({cards:CARDS,excl:EXCL,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL},null,1))}</textarea>
@@ -1753,7 +1757,7 @@ async function admSave(b){if(b){b.disabled=true;b.textContent='Saving…'}const 
   if(ok===true){S.admOk=Date.now();if(S.tab==='admin')renderAdm();hap();setTimeout(()=>{if(S.tab==='admin')renderAdm()},2700)}
   else{if(lm&&lm.textContent.trim())window.scrollTo({top:0,behavior:'smooth'});else if(ok===undefined&&!(lm&&lm.textContent.trim()))toast('Nothing was saved. Check the message at the top.');document.querySelectorAll('.admsv').forEach(x=>{x.disabled=false;x.textContent=x.dataset.l||'Save'})}}
 function renderAdm(){const y=window.scrollY;$('app').innerHTML=adminPage();window.scrollTo(0,y)}
-function admEdit(id){S.side=true;if(id)editCard(id);else newCard(true)}
+function admEdit(id){S.side=true;S.edAdm=true;if(id)editCard(id);else newCard(true);S.edAdm=false;if(ED)ED.adm=true;renderSide()}
 
 /* admin: the shared RuPay merchant list, plus what people have reported */
 let ADMR=null,ADMREP=null;
