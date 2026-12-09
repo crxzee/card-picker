@@ -65,6 +65,7 @@ details.bank[open]>summary::after{transform:rotate(180deg)}
 #side.open{transform:none;visibility:visible;transition:transform .25s}
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}#scrim.open{opacity:1;pointer-events:auto}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.sh h2{margin:0}
+.shi{justify-content:flex-start;gap:12px;margin-bottom:12px}.shi h2{flex:1;min-width:0}.shi .popx{display:grid;place-items:center}
 .menu{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer}
 .hd{display:flex;align-items:center;gap:10px}
 .rr{border:1px solid var(--ln);border-radius:12px;padding:10px;margin-bottom:10px;background:var(--bg)}
@@ -600,6 +601,9 @@ details[open]>:not(summary){animation:expand .26s ease backwards}
 .ppbox .ppset{margin-top:18px}.ppbox .paywith{margin:20px 0 10px}
 @media (max-width:420px){.ppupi{flex-wrap:wrap}.ppubt{width:100%}.ppubt .cdb{flex:1}}
 .hist.ppr .hr b{color:#2fb86a}
+.ppiw{position:relative}.pptip{display:none;position:absolute;left:-8px;top:calc(100% + 12px);z-index:6;width:min(340px,calc(100vw - 72px));padding:12px 14px;background:var(--rs);color:var(--mu);border:1px solid var(--ac);border-radius:14px;box-shadow:0 12px 32px var(--shade);font-size:14px;font-weight:400;line-height:1.45;text-align:left;white-space:normal;cursor:auto}.pptip b{display:inline!important;color:var(--tx);font-size:14px!important}
+.pptip::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}.pptip::after{content:'';position:absolute;top:-7px;left:72px;width:12px;height:12px;background:var(--rs);border-left:1px solid var(--ac);border-top:1px solid var(--ac);transform:rotate(45deg)}
+.ppiw.open .pptip{display:block;animation:fadein .16s ease}@media (hover:hover){.ppiw:hover .pptip,.ppiw:focus-within .pptip{display:block}}
 .ppsum{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 14px 12px;margin:0 0 16px;background:var(--bg);border:1px solid var(--ln);border-radius:14px}.ppsum .payamt{margin:2px 0 6px}.ppsum .ppsumu{font-size:15px;word-break:break-all;margin-top:2px}.ppsum .lnkb{margin-top:8px}
 .ppbox .ppgo{margin-top:18px}.ppbox .ppgo:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.6)}
 .ppanim .upit{animation:ppin .5s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:var(--d,0ms)}
@@ -1780,7 +1784,7 @@ function renderSide0(){
     <h3 class="mhd">Spending</h3>${li("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI shops',null)}
     <h3 class="mhd">Help &amp; support</h3>${li("S.side=false;tab('help')",sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),'Help',null)}${li("S.side=false;tab('contact')",sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),'Contact us',null)}
     <h3 class="mhd">Settings</h3>${li("sec('profile')",sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>'),'Profile &amp; settings',null)}${SH.admin&&SH.on?li("openAdmin()",sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),'Admin',null):''}</nav>`;return}
-  sd.innerHTML=`<div class="sh"><button type="button" class="ed" onclick="sec('')" aria-label="Back to menu">‹ Menu</button><h2 style="flex:1;margin:0 0 0 10px">${ttl}</h2><button class="ed" onclick="closeSide()">Close</button></div>`
+  sd.innerHTML=`<div class="sh shi">${popBk("sec('')",'Back to menu')}<h2>${ttl}</h2>${popX('closeSide()')}</div>`
   +(S.sec==='upi'?upiSec():S.sec==='cards'?`<p class="mu" style="margin-top:0">Your selected cards. Use the switch to include a card in results, and the gear to change its limit, rewards, exclusions and details.</p>${selList()}${me().cards.length>1?prioSw():''}
   <button class="btn" onclick="openSel()">Select new cards</button><button class="btn ghost" onclick="newCard()">Create a custom card</button>`
   :S.prof?'<p class="mu">Your profile is open in a window.</p>':profBody(m));
@@ -1826,7 +1830,7 @@ function editorHTML(){
   <div class="g2"><div><label>Reward %</label><input type="number" step="0.05" min="0" value="${r.r}" oninput="ua(${i},'r',this.value)"></div><div><label>Note</label><input type="text" value="${esc(r.n||'')}" oninput="ua(${i},'n',this.value)"></div></div>
   <button class="ed" style="margin-top:10px" onclick="da(${i})">Remove offer</button></div>`).join('');
   return `<datalist id="ml">${MERCH.map(m=>`<option value="${esc(m)}">`).join('')}</datalist><datalist id="bl">${banks.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
-  <div class="sh"><h2>${ED.isNew?(ED.shared?'New card for everyone':'Custom card'):'Edit card'}</h2><button class="ed" onclick="S.editId=null;ED=null;renderSide()">Back</button></div>
+  <div class="sh shi">${popBk("S.editId=null;ED=null;renderSide()")}<h2>${ED.isNew?(ED.shared?'New card for everyone':'Custom card'):'Edit card'}</h2></div>
   <label style="margin-top:0">Card name</label><input type="text" value="${esc(c.name)}" placeholder="e.g. My travel card" oninput="ED.card.name=this.value">
   <label for="ebank">Bank</label><div class="ac sugl0" style="width:100%"><input type="text" id="ebank" value="${esc(c.bank)}" autocomplete="off" placeholder="Pick a bank or type a new one" style="width:100%" onfocus="bkList(this,1)" onclick="bkList(this,1)" oninput="ED.card.bank=this.value;bkList(this)" onblur="setTimeout(bkHide,150)" onkeydown="if(event.key==='Escape')bkHide()"><div class="acl sugl" id="bkl" hidden style="right:0"></div></div>
   <label>Bank colour</label><input type="color" value="${ED.bcol||BCOL[c.bank]||(BL[c.bank]||['','#5b6b69'])[1]}" style="width:56px;height:36px;border:0;background:none" oninput="ED.bcol=this.value"><p class="mu" style="margin:6px 0 0">The colour of this bank’s logo on the card list.</p>
@@ -1870,7 +1874,7 @@ async function saveEd(){if(edPersonal())return savePersonal();const c=ED.card;c.
 
 /* An admin editing a shared card from the Menu only changes their own settings; shared rates are changed in Admin → Cards */
 const edPersonal=()=>!!ED&&!ED.isNew&&!ED.card.own&&SH.on&&SH.admin&&!ED.adm;
-function personalHTML(){const c=ED.card;return `<div class="sh"><h2>Your card settings</h2><button class="ed" onclick="S.editId=null;ED=null;renderSide()">Back</button></div>
+function personalHTML(){const c=ED.card;return `<div class="sh shi">${popBk("S.editId=null;ED=null;renderSide()")}<h2>Your card settings</h2></div>
   <p style="margin:0 0 4px"><b>${esc(cname(c))}</b></p><p class="ihelp">Rates, exclusions and offers are shared with everyone, so they’re changed in <b>Admin → Cards</b>. Settings here are just for you.${SH.admin?` <button type="button" class="lnkb inl" onclick="openAdmin();S.at='cards';renderAdm();admEdit('${esc(c.id)}')">Edit for everyone</button>`:''}</p>
   <label>Credit limit (₹)</label><input type="text" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(ED.lim))}" placeholder="e.g. 1,00,000" oninput="ED.lim=nf(this)"><p class="mu" style="margin:6px 0 0">Only you see your own limit.</p>
   <div class="swr" style="margin:14px 0 4px"><label for="erp" style="margin:0">RuPay credit card<small class="mu" style="display:block;font-weight:400">Turn on if your card is RuPay and linked to UPI. Only you see this.</small></label><input type="checkbox" role="switch" id="erp" class="sw" ${ED.rp?'checked':''} onchange="ED.rp=this.checked;renderSide()"></div>
@@ -1892,7 +1896,7 @@ function delEd(){if(!ED.del){ED.del=true;renderSide();return}
   if(own||adm){CARDS.splice(CARDS.findIndex(x=>x.id===id),1);delete EXCL[id];S.members.forEach(m=>{m.cards=m.cards.filter(x=>x!==id);if(m.vault)delete m.vault[id]})}
   else{const m=me();m.cards=m.cards.filter(x=>x!==id);if(m.vault)delete m.vault[id];if(m.off)m.off=m.off.filter(x=>x!==id)}
   saveDB();save();S.editId=null;ED=null;S.res=null;render();if(adm&&!own){pushShared()}else toast(own?'Custom card deleted.':'Removed from your wallet. Add it back any time from Select new cards.')}
-function dbHTML(){return `<div class="sh"><h2 class="hi">${SI('db')}Backup or reset</h2><button class="ed" onclick="S.editId=null;renderSide()">Back</button></div>
+function dbHTML(){return `<div class="sh shi">${popBk("S.editId=null;renderSide()")}<h2 class="hi">${SI('db')}Backup or reset</h2></div>
   <p class="mu">The full card database as JSON. Copy it to keep a backup, or paste an edited version and apply it.</p>
   <textarea id="dbj" aria-label="Card database JSON" style="width:100%;height:260px;font:12px monospace;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:8px">${esc(JSON.stringify({cards:CARDS,excl:EXCL,cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,bcol:BCOL},null,1))}</textarea>
   <button class="btn" onclick="applyDB()">Apply JSON</button><button class="btn ghost" onclick="loadDB(JSON.parse(DEF))">Reset to defaults</button><p id="dbm" class="err"></p>`}
@@ -2103,7 +2107,7 @@ function setLimit(id,v){const m=me();m.limits=m.limits||{};const t=String(v).rep
 const limHTML=id=>{const l=lim(id);return l?`<div class="mu lim">Credit limit <b>${inr(l.a)}</b> <button type="button" class="info" title="Credit limit updated ${ago(l.t)}" aria-label="Credit limit updated ${ago(l.t)}" onclick="toast('Credit limit updated '+ago(${l.t}))">!</button></div>`:''};
 function limCard(id){S.limId=id;S.editId='__lim';renderSide()}
 function limEditor(){const c=CARDS.find(x=>x.id===S.limId)||{name:'Card'},l=lim(S.limId);
-  return `<div class="sh"><h2 class="hi">${SI('limit')}Credit limit</h2><button class="ed" onclick="S.editId=null;renderSide()">Back</button></div><p><b>${esc(c.name)}</b></p>
+  return `<div class="sh shi">${popBk("S.editId=null;renderSide()")}<h2 class="hi">${SI('limit')}Credit limit</h2></div><p><b>${esc(c.name)}</b></p>
   <label style="margin-top:0" for="lv">Credit limit (₹)</label><input type="text" inputmode="decimal" autocomplete="off" id="lv" value="${esc(fmtRaw(l?l.a:''))}" placeholder="e.g. 1,00,000" oninput="nf(this)">
   <p class="mu" style="margin:8px 0 0">${l?'Last updated '+ago(l.t)+'. ':''}Only you see your own limit. Leave it blank to remove it.</p>
   <button class="btn" onclick="saveLim()">Save limit</button>`}
@@ -2124,7 +2128,7 @@ function dragStart(e,id){if(e.button>0)return;e.preventDefault();const row=e.cur
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);row.classList.remove('dragging');const ids=[...box.querySelectorAll('.selrow')].map(r=>r.dataset.id),cur=me().cards;if(ids.join()!==cur.join()){me().cards=ids.concat(cur.filter(x=>!ids.includes(x)));S.res=null;save();if(S.tab==='pick'&&S.q)render()}DG=null;renderSide()};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 function dragKey(e,id){const k=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!k)return;e.preventDefault();const i=me().cards.indexOf(id);reorder(id,i+k);renderSide();const b=document.querySelector(`.selrow[data-id="${id}"] .drag`);if(b)b.focus()}
-function selView(){return `<div class="sh"><h2>Select new cards</h2><button class="ed" onclick="closeSel()">Back</button></div><label style="margin-top:0" for="psq">Search cards</label><input type="text" id="psq" value="${esc(S.psq||'')}" placeholder="Search by bank or card, e.g. Atlas" autocomplete="off" oninput="S.psq=this.value;psList()"><p class="mu" id="pcnt" style="margin:8px 0 0"></p><div id="plist" style="margin-top:8px"></div><p class="err" id="pmsg"></p><button class="btn" onclick="saveSel()">Save cards</button>`}
+function selView(){return `<div class="sh shi">${popBk("closeSel()")}<h2>Select new cards</h2></div><label style="margin-top:0" for="psq">Search cards</label><input type="text" id="psq" value="${esc(S.psq||'')}" placeholder="Search by bank or card, e.g. Atlas" autocomplete="off" oninput="S.psq=this.value;psList()"><p class="mu" id="pcnt" style="margin:8px 0 0"></p><div id="plist" style="margin-top:8px"></div><p class="err" id="pmsg"></p><button class="btn" onclick="saveSel()">Save cards</button>`}
 function openSel(){S.pick=[...me().cards];S.psq='';S.editId='__sel';renderSide()}
 function closeSel(){S.pick=null;S.psq='';S.editId=null;renderSide()}
 function saveSel(){if(!(S.pick||[]).length)return err('Pick at least one card.','pmsg');{const o=me().cards;me().cards=o.filter(x=>S.pick.includes(x)).concat(S.pick.filter(x=>!o.includes(x)))}S.pick=null;S.psq='';S.res=null;save();S.editId=null;render()}
@@ -2143,7 +2147,7 @@ const detSec=()=>{const v=(me().vault||{})[ED.card.id],d=ED.cd;return `<p class=
   <label>Card number</label><input type="text" inputmode="numeric" autocomplete="off" maxlength="23" value="${esc(d.n)}" oninput="ED.cd.n=this.value">
   <div class="g2"><div><label>Expiry (MM/YY)</label><input type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY" value="${esc(d.e)}" oninput="ED.cd.e=expFmt(this,event)"></div><div><label>CVV (optional)</label><input type="password" inputmode="numeric" autocomplete="off" maxlength="4" value="${esc(d.c)}" oninput="ED.cd.c=this.value"></div></div>
   ${v?`<button class="btn ghost" onclick="rmDet('${ED.card.id}')">Remove saved details</button>`:''}`};
-function detOnlyHTML(){const c=ED.card;return `<div class="sh"><h2>Card details</h2><button class="ed" onclick="S.editId=null;ED=null;renderSide()">Back</button></div><p><b>${esc(c.name)}</b></p>${srcHTML(c)}${acc('cd','Card details',detSec(),true,'')}<p class="err" id="em"></p><button class="btn" onclick="saveDet()">Save details</button>`}
+function detOnlyHTML(){const c=ED.card;return `<div class="sh shi">${popBk("S.editId=null;ED=null;renderSide()")}<h2>Card details</h2></div><p><b>${esc(c.name)}</b></p>${srcHTML(c)}${acc('cd','Card details',detSec(),true,'')}<p class="err" id="em"></p><button class="btn" onclick="saveDet()">Save details</button>`}
 async function saveDetails(id){const d=ED.cd||{},n=(d.n||'').replace(/\s/g,''),e=(d.e||'').trim(),c=(d.c||'').trim();
   if(!n&&!e&&!c)return'';
   if(!/^\d{13,19}$/.test(n))return err('Enter the full card number (13 to 19 digits).','em'),false;
@@ -2307,7 +2311,7 @@ function ppRender(){if(!PP)return;const c=cardById(PP.id);if(!c){ppClose();retur
       <label for="ppu">UPI ID</label><input type="text" id="ppu" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(PP.u)}" placeholder="${esc(f.t.replace('{num}','cardnumber').replace('{mob}','mobile').replace('{l4}','last4'))}" oninput="PP.u=this.value.trim()" onkeydown="if(event.key==='Enter')ppSave()">
       <p class="mu small" style="margin:6px 0 0">Filled in from the boxes above. You can type it yourself too. Saved only on this phone.</p><p class="err" id="ppe"></p>
       <div class="two"><button type="button" class="btn" onclick="ppSave()">Save UPI ID</button>${ppUpi(PP.id)?`<button type="button" class="btn ghost" onclick="PP.ed=false;PP.u=ppUpi(PP.id);ppRender()">Cancel</button>`:''}</div></div>`
-    :`<div class="ppupi"><div class="ppuid"><span class="mu" style="display:flex;align-items:center;gap:6px">Paying to<button type="button" class="info" aria-label="What is this UPI ID?" aria-expanded="false" aria-controls="ppuhelp" onclick="const h=$('ppuhelp');h.hidden=!h.hidden;this.setAttribute('aria-expanded',!h.hidden)">i</button></span><b>${esc(PP.u)}</b></div><div class="ppubt"><button type="button" class="cdb" onclick="payCopy('${esc(PP.u)}','UPI ID')">Copy</button><button type="button" class="cdb" onclick="PP.ed=true;ppRender()">Edit</button></div></div><div id="ppuhelp" class="ihelp" hidden style="margin-top:10px"><b>This is your card’s own UPI ID</b><br>${esc(c.bank)} gives every credit card a UPI ID made from ${PPB[c.bank]&&PPB[c.bank].need.includes('num')?'your card number':'your registered mobile number and the card’s last 4 digits'}. Money sent to it goes straight to your card and lowers what you owe, so you can pay before the bill comes. You can pay from any UPI app and bank account.<br><br>Check it once before your first payment. If it’s wrong, tap Edit. It’s saved only on this phone.</div>
+    :`<div class="ppupi"><div class="ppuid"><span class="mu ppiw" style="display:flex;align-items:center;gap:6px">Paying to<button type="button" class="info" aria-label="What is this UPI ID?" aria-expanded="false" aria-describedby="ppuhelp" onclick="event.stopPropagation();const w=this.parentNode,o=!w.classList.contains('open');w.classList.toggle('open',o);this.setAttribute('aria-expanded',o)">i</button><span id="ppuhelp" class="pptip" role="tooltip"><b>This is your card’s own UPI ID</b><br>${esc(c.bank)} gives every credit card a UPI ID made from ${PPB[c.bank]&&PPB[c.bank].need.includes('num')?'your card number':'your registered mobile number and the card’s last 4 digits'}. Money sent to it goes straight to your card and lowers what you owe, so you can pay before the bill comes. You can pay from any UPI app and bank account.<br><br>Check it once before your first payment. If it’s wrong, tap Edit. It’s saved only on this phone.</span></span><b>${esc(PP.u)}</b></div><div class="ppubt"><button type="button" class="cdb" onclick="payCopy('${esc(PP.u)}','UPI ID')">Copy</button><button type="button" class="cdb" onclick="PP.ed=true;ppRender()">Edit</button></div></div>
     <button type="button" class="btn ppgo" id="ppgo" onclick="ppNext()"${ok?'':' disabled'}>Continue to pay</button>`}`}
   let d=$('ppov');if(!d){d=document.createElement('div');d.id='ppov';d.className='popbg payov';d.onclick=ev=>{if(ev.target===d)ppClose()};document.body.appendChild(d)}
   d.innerHTML=`<div class="popbox paybox ppbox" role="dialog" aria-modal="true" aria-labelledby="ppt">${body}</div>`;
@@ -2320,6 +2324,7 @@ function ppDel(pid){const m=me(),i=(m.prepays||[]).findIndex(p=>p.id===pid);if(i
 function ppRowHTML(e,cn){return `<div class="hist ppr"><div><b>Pre-payment</b> <span class="mu">to card</span><div class="mu">${esc(cn(e))} · ${esc(entDT(e))}</div><span class="bdg ok">Paid to card</span></div><div class="hr"><b>${inr2(e.amt)}</b><div class="mu">Not a spend</div><button type="button" class="lnkb inl" onclick="ppDel('${e.id}')">Remove</button></div></div>`}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PP&&PP.stage==='pay'&&PP.step==='apps'&&PP.op){PP.op=false;PP.stage='ask';ppRender()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PP)ppClose()});
+document.addEventListener('click',e=>{document.querySelectorAll('.ppiw.open').forEach(w=>{if(!w.contains(e.target)){w.classList.remove('open');const b=w.querySelector('.info');if(b)b.setAttribute('aria-expanded','false')}})});
 /* history tab */
 const mKey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const mLab=(k,long)=>{const [y,m]=k.split('-');return new Date(+y,+m-1,1).toLocaleDateString('en-IN',long?{month:'long',year:'numeric'}:{month:'short'})};
@@ -3067,7 +3072,7 @@ function msUp(id,mode){const i=$('up-'+id),v=parseFloat(i&&String(i.value).repla
 /* ---------- export / delete card data ---------- */
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(x){return false}}}
 function dataView(){const adm=SH.on&&SH.admin,M=bkMeta(),P=S.bkPend;
-  return `<div class="sh"><h2>App data and backup</h2><button class="ed" onclick="S.editId=null;S.dm=null;S.bkPend=null;renderSide()">Back</button></div>
+  return `<div class="sh shi">${popBk("S.editId=null;S.dm=null;S.bkPend=null;renderSide()")}<h2>App data and backup</h2></div>
   <div class="rr"><h2 style="margin-top:0">Export app data</h2><p class="mu">Saves a backup file of everything in the app: profiles, cards and their settings, spend history, repayments, milestones, UPI shop lists and your preferences. <b>Saved card details (card numbers, expiry, CVV) are never included.</b></p>
   <p class="bkl">${SI('clock')}Last exported: <b>${M.ex?esc(bkWhen(M.ex)):'Never'}</b></p>
   <button class="btn" style="margin-top:0" onclick="bkExport()">Export app data</button></div>
