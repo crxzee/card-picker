@@ -833,6 +833,16 @@ html.rail .gnav .gb{width:58px!important}
 .rprow .rpt{flex:1;min-width:0;display:flex;flex-direction:column}.rprow .rpt span{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rprow .ed{font-size:12.5px;padding:6px 8px}
 .stabs{flex-wrap:wrap}.stabs button{min-width:0;padding:9px 6px}
+.mavw{position:relative;flex:none}
+.mav img,.avb img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.mav:has(img){background:none;overflow:hidden;padding:0}
+.mcam{position:absolute;right:-4px;bottom:-4px;width:30px;height:30px;border-radius:50%;border:2px solid var(--sf);background:var(--tx);color:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}
+#side .mcam{border-color:#0e0e0e}:root:not([data-theme=dark]) #side .mcam{border-color:var(--sf)}
+.avb{position:relative;flex:none;border:0;padding:0;font:inherit;cursor:pointer;width:56px;height:56px}
+.avb:has(img){background:none}
+.avb i{position:absolute;right:-3px;bottom:-3px;width:24px;height:24px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;border:2px solid var(--sf)}
+.avb i svg{width:12px;height:12px}
+.avact{display:flex;gap:6px;margin-top:6px}
 .mtop{display:flex;justify-content:space-between;align-items:center;margin:2px 0 22px}
 .mtop .popx{width:48px;height:48px;border:0;background:color-mix(in srgb,var(--tx) 7%,transparent);display:grid;place-items:center}
 .mpill{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:999px;border:1px solid var(--ln2);background:none;color:var(--tx);font:inherit;font-size:16px;cursor:pointer}
@@ -1713,7 +1723,16 @@ const closeSide=()=>{S.side=false;S.cdel=false;renderSide()};
 const sec=k=>{S.sec=k;S.cdel=false;renderSide()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()});
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
-function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
+const CAMI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const avIn=m=>m.pic&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.pic)?`<img src="${m.pic}" alt="">`:esc(m.name.slice(0,1).toUpperCase());
+function picPick(){let f=$('avf');if(!f){f=document.createElement('input');f.type='file';f.id='avf';f.accept='image/*';f.hidden=true;f.onchange=()=>{const x=f.files&&f.files[0];f.value='';if(x)picSet(x)};document.body.appendChild(f)}f.click()}
+async function picSet(file){if(!/^image\//.test(file.type||''))return toast('Choose an image file.');if(file.size>20e6)return toast('That image is too large. Choose one under 20 MB.');
+  try{const url=URL.createObjectURL(file),im=new Image();im.src=url;await im.decode();const k=Math.min(im.naturalWidth,im.naturalHeight),n=192,c=document.createElement('canvas');c.width=c.height=n;
+    const g=c.getContext('2d');g.drawImage(im,(im.naturalWidth-k)/2,(im.naturalHeight-k)/2,k,k,0,0,n,n);URL.revokeObjectURL(url);
+    me().pic=c.toDataURL('image/jpeg',.82);save();renderSide();render();toast('Profile picture updated.')}
+  catch(e){toast('Could not read that image. Try a JPG or PNG.')}}
+function picDel(){delete me().pic;save();renderSide();render();toast('Profile picture removed.')}
+function profBody(m){return `<div class="pf"><button type="button" class="av avb" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${avIn(m)}<i aria-hidden="true">${CAMI}</i></button><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} card${m.cards.length===1?'':'s'} in your wallet</div><div class="avact"><button type="button" class="ed" onclick="picPick()">${m.pic?'Change photo':'Add photo'}</button>${m.pic?'<button type="button" class="ed" onclick="picDel()">Remove</button>':''}</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
   <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 189</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
@@ -1755,7 +1774,7 @@ function renderSide0(){
     const promo=ppc?`<div class="mpromo"><span class="mpi">${cardArt(ppc)}</span><p>Pre-pay your ${esc(ppc.name)} on UPI</p><button type="button" onclick="closeSide();ppOpen('${ppc.id}')">Pay now</button></div>`
       :`<div class="mpromo"><span class="mpi mpi2">${sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>')}</span><p>Add every card you carry</p><button type="button" onclick="sec('cards')">Add cards</button></div>`;
     sd.innerHTML=`<div class="mtop">${popBk('closeSide()','Close menu')}<button type="button" class="mpill" onclick="S.side=false;tab('contact')">${sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/>')}Support</button></div>
-    <div class="mprof"><button type="button" class="mav" onclick="openProf()" aria-label="Open your profile">${esc(m.name.slice(0,1).toUpperCase())}</button><div class="mpn"><b>${esc(m.name)}</b><span>${since?shd+'Member since '+since:m.cards.length+' card'+(m.cards.length===1?'':'s')+' in your wallet'}</span></div><button type="button" class="mpen" onclick="openProf()" aria-label="Edit profile"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg></button></div>
+    <div class="mprof"><span class="mavw"><button type="button" class="mav" onclick="openProf()" aria-label="Open your profile">${avIn(m)}</button><button type="button" class="mcam" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${CAMI}</button></span><div class="mpn"><b>${esc(m.name)}</b><span>${since?shd+'Member since '+since:m.cards.length+' card'+(m.cards.length===1?'':'s')+' in your wallet'}</span></div><button type="button" class="mpen" onclick="openProf()" aria-label="Edit profile"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg></button></div>
     ${promo}
     <nav aria-label="Menu"><div class="mgrp">${li("sec('cards')",sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'My cards',m.cards.length)}${li("S.side=false;tab('ms')",sv(NAVI.ms),'Milestones',null)}</div>
     <h3 class="mhd">Spending</h3>${li("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI shops',null)}
