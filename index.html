@@ -2072,7 +2072,7 @@ function clearCd(){if(CDT){clearInterval(CDT);CDT=null}S.cd=null}
 function cdBtn(id){const v=(me().vault||{})[id],cd=S.cd&&S.cd.id===id?S.cd:null;
   if(!v)return `<button type="button" class="cdb" onclick="addDet('${id}')">Add card details</button>`;
   if(cd&&cd.st==='show')return `<button type="button" class="cdb" onclick="hideCd()">Hide card details</button>`;
-  return `<button type="button" class="cdb" onclick="showCdPop('${id}')">Show card details</button>${cd&&cd.st==='hid'?'<span class="mu" style="margin-left:10px">********</span>':''}`}
+  return `<button type="button" class="cdb" onclick="showCdPop('${id}')">Show card details</button>`}
 const CPB=(k,l)=>`<button type="button" class="cpy" onclick="cpy('${k}')" aria-label="Copy ${l}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>`;
 async function cpy(k){if(!S.cd||!S.cd.d)return;const d=S.cd.d,t=k==='n'?d.n:k==='e'?d.e:k==='c'?d.c:`Card number: ${fmtN(d.n)}\nExpiry: ${d.e}${d.c?'\nCVV: '+d.c:''}`;let ok=false;
   try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(x){}}
