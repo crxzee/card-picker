@@ -991,6 +991,21 @@ html.rail .gnav .gb{width:58px!important}
 @media (prefers-reduced-motion:reduce){.adres .adimg::before{animation:none}}
 @media (max-width:559px){.adres .adimg .adimg-in{top:50%!important;margin-top:-94px!important}.adres .adimg.h .adimg-in{margin-top:-50px!important}.adres{margin:14px 0 14px!important}}
 @media (max-width:380px){.adres .adimg .adimg-in{margin-top:-80px!important}.adres .adimg.h .adimg-in{margin-top:-41px!important}}
+/* ---------- Liquid glass buttons (after liquidglass GlassButton: tinted glass for actions, clear glass for the rest) ---------- */
+:root{--gl-hi:rgba(255,255,255,.7);--gl-rim:rgba(255,255,255,.35);--gl-sh:rgba(20,30,40,.16);--gl-clear:color-mix(in srgb,var(--sf) 55%,transparent);--gl-edge:color-mix(in srgb,var(--tx) 14%,transparent)}
+:root[data-theme=dark]{--gl-hi:rgba(255,255,255,.38);--gl-rim:rgba(255,255,255,.12);--gl-sh:rgba(0,0,0,.6);--gl-clear:rgba(255,255,255,.06);--gl-edge:rgba(255,255,255,.16)}
+:root :is(.btn,.popx,.mpill,.mpen,.mpromo button,.cdb){position:relative;isolation:isolate;border-radius:999px!important;transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .18s,box-shadow .18s,filter .18s,border-color .18s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:root :is(.btn,.popx,.mpill,.mpen,.mpromo button,.cdb)::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 52%),radial-gradient(90% 55% at 50% 115%,rgba(255,255,255,.28),transparent 70%)}
+:root .btn:not(.ghost):not(:disabled),:root .mpromo button{box-shadow:inset 0 1px 1px var(--gl-hi),inset 0 0 0 1px var(--gl-rim),inset 0 -2px 6px -2px rgba(255,255,255,.3),0 8px 20px -8px var(--gl-sh),0 1px 3px var(--gl-sh)!important}
+:root :is(.btn.ghost,.popx,.mpill,.mpen,.cdb){background:var(--gl-clear)!important;-webkit-backdrop-filter:blur(12px) saturate(1.8);backdrop-filter:blur(12px) saturate(1.8);border:1px solid var(--gl-edge)!important;box-shadow:inset 0 1px 1px var(--gl-hi),inset 0 -1px 2px rgba(255,255,255,.08),0 6px 16px -8px var(--gl-sh)!important}
+:root .btn.ghost{border-color:color-mix(in srgb,var(--ac) 55%,transparent)!important}
+:root :is(.btn.ghost,.popx,.mpill,.mpen,.cdb)::before{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),radial-gradient(80% 50% at 50% 120%,rgba(255,255,255,.14),transparent 70%)}
+:root[data-theme=dark] :is(.btn.ghost,.popx,.mpill,.mpen,.cdb)::before{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 55%),radial-gradient(80% 50% at 50% 120%,rgba(255,255,255,.1),transparent 70%)}
+:root :is(.btn.ghost,.popx,.mpill,.mpen,.cdb):hover:not(:disabled){background:color-mix(in srgb,var(--tx) 9%,transparent)!important}
+:root .btn.dng,:root .btn.ghost.dng{background:#b3261e!important;border-color:rgba(255,255,255,.2)!important}
+:root :is(.btn,.popx,.mpill,.mpen,.mpromo button,.cdb):disabled::before{opacity:.4}
+:root :is(.btn,.popx,.mpill,.mpen,.mpromo button,.cdb).glp{transition:background .18s,box-shadow .18s}
+
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3219,7 +3234,18 @@ async function camToggle(){if(CAMS){stopCam();return}
   v.ontouchmove=e=>{if(e.touches.length===2&&pd){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoomSet(pz*d/pd)}};v.ontouchend=()=>{pd=0}}
 bankNorm();render();
 initShared();
-</script><script>(function(){const vv=window.visualViewport;function fix(){const n=document.querySelector('.gnav');if(!n)return;let off=0;if(vv){off=window.innerHeight-vv.height-vv.offsetTop;if(off<0||off>window.innerHeight*.6)off=0}n.style.transform=off?`translateY(${-off}px)`:'';const mx=document.documentElement.scrollHeight-window.innerHeight;if(window.scrollY>mx+2)window.scrollTo(0,Math.max(0,mx))}let t=0;function q(){cancelAnimationFrame(t);t=requestAnimationFrame(fix)}if(vv){vv.addEventListener('resize',q);vv.addEventListener('scroll',q)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('focusout',()=>setTimeout(()=>{fix();window.scrollBy(0,0)},120));new MutationObserver(q).observe(document.body,{childList:true,subtree:false})})()</script>
+</script><script>(function(){const vv=window.visualViewport;function fix(){const n=document.querySelector('.gnav');if(!n)return;let off=0;if(vv){off=window.innerHeight-vv.height-vv.offsetTop;if(off<0||off>window.innerHeight*.6)off=0}n.style.transform=off?`translateY(${-off}px)`:'';const mx=document.documentElement.scrollHeight-window.innerHeight;if(window.scrollY>mx+2)window.scrollTo(0,Math.max(0,mx))}let t=0;function q(){cancelAnimationFrame(t);t=requestAnimationFrame(fix)}if(vv){vv.addEventListener('resize',q);vv.addEventListener('scroll',q)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('focusout',()=>setTimeout(()=>{fix();window.scrollBy(0,0)},120));new MutationObserver(q).observe(document.body,{childList:true,subtree:false})})()
+/* Liquid glass pull: hold a button and drag; it follows a little way through a rubber band, stretches along the pull and springs back. */
+;(()=>{const SEL='.btn,.popx,.mpill,.mpen,.mpromo button,.cdb';let el=null,x0=0,y0=0,r=null,small=false;
+  const band=(d,m)=>m*Math.tanh(d/(m*2.2));
+  const over=(p,a,b)=>p<a?p-a:p>b?p-b:0;
+  addEventListener('pointerdown',e=>{if(e.button)return;const t=e.target.closest&&e.target.closest(SEL);if(!t||t.disabled)return;el=t;r=t.getBoundingClientRect();small=Math.max(r.width,r.height)<=72;x0=e.clientX;y0=e.clientY;el.classList.add('glp');el.style.transform='scale(.97)'},{passive:true});
+  addEventListener('pointermove',e=>{if(!el)return;const dx=small?e.clientX-x0:over(e.clientX,r.left,r.right),dy=small?e.clientY-y0:over(e.clientY,r.top,r.bottom),M=10;
+    const tx=band(dx,M),ty=band(dy,M),k=Math.min(1,Math.hypot(tx,ty)/M),ax=Math.abs(tx)>=Math.abs(ty);
+    const sx=ax?1+.07*k:1-.04*k,sy=ax?1-.04*k:1+.07*k;el.style.transform=`translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${(sx*.97).toFixed(3)},${(sy*.97).toFixed(3)})`},{passive:true});
+  const end=()=>{if(!el)return;const t=el;el=null;t.classList.remove('glp');t.style.transform=''};
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);addEventListener('blur',end)})();
+</script>
 <form name="pika-reports" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="Summary"><input name="Report"><input name="Name"><input name="Email"><input name="Shop name"><input name="Shop UPI ID"><input name="Category"><input name="MCC"><input name="Message"><input name="Sent at"></form>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body></html>
