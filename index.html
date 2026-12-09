@@ -2072,14 +2072,15 @@ function clearCd(){if(CDT){clearInterval(CDT);CDT=null}S.cd=null}
 function cdBtn(id){const v=(me().vault||{})[id],cd=S.cd&&S.cd.id===id?S.cd:null;
   if(!v)return `<button type="button" class="cdb" onclick="addDet('${id}')">Add card details</button>`;
   if(cd&&cd.st==='show')return `<button type="button" class="cdb" onclick="hideCd()">Hide card details</button>`;
-  return `<button type="button" class="cdb" onclick="showCd('${id}')">Show card details</button>${cd&&cd.st==='hid'?'<span class="mu" style="margin-left:10px">********</span>':''}`}
+  return `<button type="button" class="cdb" onclick="showCdPop('${id}')">Show card details</button>${cd&&cd.st==='hid'?'<span class="mu" style="margin-left:10px">********</span>':''}`}
 const CPB=(k,l)=>`<button type="button" class="cpy" onclick="cpy('${k}')" aria-label="Copy ${l}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>`;
 async function cpy(k){if(!S.cd||!S.cd.d)return;const d=S.cd.d,t=k==='n'?d.n:k==='e'?d.e:k==='c'?d.c:`Card number: ${fmtN(d.n)}\nExpiry: ${d.e}${d.c?'\nCVV: '+d.c:''}`;let ok=false;
   try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(x){}}
   toast(ok?({n:'Card number copied',e:'Expiry copied',c:'CVV copied',all:'All details copied'})[k]:'Could not copy. Select the text and copy it instead.')}
 function cdDrop(id){const cd=S.cd&&S.cd.id===id?S.cd:null;if(!cd||cd.st!=='show')return'';
   return `<div class="cdp"><div class="cdr"><span class="mu">Card number</span><span class="cdv">${CPB('n','card number')}<b>${esc(fmtN(cd.d.n))}</b></span></div><div class="cdr"><span class="mu">Expiry</span><span class="cdv">${CPB('e','expiry')}<b>${esc(cd.d.e)}</b></span></div><div class="cdr"><span class="mu">CVV</span><span class="cdv">${cd.d.c?CPB('c','CVV')+'<b>'+esc(cd.d.c)+'</b>':'<b>Not saved</b>'}</span></div><div class="cdf"><span class="mu">Hides in <span id="cdt">${cd.left}</span>s</span></div></div>`}
-function cdFill(){const pc=$('pcd');if(pc&&S.pop)pc.innerHTML=popDet(S.pop);document.querySelectorAll('.dtb').forEach(e=>e.innerHTML=cdBtn(e.dataset.id));document.querySelectorAll('.dtd').forEach(e=>e.innerHTML=cdDrop(e.dataset.id));(S.res||[]).forEach((x,j)=>{const b=$('cdb'+j),d=$('cdd'+j),on=j===S.sel;if(b)b.innerHTML=on?cdBtn(x.c.id):'';if(d)d.innerHTML=on?cdDrop(x.c.id):''})}
+function cdFill(){const pc=$('pcd');if(pc&&S.pop)pc.innerHTML=popDet(S.pop);document.querySelectorAll('.dtb').forEach(e=>e.innerHTML=cdBtn(e.dataset.id));document.querySelectorAll('.dtd').forEach(e=>e.innerHTML=S.pop===e.dataset.id?'':cdDrop(e.dataset.id));(S.res||[]).forEach((x,j)=>{const b=$('cdb'+j),d=$('cdd'+j),on=j===S.sel;if(b)b.innerHTML=on?cdBtn(x.c.id):'';if(d)d.innerHTML=on&&S.pop!==x.c.id?cdDrop(x.c.id):''})}
+async function showCdPop(id){openPop(id);await showCd(id);const pc=$('pcd');if(pc&&S.cd&&S.cd.st==='show')pc.scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 async function showCd(id){const v=(me().vault||{})[id];if(!v)return;
   if(!PW&&!(await askPw()))return;
   try{const d=await vopen(PW,v);S.cd={id,st:'show',d,left:60};cdFill();if(CDT)clearInterval(CDT);
