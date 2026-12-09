@@ -843,7 +843,7 @@ html.rail .gnav .gb{width:58px!important}
 .infr:hover{background:rgba(224,80,90,.28)}.infr:focus-visible{outline:2px solid #e0505a;outline-offset:2px}
 #prof .popbox{max-width:min(560px,calc(env(viewport-segment-width 0 0,100vw) - 24px));padding:18px 22px 20px}
 .adres .adin{display:flex;gap:12px;align-items:stretch}.adbody{flex:1;min-width:0}
-.adimg{flex:none;width:56px;height:88px;border-radius:8px;overflow:hidden;align-self:center;box-shadow:0 4px 14px rgba(0,0,0,.45)}.adimg.h{width:88px;height:56px}.adimg svg{width:100%;height:100%;display:block}
+.adimg{flex:none;width:92px;height:146px;border-radius:8px;overflow:hidden;align-self:center;box-shadow:0 4px 14px rgba(0,0,0,.45)}.adimg.h{width:130px;height:82px}.adimg svg{width:100%;height:100%;display:block}
 .adtag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--tx);color:var(--bg);font-weight:900;font-size:12px;letter-spacing:.04em}
 .adcta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}.adcta .btn{margin:0;width:auto;text-decoration:none;display:inline-flex}
 .adset label{display:block}.adset select,.adset input[type=text]{width:100%;box-sizing:border-box}
@@ -861,6 +861,8 @@ html.rail .gnav .gb{width:58px!important}
 .whyl li span{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(47,184,106,.18);color:#4fd18a;display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:1px}
 .whybox>.btn{display:flex;justify-content:center;text-decoration:none;margin:0}.whyfine{margin:10px 0 0;line-height:1.45}
 #adw{width:100%;box-sizing:border-box;font:inherit;font-size:14px;background:var(--rs);color:var(--tx);border:1px solid var(--ln2);border-radius:var(--r1);padding:10px 12px}
+.adcta .btn{gap:6px;align-items:center}.whybox>.btn{gap:8px;align-items:center}
+@media (max-width:380px){.adimg{width:76px;height:120px}.adimg.h{width:108px;height:68px}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1455,14 +1457,14 @@ function adHTML(){const A=S.ad,c=A&&cardById(A.id);if(!c)return'';
   <div class="trow">${typeBadge(c)}<span class="adtag">#Ad</span></div>
   <div class="row"><div><b>${esc(cname(c))}</b><div class="mu">${A.v!=null&&A.a>0?'You could have earned this on this purchase':'What this card earns here'}</div></div>
   <div class="rwd"><div class="rate">${rr(A.r)}%</div>${A.v!=null&&A.a>0?`<div class="gain">${inr2(A.v)}</div><div class="mu">on ${inr2(A.a)}</div>`:''}</div></div>
-  <div class="adcta"><a class="btn sm" href="${esc(ADS.url)}" target="_blank" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()">${esc(ADS.cta||'Apply with our referral link')}</a><button type="button" class="lnkb inl" onclick="adWhy()">Why should I get this card?</button></div></div></div></div>`}
+  <div class="adcta"><a class="btn sm" href="${esc(ADS.url)}" target="_blank" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()" aria-label="Apply now (opens in a new tab)">Apply now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button type="button" class="lnkb inl" onclick="adWhy()">Why should I get this card?</button></div></div></div></div>`}
 function adWhy(){let d=$('discov');if(d)d.remove();const c=cardById((S.ad||{}).id);if(!c)return;const W=(ADS.why||[]).filter(x=>String(x).trim());
   d=document.createElement('div');d.id='discov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
   d.innerHTML=`<div class="popbox whybox" role="dialog" aria-modal="true" aria-labelledby="whyh"><div class="poph"><span class="adtag">#Ad</span><button type="button" class="popx" onclick="$('discov').remove()" aria-label="Close">×</button></div>
   ${cardArt(c)}<h2 id="whyh">Why get the ${esc(c.name)} card?</h2>
   ${S.ad&&S.ad.v!=null&&S.ad.a>0?`<p class="whyearn">On this purchase it could have earned you <b>${inr2(S.ad.v)}</b> (${rr(S.ad.r)}%).</p>`:''}
   <ul class="whyl">${W.map(x=>`<li><span aria-hidden="true">✓</span>${esc(x)}</li>`).join('')}</ul>
-  <a class="btn" href="${esc(ADS.url)}" target="_blank" rel="noopener noreferrer sponsored">${esc(ADS.cta||'Apply with our referral link')}</a>
+  <a class="btn" href="${esc(ADS.url)}" target="_blank" rel="noopener noreferrer sponsored" aria-label="Apply now (opens in a new tab)">Apply now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
   <p class="mu small whyfine">This is an ad. If you apply using this link, PiKa may get a referral reward. It doesn’t change your rankings. Benefits are as published by the bank${ADS.whyAt?' ('+esc(ADS.whyAt)+')':''} and some need a minimum spend, so check the latest terms, fees and eligibility before applying.</p></div>`;
   document.body.appendChild(d);d.querySelector('.popx').focus();d.addEventListener('keydown',e=>{if(e.key==='Escape')d.remove()})}
 /* accuracy disclaimer popup */
@@ -1578,7 +1580,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 183</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 184</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -1821,7 +1823,6 @@ function admAds(){if(!ADMA){ADMA=Object.assign({},ADS);if(!cardById(ADMA.id)){co
   <div class="adset"><label class="chk"><input type="checkbox" ${A.on?'checked':''} onchange="ADMA.on=this.checked;admTouch()"><span>Show referral ads</span></label>
   <label for="ada">Card to advertise</label><select id="ada" onchange="ADMA.id=this.value;admTouch()">${cs.some(c=>c.id===A.id)?'':`<option value="" selected disabled>Choose a card${A.id?' (the saved one is no longer in the list)':''}</option>`}${cs.map(c=>`<option value="${esc(c.id)}"${c.id===A.id?' selected':''}>${esc(cname(c))}</option>`).join('')}</select>
   <label for="adu">Your referral link</label><input type="text" id="adu" inputmode="url" placeholder="https://…" value="${esc(A.url||'')}" oninput="ADMA.url=this.value.trim();admTouch()">
-  <label for="adc">Button text</label><input type="text" id="adc" maxlength="40" value="${esc(A.cta||'')}" oninput="ADMA.cta=this.value;admTouch()">
   <label for="ade">Show once every</label><select id="ade" onchange="ADMA.every=+this.value;admTouch()">${[3,4,5,6,8,10].map(n=>`<option value="${n}"${+A.every===n?' selected':''}>${n} searches</option>`).join('')}</select>
   <label for="adw">Why get this card? (one reason per line)</label><textarea id="adw" rows="7" oninput="ADMA.why=this.value.split('\n');admTouch()">${esc((A.why||[]).join('\n'))}</textarea>
   <label for="adwa">Benefits checked on</label><input type="text" id="adwa" maxlength="30" placeholder="e.g. Dec 2026" value="${esc(A.whyAt||'')}" oninput="ADMA.whyAt=this.value;admTouch()">
