@@ -863,6 +863,8 @@ html.rail .gnav .gb{width:58px!important}
 #adw{width:100%;box-sizing:border-box;font:inherit;font-size:14px;background:var(--rs);color:var(--tx);border:1px solid var(--ln2);border-radius:var(--r1);padding:10px 12px}
 .adcta .btn{gap:6px;align-items:center}.whybox>.btn{gap:8px;align-items:center}
 @media (max-width:380px){.adimg{width:76px;height:120px}.adimg.h{width:108px;height:68px}}
+.adpv .res{margin:0}.adpv{pointer-events:auto}
+.admtabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}.admtabs::-webkit-scrollbar{display:none}.admtabs button{flex:none;white-space:nowrap}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1451,21 +1453,21 @@ function adPick(){const A=ADS,m=me();S.ad=null;if(!A.on||!/^https:\/\//i.test(A.
   const f={...S.form,m:effM()},x={c,...score(c,f)};if(x.x||!(x.r>0))return;const a=S.amtUsed>0?S.amtUsed:0;let v=null;
   if(a>0){const e0=earn(c,x.r,a);v=e0.v;try{v=capApply(c,x,a,v,f,[])}catch(e){}}
   S.ad={id:c.id,r:x.r,n:x.n,v,a}}
-function adHTML(){const A=S.ad,c=A&&cardById(A.id);if(!c)return'';
+function adHTML(A,G,pv){A=A||S.ad;G=G||ADS;const c=A&&cardById(A.id);if(!c)return'';
   return `<div class="res adres${S.fresh?' rin':''}" role="article" aria-label="Advertisement for ${esc(cname(c))}"><div class="band" style="background:${c.col}"></div><div class="in adin">
   <div class="adimg${FACEIMG[c.id]&&FACEIMG[c.id].v?'':' h'}" aria-hidden="true"><div class="adimg-in">${faceSVG(c)}<i class="adshine"></i></div></div><div class="adbody">
   <div class="trow">${typeBadge(c)}<span class="adtag">#Ad</span></div>
   <div class="row"><div><b>${esc(cname(c))}</b><div class="mu">${A.v!=null&&A.a>0?'You could have earned this on this purchase':'What this card earns here'}</div></div>
   <div class="rwd"><div class="rate">${rr(A.r)}%</div>${A.v!=null&&A.a>0?`<div class="gain">${inr2(A.v)}</div><div class="mu">on ${inr2(A.a)}</div>`:''}</div></div>
-  <div class="adcta"><a class="btn sm" href="${esc(ADS.url)}" target="_blank" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()" aria-label="Apply now (opens in a new tab)">Apply now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button type="button" class="lnkb inl" onclick="adWhy()">Why should I get this card?</button></div></div></div></div>`}
-function adWhy(){let d=$('discov');if(d)d.remove();const c=cardById((S.ad||{}).id);if(!c)return;const W=(ADS.why||[]).filter(x=>String(x).trim());
+  <div class="adcta"><a class="btn sm" href="${esc(G.url||'#')}" target="_blank" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()${pv?';event.preventDefault();toast(\'Preview: this opens your referral link.\')':''}" aria-label="Apply now (opens in a new tab)">Apply now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button type="button" class="lnkb inl" onclick="${pv?'adWhyPrev()':'adWhy()'}">Why should I get this card?</button></div></div></div></div>`}
+function adWhy(A,G,pv){A=A||S.ad;G=G||ADS;let d=$('discov');if(d)d.remove();const c=cardById((A||{}).id);if(!c)return;const W=(G.why||[]).filter(x=>String(x).trim());
   d=document.createElement('div');d.id='discov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
   d.innerHTML=`<div class="popbox whybox" role="dialog" aria-modal="true" aria-labelledby="whyh"><div class="poph"><span class="adtag">#Ad</span><button type="button" class="popx" onclick="$('discov').remove()" aria-label="Close">×</button></div>
   ${cardArt(c)}<h2 id="whyh">Why get the ${esc(c.name)} card?</h2>
-  ${S.ad&&S.ad.v!=null&&S.ad.a>0?`<p class="whyearn">On this purchase it could have earned you <b>${inr2(S.ad.v)}</b> (${rr(S.ad.r)}%).</p>`:''}
+  ${A.v!=null&&A.a>0?`<p class="whyearn">On this purchase it could have earned you <b>${inr2(A.v)}</b> (${rr(A.r)}%).</p>`:''}
   <ul class="whyl">${W.map(x=>`<li><span aria-hidden="true">✓</span>${esc(x)}</li>`).join('')}</ul>
-  <a class="btn" href="${esc(ADS.url)}" target="_blank" rel="noopener noreferrer sponsored" aria-label="Apply now (opens in a new tab)">Apply now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
-  <p class="mu small whyfine">This is an ad. If you apply using this link, PiKa may get a referral reward. It doesn’t change your rankings. Benefits are as published by the bank${ADS.whyAt?' ('+esc(ADS.whyAt)+')':''} and some need a minimum spend, so check the latest terms, fees and eligibility before applying.</p></div>`;
+  <a class="btn" href="${esc(G.url||'#')}" target="_blank" rel="noopener noreferrer sponsored"${pv?` onclick="event.preventDefault();toast('Preview: this opens your referral link.')"`:''} aria-label="Apply now (opens in a new tab)">Apply now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+  <p class="mu small whyfine">This is an ad. If you apply using this link, PiKa may get a referral reward. It doesn’t change your rankings. Benefits are as published by the bank${G.whyAt?' ('+esc(G.whyAt)+')':''} and some need a minimum spend, so check the latest terms, fees and eligibility before applying.</p></div>`;
   document.body.appendChild(d);d.querySelector('.popx').focus();d.addEventListener('keydown',e=>{if(e.key==='Escape')d.remove()})}
 /* accuracy disclaimer popup */
 function discOpen(){let d=$('discov');if(d)d.remove();d=document.createElement('div');d.id='discov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
@@ -1580,7 +1582,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 184</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 185</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -1817,16 +1819,24 @@ function admRp(){admRpInit();if(ADMREP===null){if(SH.db)setTimeout(admRpLoad,0);
     :`<div class="rprep"><div><b>${esc(o.n||'Unnamed')}</b> <span class="mu">${esc(o.pa)}${o.mc?' · MCC '+esc(o.mc):''}</span></div><div class="mu">${o.ok} said accepts · ${o.no} said doesn’t · ${o.wr} said our note was wrong${o.fb?' ('+esc(o.fb)+')':''}${rpStatusTxt(k)}</div><div class="rpbt"><button type="button" class="btn sm" onclick="admRpTake(${jsq(k)},true)">Mark accepts</button><button type="button" class="btn ghost sm" onclick="admRpTake(${jsq(k)},false)">Mark doesn’t</button><button type="button" class="ed" onclick="delete ADMREP[${jsq(k)}];renderAdm()">Dismiss</button></div></div>`).join(''):'<p class="mu">No reports yet.</p>'}`}
 function rpStatusTxt(k){return RPDB.ok[k]!=null?' · listed now as accepts':RPDB.no[k]!=null?' · listed now as doesn’t accept':''}
 
+
+/* Admin → Ads preview: shows the ad as people will see it, using the settings on screen (saved or not) */
+function adPrevData(){const G=ADMA||ADS,c=cardById(G.id);if(!c)return null;const a=5000,r=+(c.baseOn??c.base)||0;let v=null;try{v=earn(c,r,a).v}catch(e){}return{id:c.id,r,v,a,n:''}}
+function adPrevHTML(){const A=adPrevData();if(!A)return '<p class="mu">Choose a card above to see the preview.</p>';return `<p class="mu small" style="margin:0 0 8px">Sample: a ₹5,000 purchase at the card’s base rate. Real ads use the person’s actual purchase.</p><div class="adpv" onclick="event.stopPropagation()">${adHTML(A,ADMA||ADS,1)}</div>`}
+function adWhyPrev(){const A=adPrevData();if(A)adWhy(A,ADMA||ADS,1)}
+function admAdPrev(){const e=$('adprev');if(e)e.innerHTML=adPrevHTML()}
 let ADMA=null;
 function admAds(){if(!ADMA){ADMA=Object.assign({},ADS);if(!cardById(ADMA.id)){const sc=CARDS.find(c=>!c.own&&/scapia/i.test(c.name+' '+c.id));if(sc)ADMA.id=sc.id}}const A=ADMA,cs=CARDS.filter(c=>!c.own&&c.id!=='any').sort((a,b)=>cname(a).localeCompare(cname(b)));
   return `<p class="mu">A referral ad appears as a result labelled <b>#Ad</b>, right under the recommended card, every few searches. It shows what that card would have earned on the purchase. It’s never shown to someone who already has the card, or when the card earns nothing there.</p>
   <div class="adset"><label class="chk"><input type="checkbox" ${A.on?'checked':''} onchange="ADMA.on=this.checked;admTouch()"><span>Show referral ads</span></label>
-  <label for="ada">Card to advertise</label><select id="ada" onchange="ADMA.id=this.value;admTouch()">${cs.some(c=>c.id===A.id)?'':`<option value="" selected disabled>Choose a card${A.id?' (the saved one is no longer in the list)':''}</option>`}${cs.map(c=>`<option value="${esc(c.id)}"${c.id===A.id?' selected':''}>${esc(cname(c))}</option>`).join('')}</select>
+  <label for="ada">Card to advertise</label><select id="ada" onchange="ADMA.id=this.value;admTouch();admAdPrev()">${cs.some(c=>c.id===A.id)?'':`<option value="" selected disabled>Choose a card${A.id?' (the saved one is no longer in the list)':''}</option>`}${cs.map(c=>`<option value="${esc(c.id)}"${c.id===A.id?' selected':''}>${esc(cname(c))}</option>`).join('')}</select>
   <label for="adu">Your referral link</label><input type="text" id="adu" inputmode="url" placeholder="https://…" value="${esc(A.url||'')}" oninput="ADMA.url=this.value.trim();admTouch()">
   <label for="ade">Show once every</label><select id="ade" onchange="ADMA.every=+this.value;admTouch()">${[3,4,5,6,8,10].map(n=>`<option value="${n}"${+A.every===n?' selected':''}>${n} searches</option>`).join('')}</select>
   <label for="adw">Why get this card? (one reason per line)</label><textarea id="adw" rows="7" oninput="ADMA.why=this.value.split('\n');admTouch()">${esc((A.why||[]).join('\n'))}</textarea>
   <label for="adwa">Benefits checked on</label><input type="text" id="adwa" maxlength="30" placeholder="e.g. Dec 2026" value="${esc(A.whyAt||'')}" oninput="ADMA.whyAt=this.value;admTouch()">
-  ${A.on&&!/^https:\/\//i.test(A.url||'')?'<p class="err">Add a referral link starting with https:// or the ad won’t show.</p>':''}</div>`}
+  ${A.on&&!/^https:\/\//i.test(A.url||'')?'<p class="err">Add a referral link starting with https:// or the ad won’t show.</p>':''}</div>
+  <h2 class="hi" style="margin-top:22px">Preview</h2><div id="adprev">${adPrevHTML()}</div>
+  <button type="button" class="btn ghost" onclick="adWhyPrev()">Preview “Why should I get this card?”</button>`}
 function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants'],['ads','Ads']];
   return `<header class="admbar"><button type="button" class="ed" id="admback" onclick="admBack()">← Back</button><h1>Admin</h1></header>
   <p class="err" id="lmsg" role="alert"></p>
