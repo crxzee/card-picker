@@ -865,6 +865,20 @@ html.rail .gnav .gb{width:58px!important}
 @media (max-width:380px){.adimg{width:76px;height:120px}.adimg.h{width:108px;height:68px}}
 .adpv .res{margin:0}.adpv{pointer-events:auto}
 .admtabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}.admtabs::-webkit-scrollbar{display:none}.admtabs button{flex:none;white-space:nowrap}
+.adres{overflow:visible!important;position:relative;margin:40px 0 40px!important}
+.adres .band{border-radius:var(--r2) 0 0 var(--r2)}
+.adres .adimg{width:112px;height:178px;margin:-46px 2px -42px 4px;align-self:center;position:relative;z-index:3;perspective:700px}
+.adres .adimg.h{width:150px;height:95px;margin:-26px 2px -22px 4px}
+.adres .adimg-in{transform:rotateZ(-13deg) rotateY(-18deg) rotateX(6deg);box-shadow:-12px 22px 34px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1),0 0 24px color-mix(in srgb,var(--ac) 18%,transparent);animation:adpop 6s ease-in-out infinite}
+@keyframes adpop{0%,100%{transform:rotateZ(-13deg) rotateY(-18deg) rotateX(6deg) translateZ(0)}50%{transform:rotateZ(-10deg) rotateY(-10deg) rotateX(3deg) translateZ(10px)}}
+@media (max-width:380px){.adres .adimg{width:94px;height:150px;margin:-40px 0 -36px 2px}.adres .adimg.h{width:120px;height:76px}}
+@media (prefers-reduced-motion:reduce){.adres .adimg-in{animation:none}}
+.adres .adimg{width:118px;height:auto!important;margin:0 2px 0 4px!important;align-self:stretch;position:relative;z-index:3;perspective:700px}
+.adres .adimg .adimg-in{position:absolute;top:-34px;left:0;width:118px;height:188px;margin-top:0}
+@media (min-width:560px){.adres .adimg{width:140px}.adres .adimg .adimg-in{width:140px;height:223px;top:-38px}}
+.adres .adimg.h .adimg-in{width:160px;height:101px;top:-22px;margin-top:0}
+.adres .in.adin{min-height:132px}
+@media (max-width:380px){.adres .adimg .adimg-in{width:100px;height:159px}.adres .adimg.h .adimg-in{width:130px;height:82px}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1469,6 +1483,9 @@ function adWhy(A,G,pv){A=A||S.ad;G=G||ADS;let d=$('discov');if(d)d.remove();cons
   <a class="btn" href="${esc(G.url||'#')}" target="_blank" rel="noopener noreferrer sponsored"${pv?` onclick="event.preventDefault();toast('Preview: this opens your referral link.')"`:''} aria-label="Apply now (opens in a new tab)">Apply now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
   <p class="mu small whyfine">This is an ad. If you apply using this link, PiKa may get a referral reward. It doesn’t change your rankings. Benefits are as published by the bank${G.whyAt?' ('+esc(G.whyAt)+')':''} and some need a minimum spend, so check the latest terms, fees and eligibility before applying.</p></div>`;
   document.body.appendChild(d);d.querySelector('.popx').focus();d.addEventListener('keydown',e=>{if(e.key==='Escape')d.remove()})}
+
+/* size the ad's card slot to the card, which is taller than the result so it pops out above and below */
+function adFit(){document.querySelectorAll('.adres .adimg').forEach(w=>{const i=w.firstElementChild;if(!i)return;const cw=i.getBoundingClientRect?i.offsetWidth:0;if(cw>0)w.style.width=cw+'px'})}
 /* accuracy disclaimer popup */
 function discOpen(){let d=$('discov');if(d)d.remove();d=document.createElement('div');d.id='discov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
   d.innerHTML=`<div class="popbox delbox" role="dialog" aria-modal="true" aria-labelledby="dsch"><div class="dimp"><div class="delic" aria-hidden="true">i</div><span>IMPORTANT!</span></div><h2 id="dsch">Please double-check before you pay</h2>
@@ -1532,7 +1549,7 @@ function render(){
   h+=navHTML();a.innerHTML=h;
   const mq=$('mq');if(mq)mq.oninput=()=>{S.q=mq.value;S.useOther=false;err('','qerr');upd()};
   const cc=$('c');if(cc)cc.onchange=()=>S.form.c=cc.value;
-  swInit();S.fresh=false;renderSide();scrubInit();wheelInit();
+  swInit();S.fresh=false;renderSide();scrubInit();wheelInit();adFit();requestAnimationFrame(adFit);
 }
 const NAVI={home:'<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',history:'<path d="M12 7.5V12l3 1.8"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8"/>',pick:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',details:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16.4c.6-1.5 1.8-2.2 3.2-2.2s2.6.7 3.2 2.2M14.5 9.5h3.5M14.5 13.5h2.5"/>',ms:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3" rx=".5"/><rect x="13" y="8" width="3" height="3" rx=".5"/><rect x="8" y="13" width="3" height="3" rx=".5"/><path d="M13 13h3v3"/>'};
 function navHTML(){const it=(k,l)=>`<button type="button" class="gb${S.tab===k?' on':''}" onclick="tab('${k}')" aria-label="${l}"${S.tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAVI[k]}</svg><span class="nl">${l}</span><span class="ns" aria-hidden="true">${({home:'Home',pick:'Pick',details:'Cards',history:'History',ms:'Goals',scan:'Scan'})[k]||l}</span></button>`;
@@ -1582,7 +1599,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 185</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 187</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -1795,7 +1812,7 @@ const admOkNow=()=>S.admOk&&Date.now()-S.admOk<2600;
 async function admSave(b){if(b){b.disabled=true;b.textContent='Saving…'}const ok=await saveLists();const lm=$('lmsg');
   if(ok===true){S.admOk=Date.now();if(S.tab==='admin')renderAdm();hap();setTimeout(()=>{if(S.tab==='admin')renderAdm()},2700)}
   else{if(lm&&lm.textContent.trim())window.scrollTo({top:0,behavior:'smooth'});else if(ok===undefined&&!(lm&&lm.textContent.trim()))toast('Nothing was saved. Check the message at the top.');document.querySelectorAll('.admsv').forEach(x=>{x.disabled=false;x.textContent=x.dataset.l||'Save'})}}
-function renderAdm(){const y=window.scrollY;$('app').innerHTML=adminPage();window.scrollTo(0,y)}
+function renderAdm(){const y=window.scrollY;$("app").innerHTML=adminPage();window.scrollTo(0,y);adFit();requestAnimationFrame(adFit)}
 function admEdit(id){S.side=true;S.edAdm=true;if(id)editCard(id);else newCard(true);S.edAdm=false;if(ED)ED.adm=true;renderSide()}
 
 /* admin: the shared RuPay merchant list, plus what people have reported */
@@ -1824,7 +1841,7 @@ function rpStatusTxt(k){return RPDB.ok[k]!=null?' · listed now as accepts':RPDB
 function adPrevData(){const G=ADMA||ADS,c=cardById(G.id);if(!c)return null;const a=5000,r=+(c.baseOn??c.base)||0;let v=null;try{v=earn(c,r,a).v}catch(e){}return{id:c.id,r,v,a,n:''}}
 function adPrevHTML(){const A=adPrevData();if(!A)return '<p class="mu">Choose a card above to see the preview.</p>';return `<p class="mu small" style="margin:0 0 8px">Sample: a ₹5,000 purchase at the card’s base rate. Real ads use the person’s actual purchase.</p><div class="adpv" onclick="event.stopPropagation()">${adHTML(A,ADMA||ADS,1)}</div>`}
 function adWhyPrev(){const A=adPrevData();if(A)adWhy(A,ADMA||ADS,1)}
-function admAdPrev(){const e=$('adprev');if(e)e.innerHTML=adPrevHTML()}
+function admAdPrev(){const e=$('adprev');if(e)e.innerHTML=adPrevHTML();adFit();requestAnimationFrame(adFit)}
 let ADMA=null;
 function admAds(){if(!ADMA){ADMA=Object.assign({},ADS);if(!cardById(ADMA.id)){const sc=CARDS.find(c=>!c.own&&/scapia/i.test(c.name+' '+c.id));if(sc)ADMA.id=sc.id}}const A=ADMA,cs=CARDS.filter(c=>!c.own&&c.id!=='any').sort((a,b)=>cname(a).localeCompare(cname(b)));
   return `<p class="mu">A referral ad appears as a result labelled <b>#Ad</b>, right under the recommended card, every few searches. It shows what that card would have earned on the purchase. It’s never shown to someone who already has the card, or when the card earns nothing there.</p>
@@ -2626,7 +2643,7 @@ async function rpFlush(){if(RPF)return;const q=rpQ();if(!q.length)return;RPF=1;l
     else if(!window.claude&&location.protocol.startsWith('http')){for(const x of q){const b=new URLSearchParams(rpForm(x));
         const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()});if(!r.ok)break;sent++}}}catch(e){}
   if(sent){rpQset(rpQ().slice(sent))}RPF=0}
-addEventListener('online',()=>rpFlush());
+addEventListener('online',()=>rpFlush());addEventListener('resize',()=>adFit());
 function rpNotice(r){const st=rpStatus(r.pa);if(!st||(S.rpHide||{})[r.pa])return'';
   return `<div class="rpn ${st.ok?'ok':'no'}" role="status"><span class="rpi" aria-hidden="true">${st.ok?'✓':'!'}</span><p>${st.ok?'Our system recognized that this merchant accepts RuPay credit cards':'Our system recognized that this merchant doesn’t accept RuPay credit cards'}${st.src==='you'?' <span class="mu">(from your own history)</span>':''}${st.ok?' <b aria-hidden="true">✓</b>':''}<br><button type="button" class="lnkb inl" onclick="rpWrong(${jsq(r.pa)})">Not right? Tell us</button></p><button type="button" class="rpx" aria-label="Close" onclick="(S.rpHide=S.rpHide||{})[${jsq(r.pa)}]=1;scanRefresh()">×</button></div>`}
 function rpWrong(pa){const r=S.scan||{},st=rpStatus(pa);rpReport({kind:'wrong',pa:String(pa).toLowerCase(),n:r.pn||'',mc:r.mc||'',note:st?(st.ok?'shown as accepts':'shown as declines'):''},true);toast('Thanks. We’ll check this merchant.')}
