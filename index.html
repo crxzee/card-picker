@@ -1821,7 +1821,7 @@ function dbHTML(){return `<div class="sh"><h2 class="hi">${SI('db')}Backup or re
 function loadDB(d){applyDBObj(d);saveDB();S.editId=null;S.res=null;render()}
 function applyDB(){try{const d=JSON.parse($('dbj').value);if(!Array.isArray(d.cards)||!d.excl)throw 0;loadDB(d)}catch(e){err('That JSON is not valid. It needs “cards” and “excl”.','dbm')}}
 /* ---------- shared catalog (admin backend) ---------- */
-let SH={on:false,admin:false,db:null};
+let SH={on:false,admin:false,db:null,pushing:false,pend:null,parts:'',stale:''};
 const canEd=c=>!!c.own||!SH.on||SH.admin;
 function toast(t){const d=document.createElement('div');d.textContent=t;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(108px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:80;font-size:14px'+(calm()?'':';animation:toastk 3.2s ease both');document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 const GONE=['kmyntra']; /* discontinued cards, removed everywhere */
@@ -1843,26 +1843,38 @@ function applyCatalog(docs){try{const m=docs.main;if(!m)return;if(!Array.isArray
   const x=JSON.parse(m.json);x.cards=[];x.excl={};
   ps.forEach(p=>{const y=JSON.parse(p.json);x.cards.push(...y.cards);Object.assign(x.excl,y.excl)});
   applyCat(x)}catch(e){}}
+/* A live update from the database. While this device is publishing, its own half-written catalog
+   (new parts, old "main") would otherwise be read back and undo the change, so those are held and
+   any "main" from before the publish is ignored. Unsaved admin edits are kept; otherwise the
+   admin editor is rebuilt from the fresh lists so it never shows (or re-publishes) stale data. */
+function applySnap(o){if(SH.pushing){SH.pend=o;return}
+  const m=o.main,pk=m&&Array.isArray(m.parts)?m.parts.join(','):'';
+  if(pk&&SH.stale&&pk===SH.stale)return;
+  applyCatalog(o);if(pk)SH.parts=pk;
+  if(S.tab==='admin'&&!S.admDirty){ADM=null;ADMC=null;ADMI=null;ADMA=null;ADMR=null;ADMX=null}
+  render()}
 async function pushShared(){if(!SH.db||!SH.admin)return false;
+  SH.pushing=true;SH.stale=SH.parts;
   try{const cs=CARDS.filter(c=>!c.own),enc=new TextEncoder();
-  const meta={cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,mccx:MCCX,rpdb:RPDB,ads:ADS,bcol:Object.fromEntries(Object.entries(BCOL).filter(([b])=>cs.some(c=>c.bank===b)))};
+  const meta={cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,mccx:MCCX,rpdb:RPDB,ads:ADS,bcol:Object.fromEntries(Object.entries(BCOL).filter(([b])=>cs.some(c=>c.bank===b)))},metaJ=JSON.stringify(meta);
   const parts=[];let cur={cards:[],excl:{}},sz=0;
   cs.forEach(c=>{const e=EXCL[c.id]||{z:[],o:{}},n=enc.encode(JSON.stringify([c,e])).length;
     if(cur.cards.length&&sz+n>140000){parts.push(cur);cur={cards:[],excl:{}};sz=0}
     cur.cards.push(c);cur.excl[c.id]=e;sz+=n});
   parts.push(cur);
   const rev=Date.now().toString(36),ids=parts.map((_,i)=>'p'+rev+'_'+(i+1));
-  for(let i=0;i<parts.length;i++)await SH.db.doc('catalog/'+ids[i]).set({json:JSON.stringify(parts[i]),v:Date.now()});
-  await SH.db.doc('catalog/main').set({json:JSON.stringify(meta),parts:ids,v:Date.now()});
+  const partJ=parts.map(x=>JSON.stringify(x));for(let i=0;i<parts.length;i++)await SH.db.doc('catalog/'+ids[i]).set({json:partJ[i],v:Date.now()});
+  await SH.db.doc('catalog/main').set({json:metaJ,parts:ids,v:Date.now()});
   try{const sn=await SH.db.collection('catalog').get();for(const d of sn.docs)if(d.id!=='main'&&!ids.includes(d.id))await SH.db.doc('catalog/'+d.id).delete()}catch(e){}
-  toast('Published for everyone.');return true}
-  catch(e){toast('Could not publish: '+((e&&e.message)||'try again'));return false}}
+  SH.parts=ids.join(',');toast('Published for everyone.');return true}
+  catch(e){SH.stale='';toast('Could not publish: '+((e&&e.message)||'try again'));return false}
+  finally{SH.pushing=false;const o=SH.pend;SH.pend=null;if(o)applySnap(o)}}
 async function initShared(){
   if(!window.claude||!window.claude.use){try{const r=await fetch('catalog.json',{cache:'no-cache'});if(r.ok){applyCatalog(await r.json());render()}}catch(e){}setTimeout(rpFlush,1500);return}
   try{if(!window.claude||!claude.use)return;
     const u=await claude.use('user');SH.admin=u?!!(await u.canEdit()):false;try{SH.uid=u?await u.id():null}catch(e){}
     const db=await claude.use('db');if(!db){render();return}
-    SH.db=db;setTimeout(rpFlush,1500);db.collection('catalog').onSnapshot(sn=>{SH.on=true;const o={};sn.docs.forEach(d=>{if(d.exists)o[d.id]=d.data()});applyCatalog(o);render()},()=>{SH.on=false;render()});
+    SH.db=db;setTimeout(rpFlush,1500);db.collection('catalog').onSnapshot(sn=>{SH.on=true;const o={};sn.docs.forEach(d=>{if(d.exists)o[d.id]=d.data()});applySnap(o)},()=>{SH.on=false;render()});
   }catch(e){}
 }
 /* ---------- admin (full screen) ---------- */
