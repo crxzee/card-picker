@@ -606,6 +606,10 @@ details[open]>:not(summary){animation:expand .26s ease backwards}
 @keyframes ppin{0%{opacity:0;transform:translateY(18px) scale(.92)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ppanim .upit{animation:none}}
 .poph{gap:10px}.poph>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ppcard{gap:16px;align-items:center;padding:16px 18px;overflow:visible}.pp3d{flex:none;width:150px;aspect-ratio:1.586;perspective:520px}.pp3d.v{width:78px;aspect-ratio:.63}
+.pp3di.adimg-in{border-radius:9px;box-shadow:-10px 16px 26px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1),0 0 22px color-mix(in srgb,var(--ac) 16%,transparent)}
+.pptx{flex:1;min-width:0;text-align:right}.pptx b{font-size:17px!important}
+@media (max-width:420px){.pp3d{width:120px}}
 .ppbox p.small{padding:0}.ppbox .upirow .upid{flex:1;min-width:0;word-break:break-all}
 .ppset{margin-top:6px;padding:14px;border:1px solid var(--ln);border-radius:14px;background:var(--bg)}.ppset label:first-of-type{margin-top:4px}
 .popbk{display:grid;place-items:center;padding:0;margin:0;align-self:center}.popbk svg{display:block}.poph .popn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2232,7 +2236,7 @@ function ppNext(){if(!(ppAmt()>0)){const m=$('ppae');if(m)m.textContent='Enter t
 function ppTap(a){const first=!PP.op;PP.op=true;upiFb(a);if(first)setTimeout(()=>{if(PP&&PP.stage==='pay'){PP.anim=false;ppRender()}},500);return true}
 function ppRender(){if(!PP)return;const c=cardById(PP.id);if(!c){ppClose();return}const f=PPB[c.bank],nm=cname(c),l=lim(PP.id),used=l&&+l.u>0?+l.u:0,v=(me().vault||{})[PP.id];let body;
   const close=popX('ppClose()'),bk=PP.stage==='ask'?popBk("PP.stage='pay';PP.step='apps';PP.anim=false;ppRender()"):PP.step==='apps'?popBk("PP.step='amt';PP.op=false;ppRender()"):(PP.ed&&ppUpi(PP.id)?popBk('PP.ed=false;PP.u=ppUpi(PP.id);ppRender()'):popBk('ppClose()'));
-  const head=`<div class="payhd ppcard"><div class="paymini${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}">${faceSVG(c)}</div><div style="min-width:0"><b>${esc(nm)}</b><span class="mu">Pay it before the bill comes</span></div></div>`;
+  const vv=FACEIMG[c.id]&&FACEIMG[c.id].v,head=`<div class="payhd ppcard"><div class="pp3d${vv?' v':''}"><div class="adimg-in pp3di">${faceSVG(c)}<span class="adshine" aria-hidden="true"></span></div></div><div class="pptx"><b>${esc(nm)}</b><span class="mu">Pay it before the bill comes</span></div></div>`;
   if(PP.stage==='ask'){body=`<div class="poph">${bk}<b id="ppt">Did the payment go through?</b>${close}</div><div class="payamt big">${inr2(ppAmt())}</div><p class="mu payc">${esc(nm)} · to ${esc(PP.u)}</p><div class="two"><button type="button" class="btn" onclick="ppDone(true)">Yes, I paid</button><button type="button" class="btn ghost" onclick="ppDone(false)">Not yet</button></div><button type="button" class="lnkb" onclick="PP.stage='pay';PP.step='apps';PP.anim=false;ppRender()">Try the payment again</button>`}
   else if(PP.step==='apps'){const q=ppQuery();
     body=`<div class="poph">${bk}<b id="ppt">Choose your UPI app</b>${close}</div>
