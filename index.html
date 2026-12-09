@@ -879,6 +879,13 @@ html.rail .gnav .gb{width:58px!important}
 .adres .adimg.h .adimg-in{width:160px;height:101px;top:-22px;margin-top:0}
 .adres .in.adin{min-height:132px}
 @media (max-width:380px){.adres .adimg .adimg-in{width:100px;height:159px}.adres .adimg.h .adimg-in{width:130px;height:82px}}
+.adres .adimg{margin-right:34px!important}
+@media (min-width:560px){.adres .adimg{margin-left:10px!important;margin-right:46px!important}}
+.adres .adimg-in{box-shadow:-12px 22px 34px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1),0 0 38px color-mix(in srgb,var(--g,#ff6940) 70%,transparent),0 0 90px color-mix(in srgb,var(--g,#ff6940) 35%,transparent)!important}
+.adres .adimg::before{content:'';position:absolute;left:50%;top:40%;width:150%;height:150%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--g,#ff6940) 45%,transparent),transparent);filter:blur(10px);z-index:-1;pointer-events:none;animation:adglow 4s ease-in-out infinite}
+@keyframes adglow{0%,100%{opacity:.75}50%{opacity:1}}
+.adres{border-color:color-mix(in srgb,var(--g,#ff6940) 30%,var(--ln))}
+@media (prefers-reduced-motion:reduce){.adres .adimg::before{animation:none}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1468,7 +1475,7 @@ function adPick(){const A=ADS,m=me();S.ad=null;if(!A.on||!/^https:\/\//i.test(A.
   if(a>0){const e0=earn(c,x.r,a);v=e0.v;try{v=capApply(c,x,a,v,f,[])}catch(e){}}
   S.ad={id:c.id,r:x.r,n:x.n,v,a}}
 function adHTML(A,G,pv){A=A||S.ad;G=G||ADS;const c=A&&cardById(A.id);if(!c)return'';
-  return `<div class="res adres${S.fresh?' rin':''}" role="article" aria-label="Advertisement for ${esc(cname(c))}"><div class="band" style="background:${c.col}"></div><div class="in adin">
+  return `<div class="res adres${S.fresh?' rin':''}" role="article" aria-label="Advertisement for ${esc(cname(c))}"><div class="band" style="background:${glowOf(c)}"></div><div class="in adin" style="--g:${glowOf(c)}">
   <div class="adimg${FACEIMG[c.id]&&FACEIMG[c.id].v?'':' h'}" aria-hidden="true"><div class="adimg-in">${faceSVG(c)}<i class="adshine"></i></div></div><div class="adbody">
   <div class="trow">${typeBadge(c)}<span class="adtag">#Ad</span></div>
   <div class="row"><div><b>${esc(cname(c))}</b><div class="mu">${A.v!=null&&A.a>0?'You could have earned this on this purchase':'What this card earns here'}</div></div>
@@ -1599,7 +1606,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 187</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 188</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
