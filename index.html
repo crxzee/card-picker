@@ -1006,6 +1006,35 @@ html.rail .gnav .gb{width:58px!important}
 :root :is(.btn,.popx,.mpill,.mpen,.mpromo button,.cdb):disabled::before{opacity:.4}
 :root :is(.btn,.popx,.mpill,.mpen,.mpromo button,.cdb).glp{transition:background .18s,box-shadow .18s}
 
+/* ---------- Glass tabs: the selection travels as a lens (after liquidglass GlassTabs) ---------- */
+.lg-on{position:relative;isolation:isolate}
+.lg-on>:not(.lens){position:relative;z-index:1}
+.lg-on>.on:not(.lens),.lg-on>.gb.on{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+.lens{position:absolute;left:0;top:0;z-index:0;pointer-events:none;will-change:transform,width,height;transition:transform .55s cubic-bezier(.34,1.28,.64,1),width .55s cubic-bezier(.34,1.28,.64,1),height .55s cubic-bezier(.34,1.28,.64,1),background .25s,box-shadow .25s,backdrop-filter .25s}
+.lens.mv{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.45)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(255,255,255,.2),0 6px 18px -6px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:blur(2px) saturate(1.8) contrast(1.1);backdrop-filter:blur(2px) saturate(1.8) contrast(1.1)}
+.lens.nt{transition:none}
+@media (prefers-reduced-motion:reduce){.lens{transition:none}}
+
+/* ---------- Glass slide to confirm (after liquidglass GlassSlideToConfirm) ---------- */
+:root{--sfx:#fff}:root[data-theme=dark]{--sfx:var(--on)}
+.swp{height:60px!important;background:color-mix(in srgb,var(--tx) 6%,transparent)!important;border:1px solid var(--gl-edge,var(--ln2))!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.12),inset 0 -1px 1px rgba(255,255,255,.08);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6)}
+.swp::before{transform:none!important;right:auto!important;width:calc(var(--x,0px) + 58px);border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 82%,#fff),var(--ac))!important;opacity:calc(var(--f)*6);box-shadow:inset 0 1px 1px rgba(255,255,255,.5);transition:width .6s cubic-bezier(.34,1.4,.64,1),opacity .3s}
+.swp.swdrag::before{transition:none}
+.swl{color:transparent!important;background:linear-gradient(100deg,color-mix(in srgb,var(--tx) 42%,transparent) 0 40%,var(--tx) 50%,color-mix(in srgb,var(--tx) 42%,transparent) 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;animation:swshim 2.6s linear infinite;font-weight:600!important}
+@keyframes swshim{from{background-position:100% 0}to{background-position:-160% 0}}
+.swt{width:52px!important;height:52px!important;top:3px!important;left:3px!important;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(240,242,245,.82))!important;color:#15171a!important;border:1px solid rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 4px rgba(0,0,0,.08),0 6px 16px -4px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.2)!important;transition:transform .6s cubic-bezier(.34,1.45,.64,1),background .25s,color .25s!important}
+.swp.swdrag .swt{background:rgba(255,255,255,.16)!important;color:var(--sfx)!important;border-color:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(1.5px) saturate(1.9) contrast(1.15);backdrop-filter:blur(1.5px) saturate(1.9) contrast(1.15);box-shadow:inset 0 1px 2px rgba(255,255,255,.85),inset 0 -2px 6px rgba(255,255,255,.25),0 10px 24px -6px rgba(0,0,0,.45)!important;transition:background .2s,color .2s!important}
+.swp:not(.touched):not(.done) .swt{animation:swhint 4.5s ease-in-out 1.2s infinite}
+@keyframes swhint{0%,78%,100%{transform:translateX(0)}84%{transform:translateX(16px) scale(1.06,.95)}90%{transform:translateX(-2px)}95%{transform:translateX(3px)}}
+.swp.done .swt{background:var(--ac)!important;color:var(--sfx)!important;border-color:rgba(255,255,255,.4)!important;animation:swok .5s cubic-bezier(.34,1.6,.64,1)}
+.swp.done .swt svg{display:none}
+.swp.done .swt::after{content:'';width:26px;height:26px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes swok{0%{scale:1}45%{scale:1.14}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){.swl{animation:none}.swp .swt{animation:none!important}}
+
+/* ---------- Sweep: a wave of colour crosses the screen as a UPI app opens (after liquidglass sweepPage) ---------- */
+#sweep{position:fixed;inset:0;z-index:9999;pointer-events:none}
+
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2210,10 +2239,10 @@ const entDT=x=>(x.d||'')+(x.hasT?', '+new Date(x.ts).toLocaleTimeString('en-IN',
 function entCard(x){return CARDS.find(c=>c.id===x.cid)||CARDS.find(c=>c.name===x.card)}
 function swipeHTML(){const x=S.res[S.sel];return `<div class="swp" id="swp"><span class="swl" id="swl">Swipe to confirm you used ${esc(x.c.name)}</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you used ${esc(x.c.name)}. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>`}
 function swInit(){const t=$('swt'),p=$('swp');if(!t||!p)return;let sx=0,dx=0,max=0,on=false;
-  const set=v=>{dx=v;t.style.transform='translateX('+v+'px)';const f=max?v/max:0;p.style.setProperty('--f',f.toFixed(3));p.style.setProperty('--x',v+'px');t.setAttribute('aria-valuenow',Math.round(f*100))};
-  t.onpointerdown=e=>{if(p.classList.contains('done'))return;on=true;max=p.clientWidth-t.offsetWidth-8;sx=e.clientX-dx;try{t.setPointerCapture(e.pointerId)}catch(x){}p.classList.add('swdrag')};
-  t.onpointermove=e=>{if(on)set(Math.max(0,Math.min(max,e.clientX-sx)))};
-  const end=()=>{if(!on)return;on=false;p.classList.remove('swdrag');if(max&&dx>=max*.88){set(max);swDone()}else set(0)};
+  let lx=0,lt=0,st=1;const set=v=>{dx=v;t.style.transform='translateX('+v+'px)'+(on&&st!==1?' scale('+st.toFixed(3)+','+(2-st).toFixed(3)+')':'');const f=max?v/max:0;p.style.setProperty('--f',f.toFixed(3));p.style.setProperty('--x',v+'px');t.setAttribute('aria-valuenow',Math.round(f*100))};
+  t.onpointerdown=e=>{if(p.classList.contains('done'))return;on=true;p.classList.add('touched');lx=e.clientX;lt=performance.now();max=p.clientWidth-t.offsetWidth-8;sx=e.clientX-dx;try{t.setPointerCapture(e.pointerId)}catch(x){}p.classList.add('swdrag')};
+  t.onpointermove=e=>{if(!on)return;const n=performance.now(),v=Math.abs(e.clientX-lx)/Math.max(8,n-lt);lx=e.clientX;lt=n;st=st*.6+(1+Math.min(.14,v*.1))*.4;set(Math.max(0,Math.min(max,e.clientX-sx)))};
+  const end=()=>{if(!on)return;on=false;st=1;p.classList.remove('swdrag');if(max&&dx>=max*.88){set(max);swDone()}else set(0)};
   t.onpointerup=end;t.onpointercancel=end}
 function swDone(){{const p0=$('swp');if(p0&&p0.dataset.act==='scantap'&&!p0.classList.contains('done')){p0.classList.add('done');p0.style.setProperty('--f','1');const t0=$('swt');if(t0)t0.style.transform='translateX('+(p0.clientWidth-t0.offsetWidth-8)+'px)';hap();setTimeout(scanTapUsed,220);return}}{const p0=$('swp');if(p0&&p0.dataset.act==='scan'&&!p0.classList.contains('done')){p0.classList.add('done');p0.style.setProperty('--f','1');const t0=$('swt');if(t0)t0.style.transform='translateX('+(p0.clientWidth-t0.offsetWidth-8)+'px)';try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}setTimeout(scanSwiped,220);return}}const p=$('swp'),t=$('swt');if(!p||p.classList.contains('done'))return;p.classList.add('done');p.style.setProperty('--f','1');if(t)t.style.transform='translateX('+(p.clientWidth-t.offsetWidth-8)+'px)';try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}setTimeout(usedIt,200)}
 function usedIt(){if(S.saved||!S.res||!S.res[S.sel])return;const m=me(),x=S.res[S.sel],amt=S.amtUsed>0?S.amtUsed:0;
@@ -3245,6 +3274,55 @@ initShared();
     const sx=ax?1+.07*k:1-.04*k,sy=ax?1-.04*k:1+.07*k;el.style.transform=`translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${(sx*.97).toFixed(3)},${(sy*.97).toFixed(3)})`},{passive:true});
   const end=()=>{if(!el)return;const t=el;el=null;t.classList.remove('glp');t.style.transform=''};
   addEventListener('pointerup',end);addEventListener('pointercancel',end);addEventListener('blur',end)})();
+
+/* Glass tabs: one lens per segmented control / nav pill, travelling from the old selection to the new one. */
+;(()=>{const G='.seg,.gpill';let prev=new Map(),q=0;
+  const keyOf=(g,i)=>(g.getAttribute('aria-label')||g.className.split(' ')[0])+'#'+i;
+  const pass=()=>{q=0;const now=new Map(),cnt={};
+    document.querySelectorAll(G).forEach(g=>{const b0=g.className.split(' ')[0];cnt[b0]=(cnt[b0]||0)+1;const k=keyOf(g,cnt[b0]),sel=g.querySelector(':scope>.on');
+      let L=g.querySelector(':scope>.lens'),fresh=false;
+      if(!sel){if(L)L.style.opacity='0';return}
+      if(!L){fresh=true;const cs=getComputedStyle(sel);L=document.createElement('span');L.className='lens nt';L.setAttribute('aria-hidden','true');
+        L.style.cssText=`background:${cs.backgroundImage!=='none'?cs.backgroundImage+','+cs.backgroundColor:cs.backgroundColor};border:${cs.borderTopWidth} solid ${cs.borderTopColor};border-radius:${cs.borderTopLeftRadius};box-shadow:${cs.boxShadow}`;
+        g.prepend(L);g.classList.add('lg-on')}
+      const r={x:sel.offsetLeft,y:sel.offsetTop,w:sel.offsetWidth,h:sel.offsetHeight},o=prev.get(k),rs=JSON.stringify(r);now.set(k,r);
+      if(L.dataset.r===rs)return;
+      const put=(z,t)=>{L.classList.toggle('nt',!t);L.style.transform=`translate(${z.x}px,${z.y}px)`;L.style.width=z.w+'px';L.style.height=z.h+'px';L.style.opacity='1'};
+      const moved=fresh?!!(o&&(o.x!==r.x||o.y!==r.y)):L.dataset.sel!==sel.textContent;
+      if(moved){if(fresh){put(o,false);void L.offsetWidth}L.classList.add('mv');put(r,true);clearTimeout(L._t);L._t=setTimeout(()=>L.classList.remove('mv'),480)}else put(r,false);
+      L.dataset.r=rs;L.dataset.sel=sel.textContent});
+    prev=now};
+  const kick=()=>{if(!q)q=requestAnimationFrame(pass)};
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'&&m.target.classList&&m.target.classList.contains('lens'))continue;kick();return}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('resize',kick);kick()})();
+
+/* Sweep: tapping a UPI app plays a ring of colour out of the tile across the screen, then opens the app. */
+;(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)');let busy=false;
+  const pal=()=>document.documentElement.getAttribute('data-theme')==='dark'?['#6b3f00','#e2a300','#ffd45a','#fff4cf']:['#0a3f3a','#1a8a7e','#69d2c2','#dcf8f2'];
+  const hx=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+  window.sweepPage=({x,y,go})=>{if(busy||RM.matches||document.hidden){go();return false}busy=true;
+    const c=document.createElement('canvas');c.id='sweep';c.setAttribute('aria-hidden','true');const d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;c.width=W*d;c.height=H*d;document.body.appendChild(c);
+    const g=c.getContext('2d');g.scale(d,d);const C=pal(),R=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))+160,t0=performance.now(),LEAN=380,RUN=1150;let fired=false;
+    document.documentElement.classList.add('swlean');
+    const ease=t=>1-Math.pow(1-t,3);
+    const frame=n=>{const t=n-t0;g.clearRect(0,0,W,H);
+      if(t<LEAN){const k=t/LEAN;const v=g.createRadialGradient(x,y,Math.max(W,H)*.15,x,y,Math.max(W,H)*.95);v.addColorStop(0,hx(C[1],0));v.addColorStop(1,hx(C[1],.5*k));g.fillStyle=v;g.fillRect(0,0,W,H);
+        g.beginPath();g.arc(x,y,6+34*ease(k),0,7);g.fillStyle=hx(C[3],.55*k);g.fill()}
+      else{if(!fired){fired=true;document.documentElement.classList.remove('swlean');go()}
+        const k=Math.min(1,(t-LEAN)/RUN),e=ease(k),r=R*e,band=Math.max(60,Math.min(W,H)*.42);
+        const inner=Math.max(0,r-band*1.6),grd=g.createRadialGradient(x,y,inner,x,y,r+band*.25);
+        grd.addColorStop(0,hx(C[0],0));grd.addColorStop(.35,hx(C[0],.55*(1-k*.6)));grd.addColorStop(.62,hx(C[1],.85*(1-k*.4)));grd.addColorStop(.82,hx(C[2],.9*(1-k*.3)));grd.addColorStop(.93,hx(C[3],.85*(1-k*.3)));grd.addColorStop(1,hx(C[3],0));
+        g.fillStyle=grd;g.beginPath();g.arc(x,y,r+band*.25,0,7);g.fill();
+        const edge=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.42,W/2,H/2,Math.max(W,H)*.75);edge.addColorStop(0,hx(C[1],0));edge.addColorStop(1,hx(C[1],.32*Math.sin(Math.PI*Math.min(1,k*1.3))));g.fillStyle=edge;g.fillRect(0,0,W,H);
+        for(let i=0;i<18;i++){const a=i*2.39996+k*2,rr=r+band*.15+((i*37)%50);g.beginPath();g.arc(x+Math.cos(a)*rr,y+Math.sin(a)*rr,1.2+(i%3),0,7);g.fillStyle=hx(C[3],.8*(1-k));g.fill()}
+        if(k>=1){c.remove();busy=false;return}}
+      requestAnimationFrame(frame)};
+    requestAnimationFrame(frame);
+    const stop=()=>{if(!fired){fired=true;document.documentElement.classList.remove('swlean');go()}};setTimeout(stop,LEAN+400);
+    return true};
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.upit');if(!a)return;if(a.dataset.go){delete a.dataset.go;return}
+    e.preventDefault();e.stopPropagation();const r=a.getBoundingClientRect();
+    sweepPage({x:r.left+r.width/2,y:r.top+r.height/2,go:()=>{a.dataset.go='1';a.click()}})},true)})();
 </script>
 <form name="pika-reports" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="Summary"><input name="Report"><input name="Name"><input name="Email"><input name="Shop name"><input name="Shop UPI ID"><input name="Category"><input name="MCC"><input name="Message"><input name="Sent at"></form>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
