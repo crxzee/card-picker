@@ -848,6 +848,19 @@ html.rail .gnav .gb{width:58px!important}
 .adcta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}.adcta .btn{margin:0;width:auto;text-decoration:none;display:inline-flex}
 .adset label{display:block}.adset select,.adset input[type=text]{width:100%;box-sizing:border-box}
 .admsv.done{background:#2fb86a!important;color:#fff!important;border-color:#2fb86a!important}
+.adimg{perspective:420px;overflow:visible!important;box-shadow:none!important;border-radius:0!important}
+.adimg-in{position:relative;width:100%;height:100%;border-radius:7px;overflow:hidden;transform:rotateY(-20deg) rotateX(8deg) rotateZ(-5deg);transform-style:preserve-3d;box-shadow:-6px 10px 18px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);animation:adtilt 6s ease-in-out infinite}
+.adimg-in svg{width:100%;height:100%;display:block}
+.adshine{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-60%);animation:adshine 3.8s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes adshine{0%,55%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
+@keyframes adtilt{0%,100%{transform:rotateY(-20deg) rotateX(8deg) rotateZ(-5deg)}50%{transform:rotateY(-12deg) rotateX(4deg) rotateZ(-3deg)}}
+@media (prefers-reduced-motion:reduce){.adimg-in,.adshine{animation:none}}
+.whybox{max-width:min(440px,calc(env(viewport-segment-width 0 0,100vw) - 24px))!important}.whybox .poph{justify-content:space-between}
+.whybox h2{margin:6px 0 8px;font-size:21px}.whyearn{margin:0 0 8px;color:var(--mu)}.whyearn b{color:var(--ac)}
+.whyl{list-style:none;padding:0;margin:4px 0 14px;display:flex;flex-direction:column;gap:9px}.whyl li{display:flex;gap:10px;font-size:14.5px;line-height:1.45}
+.whyl li span{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(47,184,106,.18);color:#4fd18a;display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:1px}
+.whybox>.btn{display:flex;justify-content:center;text-decoration:none;margin:0}.whyfine{margin:10px 0 0;line-height:1.45}
+#adw{width:100%;box-sizing:border-box;font:inherit;font-size:14px;background:var(--rs);color:var(--tx);border:1px solid var(--ln2);border-radius:var(--r1);padding:10px 12px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1430,7 +1443,7 @@ async function chgPw(){const cp=$('cp').value,p=$('np').value;if(!(await okPw(cp
 /* ---------- referral ads: a clearly labelled #Ad result, shown every few searches ----------
    Settings live in the shared catalog (Admin → Ads). Shown only when: ads are on, a referral link is set,
    the person doesn't already have that card, and the card would earn something on this purchase. */
-let ADS={on:false,id:'scapia',url:'',every:4,cta:'Apply with our referral link'};
+let ADS={on:false,id:'scapia',url:'',every:4,cta:'Apply with our referral link',why:["No joining or annual fee, ever", "Up to 20% back in Scapia Coins on flights, hotels and buses booked in the Scapia app, redeemed instantly", "Scapia Coins on your everyday spends too (5 coins = ₹1)", "5% in Scapia Coins on UPI with the RuPay version, on payments of ₹500 or more", "Zero forex markup on international spends", "Unlimited domestic airport lounge access when you spend ₹20,000 in the previous month", "Complimentary dining, shopping or spa at airports, on the same ₹20,000 monthly spend"],whyAt:'Dec 2026'};
 function adPick(){const A=ADS,m=me();S.ad=null;if(!A.on||!/^https:\/\//i.test(A.url||'')||!m)return;const c=cardById(A.id);if(!c||m.cards.some(id=>{const k=cardById(id);return id===c.id||(k&&k.name===c.name)}))return;
   m.adN=(m.adN||0)+1;if(m.adN%Math.max(2,+A.every||4))return;
   const f={...S.form,m:effM()},x={c,...score(c,f)};if(x.x||!(x.r>0))return;const a=S.amtUsed>0?S.amtUsed:0;let v=null;
@@ -1438,17 +1451,20 @@ function adPick(){const A=ADS,m=me();S.ad=null;if(!A.on||!/^https:\/\//i.test(A.
   S.ad={id:c.id,r:x.r,n:x.n,v,a}}
 function adHTML(){const A=S.ad,c=A&&cardById(A.id);if(!c)return'';
   return `<div class="res adres${S.fresh?' rin':''}" role="article" aria-label="Advertisement for ${esc(cname(c))}"><div class="band" style="background:${c.col}"></div><div class="in adin">
-  <div class="adimg${FACEIMG[c.id]&&FACEIMG[c.id].v?'':' h'}" aria-hidden="true">${faceSVG(c)}</div><div class="adbody">
+  <div class="adimg${FACEIMG[c.id]&&FACEIMG[c.id].v?'':' h'}" aria-hidden="true"><div class="adimg-in">${faceSVG(c)}<i class="adshine"></i></div></div><div class="adbody">
   <div class="trow">${typeBadge(c)}<span class="adtag">#Ad</span></div>
   <div class="row"><div><b>${esc(cname(c))}</b><div class="mu">${A.v!=null&&A.a>0?'You could have earned this on this purchase':'What this card earns here'}</div></div>
   <div class="rwd"><div class="rate">${rr(A.r)}%</div>${A.v!=null&&A.a>0?`<div class="gain">${inr2(A.v)}</div><div class="mu">on ${inr2(A.a)}</div>`:''}</div></div>
-  <div class="adcta"><a class="btn sm" href="${esc(ADS.url)}" target="_blank" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()">${esc(ADS.cta||'Apply with our referral link')}</a><button type="button" class="lnkb inl" onclick="adWhy()">Why am I seeing this?</button></div></div></div></div>`}
-function adWhy(){let d=$('discov');if(d)d.remove();const c=cardById((S.ad||{}).id);d=document.createElement('div');d.id='discov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
-  d.innerHTML=`<div class="popbox delbox" role="dialog" aria-modal="true" aria-labelledby="adwh"><div class="dimp"><div class="delic" aria-hidden="true">#</div><span>AD</span></div><h2 id="adwh">This is an ad</h2>
-  <p>It’s a referral for ${c?esc(cname(c)):'this card'}. If you apply using this link, <b>PiKa may get a referral reward</b>. It costs you nothing extra and doesn’t change your rankings, which stay the same with or without ads.</p>
-  <p>The earning shown uses the same reward rates as your other results, so it may not be exact. Check the card’s fees, eligibility and terms with the bank before applying.</p>
-  <p class="mu small">You see an ad like this only every few searches, and never for a card you already have.</p>
-  <button type="button" class="btn" id="discok" onclick="$('discov').remove()">Got it</button></div>`;document.body.appendChild(d);$('discok').focus()}
+  <div class="adcta"><a class="btn sm" href="${esc(ADS.url)}" target="_blank" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()">${esc(ADS.cta||'Apply with our referral link')}</a><button type="button" class="lnkb inl" onclick="adWhy()">Why should I get this card?</button></div></div></div></div>`}
+function adWhy(){let d=$('discov');if(d)d.remove();const c=cardById((S.ad||{}).id);if(!c)return;const W=(ADS.why||[]).filter(x=>String(x).trim());
+  d=document.createElement('div');d.id='discov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
+  d.innerHTML=`<div class="popbox whybox" role="dialog" aria-modal="true" aria-labelledby="whyh"><div class="poph"><span class="adtag">#Ad</span><button type="button" class="popx" onclick="$('discov').remove()" aria-label="Close">×</button></div>
+  ${cardArt(c)}<h2 id="whyh">Why get the ${esc(c.name)} card?</h2>
+  ${S.ad&&S.ad.v!=null&&S.ad.a>0?`<p class="whyearn">On this purchase it could have earned you <b>${inr2(S.ad.v)}</b> (${rr(S.ad.r)}%).</p>`:''}
+  <ul class="whyl">${W.map(x=>`<li><span aria-hidden="true">✓</span>${esc(x)}</li>`).join('')}</ul>
+  <a class="btn" href="${esc(ADS.url)}" target="_blank" rel="noopener noreferrer sponsored">${esc(ADS.cta||'Apply with our referral link')}</a>
+  <p class="mu small whyfine">This is an ad. If you apply using this link, PiKa may get a referral reward. It doesn’t change your rankings. Benefits are as published by the bank${ADS.whyAt?' ('+esc(ADS.whyAt)+')':''} and some need a minimum spend, so check the latest terms, fees and eligibility before applying.</p></div>`;
+  document.body.appendChild(d);d.querySelector('.popx').focus();d.addEventListener('keydown',e=>{if(e.key==='Escape')d.remove()})}
 /* accuracy disclaimer popup */
 function discOpen(){let d=$('discov');if(d)d.remove();d=document.createElement('div');d.id='discov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
   d.innerHTML=`<div class="popbox delbox" role="dialog" aria-modal="true" aria-labelledby="dsch"><div class="dimp"><div class="delic" aria-hidden="true">i</div><span>IMPORTANT!</span></div><h2 id="dsch">Please double-check before you pay</h2>
@@ -1562,7 +1578,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()}
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 function profBody(m){return `<div class="pf"><span class="av">${esc(m.name.slice(0,1).toUpperCase())}</span><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} cards in your wallet</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 182</p>
+  <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 183</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
@@ -1807,6 +1823,8 @@ function admAds(){if(!ADMA){ADMA=Object.assign({},ADS);if(!cardById(ADMA.id)){co
   <label for="adu">Your referral link</label><input type="text" id="adu" inputmode="url" placeholder="https://…" value="${esc(A.url||'')}" oninput="ADMA.url=this.value.trim();admTouch()">
   <label for="adc">Button text</label><input type="text" id="adc" maxlength="40" value="${esc(A.cta||'')}" oninput="ADMA.cta=this.value;admTouch()">
   <label for="ade">Show once every</label><select id="ade" onchange="ADMA.every=+this.value;admTouch()">${[3,4,5,6,8,10].map(n=>`<option value="${n}"${+A.every===n?' selected':''}>${n} searches</option>`).join('')}</select>
+  <label for="adw">Why get this card? (one reason per line)</label><textarea id="adw" rows="7" oninput="ADMA.why=this.value.split('\n');admTouch()">${esc((A.why||[]).join('\n'))}</textarea>
+  <label for="adwa">Benefits checked on</label><input type="text" id="adwa" maxlength="30" placeholder="e.g. Dec 2026" value="${esc(A.whyAt||'')}" oninput="ADMA.whyAt=this.value;admTouch()">
   ${A.on&&!/^https:\/\//i.test(A.url||'')?'<p class="err">Add a referral link starting with https:// or the ad won’t show.</p>':''}</div>`}
 function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants'],['ads','Ads']];
   return `<header class="admbar"><button type="button" class="ed" id="admback" onclick="admBack()">← Back</button><h1>Admin</h1></header>
@@ -1860,7 +1878,7 @@ function admCards(){const banks=[...new Set(CARDS.filter(c=>!c.own).map(c=>c.ban
   return `<p class="mu">These are the cards everyone sees. Edit opens the full card editor.</p><button type="button" class="btn sm" onclick="admEdit()">Add a card for everyone</button>
   <div class="bgrid">${banks.map(b=>{const L=CARDS.filter(c=>!c.own&&c.bank===b);return `<div class="bcol"><div class="bh">${logo(b)}<span class="mu">${L.length} card${L.length===1?'':'s'}</span></div>${L.map(c=>`<div class="crow"><div class="chk" style="cursor:default"><span style="width:10px;height:28px;border-radius:4px;background:${c.col}"></span><span><b>${esc(c.name)}</b><small>Base ${bt(c)}</small></span></div><button type="button" class="ed" onclick="admEdit('${c.id}')" aria-label="Edit ${esc(c.name)}">Edit</button></div>`).join('')}</div>`}).join('')}</div>`}
 function admCats(){return `<p class="mu">One category per line. Merchants can only use categories from this list.</p><textarea id="lc" aria-label="Categories" class="admta" oninput="ADMC=this.value;admTouch()">${esc(ADMC)}</textarea>`}
-async function saveLists(){if(ADMA){ADS=Object.assign({},ADS,{on:!!ADMA.on,id:ADMA.id,url:/^https:\/\//i.test(ADMA.url||'')?ADMA.url:'',cta:(ADMA.cta||'').trim().slice(0,40)||'Apply with our referral link',every:+ADMA.every||4});ADMA=null}if(ADMR){const ok={},no={};ADMR.forEach(r=>{const k=(r.pa||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+$/.test(k))return;(r.ok?ok:no)[k]=(r.n||'').trim()});RPDB={ok,no}}admInit();
+async function saveLists(){if(ADMA){ADS=Object.assign({},ADS,{on:!!ADMA.on,id:ADMA.id,url:/^https:\/\//i.test(ADMA.url||'')?ADMA.url:'',cta:(ADMA.cta||'').trim().slice(0,40)||'Apply with our referral link',every:+ADMA.every||4,why:(ADMA.why||[]).map(x=>String(x).trim()).filter(Boolean).slice(0,12),whyAt:String(ADMA.whyAt||'').trim().slice(0,30)});ADMA=null}if(ADMR){const ok={},no={};ADMR.forEach(r=>{const k=(r.pa||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+$/.test(k))return;(r.ok?ok:no)[k]=(r.n||'').trim()});RPDB={ok,no}}admInit();
   const c=[...new Set(ADMC.split('\n').map(x=>x.trim()).filter(Boolean))];if(!c.includes('Other'))c.push('Other');
   const seen=new Set(),rows=[],bad=[],noi=[],dupi=[];
   ADM.forEach(r=>{const n=r.n.trim();if(!n||seen.has(n))return;seen.add(n);
