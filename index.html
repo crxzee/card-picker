@@ -1020,7 +1020,7 @@ html.rail .gnav .gb{width:58px!important}
 .swp{height:60px!important;background:color-mix(in srgb,var(--tx) 6%,transparent)!important;border:1px solid var(--gl-edge,var(--ln2))!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.12),inset 0 -1px 1px rgba(255,255,255,.08);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6)}
 .swp::before{transform:none!important;right:auto!important;width:calc(var(--x,0px) + 58px);border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 82%,#fff),var(--ac))!important;opacity:calc(var(--f)*6);box-shadow:inset 0 1px 1px rgba(255,255,255,.5);transition:width .6s cubic-bezier(.34,1.4,.64,1),opacity .3s}
 .swp.swdrag::before{transition:none}
-.swl{color:transparent!important;background:linear-gradient(100deg,color-mix(in srgb,var(--tx) 42%,transparent) 0 40%,var(--tx) 50%,color-mix(in srgb,var(--tx) 42%,transparent) 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;animation:swshim 2.6s linear infinite;font-weight:600!important}
+.swl{color:transparent!important;background:linear-gradient(100deg,color-mix(in srgb,var(--tx) 85%,transparent) 0 40%,var(--tx) 50%,color-mix(in srgb,var(--tx) 85%,transparent) 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;animation:swshim 2.6s linear infinite;font-weight:600!important}
 @keyframes swshim{from{background-position:100% 0}to{background-position:-160% 0}}
 .swt{width:52px!important;height:52px!important;top:3px!important;left:3px!important;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(240,242,245,.82))!important;color:#15171a!important;border:1px solid rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 4px rgba(0,0,0,.08),0 6px 16px -4px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.2)!important;transition:transform .6s cubic-bezier(.34,1.45,.64,1),background .25s,color .25s!important}
 .swp.swdrag .swt{background:rgba(255,255,255,.16)!important;color:var(--sfx)!important;border-color:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(1.5px) saturate(1.9) contrast(1.15);backdrop-filter:blur(1.5px) saturate(1.9) contrast(1.15);box-shadow:inset 0 1px 2px rgba(255,255,255,.85),inset 0 -2px 6px rgba(255,255,255,.25),0 10px 24px -6px rgba(0,0,0,.45)!important;transition:background .2s,color .2s!important}
@@ -1030,11 +1030,17 @@ html.rail .gnav .gb{width:58px!important}
 .swp.done .swt svg{display:none}
 .swp.done .swt::after{content:'';width:26px;height:26px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
 @keyframes swok{0%{scale:1}45%{scale:1.14}100%{scale:1}}
+:root[data-theme=dark] .swp{background:#000!important;border:1px solid var(--ac)!important;box-shadow:inset 0 0 14px rgba(245,197,66,.12)}
+:root[data-theme=dark] .swp::before{background:linear-gradient(90deg,rgba(245,197,66,.45),rgba(245,197,66,.15))!important;box-shadow:none}
+:root[data-theme=dark] .swl{background-image:linear-gradient(100deg,#f5c542 0 40%,#fff6cc 50%,#f5c542 60% 100%);font-weight:700!important}
+:root[data-theme=dark] .swt,:root[data-theme=dark] .swp.swdrag .swt,:root[data-theme=dark] .swp.done .swt{background:var(--gold)!important;color:var(--on)!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 10px rgba(245,197,66,.35)!important}
 @media (prefers-reduced-motion:reduce){.swl{animation:none}.swp .swt{animation:none!important}}
 
+@media (min-width:560px){.adres .adimg .adimg-in{top:50%!important;margin-top:-111.5px!important}.adres .adimg.h .adimg-in{top:50%!important;margin-top:-50.5px!important}}
 /* ---------- Sweep: a wave of colour crosses the screen as a UPI app opens (after liquidglass sweepPage) ---------- */
 #sweep{position:fixed;inset:0;z-index:9999;pointer-events:none}
 
+.paybox{position:relative}.payxc{position:absolute;top:14px;right:14px;z-index:2}.payundo{display:inline-flex!important;align-items:center;gap:6px;margin:10px auto 0!important;text-decoration:none!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1758,7 +1764,7 @@ async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';
 const inr2=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 function selCard(i){if(!S.res||!S.res[i])return;if(S.sel!==i)clearCd();S.sel=i;if(S.saved){S.saved=false;render();return}
   document.querySelectorAll('.res').forEach((e,j)=>{e.classList.toggle('sel',j===i);e.setAttribute('aria-pressed',j===i)});
-  const l=$('swl');if(l)l.textContent='Swipe to confirm you used '+S.res[i].c.name;const t=$('swt');if(t)t.setAttribute('aria-label','Swipe right to confirm you used '+S.res[i].c.name+'. Press Enter to confirm.');const sw=$('swp'),dd=$('cdd'+i);if(sw&&dd)dd.after(sw);cdFill()}
+  const l=$('swl');if(l)l.textContent='Swipe to confirm';const t=$('swt');if(t)t.setAttribute('aria-label','Swipe right to confirm you used '+S.res[i].c.name+'. Press Enter to confirm.');const sw=$('swp'),dd=$('cdd'+i);if(sw&&dd)dd.after(sw);cdFill()}
 function logIt(){usedIt()}
 
 /* ---------- sidebar ---------- */
@@ -2237,7 +2243,7 @@ const canLater=()=>me().payLater!==false;
 function entTs(x){if(x.ts)return x.ts;const y=new Date().getFullYear();let t=Date.parse(x.d+' '+y);if(isNaN(t))return Date.now();if(t>Date.now()+864e5)t=Date.parse(x.d+' '+(y-1));return t}
 const entDT=x=>(x.d||'')+(x.hasT?', '+new Date(x.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?(am|pm)/i,m=>' '+m.trim().toLowerCase()):'');
 function entCard(x){return CARDS.find(c=>c.id===x.cid)||CARDS.find(c=>c.name===x.card)}
-function swipeHTML(){const x=S.res[S.sel];return `<div class="swp" id="swp"><span class="swl" id="swl">Swipe to confirm you used ${esc(x.c.name)}</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you used ${esc(x.c.name)}. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>`}
+function swipeHTML(){const x=S.res[S.sel];return `<div class="swp" id="swp"><span class="swl" id="swl">Swipe to confirm</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you used ${esc(x.c.name)}. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>`}
 function swInit(){const t=$('swt'),p=$('swp');if(!t||!p)return;let sx=0,dx=0,max=0,on=false;
   let lx=0,lt=0,st=1;const set=v=>{dx=v;t.style.transform='translateX('+v+'px)'+(on&&st!==1?' scale('+st.toFixed(3)+','+(2-st).toFixed(3)+')':'');const f=max?v/max:0;p.style.setProperty('--f',f.toFixed(3));p.style.setProperty('--x',v+'px');t.setAttribute('aria-valuenow',Math.round(f*100))};
   t.onpointerdown=e=>{if(p.classList.contains('done'))return;on=true;p.classList.add('touched');lx=e.clientX;lt=performance.now();max=p.clientWidth-t.offsetWidth-8;sx=e.clientX-dx;try{t.setPointerCapture(e.pointerId)}catch(x){}p.classList.add('swdrag')};
@@ -2264,6 +2270,7 @@ function confetti(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matche
 let PAY=null;
 const payEnt=()=>PAY&&S.hist.find(h=>h.id===PAY.id);
 function payOpen(id,stage){PAY={id,stage,op:false,ed:false};payRender();countUps($('payov'));if(stage==='done')confetti()}
+function payUndo(){const id=PAY&&PAY.id;if(!id)return;S.hist=S.hist.filter(h=>h.id!==id);if(S.lastId===id){S.lastId=null;S.saved=false}save();payClose();render();toast('Undone. That spend was removed from your history.')}
 function payClose(){PAY=null;const d=$('payov');if(d)d.remove();stopConfetti()}
 const noteOn=()=>(me()||{}).upiNote!==false;
 const upiDT=ts=>{const d=new Date(ts||Date.now());return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?(am|pm)/i,m=>m.trim().toLowerCase())};
@@ -2283,8 +2290,8 @@ function upiQuery(e){const c=entCard(e),pn=c?cname(c):e.card;return 'pa='+encode
 function payRender(){const e=payEnt();if(!e){payClose();return}const c=entCard(e),cid=e.cid||(c&&c.id)||'',nm=c?cname(c):e.card,upi=upiOf(cid);let body='',ttl='';
   const close=popX('payClose()'),upi0=upi,bk=PAY.stage==='ask'?popBk("PAY.stage='pay';payRender()"):(PAY.ed&&upi0?popBk('PAY.ed=false;payRender()'):popBk('payClose()'));
   if(PAY.stage==='done'){ttl='Card marked as used';
-    body=`<div class="payok" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div><h2 id="payt" class="payh">${ttl}</h2><p class="mu payc">${esc(nm)} · ${esc(e.m)}</p>${e.amt?`<div class="payamt" data-v="${e.amt}">${inr2(e.amt)}</div>`:''}${e.rw?`<p class="mu payc">You earn about <b>${inr2(e.rw)}</b> in rewards.</p>`:''}
-      ${e.amt?`<button type="button" class="btn" onclick="payGo()">Pay card now</button>${canLater()?`<button type="button" class="btn ghost" onclick="payLater()">Pay card later</button>`:''}<button type="button" class="lnkb" onclick="payClose()">Close</button>`:`<p class="mu payc">Add an amount when you pick a card to track repayments.</p><button type="button" class="btn" onclick="payClose()">Done</button>`}`}
+    body=`<div class="payxc">${close}</div><div class="payok" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div><h2 id="payt" class="payh">${ttl}</h2><p class="mu payc">${esc(nm)} · ${esc(e.m)}</p>${e.amt?`<div class="payamt" data-v="${e.amt}">${inr2(e.amt)}</div>`:''}${e.rw?`<p class="mu payc">You earn about <b>${inr2(e.rw)}</b> in rewards.</p>`:''}
+      ${e.amt?`<button type="button" class="btn" onclick="payGo()">Pay card now</button>${canLater()?`<button type="button" class="btn ghost" onclick="payLater()">Pay card later</button>`:''}<button type="button" class="lnkb payundo" onclick="payUndo()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>`:`<p class="mu payc">Add an amount when you pick a card to track repayments.</p><button type="button" class="btn" onclick="payClose()">Done</button>`}`}
   else if(PAY.stage==='ask'){ttl='Did the payment go through?';
     body=`<div class="poph">${bk}<b id="payt">${ttl}</b>${close}</div><div class="payamt big">${inr2(e.amt)}</div><p class="mu payc">${esc(nm)}${upi?' · to '+esc(upi):''}</p><div class="two"><button type="button" class="btn" onclick="payDone(true)">Yes, I paid</button><button type="button" class="btn ghost" onclick="payDone(false)">Not yet</button></div><button type="button" class="lnkb" onclick="PAY.stage='pay';payRender()">Try the payment again</button>`}
   else{ttl='Pay '+nm;const ed=PAY.ed||!upi;
