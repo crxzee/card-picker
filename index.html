@@ -1542,6 +1542,16 @@ html.rail .airfab{bottom:24px}
 .gtbar{display:inline-block;width:46px;height:5px;border-radius:5px;background:color-mix(in srgb,var(--tx) 12%,transparent);overflow:hidden}.gtbar i{display:block;height:100%;background:var(--gc);border-radius:5px}
 .glc{margin:12px 2px 0;font-size:13.5px;line-height:1.45;color:var(--mu)}.glc b{color:var(--tx)}
 @media (max-width:360px){.gtv{font-size:20px}.gt{padding:12px}}
+/* glance tiles: app gold and black; only the numbers carry green or red */
+.glh{align-items:flex-start}.glhi{margin:0;display:flex;flex-direction:column;line-height:1.15}.glhi span{font-size:17px;font-weight:700;color:var(--mu)}.glhi b{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--tx)}
+.glm{margin-top:4px}
+.gt,.gt-rw,.gt-rw.t-warn,.gt-rw.t-bad,.gt-rw.t-none,.gt-sp,.gt-due.bad,.gt-due.ok,.gt-lim,.gt-lim.t-warn,.gt-lim.t-bad{--gc:var(--ac)}
+.gt{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--ac) 12%,transparent),transparent 62%),var(--bg);border-color:color-mix(in srgb,var(--ac) 22%,var(--ln))}
+.gt .gtv{color:var(--tx)}
+.gt-rw .gtv,.gt-due.ok .gtv,.gt-lim.t-good .gtv{color:#39d98a}
+.gt-rw.t-bad .gtv,.gt-due.bad .gtv,.gt-lim.t-bad .gtv{color:#ff6b6b}
+.gt-rw.t-none .gtv{color:var(--tx)}
+.gtd.up{color:#ff6b6b}.gtd.dn{color:#39d98a}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3523,12 +3533,12 @@ function homeHero(m,all,dueAmt){const now=new Date(),cur=mKey(now.getTime()),td=
     :tone==='good'?`Strong month: <b>₹${per} back on every ₹100</b>${top&&by[top]>0?`, mostly from ${esc(top)}`:''}.`
     :tone==='warn'?`You’re getting ₹${per} back per ₹100. Check <b>Pick a card</b> before each spend to push this higher.`
     :`Most spends earned very little. Check <b>Pick a card</b> before you pay.`;
-  return `<div class="box glance"><div class="glh"><p class="htop"><span class="mu" id="hgreet">${greet()},</span> <b>${esc(m.name)}</b></p><span class="glm">${now.toLocaleString('en-IN',{month:'long'})} so far</span></div>
+  return `<div class="box glance"><div class="glh"><h2 class="glhi"><span id="hgreet">${greet()},</span><b>${esc(m.name)}.</b></h2><span class="glm">${now.toLocaleString('en-IN',{month:'long'})} so far</span></div>
    <div class="glg">
     ${tile('gt-rw t-'+tone,I('<path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>'),'Rewards earned',rw,sp?`${per}% back`:'Nothing yet',"tab('history')",`Rewards earned this month: ${inr2(rw)}`)}
     ${tile('gt-sp',I('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),'Spent',sp,cmp,"tab('history')",`Spent this month: ${inr2(sp)}`)}
     ${tile('gt-due'+(dueAmt>0?' bad':' ok'),I(dueAmt>0?'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>':'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/>'),'To pay',dueAmt,dueAmt>0?`${due.length} spend${due.length>1?'s':''} to clear`:'All paid up',"tab('history')",`To pay: ${inr2(dueAmt)}`)}
-    ${la?tile('gt-lim t-'+(lpc>=90?'bad':lpc>=60?'warn':'good'),I('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Limit left',left,`<span class="gtbar" aria-hidden="true"><i style="width:${Math.max(2,100-lpc)}%"></i></span>${100-lpc}% free`,"tab('details')",`Credit limit left: ${inr2(left)} of ${inr2(la)}`)
+    ${la?tile('gt-lim t-'+(lpc>=90?'bad':'good'),I('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Limit left',left,`<span class="gtbar" aria-hidden="true"><i style="width:${Math.max(2,100-lpc)}%"></i></span>${100-lpc}% free`,"tab('details')",`Credit limit left: ${inr2(left)} of ${inr2(la)}`)
       :`<button type="button" class="gt gt-lim add" onclick="tab('details')"><span class="gti">${I('<path d="M12 5v14M5 12h14"/>')}</span><span class="gtl">Limit left</span><b class="gtv">Add limits</b><span class="gts">See what you can still spend</span></button>`}
    </div><p class="glc">${coach}</p></div>`}
 function homeTab(){const m=me(),due=S.hist.filter(e=>e.who===m.name&&e.pay==='due'),dueAmt=due.reduce((a,e)=>a+(+e.amt||0),0),g=greet();
