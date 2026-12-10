@@ -1380,6 +1380,16 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .res .in:has(.spbox) .row>div:first-child{flex:1;min-width:0}
 .res .spbox{margin-top:12px}
 
+.spbh{gap:14px}.spbox .spic.splg{width:54px;height:54px}.spbh>div{padding-left:2px}
+.spapp{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:11px 14px;border-radius:999px;background:linear-gradient(135deg,#9b4dff,#6a1fe0);color:#fff!important;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 4px 14px rgba(123,47,247,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.spapp span{width:22px;height:22px;border-radius:50%;background:#fff;color:#6a1fe0;display:grid;place-items:center;font-size:13px;font-weight:800}
+.spapp:hover{filter:brightness(1.08)}.spapp:focus-visible{outline:2px solid #9b4dff;outline-offset:3px}
+.tvtap{margin:-4px 0 10px;font-size:13px}
+.res.tvr .in:has(.spbox) .rwd{position:static;text-align:right}.res.tvr .in:has(.spbox) .trow{padding-right:0;min-height:0}
+.res.tvr .trow:empty{display:none}.res.tvr .row{display:flex;justify-content:space-between;gap:12px}
+.tvdet{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln);cursor:default}
+.tvdet .tvhow{margin:12px 0 4px;font-size:14px}.tvdet .tvptl{margin:0;font-size:13px;display:flex;align-items:center;gap:6px}
+.tvdet .tvdd{margin:8px 0 0}.tvdet .cdbtn .cdb{width:100%}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2421,7 +2431,7 @@ function admAds(){if(!ADMA){ADMA=Object.assign({},ADS);if(!cardById(ADMA.id)){co
   ${A.on&&!/^https:\/\//i.test(A.url||'')?'<p class="err">Add a referral link starting with https:// or the ad won’t show.</p>':''}</div>
   <h2 class="hi" style="margin-top:22px">Preview</h2><div id="adprev">${adPrevHTML()}</div>
   <button type="button" class="btn ghost" onclick="adWhyPrev()">Preview “Why should I get this card?”</button>`}
-function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants'],['ads','Ads'],['sparks','slice Sparks']];
+function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants'],['ads','Ads'],['sparks','Slice Sparks']];
   return `<header class="admbar"><button type="button" class="ed" id="admback" onclick="admBack()">← Back</button><h1>Admin</h1></header>
   <p class="err" id="lmsg" role="alert"></p>
   <p class="mu" style="margin:0 0 10px">Changes you publish here update the card and merchant lists for everyone who opens this app.</p>
@@ -3880,7 +3890,7 @@ function travelTab(){const v=S.tv||(S.tv={k:'flight',q:'',amt:'',intl:false,run:
 function tvGo(){const v=S.tv,a=+String(v.amt||'').replace(/[^0-9.]/g,'')||0;
   if(v.k==='flight'&&!String(v.q||'').trim()){err('Add the airline you’re flying.','tverr');const q=$('tvq');if(q)q.focus();return}
   if(!(a>0)){err(`Add the ${v.k==='flight'?'ticket':'hotel'} price you saw.`,'tverr');const q=$('tvamt');if(q)q.focus();return}
-  S.tv.run=true;render();setTimeout(()=>{const r=$('tvres');if(r)r.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},60)}
+  S.tv.run=true;S.tv.sel=0;render();setTimeout(()=>{const r=$('tvres');if(r)r.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},60)}
 /* Non-skippable explainer: check the real price first, then come back */
 function tvIntro(kind,again){S.tvSeen=S.tvSeen||{};S.tvSeen[kind]=1;let d=$('tvov');if(d)d.remove();const fl=kind==='flight',m=me()||{},done=!!(m.tvDone&&m.tvDone[kind]),T=done?0:(calm()?2:9);
   d=document.createElement('div');d.id='tvov';d.className='popbg tvov';if(done){d.onclick=e=>{if(e.target===d)tvClose()}}
@@ -3907,20 +3917,29 @@ function tvDemo(fl){const scr='<rect x="14" y="40" width="172" height="300" rx="
      ${fl?`<rect x="22" y="262" width="156" height="46" rx="12" class="sd-bub"/><text x="32" y="280" class="sd-t sd-b">Pay less</text><text x="32" y="294" class="sd-t">Air India gift vouchers</text>`:''}</g>
    </svg><figcaption class="sd-cap"><span class="c1">1</span><span class="c2">2</span><span class="c3">3</span></figcaption></figure>
    <ol class="tvisteps"><li><b>Check</b> the ${fl?'fare':'price'} on an app or website</li><li><b>Enter</b> ${fl?'the airline and fare':'the price'} in PiKa</li><li><b>Book</b> the way PiKa shows to earn the most</li></ol>`}
+function tvSel(i){const v=S.tv;if(v.sel===i)return;v.sel=i;clearCd();render();setTimeout(()=>{const e=$('tvr'+i);if(e)e.scrollIntoView({behavior:calm()?'auto':'smooth',block:'nearest'})},40)}
+function tvDetail(x,kind,brand,amt,what,ev){const b=x.best,p=b.portal,id=x.c.id;
+  const steps=(p?p.how:[b.kind==='ota'?(b.m?`Search on ${b.m} and pick your {what}.`:`Go to the ${kind==='flight'?'airline’s':'hotel’s'} own website or app, or Axis Travel EDGE, and pick your {what}.`):`Go to ${brand&&TRV.web[brand]?TRV.web[brand]:kind==='flight'?'the airline’s own website or app':'the hotel’s own website or app'} and pick your {what}.`,`Pay with your ${cname(x.c)}.`]).map(s=>s.replace('{what}',what));
+  const warn=TRV.warn.filter(w=>w.ids.includes(id)).map(w=>w.t);
+  return `<div class="tvdet" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">
+    ${b.pts?`<p class="tvptl mu">${b.up?'Up to ':''}${rr(b.r)}% back in points${amt?' · about '+inr2(ev(x)):''} <button type="button" class="info tvinfo" aria-label="How these points work" aria-expanded="false" onclick="const h=$('tvpi');h.hidden=!h.hidden;this.setAttribute('aria-expanded',!h.hidden)">i</button></p>${tvPtsInfo(b,kind,amt)}`:''}
+    ${b.sp?tvSpBox(b.sp,amt):''}<p class="tvhow"><b>How to book</b></p><ol class="tvsteps">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    ${p&&p.note?`<p class="mu tvn">${esc(p.note)}</p>`:b.n?`<p class="mu tvn">${esc(b.n)}</p>`:''}${b.cap?`<p class="tvcap">${esc(b.cap)}</p>`:''}${warn.map(w=>`<p class="tvwarn">${esc(w)}</p>`).join('')}
+    ${p&&p.url?`<a class="hmore tvgo" href="${p.url}" target="_blank" rel="noopener"><span>Open ${esc(p.name)}</span><i aria-hidden="true">${CHEVI}</i></a>`:''}
+    <div class="cdbtn dtb" data-id="${id}">${cdBtn(id)}</div><div class="cddrop dtd tvdd" data-id="${id}">${S.pop===id?'':cdDrop(id)}</div></div>`}
 function tvResults(){const v=S.tv,kind=v.k,raw=String(v.q||'').trim(),bl=TRV.brands[kind],brand=bl.find(b=>b.toLowerCase()===raw.toLowerCase())||(raw?raw:''),amt=+String(v.amt||'').replace(/[^0-9.]/g,'')||0,R=tvOptions(kind,brand,v.intl,amt);
   if(!R.length)return `<div class="box" id="tvres"><p>Add your cards first, from <b>My Cards</b>.</p></div>`;
-  const what=kind==='flight'?(brand?brand+' flight':'flight'):(brand?brand+' hotel stay':'hotel stay'),top=R[0],b=top.best,p=b.portal;
-  const steps=(p?p.how:[b.kind==='ota'?(b.m?`Search on ${b.m} and pick your {what}.`:`Go to the ${kind==='flight'?'airline’s':'hotel’s'} own website or app, or Axis Travel EDGE, and pick your {what}.`):`Go to ${brand&&TRV.web[brand]?TRV.web[brand]:kind==='flight'?'the airline’s own website or app':'the hotel’s own website or app'} and pick your {what}.`,`Pay with your ${cname(top.c)}.`]).map(s=>s.replace('{what}',what));
-  const ev=x=>amt?Math.round(earn(x.c,x.best.r,amt).v):0,warn=TRV.warn.filter(w=>w.ids.includes(top.c.id)).map(w=>w.t),hk=tvHacks(kind,brand,v.intl);
+  const what=kind==='flight'?(brand?brand+' flight':'flight'):(brand?brand+' hotel stay':'hotel stay'),top=R[0],b=top.best;
+  const ev=x=>amt?Math.round(earn(x.c,x.best.r,amt).v):0,hk=tvHacks(kind,brand,v.intl),L=R.slice(0,6);
+  if(!(v.sel>=0&&v.sel<L.length))v.sel=0;const sel=v.sel;
   const tone=toneOf(b.r,6,2.5);
   let h=`<div id="tvres">`+heroHTML({lab:amt?'You get back':'Best return',v:amt?Math.round(ev(top)):rr(b.r),fmt:amt?'inr':'pct',tone,frac:b.r/20,sub:amt?`${b.up?'up to ':''}${rr(b.r)}% on ${inr2(amt)}`:esc(cname(top.c)),
     coach:`Use <b>${esc(cname(top.c))}</b> and ${esc(b.how.charAt(0).toLowerCase()+b.how.slice(1))}.${R[1]&&R[1].best.r<b.r?` That’s ${rr(b.r-R[1].best.r)}% more than your next best card.`:''}`,cls:'hres tvhero'});
-  h+=`<div class="box tvbest"><div class="tvbh"><span class="ckart${FACEIMG[top.c.id]&&FACEIMG[top.c.id].v?' v':''}">${faceSVG(top.c)}</span><div><span class="tag">Best way</span><b>${esc(b.how)}</b><small class="mu">${esc(cname(top.c))} · ${b.up?'up to ':''}${rr(b.r)}% back${b.pts?' in points':''}${amt?' · about '+inr2(ev(top))+(b.pts?' in points':''):''}${b.pts?` <button type="button" class="info tvinfo" aria-label="How these points work" aria-expanded="false" onclick="const h=$('tvpi');h.hidden=!h.hidden;this.setAttribute('aria-expanded',!h.hidden)">i</button>`:''}</small></div></div>${b.pts?tvPtsInfo(b,kind,amt):''}
-    ${b.sp?tvSpBox(b.sp,amt):''}<ol class="tvsteps">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-    ${p&&p.note?`<p class="mu tvn">${esc(p.note)}</p>`:b.n?`<p class="mu tvn">${esc(b.n)}</p>`:''}${b.cap?`<p class="tvcap">${esc(b.cap)}</p>`:''}${warn.map(w=>`<p class="tvwarn">${esc(w)}</p>`).join('')}
-    ${p&&p.url?`<a class="hmore tvgo" href="${p.url}" target="_blank" rel="noopener"><span>Open ${esc(p.name)}</span><i aria-hidden="true">${CHEVI}</i></a>`:''}</div>`;
-  const others=R.slice(1,5);
-  if(others.length)h+=`<h3 class="tvh3">Your other cards</h3><div class="box tvlist">${others.map(x=>`<div class="tvrow"><span class="ckart${FACEIMG[x.c.id]&&FACEIMG[x.c.id].v?' v':''}">${faceSVG(x.c)}</span><div class="tvrt"><b>${esc(cname(x.c))}</b><small class="mu">${esc(x.best.how)}${x.best.cap?' · '+esc(x.best.cap):''}${x.best.sp?' · <span class="spin2">⚡ slice Spark included</span>':''}</small></div><div class="tvrv"><b>${x.best.up?'≤':''}${rr(x.best.r)}%</b>${amt?`<small class="mu">${inr2(ev(x))}</small>`:''}</div></div>`).join('')}</div>`;
+  h+=`<h3 class="tvh3">Your cards for this ${kind==='flight'?'flight':'stay'}</h3><p class="mu tvtap">Tap a card to see how to book with it.</p>`;
+  h+=L.map((x,i)=>{const bb=x.best,on=i===sel;return `<div class="res tvr${on?' sel':''}" id="tvr${i}" role="button" tabindex="0" aria-pressed="${on}" aria-expanded="${on}" onclick="tvSel(${i})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();tvSel(${i})}"><div class="band" style="background:${x.c.col}"></div><div class="in">
+    <div class="trow">${i===0?'<span class="tag">Best way</span>':''}${bb.sp?'<span class="tag sptag">⚡ Spark applied</span>':''}${bb.pts?'<span class="tb">Points</span>':''}</div>
+    <div class="row"><div><b>${esc(cname(x.c))}</b><div class="mu">${esc(bb.how)}${bb.cap&&!on?' · '+esc(bb.cap):''}</div></div><div class="rwd"><div class="rate">${bb.up?'≤':''}${rr(bb.r)}%</div>${amt?`<div class="gain">${inr2(ev(x))}</div><div class="mu">on ${inr2(amt)}</div>`:''}</div></div>
+    ${on?tvDetail(x,kind,brand,amt,what,ev):''}</div></div>`}).join('');
   if(hk.length)h+=`<h3 class="tvh3">Ways to pay less</h3>${hk.map(k=>`<div class="box tvhack"><b>${esc(k.t)}</b><p>${esc(k.d)}</p>${k.lines.length?`<ul>${k.lines.map(l=>`<li>${l.b!=='*'?`<b>${esc(l.b)}:</b> `:''}${esc(l.t)}</li>`).join('')}</ul>`:''}${k.url?`<a class="lnkb" href="${k.url}" target="_blank" rel="noopener">Where to buy</a>`:''}</div>`).join('')}`;
   h+=`<p class="mu tvfoot">Rates researched ${TRV.asOf} and estimated at typical point values. Banks change them often, so check the portal before you pay.</p></div>`;return h}
 
@@ -3940,24 +3959,24 @@ const spLive=x=>!spExp(x)&&!spUsed(x);
 function sparkBonus(cid,mer,a){if(!isSlice(cardById(cid)))return null;const L=SPARKS.filter(x=>spLive(x)&&(x.m==='Any merchant'||String(x.m).toLowerCase()===String(mer||'').toLowerCase()));if(!L.length)return null;
   let best=null;L.forEach(x=>{let b,bp;if(x.t==='pct'){if(a>0){if(x.min&&a<x.min)return;b=a*x.v/100;if(x.cap)b=Math.min(b,x.cap);bp=b/a*100}else{b=0;bp=x.v}}else{if(!(a>0)||a<(x.min||0))return;b=+x.v;bp=b/a*100}
     if(!best||bp>best.bp)best={bp,b,x}});if(!best)return null;const x=best.x;
-  return{...best,txt:`Includes a slice Spark: ${spDesc(x)} at ${x.m}${a>0?' ('+inr2(Math.round(best.b))+')':''}. Activate it in the slice app before you pay`}}
+  return{...best,txt:`Includes a Slice Spark: ${spDesc(x)} at ${x.m}${a>0?' ('+inr2(Math.round(best.b))+')':''}. Activate it in the Slice app before you pay`}}
 const spDesc=x=>`${x.t==='pct'?x.v+'% back'+(x.cap?' up to '+inr2(x.cap):''):inr2(x.v)+' back'}${x.min?' on '+inr2(x.min)+'+':''}`;
 setInterval(()=>{document.querySelectorAll('.spcd').forEach(e=>e.textContent=spLeft());const p=$('psp');if(p&&p.dataset.n!==String(SPARKS.filter(x=>!spExp(x)).length))spRe()},20000);
 const spDate=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 function sparkSec(){const L=SPARKS.filter(x=>!spExp(x)).slice().sort((a,b)=>(spLive(b)-spLive(a))||((a.exp||9e15)-(b.exp||9e15)));
-  const row=x=>{const u=spUsed(x);const lg=x.logo||SPLOGO[x.m];return `<div class="sprow${u?' off':''}"><span class="spic${lg?' splg':''}" aria-hidden="true">${lg?`<img src="${lg}" alt="">`:SPI}</span><div class="sptx"><b>${esc(x.m)}</b><small>${esc(spDesc(x))}${u?' · used':''}</small>${x.note?`<small class="spnote">${esc(x.note)}</small>`:''}</div><button type="button" class="cdb" onclick="spUse('${x.id}')" aria-label="${u?'Mark the '+esc(x.m)+' spark as not used':'Mark the '+esc(x.m)+' spark as used'}">${u?'Undo':'Used'}</button></div>`};
+  const row=x=>{const u=spUsed(x);const lg=x.logo||SPLOGO[x.m];return `<div class="sprow${u?' off':''}"><span class="spic${lg?' splg':''}" aria-hidden="true">${lg?`<img src="${lg}" alt="">`:SPI}</span><div class="sptx"><b>${esc(x.m)}</b><small>${esc(spDesc(x))}${u?' · used':''}</small>${x.note?`<small class="spnote">${esc(SLC(x.note))}</small>`:''}</div><button type="button" class="cdb" onclick="spUse('${x.id}')" aria-label="${u?'Mark the '+esc(x.m)+' spark as not used':'Mark the '+esc(x.m)+' spark as used'}">${u?'Undo':'Used'}</button></div>`};
   const n=L.filter(spLive).length;
-  return `<div class="sphd"><b class="popt">slice Sparks this week</b>${L.length?`<span class="spn">${n} active</span>`:''}</div>
+  return `<div class="sphd"><b class="popt">Slice Sparks this week</b>${L.length?`<span class="spn">${n} active</span>`:''}</div>
    ${L.length?`<p class="spclock"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>New sparks in <b class="spcd">${spLeft()}</b></p>
-   <p class="mu sphelp">Extra cashback offers from the slice app. They reset every Friday at 12 am. Activate a spark in the slice app before you pay, and Pick a card adds it to your slice card. Each spark works once, so tap <b>Used</b> after you use it.</p><div class="splist">${L.map(row).join('')}</div>`
-   :`<div class="spwait"><span class="spic" aria-hidden="true">${SPI}</span><div><b>Updating sparks, please come back later.</b><small class="mu">This week’s slice Sparks will show here soon.</small></div></div>`}`}
+   <p class="mu sphelp">Extra cashback offers from the Slice app. They reset every Friday at 12 am. Activate a spark in the Slice app before you pay, and Pick a card adds it to your Slice card. Each spark works once, so tap <b>Used</b> after you use it.</p><div class="splist">${L.map(row).join('')}</div>`
+   :`<div class="spwait"><span class="spic" aria-hidden="true">${SPI}</span><div><b>Updating sparks, please come back later.</b><small class="mu">This week’s Slice Sparks will show here soon.</small></div></div>`}`}
 function spUse(id){const m=me();m.spUsed=m.spUsed||{};if(m.spUsed[id])delete m.spUsed[id];else m.spUsed[id]=1;save();spRe();spRes()}
 function spRe(){const e=$('psp');if(e){e.innerHTML=sparkSec();e.dataset.n=SPARKS.filter(x=>!spExp(x)).length}}
 function spRes(){if(S.res&&S.auth){const k=S.res[S.sel]&&S.res[S.sel].c.id;S.res=recommend();const i=S.res.findIndex(x=>x.c.id===k);S.sel=i>=0?i:0}}
 /* Admin: this week's sparks */
 const spD=t=>{if(!t)return'';const d=new Date(t+IST);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')};
 function admSparks(){if(!ADMS)ADMS=SPARKS.map(x=>({...x,e:spD(x.exp)}));
-  return `<h2 class="hi">slice Sparks</h2><p class="mu">Add this week’s sparks from the slice app. They reset every Friday at 12 am India time, so each spark is valid till Thursday (${esc(spThu())} this week). Everyone with a slice card sees them in their card details, and Pick a card adds them to the slice card at that merchant. After the reset, people see “Updating sparks, please come back later” until you publish the new ones.</p><datalist id="spml"><option value="Any merchant">${MERCH.filter(x=>x!=='Other').map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+  return `<h2 class="hi">Slice Sparks</h2><p class="mu">Add this week’s sparks from the Slice app. They reset every Friday at 12 am India time, so each spark is valid till Thursday (${esc(spThu())} this week). Everyone with a Slice card sees them in their card details, and Pick a card adds them to the Slice card at that merchant. After the reset, people see “Updating sparks, please come back later” until you publish the new ones.</p><datalist id="spml"><option value="Any merchant">${MERCH.filter(x=>x!=='Other').map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
   ${ADMS.map((x,i)=>`<div class="box spadm${x.e&&new Date(x.e+'T23:59:59')<Date.now()?' off':''}"><div class="sphd"><b>Spark ${i+1}${x.e&&new Date(x.e+'T23:59:59')<Date.now()?' · expired':''}</b><button type="button" class="ed" onclick="ADMS.splice(${i},1);admTouch();renderAdm()">Remove</button></div>
    <label for="sm${i}">Merchant</label><input type="text" id="sm${i}" list="spml" value="${esc(x.m||'')}" placeholder="e.g. Blinkit, or Any merchant" autocomplete="off" oninput="ADMS[${i}].m=this.value;admTouch()">
    <label>Type</label><div class="seg"><button type="button" class="${x.t!=='flat'?'on':''}" onclick="ADMS[${i}].t='pct';admTouch();renderAdm()">% back</button><button type="button" class="${x.t==='flat'?'on':''}" onclick="ADMS[${i}].t='flat';admTouch();renderAdm()">₹ back</button></div>
@@ -3969,13 +3988,16 @@ function admSparks(){if(!ADMS)ADMS=SPARKS.map(x=>({...x,e:spD(x.exp)}));
   <button type="button" class="btn ghost" onclick="ADMS.push({id:uid(),m:'',t:'pct',v:'',cap:'',min:'',note:'',e:spThu()});admTouch();renderAdm()">+ Add a spark</button>`}
 const SPI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#e8199a"/></linearGradient></defs><path d="M12 1.5c.6 5.2 2.6 8.4 9.5 10.5-6.9 2.1-8.9 5.3-9.5 10.5-.6-5.2-2.6-8.4-9.5-10.5C9.4 9.9 11.4 6.7 12 1.5z" fill="url(#spg)"/></svg>';
 
+const SLAPP=()=>/Android/i.test(navigator.userAgent)?'intent://#Intent;package=indwin.c3.shareapp;S.browser_fallback_url=https%3A%2F%2Fwww.sliceit.com%2F;end':'https://www.sliceit.com/';
+const SLC=t=>String(t||'').replace(/\bslice\b/g,'Slice');
+const SLBTN=()=>`<a class="spapp" href="${SLAPP()}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span aria-hidden="true">S</span>Open Slice app</a>`;
 function spBox(x){const p=x.sp.x,lg=p.logo||SPLOGO[p.m],a=S.amtUsed>0;
-  return `<div class="spbox" onclick="event.stopPropagation()"><div class="spbh"><span class="spic${lg?' splg':''}" aria-hidden="true">${lg?`<img src="${lg}" alt="">`:SPI}</span><div><b>slice Spark included${a?': +'+inr2(Math.round(x.sp.b)):''}</b><small>${esc(spDesc(p))} at ${esc(p.m)}${p.exp?' · till '+spDate(p.exp):''}</small>${p.note?`<small>${esc(p.note)}</small>`:''}</div></div>
-   <p class="spmust"><b>You only get this if you:</b></p><ol class="spsteps"><li><b>Activate</b> this spark in the slice app (Sparks) before you pay.</li><li><b>Pay with slice UPI</b> using your slice credit card. Other UPI apps don’t count.</li></ol></div>`}
+  return `<div class="spbox" onclick="event.stopPropagation()"><div class="spbh"><span class="spic${lg?' splg':''}" aria-hidden="true">${lg?`<img src="${lg}" alt="">`:SPI}</span><div><b>Slice Spark included${a?': +'+inr2(Math.round(x.sp.b)):''}</b><small>${esc(spDesc(p))} at ${esc(p.m)}${p.exp?' · till '+spDate(p.exp):''}</small>${p.note?`<small>${esc(SLC(p.note))}</small>`:''}</div></div>
+   <p class="spmust"><b>You only get this if you:</b></p><ol class="spsteps"><li><b>Activate</b> this spark in the Slice app (Sparks) before you pay.</li><li><b>Pay with Slice UPI</b> using your Slice credit card. Other UPI apps don’t count.</li></ol>${SLBTN()}</div>`}
 
 function tvSpBox(sp,amt){const p=sp.x,lg=p.logo||SPLOGO[p.m];
-  return `<div class="spbox"><div class="spbh"><span class="spic${lg?' splg':''}" aria-hidden="true">${lg?`<img src="${lg}" alt="">`:SPI}</span><div><b>slice Spark included${amt?': +'+inr2(Math.round(sp.b)):''}</b><small>${esc(spDesc(p))} at ${esc(p.m)}${p.exp?' · till '+spDate(p.exp):''}</small>${p.note?`<small>${esc(p.note)}</small>`:''}</div></div>
-   <p class="spmust"><b>You only get this if you:</b></p><ol class="spsteps"><li><b>Activate</b> this spark in the slice app (Sparks) before you pay.</li><li><b>Pay with slice UPI</b> using your slice credit card. Other UPI apps don’t count.</li></ol></div>`}
+  return `<div class="spbox"><div class="spbh"><span class="spic${lg?' splg':''}" aria-hidden="true">${lg?`<img src="${lg}" alt="">`:SPI}</span><div><b>Slice Spark included${amt?': +'+inr2(Math.round(sp.b)):''}</b><small>${esc(spDesc(p))} at ${esc(p.m)}${p.exp?' · till '+spDate(p.exp):''}</small>${p.note?`<small>${esc(SLC(p.note))}</small>`:''}</div></div>
+   <p class="spmust"><b>You only get this if you:</b></p><ol class="spsteps"><li><b>Activate</b> this spark in the Slice app (Sparks) before you pay.</li><li><b>Pay with Slice UPI</b> using your Slice credit card. Other UPI apps don’t count.</li></ol>${SLBTN()}</div>`}
 
 function tvPtsInfo(b,kind,amt){const [base,fx,hx]=b.pts,bx=kind==='flight'?fx:hx,tot=base+bx,per=tot*b.pv,what=kind==='flight'?'flights':'hotels';
   const pts=amt?Math.floor(amt/150)*tot:0;
