@@ -1470,6 +1470,19 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .adpd{margin-top:14px}.adpd>summary{cursor:pointer;color:var(--ac);font-weight:700;font-size:14px;margin-bottom:8px}.adpd .btn{margin-top:10px}
 .adslot textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;background:var(--rs);color:var(--tx);border:1px solid var(--ln2);border-radius:var(--r1);padding:10px 12px;min-height:130px}
 .av2.pic{overflow:hidden;padding:0;background:none!important}.av2.pic img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.c3row{position:relative;overflow:hidden;border-radius:16px}
+.c3row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cc);z-index:1;pointer-events:none}
+.dcard.c3row{border:1px solid var(--ln);background:var(--bg)}
+.dcard.c3row .selrow{border:0;border-radius:0;background:transparent;padding:12px 12px 12px 14px}
+.dcard.c3row .dlr{border:0;border-top:1px solid var(--ln);border-radius:0;background:transparent;padding-left:16px}
+.selrow.c3s{border-radius:16px;padding:10px 10px 10px 12px;background:var(--bg)}
+.selmain.c3m{flex-direction:row;align-items:center;gap:14px}
+.c3t{min-width:0;display:flex;flex-direction:column;gap:1px}.c3t b{font-size:15.5px;line-height:1.25}.c3b{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cc);filter:brightness(1.25)}
+.pp3d.c3p{flex:none;width:78px;perspective:520px;position:relative;margin-left:4px}.pp3d.c3p.v{width:40px;margin:0 19px 0 23px}
+.pp3d.c3p::before{content:"";position:absolute;inset:-14% -18%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cc) 55%,transparent),transparent);filter:blur(8px);pointer-events:none}
+.pp3d.c3p .pp3di.adimg-in{border-radius:6px;transform:rotateZ(-6deg) rotateY(-8deg) rotateX(4deg);animation:none;box-shadow:-8px 12px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1),0 0 26px 4px color-mix(in srgb,var(--cc) 60%,transparent)}
+.selrow.c3s .pp3d.c3p{width:60px}.selrow.c3s .pp3d.c3p.v{width:32px;margin:0 14px 0 18px}
+.selrow.c3s .c3t b{font-size:14.5px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2628,7 +2641,7 @@ function cardTog(id,on){const m=me(),o=(m.off||[]).filter(x=>x!==id);if(!on)o.pu
   if(S.res&&S.auth){const k=S.res[S.sel]&&S.res[S.sel].c.id;S.res=recommend();const i=S.res.findIndex(x=>x.c.id===k);S.sel=i>=0?i:0}
   save();renderSide();if(S.tab==='pick')render()}
 const selList=()=>{const m=me(),cs=m.cards.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean);
-  return cs.length?cs.map(c=>{const v=(m.vault||{})[c.id];const off=(m.off||[]).includes(c.id);return `<div class="selrow${off?' off':''}" data-id="${c.id}"><button class="drag" aria-label="Move ${esc(c.name)}. Drag, or press the up or down arrow keys." onpointerdown="dragStart(event,'${c.id}')" onkeydown="dragKey(event,'${c.id}')">⋮⋮</button><div class="selmain">${logo(c.bank)}<div style="min-width:0"><b>${esc(c.name)}</b><small class="mu" style="display:block">Base ${bt(c)}${v?' · Details saved •••• '+esc(v.l4):''}</small></div></div><div class="selbtn"><input type="checkbox" role="switch" class="sw" ${off?'':'checked'} onchange="cardTog('${c.id}',this.checked)" aria-label="Include ${esc(c.name)} in results"><button class="ed gear" onclick="editCard('${c.id}')" aria-label="Settings for ${esc(c.name)}">${GEAR}</button></div></div>`}).join(''):'<p>No cards selected yet. Tap Select new cards to add some.</p>'};
+  return cs.length?cs.map(c=>{const v=(m.vault||{})[c.id];const off=(m.off||[]).includes(c.id);return `<div class="selrow c3row c3s${off?' off':''}" data-id="${c.id}" style="--cc:${liftCol(glowOf(c))}"><button class="drag" aria-label="Move ${esc(c.name)}. Drag, or press the up or down arrow keys." onpointerdown="dragStart(event,'${c.id}')" onkeydown="dragKey(event,'${c.id}')">⋮⋮</button><div class="selmain c3m">${c3d(c)}<div class="c3t"><small class="c3b">${esc(c.bank)}</small><b>${esc(c.name)}</b><small class="mu" style="display:block">Base ${bt(c)}${v?' · Details saved •••• '+esc(v.l4):''}</small></div></div><div class="selbtn"><input type="checkbox" role="switch" class="sw" ${off?'':'checked'} onchange="cardTog('${c.id}',this.checked)" aria-label="Include ${esc(c.name)} in results"><button class="ed gear" onclick="editCard('${c.id}')" aria-label="Settings for ${esc(c.name)}">${GEAR}</button></div></div>`}).join(''):'<p>No cards selected yet. Tap Select new cards to add some.</p>'};
 const prioSw=()=>{const on=me().prio!==false;return `<label class="swr"><span><b>Use card priority</b><small class="mu" style="display:block">Drag cards to set their order. When two cards earn the same reward, the higher one is recommended and tagged Higher priority.</small></span><input type="checkbox" role="switch" class="sw" ${on?'checked':''} onchange="setPrio(this.checked)"></label>`};
 function setPrio(v){me().prio=!!v;S.res=null;save();renderSide();if(S.q&&S.tab==='pick')render()}
 function reorder(id,to){const a=me().cards,i=a.indexOf(id);if(i<0||to<0||to>=a.length)return;a.splice(i,1);a.splice(to,0,id);S.res=null;save()}
@@ -2958,8 +2971,10 @@ function dRows(){let cs=myCards();const q=(S.dq||'').trim().toLowerCase(),bk=S.d
   if(so==='hi'||so==='lo')cs=[...cs].sort((a,b)=>{const x=la(a),y=la(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return so==='hi'?y-x:x-y});
   else if(so==='bank')cs=[...cs].sort((a,b)=>a.bank.localeCompare(b.bank)||a.name.localeCompare(b.name));
   return cs}
+/* a small tilted 3D card picture with a soft glow in the card's colour, as in the spend list */
+const c3d=c=>`<div class="pp3d c3p${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`;
 function dRowHTML(c){const v=(me().vault||{})[c.id],l=lim(c.id),ed=S.dlim===c.id;
-  return `<div class="dcard"><div class="selrow"><div class="selmain">${logo(c.bank)}<div style="min-width:0"><b>${esc(c.name)}</b><small class="mu" style="display:block">${v?'•••• '+esc(v.l4):'No details saved'}</small></div></div><div class="dtb" data-id="${c.id}">${cdBtn(c.id)}</div></div>
+  return `<div class="dcard c3row" style="--cc:${liftCol(glowOf(c))}"><div class="selrow"><div class="selmain c3m">${c3d(c)}<div class="c3t"><small class="c3b">${esc(c.bank)}</small><b>${esc(c.name)}</b><small class="mu" style="display:block">${v?'•••• '+esc(v.l4):'No details saved'}</small></div></div><div class="dtb" data-id="${c.id}">${cdBtn(c.id)}</div></div>
   ${ed?`<div class="dlr"><div class="rup" style="flex:1"><span aria-hidden="true">₹</span><input type="text" id="dl-${c.id}" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(l?l.a:''))}" placeholder="Credit limit" aria-label="Credit limit for ${esc(c.name)}" oninput="nf(this)" onkeydown="if(event.key==='Enter')dSave('${c.id}')"></div><button type="button" class="cdb" onclick="dSave('${c.id}')">Save</button><button type="button" class="cdb" onclick="dLim(null)">Cancel</button></div>`
   :`<div class="dlr"><span class="mu dlim">${l&&+l.a>0&&+l.u>0?(pc=>ringMini(pc,limTone(pc),pc+'% of the limit used'))(Math.min(100,Math.round(+l.u/+l.a*100))):''}<span>Credit limit ${l?'<b style="color:var(--tx)">'+inr(l.a)+'</b>':'not set'}</span></span><span class="dlb">${ppOk(c)?`<button type="button" class="cdb" onclick="ppOpen('${c.id}')">Pre-pay card</button>`:''}<button type="button" class="cdb" onclick="dLim('${c.id}')">${l?'Update limit':'Add limit'}</button></span></div>`}
   </div><div class="dtd cddrop" data-id="${c.id}">${cdDrop(c.id)}</div>`}
