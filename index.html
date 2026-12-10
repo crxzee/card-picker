@@ -1512,6 +1512,9 @@ html.rail .airfab{bottom:24px}
 @keyframes airin{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 .airm.anw .airacts .ntgo{animation:airin .35s cubic-bezier(.2,.9,.3,1) backwards}.airm.anw .airacts .ntgo:nth-child(2){animation-delay:.08s}
 @media (prefers-reduced-motion:reduce){.airthink em,.aircar,.airm.nw,.airm.anw .airacts .ntgo{animation:none}.airthink em{color:var(--mu)}}
+.airw{display:inline-block;animation:airw .45s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes airw{from{opacity:0;filter:blur(6px);transform:translateY(5px)}to{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.airw{animation:none}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4227,8 +4230,10 @@ function airOpen(){if(!AIR)AIR={m:[{r:'a',t:`Hi ${(me()||{}).name||''}! I’m **
 function airEsc(e){if(e.key==='Escape')airClose()}
 function airClose(){const d=$('airov');if(d)d.remove();document.removeEventListener('keydown',airEsc)}
 const airMd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+/* the reply settles in word by word: each word fades up out of a soft blur */
+const airFx=t=>{let k=0;const per=Math.max(14,Math.min(40,1100/Math.max(1,t.split(/\s+/).length)));return airMd(t).split(/(<[^>]+>|\s+)/).map(p=>!p||/^</.test(p)||/^\s+$/.test(p)?p:`<span class="airw" style="animation-delay:${Math.round(k++*per)}ms">${p}</span>`).join('')};
 function airDraw(){const l=$('airlog');if(!l||!AIR)return;
-  l.innerHTML=AIR.m.map((x,i)=>`<div class="airm ${x.r}${x.sh?'':' nw'}${x.acts&&x.acts.length&&!x.ash?' anw':''}">${x.r==='a'?`<span class="airav" aria-hidden="true">${AIRI}</span>`:''}<div class="airbub">${x.t?airMd(x.t):`<span class="airthink" aria-label="Air is thinking"><span class="airdots"><i></i><i></i><i></i></span><em>${esc(x.st||'Thinking')}…</em></span>`}${x.acts&&x.acts.length?`<div class="airacts">${x.acts.map(([lb,js])=>`<button type="button" class="ntgo" onclick="airClose();${esc(js)}">${esc(lb)}${CHEVI}</button>`).join('')}</div>`:''}</div></div>`).join('');
+  l.innerHTML=AIR.m.map((x,i)=>`<div class="airm ${x.r}${x.sh?'':' nw'}${x.acts&&x.acts.length&&!x.ash?' anw':''}">${x.r==='a'?`<span class="airav" aria-hidden="true">${AIRI}</span>`:''}<div class="airbub">${x.t?(x.fx?airFx(x.t):airMd(x.t)):`<span class="airthink" aria-label="Air is thinking"><span class="airdots"><i></i><i></i><i></i></span><em>${esc(x.st||'Thinking')}…</em></span>`}${x.acts&&x.acts.length?`<div class="airacts">${x.acts.map(([lb,js])=>`<button type="button" class="ntgo" onclick="airClose();${esc(js)}">${esc(lb)}${CHEVI}</button>`).join('')}</div>`:''}</div></div>`).join('');
   AIR.m.forEach(x=>{x.sh=1;if(x.acts&&x.acts.length)x.ash=1});
   const sg=$('airsug');if(sg)sg.innerHTML=AIR.m.length<3?AIRSUG.map(q=>`<button type="button" class="airchip" onclick="airSend(${esc(JSON.stringify(q))})">${esc(q)}</button>`).join(''):'';
   l.scrollTop=l.scrollHeight}
@@ -4241,32 +4246,49 @@ function airBest(text){const t=' '+String(text).toLowerCase()+' ',ms=MERCH.filte
 function airBestText(b){if(!b.R.length)return `None of your cards earn rewards at **${b.m}** (${b.c}). Any card works, so pick the one with the most limit left.`;
   const top=b.R[0],v=b.amt?(top.v!=null?top.v:earn(top.c,top.r,b.amt).v):0;
   return `For **${b.m}**${b.amt?' on '+inr2(b.amt):''}, use your **${cname(top.c)}**: ${rr(top.r)}% back${b.amt?', about '+inr2(Math.round(v)):''}.`+(b.R[1]?`\nNext best: ${b.R.slice(1).map(x=>cname(x.c)+' ('+rr(x.r)+'%)').join(', ')}.`:'')+(top.sp?'\nThat includes a Slice Spark, so activate it in the Slice app and pay with Slice UPI.':'')}
-const AIRSTOP=new Set('a an the i me my is are was do does did how what why when where which who can could should would will to of in on for and or it its this that with at by from be my your you we our use using get there any about app pika'.split(' '));
+const AIRSTOP=new Set('a an the i im me my is are was were do does did done how what why when where which who whom can could should would will to of in on for and or it its this that these those with at by from be been my your you we our us use used using get got there any about app pika card cards credit mean means meaning thing things like know need want please help just so ok okay yes no not dont cant hey hi hello thanks thank tell explain show one some much more very really also then than here now still even'.split(' '));
 const airTok=t=>String(t).toLowerCase().replace(/[^a-z0-9₹ ]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!AIRSTOP.has(w)).map(w=>w.replace(/(ies|es|s)$/,''));
-function airFaq(q){const qt=airTok(q);if(!qt.length)return null;let best=null;
-  FAQ.forEach(([sec,L])=>L.forEach(([fq,fa])=>{const a=new Set(airTok(fq)),b=new Set(airTok(fa));let sc=0;qt.forEach(w=>{if(a.has(w))sc+=2;else if(b.has(w))sc+=.6});sc=sc/Math.max(2,qt.length);if(!best||sc>best.sc)best={sc,q:fq,a:fa}}));return best}
+function airFaq(q){const qt=[...new Set(airTok(q))];if(!qt.length)return null;let best=null;
+  FAQ.forEach(([sec,L])=>L.forEach(([fq,fa])=>{const a=new Set(airTok(fq)),b=new Set(airTok(fa));let hq=0,ha=0;qt.forEach(w=>{if(a.has(w))hq++;else if(b.has(w))ha++});
+    const sc=(2*hq+.6*ha)/Math.max(2,qt.length);if(hq&&(!best||sc>best.sc))best={sc,hq,ha,q:fq,a:fa}}));
+  /* only trust a match that hits the question itself, on more than one word when the question is longer */
+  return best&&(best.hq>=2||(best.hq===1&&qt.length<=2&&best.sc>=.9))?best:null}
 function airActs(q){const t=String(q).toLowerCase(),out=[];AIRKW.forEach(([re,k])=>{if(re.test(t)&&AIRGO[k]&&!out.some(o=>o[0]===AIRGO[k][0]))out.push(AIRGO[k])});return out.slice(0,2)}
+/* everyday things people say, answered before the Help search */
+const AIRSWEAR=/\b(fuck\w*|shit\w*|damn\w*|wtf|ffs|crap|bc|mc|bhai|yaar|ugh+|argh+)\b/i;
+const airShort=t=>{const x=String(t).replace(/\*\*/g,'').split(/(?<=[.!?])\s+|\n/)[0];return /[.!?]$/.test(x)?x:x+'.'};
+const AIRINT=[
+ [/\b(wrong|another|different|other) card\b|\bused the wrong\b|\bmistake\b.*\bcard\b|\bpaid with (the )?wrong\b/i,()=>({t:`No worries, it happens! If you swiped to confirm just now, tap **Undo** on the "Card marked as used" screen to take it back. The payment itself has already gone through on that card, so its bill will show it as usual.\nNext time, open Pick a card before you pay and I’ll point you to the best one.`,a:[AIRGO.history,AIRGO.pick],s:['Thinking','Checking what you can undo'],alt:'the money has already gone on that card. You can only take it back in PiKa (tap Undo right after swiping); otherwise it just stays in your History like any other spend.'})],
+ [/^(hi+|hey+|hello+|yo|namaste|hola|sup)\b[\s!.]*$/i,()=>({t:`Hey ${(me()||{}).name||''}! What can I help with? You can ask which card to use at a shop, or how any part of the app works.`.replace(' !','!'),a:[],s:['Thinking']})],
+ [/\b(thanks|thank you|thx|ty|cool|great|awesome|nice|perfect)\b/i,()=>({t:'Happy to help! Ask me anytime.',a:[],s:[]})],
+ [/^(what( does| do)? (that|this|it) mean|what\??|huh\??|explain( that| it)?|i (don'?t|do not) (get|understand)( it)?|confused|meaning\??|\?+)[\s?!.]*$/i,()=>{const p=[...AIR.m].reverse().find(x=>x.r==='a'&&x.t&&x.q);
+   return p?{t:`In short: ${p.alt||airShort(p.t)} If you’re still unsure, ask me about the exact part you’re stuck on.`,a:p.acts||[],s:['Thinking','Putting it simply']}:{t:'Could you tell me a bit more? For example: “Which card for Zomato ₹600?” or “How does Travel work?”',a:[],s:['Thinking']}}],
+ [/\b(who|what) are you\b|\byour name\b|\bare you (a )?(bot|ai|human)\b/i,()=>({t:'I’m **Air**, PiKa’s built-in guide. I run right on your phone, so I don’t send your questions anywhere. I can tell you which of your cards to use at a shop, and how to use any part of the app.',a:[],s:['Thinking']})],
+ [/\b(best|top|highest|most) (card|rewards?)\b(?!.*\b(for|at|on)\b)|\bwhich (of my )?cards? (is|are) (the )?best\b/i,()=>{const cs=myCards().slice().sort((x,y)=>(+(y.baseOn??y.base)||0)-(+(x.baseOn??x.base)||0));return {t:cs.length?`It depends on where you pay. For everyday spends, your highest base rate is the **${cname(cs[0])}** (${bt(cs[0])}). Tell me the shop, like “Which card for Swiggy ₹500?”, and I’ll check all your cards for it.`:'Add your cards first, then ask me which one to use at a shop.',a:cs.length?[AIRGO.pick]:[AIRGO.add],s:['Thinking','Comparing your cards']}}],
+ [/\b(pay|clear|settle)\b.*\b(bill|dues?|card)\b|\bto pay\b|\bowe\b/i,()=>({t:'Open **History**. Spends you still owe show under **To pay**: tap **Pay now** to pay the card through your UPI app, or **Mark as paid** if you already did. You can also pre-pay a card before the bill from **My Cards**.',a:[AIRGO.history,AIRGO.cards],s:['Thinking','Looking that up']})],
+ [/\bspark/i,1,()=>({t:'Slice Sparks are extra cashback offers for Slice card holders, new every Friday at 12 am. Activate a spark in the Slice app, then pay with Slice UPI using your Slice credit card. PiKa adds the spark to your Slice card in Pick a card.',a:[AIRGO.sparks],s:['Thinking','Checking this week’s sparks']})],
+ [/\btravel\b|\bflight|\bhotel|\bairline/i,1,()=>({t:'In **Travel**, pick Flight or Hotel, first check the price on an airline or booking site, then come back and enter the airline and price. I’ll show the best card and where to book: a bank travel portal, a booking site, or the airline with discounted gift cards. Tap any card to see its steps.',a:[AIRGO.travel],s:['Thinking','Looking that up']})],
+ [/\bscan|\bqr\b/i,1,()=>({t:'Tap **Scan QR**, point your camera at the shop’s UPI QR, and PiKa shows which of your RuPay credit cards on UPI earns the most there. Then pick your UPI app to pay.',a:[AIRGO.scan],s:['Thinking','Looking that up']})]
+];
 async function airSend(q0){if(!AIR||AIR.busy)return;const inp=$('airq'),q=String(q0!=null?q0:(inp?inp.value:'')).trim();if(!q)return;if(inp)inp.value='';
   AIR.m.push({r:'u',t:q});const a={r:'a',t:'',acts:[],st:'Thinking'};AIR.m.push(a);AIR.busy=true;airDraw();
   /* work out the answer straight away, then "think" for a moment and type it out */
   let T='',A=[],steps=['Thinking'];
   const lc=q.toLowerCase(),b=/(which|what|best|use|should|pay|buy|order|card for|at )/.test(lc)?airBest(q):null;
+  const sw=AIRSWEAR.test(q),fn=r=>typeof r[1]==='function'?r[1]:r[2],strong=b?null:AIRINT.find(r=>typeof r[1]==='function'&&r[0].test(q)),f0=b||strong?null:airFaq(q),hit=strong||(f0&&f0.hq>=2?null:(b?null:AIRINT.find(r=>r[0].test(q))));
   if(b){T=airBestText(b);A=[["See it in Pick a card",`tab('pick');S.q=${JSON.stringify(b.m)};S.amt='${b.amt||''}';render();setTimeout(go,50)`]];steps=['Thinking',`Checking ${b.m}`,'Comparing your cards']}
-  else{const f=airFaq(q),acts=airActs(q);
+  else if(hit){const r=fn(hit)();T=r.t;A=r.a;steps=r.s.length?r.s:['Thinking'];a.alt=r.alt}
+  else{const f=f0,acts=airActs(q);
     if(f&&f.sc>=.5){T=f.a;A=acts;steps=['Thinking','Looking that up']}
     else{T=acts.length?'I can take you to the right place for that:':'I’m not sure about that one yet. Try asking which card to use somewhere, or how a part of the app works. You can also browse Help or send us a message.';A=acts.length?acts:[AIRGO.help,AIRGO.contact];steps=['Thinking','Hmm, let me see']}}
+  if(sw&&!/^No worries/.test(T))T='No stress, I’ve got you. '+T;a.q=q;
   await airReveal(a,T,A,steps);AIR.busy=false;airDraw();const i=$('airq');if(i)i.focus()}
 const airWait=ms=>new Promise(r=>setTimeout(r,ms));
 async function airReveal(a,T,A,steps){const fast=calm();
   for(const st of steps){a.st=st;airDraw();await airWait(fast?150:520+Math.random()*380)}
-  a.st='';if(fast){a.t=T;a.acts=A;return}
-  /* type it out word by word: quicker for long answers, about 1.4 s at most */
-  const W=T.split(/(\s+)/),per=Math.max(12,Math.min(45,1400/Math.max(1,W.length/2)));let out='';
-  for(let k=0;k<W.length;k++){out+=W[k];if(!/^\s+$/.test(W[k])){a.t=out;airType(a);await airWait(per)}}
-  a.t=T;a.acts=A}
-/* while typing, update just the last bubble so the log doesn't flicker */
-function airType(a){const l=$('airlog');if(!l)return;const b=l.lastElementChild&&l.lastElementChild.querySelector('.airbub');if(!b){airDraw();return}
-  const open=(a.t.match(/\*\*/g)||[]).length%2?a.t+'**':a.t;b.innerHTML=airMd(open)+'<span class="aircar" aria-hidden="true"></span>';l.scrollTop=l.scrollHeight}
+  a.st='';a.t=T;a.fx=!fast;airDraw();a.fx=0;
+  if(!fast)await airWait(Math.min(1300,180+T.split(/\s+/).length*28));
+  a.acts=A}
 const SLAPP=()=>/Android/i.test(navigator.userAgent)?'intent://#Intent;package=indwin.c3.shareapp;S.browser_fallback_url=https%3A%2F%2Fwww.sliceit.com%2F;end':'https://www.sliceit.com/';
 const SLC=t=>String(t||'').replace(/\bslice\b/g,'Slice');
 const SLBTN=()=>`<a class="spapp" href="${SLAPP()}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Slice app<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a>`;
