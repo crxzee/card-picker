@@ -1520,6 +1520,11 @@ html.rail .airfab{bottom:24px}
 .biohint{font-size:12.5px;text-align:center;margin:8px 0 0}
 .bioask{text-align:center;padding:24px 20px 18px}.bioask h2{margin:12px 0 6px;font-size:21px}.bioask p{margin:0 0 16px}.bioask .btn{width:100%;margin-top:8px}
 .bioic{width:64px;height:64px;margin:0 auto;border-radius:20px;display:grid;place-items:center;color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}.bioic svg{width:34px;height:34px}
+.othbtn{display:flex;align-items:center;gap:12px;width:100%;margin:-12px 0 22px;padding:10px 12px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--ac) 45%,var(--ln));background:color-mix(in srgb,var(--ac) 6%,transparent);color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.othbtn:hover{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 11%,transparent)}.othbtn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.othi{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+.otht{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.otht b{font-size:14.5px}.otht small{font-size:12.5px;color:var(--mu)}
+.othbtn>i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--on)}.othbtn>i svg{width:14px;height:14px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2667,7 +2672,7 @@ async function saveLists(){if(ADMN){NOTES=ADMN.filter(x=>String(x.t||'').trim())
 const isCustom=()=>!!S.useOther;
 function sugHTML(){if(S.useOther)return'';const q=S.q.trim().toLowerCase(),L=MERCH.filter(x=>x!=='Other');
   const oth=`<button type="button" class="sg" onclick="pickOther()">Other (custom merchant)</button>`,othr=`<button type="button" role="option" class="sgr" onclick="pickOther()"><b>Other</b> <span class="mu">custom merchant</span></button>`;
-  if(!q)return `<button type="button" class="lnk" onclick="pickOther()">Merchant not listed? Use a custom merchant</button>`;
+  if(!q)return `<button type="button" class="othbtn" onclick="pickOther()"><span class="othi" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="otht"><b>Shop not listed?</b><small>Add it as a custom merchant</small></span><i aria-hidden="true">${CHEVI}</i></button>`;
   if(L.some(x=>x.toLowerCase()===q))return'';
   const m=[...L.filter(x=>x.toLowerCase().startsWith(q)),...L.filter(x=>!x.toLowerCase().startsWith(q)&&x.toLowerCase().includes(q))].slice(0,6);
   return `<div class="sugl" role="listbox">${m.map(x=>`<button type="button" role="option" class="sgr" onclick="pickM(this.dataset.m)" data-m="${esc(x)}">${esc(x)}</button>`).join('')}${othr}</div>`}
