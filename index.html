@@ -1312,7 +1312,7 @@ input.ckb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .tvchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
 .tvchip{padding:7px 13px;border-radius:999px;border:1px solid var(--ln2);background:none;color:var(--tx);font:inherit;font-size:13.5px;cursor:pointer}.tvchip.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent)}
 .tvck{display:flex!important;align-items:center;gap:10px;margin-top:14px!important;font-weight:500!important}.tvck input{width:20px;height:20px;accent-color:var(--ac)}
-.tvf .btn{margin-top:16px}
+.tvf .btn{margin-top:16px}.tvf .btn.ghost{margin-top:8px}.tvk{margin-bottom:6px}
 .tvhero{margin-top:14px}
 .tvbest{padding:16px}
 .tvbh{display:flex;gap:14px;align-items:center;margin-bottom:10px}.tvbh .ckart{width:78px}.tvbh .ckart.v{width:40px;margin:0 19px}.tvbh>div{display:flex;flex-direction:column;gap:3px;min-width:0}.tvbh .tag{align-self:flex-start}.tvbh b{font-size:17px}
@@ -3806,14 +3806,16 @@ function tvOptions(kind,brand,intl){const cs=myCards().filter(c=>c.id!=='any'&&!
 function tvHacks(kind,brand,intl){const banks=new Set(myCards().map(c=>c.bank));
   return TRV.hacks.filter(h=>{const w=h.when;if(w.kind&&w.kind!==kind)return false;if(w.brand&&w.brand!==brand)return false;if(w.intl&&!intl)return false;if(h.when.brand==='Air India'&&kind!=='flight')return false;return true})
     .map(h=>({...h,lines:h.by?Object.entries(h.by).filter(([b])=>b==='*'||banks.has(b)).map(([b,t])=>({b,t})):[]}))}
-function travelTab(){const v=S.tv||(S.tv={k:'flight',q:'',amt:'',intl:false,run:false}),bl=TRV.brands[v.k];
-  return `<section class="tvw"><div class="tvhd"><span class="tvic" aria-hidden="true">${TVI}</span><div><h1>Travel</h1><p class="mu">Tell us what you’re booking. We’ll show the best card from your wallet, where to book it, and ways to pay less.</p></div></div>
-  <div class="box tvf"><div class="seg" role="group" aria-label="What are you booking?">${[['flight','Flight'],['hotel','Hotel']].map(([k,t])=>`<button type="button" class="${v.k===k?'on':''}" aria-pressed="${v.k===k}" onclick="S.tv.k='${k}';S.tv.q='';S.tv.run=false;render()">${t}</button>`).join('')}</div>
-   <label for="tvq">${v.k==='flight'?'Airline (optional)':'Hotel brand (optional)'}</label><input type="text" id="tvq" list="tvql" value="${esc(v.q)}" placeholder="${v.k==='flight'?'e.g. Air India, IndiGo, or leave blank':'e.g. Taj, Marriott, or leave blank'}" autocomplete="off" oninput="S.tv.q=this.value"><datalist id="tvql">${bl.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
-   <div class="tvchips">${bl.slice(0,5).map(b=>`<button type="button" class="tvchip${v.q===b?' on':''}" onclick="S.tv.q=${esc(JSON.stringify(b))};$('tvq').value=S.tv.q;document.querySelectorAll('.tvchip').forEach(x=>x.classList.toggle('on',x.textContent===S.tv.q))">${esc(b)}</button>`).join('')}</div>
-   ${v.k==='flight'?`<label class="tvck"><input type="checkbox" ${v.intl?'checked':''} onchange="S.tv.intl=this.checked"> International trip</label>`:''}
-   <label for="tvamt">About how much will it cost? (optional)</label><div class="rup"><span aria-hidden="true">₹</span><input type="text" id="tvamt" inputmode="decimal" autocomplete="off" value="${esc(v.amt)}" placeholder="e.g. 25,000" oninput="S.tv.amt=nf(this)"></div>
-   <button type="button" class="btn" onclick="S.tv.run=true;render();setTimeout(()=>{const r=$('tvres');if(r)r.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},60)">Find the best way to book</button></div>
+function travelTab(){const v=S.tv||(S.tv={k:'flight',q:'',amt:'',intl:false,run:false});if(v.k==='hotel')v.q='';const bl=TRV.brands.flight;
+  const go="S.tv.run=true;render();setTimeout(()=>{const r=$('tvres');if(r)r.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},60)";
+  return `<section class="tvw"><div class="box tvf">
+   <div class="schd" style="margin-bottom:8px"><label class="big" style="margin:0">I want to book a</label></div>
+   <div class="seg tvk" role="group" aria-label="I want to book a">${[['flight','Flight'],['hotel','Hotel']].map(([k,t])=>`<button type="button" class="${v.k===k?'on':''}" aria-pressed="${v.k===k}" onclick="S.tv.k='${k}';S.tv.run=false;render()">${t}</button>`).join('')}</div>
+   ${v.k==='flight'?`<label class="big" for="tvq" style="display:flex;align-items:center;gap:8px">Which airline? <span class="opt">(optional)</span></label><input type="text" id="tvq" list="tvql" value="${esc(v.q)}" placeholder="e.g. Air India, IndiGo" autocomplete="off" oninput="S.tv.q=this.value;document.querySelectorAll('.tvchip').forEach(x=>x.classList.toggle('on',x.textContent===this.value))" onkeydown="if(event.key==='Enter'){${go}}"><datalist id="tvql">${bl.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
+   <div class="tvchips">${bl.slice(0,5).map(b=>`<button type="button" class="tvchip${v.q===b?' on':''}" onclick="S.tv.q=S.tv.q===${esc(JSON.stringify(b))}?'':${esc(JSON.stringify(b))};$('tvq').value=S.tv.q;document.querySelectorAll('.tvchip').forEach(x=>x.classList.toggle('on',x.textContent===S.tv.q))">${esc(b)}</button>`).join('')}</div>`:''}
+   <label>Domestic or international?</label><div class="seg">${[[false,'Domestic'],[true,'International']].map(([x,t])=>`<button type="button" class="${!!v.intl===x?'on':''}" aria-pressed="${!!v.intl===x}" onclick="S.tv.intl=${x};render()">${t}</button>`).join('')}</div>
+   <label for="tvamt">Amount (₹)</label><input type="text" id="tvamt" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(v.amt))}" placeholder="e.g. ${v.k==='flight'?'12,000':'8,000'}" oninput="S.tv.amt=nf(this)" onkeydown="if(event.key==='Enter'){${go}}">
+   <button type="button" class="btn" onclick="${go}">Find the best way to book</button>${v.run?`<button type="button" class="btn ghost" onclick="S.tv={k:S.tv.k,q:'',amt:'',intl:false,run:false};render()">Reset</button>`:''}</div>
   ${v.run?tvResults():''}</section>`}
 function tvResults(){const v=S.tv,kind=v.k,raw=String(v.q||'').trim(),bl=TRV.brands[kind],brand=bl.find(b=>b.toLowerCase()===raw.toLowerCase())||(raw?raw:''),amt=+String(v.amt||'').replace(/[^0-9.]/g,'')||0,R=tvOptions(kind,brand,v.intl);
   if(!R.length)return `<div class="box" id="tvres"><p>Add your cards first, from <b>My Cards</b>.</p></div>`;
