@@ -4116,11 +4116,11 @@ const SPI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><d
 
 /* ---------- Notifications ----------
    Admin writes them in Admin → Notifications (shared, like Sparks). One is automatic: when this week's Slice Sparks are
-   published, everyone with a Slice card gets "Slice Sparks are updated". Dismissed ones move to the bell. */
+   published, everyone with a Slice card gets "Slice Sparks have updated". Dismissed ones move to the bell. */
 const BELLI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
 const NTACT={sparks:'Open Slice Sparks',travel:'Open Travel',pick:'Open Pick a card',cards:'Open My Cards',url:'Open a link'};
 function ntAuto(){const out=[],m=me();if(!m)return out;const sl=myCards().find(isSlice),live=SPARKS.filter(x=>!spExp(x));
-  if(sl&&live.length){const wk=spThu(),start=spReset()-7*864e5;out.push({id:'spk-'+wk,auto:1,ic:'spark',t:'Slice Sparks are updated',b:`${live.length} new spark${live.length>1?'s are':' is'} live till Thursday${live.length?': '+[...new Set(live.map(x=>x.m))].slice(0,3).join(', ')+(live.length>3?' and more':''):''}. Check them out and plan your spends around them.`,act:'sparks',btn:'See this week’s Sparks',ts:Math.max(start,Math.max(0,...live.map(x=>+x.ts||0)))})}
+  if(sl&&live.length){const wk=spThu(),start=spReset()-7*864e5;out.push({id:'spk-'+wk,auto:1,ic:'spark',t:'Slice Sparks have updated',b:`${live.length} new spark${live.length>1?'s are':' is'} live till Thursday${live.length?': '+[...new Set(live.map(x=>x.m))].slice(0,3).join(', ')+(live.length>3?' and more':''):''}. Check them out and plan your spends around them.`,act:'sparks',btn:'See this week’s Sparks',ts:Math.max(start,Math.max(0,...live.map(x=>+x.ts||0)))})}
   return out}
 function ntAud(x){const a=x.aud||'all';if(a==='all')return true;if(a==='slice')return !!myCards().find(isSlice);if(a.startsWith('card:'))return myCards().some(c=>c.id===a.slice(5));return false}
 function myNotes(){return [...ntAuto(),...NOTES.filter(x=>(!x.exp||x.exp>Date.now())&&ntAud(x))].sort((a,b)=>(b.ts||0)-(a.ts||0))}
@@ -4146,7 +4146,7 @@ function ntEsc(e){if(e.key==='Escape')ntClose()}
 function ntClose(){const d=$('ntov');if(d)d.remove();document.removeEventListener('keydown',ntEsc);const b=document.querySelector('.ntbell');if(b)b.outerHTML=ntBell()}
 /* Admin: notifications */
 function admNotes(){if(!ADMN)ADMN=NOTES.map(x=>({...x,e:x.exp?spD(x.exp):''}));const cs=CARDS.filter(c=>!c.own);
-  return `<h2 class="hi">Notifications</h2><p class="mu">Write alerts that show on people’s Home screen above Your Cards. When someone closes one with ×, it moves to the bell at the top. One alert is automatic: when you publish this week’s Slice Sparks, everyone with a Slice card gets “Slice Sparks are updated” with a button to see them.</p>
+  return `<h2 class="hi">Notifications</h2><p class="mu">Write alerts that show on people’s Home screen above Your Cards. When someone closes one with ×, it moves to the bell at the top. One alert is automatic: when you publish this week’s Slice Sparks, everyone with a Slice card gets “Slice Sparks have updated” with a button to see them.</p>
   ${ADMN.map((x,i)=>`<div class="box spadm"><div class="sphd"><b>Notification ${i+1}${x.e&&new Date(x.e+'T23:59:59')<Date.now()?' · ended':''}</b><button type="button" class="ed" onclick="ADMN.splice(${i},1);admTouch();renderAdm()">Remove</button></div>
    <label for="nt${i}">Title</label><input type="text" id="nt${i}" maxlength="80" value="${esc(x.t||'')}" placeholder="e.g. New: Travel tab" oninput="ADMN[${i}].t=this.value;admTouch()">
    <label for="nb${i}">Message</label><textarea id="nb${i}" maxlength="300" rows="3" class="ntta" oninput="ADMN[${i}].b=this.value;admTouch()">${esc(x.b||'')}</textarea>
