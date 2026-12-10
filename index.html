@@ -1138,6 +1138,87 @@ input.ckb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .selpill.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent)}
 .setbx #pfin{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;margin-top:14px}
 
+/* ---------- Bank SMS → limit: My Cards box, setup guide, phone animations, popup ---------- */
+.smsbx{padding:18px}
+.smshd{display:flex;gap:14px;align-items:flex-start}.smshd b{display:block;font-size:17px;margin-bottom:4px}.smshd small{display:block;font-size:14px;line-height:1.45}
+.smsic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.smsbt{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.smsbt .btn{flex:1 1 150px;margin:0}
+.smsg{margin-top:16px;border-top:1px solid var(--ln);padding-top:16px}
+.smsg .seg{margin-bottom:14px}
+.smsst{margin:14px 0 0;padding-left:22px;line-height:1.5;font-size:15px}.smsst li{margin-bottom:8px}.smsst li::marker{color:var(--ac);font-weight:700}
+.smsn{font-size:13.5px;line-height:1.45;margin:10px 0 0}
+.smsd{margin:0 auto;width:min(230px,64vw)}
+.smsd svg{display:block;width:100%;height:auto;overflow:visible}
+.sd-ph{fill:#0d0d0d;stroke:color-mix(in srgb,var(--tx) 22%,transparent);stroke-width:2}
+.sd-nt{fill:#262626}
+.sd-scr{fill:#f6f6f2}.sd-lock{fill:#1b2735}
+.sd-t{font-size:8px;fill:#555}.sd-b{font-weight:700;fill:#222}.sd-h{font-size:13px;font-weight:800;fill:#111}
+.sd-hl{font-weight:700;fill:#1d9a4f}
+.sd-bub{fill:#fff;stroke:#e2e2dc}
+.sd-sheet{fill:#fff;filter:drop-shadow(0 -6px 12px rgba(0,0,0,.18))}
+.sd-pki{fill:#000;stroke:#f5c542;stroke-width:2}.sd-pkl{font-size:13px;font-weight:800;fill:#f5c542}
+.sd-card{fill:#fff;stroke:#e2e2dc}
+.sd-tr{fill:none;stroke:#e7f5ea;stroke-width:5}
+.sd-ring{fill:none;stroke:url(#rg-good);stroke-width:5;stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:32.8;transform:rotate(-90deg);transform-origin:148px 120px}
+.sd-big{font-size:20px;font-weight:800;fill:#1d9a4f}
+.sd-up{fill:#c98400;font-weight:700}
+.sd-tst{fill:#1d9a4f}.sd-tt{fill:#fff;font-weight:700}
+.sd-pb{fill:#000}.sd-pbt{fill:#f5c542;font-weight:700}
+.sd-clk{font-size:30px;font-weight:300;fill:#fff}
+.sd-sw{fill:#ccc}.sd-swk{fill:#fff}
+.sd-tap{fill:rgba(120,120,120,.35);stroke:rgba(255,255,255,.9);stroke-width:2;opacity:0}
+.smsd .sd-s,.smsd .sd-tap,.smsd .sd-toast,.smsd .sd-n1,.smsd .sd-n2,.smsd .sd-pst,.smsd .sd-ring,.smsd .sd-swk,.smsd .sd-sw,.smsd .sd-pk,.smsd .sd-sheet{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease}
+.sd-s{opacity:0}
+.sd-s1{animation-name:sds1}.sd-s2{animation-name:sds2}.sd-s3{animation-name:sds3}
+@keyframes sds1{0%,31%{opacity:1}34%,98%{opacity:0}100%{opacity:1}}
+@keyframes sds2{0%,32%{opacity:0}35%,64%{opacity:1}67%,100%{opacity:0}}
+@keyframes sds3{0%,65%{opacity:0}68%,97%{opacity:1}100%{opacity:0}}
+.and .sd-lp{animation-name:sdlp;transform-origin:100px 124px;transform-box:view-box}
+@keyframes sdlp{0%,8%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1)}18%{transform:scale(1.35)}22%{transform:scale(1)}26%{transform:scale(1.35)}30%{opacity:1}32%,100%{opacity:0}}
+.and .sd-sheet{animation-name:sdsh;transform-box:view-box}
+@keyframes sdsh{0%,34%{transform:translateY(140px)}40%,100%{transform:none}}
+.and .sd-tp2{animation-name:sdtp;--t0:50%}
+@keyframes sdtp{0%,50%{opacity:0}53%{opacity:1}60%{opacity:1}62%,100%{opacity:0}}
+.and .sd-pk{animation-name:sdpk;transform-origin:162px 258px;transform-box:view-box}
+@keyframes sdpk{0%,54%{transform:none}57%{transform:scale(1.18)}61%,100%{transform:none}}
+.and .sd-ring{animation-name:sdrg}
+@keyframes sdrg{0%,70%{stroke-dashoffset:113.1}80%,100%{stroke-dashoffset:32.8}}
+.and .sd-toast{animation-name:sdts}
+@keyframes sdts{0%,79%{opacity:0;transform:translateY(8px)}83%,95%{opacity:1;transform:none}98%,100%{opacity:0}}
+.ios .sd-tp1{animation-name:sdtp1}
+@keyframes sdtp1{0%,10%{opacity:0}13%,19%{opacity:1}22%,100%{opacity:0}}
+.ios .sd-swk{animation-name:sdswk}
+@keyframes sdswk{0%,16%{transform:none}20%,100%{transform:translateX(12px)}}
+.ios .sd-sw{animation-name:sdsw}
+@keyframes sdsw{0%,16%{fill:#ccc}20%,100%{fill:#34c759}}
+.ios .sd-n1{animation-name:sdn1}
+@keyframes sdn1{0%,37%{opacity:0;transform:translateY(-30px)}41%,100%{opacity:1;transform:none}}
+.ios .sd-n2{animation-name:sdn2}
+@keyframes sdn2{0%,48%{opacity:0;transform:translateY(-20px)}52%,100%{opacity:1;transform:none}}
+.ios .sd-pst{animation-name:sdpst}
+@keyframes sdpst{0%,74%{opacity:1}78%,100%{opacity:0}}
+.ios .sd-tp3{animation-name:sdtp3}
+@keyframes sdtp3{0%,69%{opacity:0}71%,75%{opacity:1}77%,100%{opacity:0}}
+.ios .sd-ring{animation-name:sdrg2}
+@keyframes sdrg2{0%,76%{stroke-dashoffset:113.1}86%,100%{stroke-dashoffset:32.8}}
+.ios .sd-toast{animation-name:sdts2}
+@keyframes sdts2{0%,80%{opacity:0;transform:translateY(8px)}84%,95%{opacity:1;transform:none}98%,100%{opacity:0}}
+.sd-cap{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.sd-cap span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1px solid var(--ln2);color:var(--mu);animation:12s infinite}
+.sd-cap .c1{animation-name:sdc1}.sd-cap .c2{animation-name:sdc2}.sd-cap .c3{animation-name:sdc3}
+@keyframes sdc1{0%,32%{background:var(--ac);color:var(--on,#fff);border-color:var(--ac)}34%,100%{background:none}}
+@keyframes sdc2{0%,33%{background:none}35%,65%{background:var(--ac);color:var(--on,#fff);border-color:var(--ac)}67%,100%{background:none}}
+@keyframes sdc3{0%,66%{background:none}68%,99%{background:var(--ac);color:var(--on,#fff);border-color:var(--ac)}100%{background:none}}
+:root:not([data-theme=dark]) .sd-cap span{--on:#fff}
+@media (prefers-reduced-motion:reduce){.smsd *{animation:none!important}.smsd .sd-s3{opacity:1}.smsd .sd-tap{opacity:0}}
+.smsbox{text-align:left}.smsbox .payundo,.smsbox .lnkb:not(.inl){margin-left:auto!important;margin-right:auto!important;display:flex!important;justify-content:center}.smsbox .payh,.smsbox .payc,.smsbox .payamt,.smsbox .smsdl{text-align:center}
+.smsq{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--ac);background:color-mix(in srgb,var(--tx) 5%,transparent);border-radius:0 10px 10px 0;font-size:13.5px;color:var(--mu);line-height:1.45}
+.smsta{width:100%;min-height:110px;margin:0 0 4px;padding:12px;border-radius:14px;border:1px solid var(--ln2);background:var(--bg);color:var(--tx);font:inherit;font-size:15px;resize:vertical}
+.smspk{display:flex;flex-direction:column;gap:8px}
+.smspc{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--ln2);background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer}.smspc:hover{border-color:var(--ac)}
+.smsok{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 10px}.smsok .ckart{width:84px}.smsok .ckart.v{width:40px}
+.smsdl{margin:4px 0 14px;font-size:14px;color:var(--mu)}.smsdl.up b{color:var(--warn)}.smsdl.down b{color:var(--good)}
+
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2579,7 +2660,7 @@ function detailsTab(){const cs=myCards();
   if(!cs.length)return '<div class="box"><p style="margin:0">No cards selected yet. Open the menu and tap Select new cards.</p></div>';
   const banks=[...new Set(cs.map(c=>c.bank))].sort((a,b)=>a.localeCompare(b));if(S.dbank&&!banks.includes(S.dbank))S.dbank='';
   const so=S.dsort||'';
-  return `${cardsHero()}<div class="box"><h2 style="font-size:23px;line-height:1.2;margin-bottom:8px">Your Card Manager.</h2><p class="mu" style="margin-top:0;font-size:16px;line-height:1.5">Your card manager stores all your card details securely and keeps your cards ready for your next payment.</p>
+  return `${cardsHero()}${smsBox()}<div class="box"><h2 style="font-size:23px;line-height:1.2;margin-bottom:8px">Your Card Manager.</h2><p class="mu" style="margin-top:0;font-size:16px;line-height:1.5">Your card manager stores all your card details securely and keeps your cards ready for your next payment.</p>
   <label for="dq" style="margin-top:6px">Search cards</label><input type="text" id="dq" value="${esc(S.dq||'')}" placeholder="Search by bank or card, e.g. Atlas" autocomplete="off" oninput="S.dq=this.value;dRefresh()">
   <div class="g2"><div><label for="dbk">Bank</label><select id="dbk" onchange="S.dbank=this.value;dRefresh()"><option value="">All banks</option>${banks.map(b=>`<option value="${esc(b)}"${S.dbank===b?' selected':''}>${esc(b)}</option>`).join('')}</select></div>
   <div><label for="dso">Sort by</label><select id="dso" onchange="S.dsort=this.value;dRefresh()"><option value="">Wallet order</option><option value="hi"${so==='hi'?' selected':''}>Highest limit</option><option value="lo"${so==='lo'?' selected':''}>Lowest limit</option><option value="bank"${so==='bank'?' selected':''}>Bank A to Z</option></select></div></div>
@@ -3467,6 +3548,83 @@ initShared();
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.upit');if(!a)return;if(a.dataset.go){delete a.dataset.go;return}
     e.preventDefault();e.stopPropagation();const r=a.getBoundingClientRect();
     sweepPage({x:r.left+r.width/2,y:r.top+r.height/2,go:()=>{a.dataset.go='1';a.click()}})},true)})();
+
+;/* ---------- Bank SMS → credit limit: parse a card SMS and update that card's used / available limit ----------
+   Entry points: Android share sheet (PWA share_target → ?text=), iPhone Shortcut (copies SMS → "Paste bank SMS"),
+   ?sms= in the URL, and the Paste button in My Cards. Nothing is sent anywhere: it is all read on this device. */
+const SMSK={'american express':'amex|american express','sbi card':'sbi','au bank':'au bank|au small|aubank','idfc first bank':'idfc','yes bank':'yes bank|yesbnk|yesbank','federal bank':'federal|fedbnk','indusind bank':'indusind','hdfc bank':'hdfc','axis bank':'axis','icici bank':'icici','kotak bank':'kotak','rbl bank':'rbl','hsbc':'hsbc','standard chartered':'stanchart|standard chartered|scb','bob card':'bob|bank of baroda','onecard':'onecard|one card','slice':'slice','scapia':'scapia','tata neu':'tata neu'};
+function smsParse(raw){const t=String(raw||'').replace(/\s+/g,' ').trim();if(!t)return null;const n=s=>+String(s).replace(/,/g,'');
+  const AV=/(?:avl|avbl|aval|avail(?:able)?)\.?\s*(?:cr(?:edit)?\.?\s*)?(?:lmt|limit|bal(?:ance)?)\b[^\d]{0,14}([\d,]+(?:\.\d{1,2})?)/i,TL=/(?:total|tot)\.?\s*(?:cr(?:edit)?\.?\s*)?(?:lmt|limit)\b[^\d]{0,14}([\d,]+(?:\.\d{1,2})?)/i;
+  const ma=t.match(AV),mt=t.match(TL),skip=[ma,mt].filter(Boolean).map(m=>[m.index,m.index+m[0].length]);
+  let amt=null;for(const m of t.matchAll(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)/gi)){if(skip.some(([a,b])=>m.index>=a&&m.index<b))continue;amt=n(m[1]);break}
+  const l4m=t.match(/(?:[x*]{2,}\s*|ending\s*(?:with|in)?\s*|card\s*(?:no\.?|number)?\s*[x*]*\s*)(\d{4})\b/i);
+  const pay=/payment (?:of|received|credited)|received (?:a )?payment|thank you for (?:the )?payment|has been credited|refund|reversal|reversed/i.test(t)&&!/spent|debited|purchase|txn of|transaction of|used for/i.test(t);
+  const lo=t.toLowerCase(),bank=Object.keys(SMSK).find(b=>new RegExp('\\b('+SMSK[b]+')','i').test(lo))||'';
+  const r={t,l4:l4m?l4m[1]:'',amt,avl:ma?n(ma[1]):null,tot:mt?n(mt[1]):null,pay,bank};return r.amt==null&&r.avl==null?null:r}
+const smsBankOf=c=>{const b=String(c.bank||'').toLowerCase();return Object.keys(SMSK).find(k=>b===k||b.startsWith(k.split(' ')[0]))||b};
+function smsMatch(p){const m=me(),cs=myCards(),v=m.vault||{},map=m.smsmap||{};
+  if(p.l4){const a=cs.filter(c=>(v[c.id]&&v[c.id].l4===p.l4)||map[p.l4]===c.id);if(a.length===1)return{c:a[0]}}
+  let pool=p.bank?cs.filter(c=>smsBankOf(c)===p.bank):[];if(pool.length===1)return{c:pool[0],guess:true};
+  return{pick:pool.length?pool:cs}}
+let SMS=null;
+function smsRead(text,src){if(!S.auth||!me()){S.inSms=text;return}const p=smsParse(text);
+  if(!p){SMS={st:'bad',t:String(text||'').slice(0,400)};smsRender();return}
+  const r=smsMatch(p);SMS={st:r.c?'ready':'pick',p,c:r.c||null,guess:!!r.guess,pick:r.pick||[],src};if(r.c)smsApply();else smsRender()}
+function smsApply(){const p=SMS.p,c=SMS.c,m=me();m.limits=m.limits||{};const o=m.limits[c.id]?{...m.limits[c.id]}:null;
+  if(p.l4){m.smsmap=m.smsmap||{};m.smsmap[p.l4]=c.id}
+  let a=o?+o.a||0:0,u=o?+o.u||0:0;if(p.tot)a=p.tot;
+  if(p.avl!=null){if(!a){SMS={...SMS,st:'needlim',prev:o};smsRender();return}u=Math.max(0,a-p.avl)}
+  else if(p.amt!=null)u=Math.max(0,u+(p.pay?-p.amt:p.amt));
+  if(a)u=Math.min(u,a);m.limits[c.id]={...(o||{}),a,u,t:Date.now(),src:'sms'};SMS={...SMS,st:'done',prev:o,u0:o?+o.u||0:0,u,a};save();render();smsRender()}
+function smsSetLim(){const i=$('smsl'),v=+String(i&&i.value||'').replace(/[^0-9.]/g,'');if(!(v>0)){toast('Add the card’s total credit limit.');return}const m=me();m.limits=m.limits||{};m.limits[SMS.c.id]={...(m.limits[SMS.c.id]||{}),a:v,u:0,t:Date.now()};smsApply()}
+function smsUndo(){const m=me();if(SMS&&SMS.c){if(SMS.prev)m.limits[SMS.c.id]=SMS.prev;else delete m.limits[SMS.c.id];save();render()}smsClose();toast('Undone. The limit is back to what it was.')}
+function smsClose(){SMS=null;const d=$('smsov');if(d)d.remove()}
+async function smsPaste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(t&&smsParse(t)){smsRead(t,'clip');return}SMS={st:'paste',t};smsRender()}
+function smsRender(){if(!SMS){smsClose();return}let d=$('smsov');if(!d){d=document.createElement('div');d.id='smsov';d.className='popbg';d.onclick=e=>{if(e.target===d)smsClose()};document.body.appendChild(d)}
+  const p=SMS.p,c=SMS.c,hd=t=>`<div class="poph">${popBk('smsClose()')}<b id="smst">${t}</b>${popX('smsClose()')}</div>`;let b='';
+  const quote=p?`<blockquote class="smsq">${esc(p.t.length>220?p.t.slice(0,220)+'…':p.t)}</blockquote>`:'';
+  if(SMS.st==='paste')b=hd('Paste a bank SMS')+`<p class="mu" style="margin-top:0">Copy a credit card SMS from your bank and paste it here. It’s read on this phone only.</p><textarea id="smst2" class="smsta" placeholder="e.g. Rs 2,450 spent on your Axis Bank card XX2168 at Swiggy. Avl Lmt: Rs 87,550">${esc(SMS.t||'')}</textarea><button type="button" class="btn" onclick="smsRead($('smst2').value,'paste')">Update limit</button>`;
+  else if(SMS.st==='bad')b=hd('Couldn’t read that SMS')+`<p>We couldn’t find an amount or an available limit in this message. Paste a credit card SMS from your bank, the kind that says “spent” or “Avl Lmt”.</p><textarea id="smst2" class="smsta">${esc(SMS.t||'')}</textarea><button type="button" class="btn" onclick="smsRead($('smst2').value,'paste')">Try again</button>`;
+  else if(SMS.st==='pick')b=hd('Which card is this?')+quote+`<p class="mu">${p.l4?`Card ending <b>${esc(p.l4)}</b>. `:''}Pick the card and PiKa remembers it next time.</p><div class="smspk">${SMS.pick.map(x=>`<button type="button" class="smspc" onclick="SMS.c=cardById('${x.id}');smsApply()"><span class="ckart${FACEIMG[x.id]&&FACEIMG[x.id].v?' v':''}">${faceSVG(x)}</span><b>${esc(cname(x))}</b></button>`).join('')}</div>`;
+  else if(SMS.st==='needlim')b=hd('Add this card’s limit')+quote+`<p>The SMS says <b>${inr2(p.avl)}</b> is available on <b>${esc(cname(c))}</b>. Add the card’s total credit limit once, and PiKa works out how much you’ve used.</p><div class="rup"><span aria-hidden="true">₹</span><input type="text" id="smsl" inputmode="decimal" autocomplete="off" placeholder="Total credit limit" oninput="nf(this)" onkeydown="if(event.key==='Enter')smsSetLim()"></div><button type="button" class="btn" onclick="smsSetLim()">Save and update</button>`;
+  else if(SMS.st==='done'){const pc=SMS.a?Math.min(100,Math.round(SMS.u/SMS.a*100)):0,tone=limTone(pc),d0=SMS.u-SMS.u0;
+    b=`<div class="payxc">${popX('smsClose()')}</div><div class="smsok"><span class="ckart${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}">${faceSVG(c)}</span>${SMS.a?ringMini(pc,tone,pc+'% of the limit used'):''}</div><h2 class="payh" id="smst">Limit updated</h2><p class="mu payc">${esc(cname(c))}${p.l4?' · ending '+esc(p.l4):''}</p>
+      ${SMS.a?`<div class="payamt" data-v="${Math.round(SMS.a-SMS.u)}">${inr2(SMS.a-SMS.u)}</div><p class="mu payc">available of ${inr2(SMS.a)}</p>`:`<div class="payamt">${inr2(SMS.u)}</div><p class="mu payc">used so far</p>`}
+      <p class="smsdl ${d0>0?'up':d0<0?'down':''}">${d0>0?`Used went up by <b>${inr2(d0)}</b>`:d0<0?`Used went down by <b>${inr2(-d0)}</b>`:'No change in used amount'}${SMS.guess?` · matched by bank name`:''}</p>
+      <button type="button" class="btn" onclick="smsClose()">Done</button><button type="button" class="lnkb payundo" onclick="smsUndo()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>${SMS.guess?`<button type="button" class="lnkb" onclick="SMS={...SMS,st:'pick',pick:myCards()};smsUndoSilent();smsRender()">Wrong card?</button>`:''}`}
+  d.innerHTML=`<div class="popbox paybox smsbox" role="dialog" aria-modal="true" aria-labelledby="smst">${b}</div>`;if(SMS.st==='done')countUps(d);const f=d.querySelector('textarea,#smsl');if(f)f.focus()}
+function smsUndoSilent(){const m=me();if(SMS&&SMS.c){if(SMS.prev)m.limits[SMS.c.id]=SMS.prev;else delete m.limits[SMS.c.id];save();render()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SMS)smsClose()});
+/* incoming SMS from the share sheet (?text=) or a link (?sms=) */
+(()=>{try{const q=new URLSearchParams(location.search),t=q.get('sms')||q.get('text')||'';if(t){S.inSms=[q.get('title'),t].filter(Boolean).join(' ');history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}})();
+const _smsR0=render;render=function(){_smsR0.apply(this,arguments);if(S.inSms&&S.auth&&me()&&!me().setup){const t=S.inSms;S.inSms=null;setTimeout(()=>smsRead(t,'share'),350)}};
+if(S.inSms){let k=0;const iv=setInterval(()=>{if(!S.inSms||++k>40){clearInterval(iv);return}if(S.auth&&me()&&!me().setup)render()},250)}
+
+/* ---------- My Cards: SMS box, setup guide and its animations ---------- */
+const smsHost=()=>location.origin+location.pathname,smsWebOk=()=>{try{return /^https?:$/.test(location.protocol)&&window.top===window}catch(e){return false}};
+function smsBox(){const os=S.smsOS||(IOS?'ios':'and'),g=!!S.smsG;
+  return `<div class="box smsbx"><div class="smshd"><span class="smsic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><div><b>Update limits from bank SMS</b><small class="mu">Your bank texts you after every spend. Share that SMS with PiKa and the card’s limit updates by itself.</small></div></div>
+  <div class="smsbt"><button type="button" class="btn" onclick="smsPaste()">Paste bank SMS</button><button type="button" class="btn ghost" aria-expanded="${g}" onclick="S.smsG=!S.smsG;render()">${g?'Hide setup':'How to set it up'}</button></div>
+  ${g?`<div class="smsg"><div class="seg" role="group" aria-label="Your phone"><button type="button" class="${os==='and'?'on':''}" onclick="S.smsOS='and';render()">Android</button><button type="button" class="${os==='ios'?'on':''}" onclick="S.smsOS='ios';render()">iPhone</button></div>
+    ${os==='and'?smsDemoAnd():smsDemoIos()}
+    ${os==='and'?`<ol class="smsst"><li><b>Install PiKa.</b> In Chrome, open the ⋮ menu and tap <b>Add to Home screen</b> (or <b>Install app</b>). Sharing only works from the installed app.</li><li><b>Long-press a bank SMS</b> in your Messages app and tap <b>Share</b>.</li><li><b>Pick PiKa Miles.</b> PiKa opens, finds the card from its last 4 digits and updates the limit. Undo is one tap away.</li></ol>`
+    :`<ol class="smsst"><li>Open the <b>Shortcuts</b> app, go to <b>Automation</b>, tap <b>+</b> and choose <b>Message</b>.</li><li>Under <b>Message Contains</b> type <b>Avl Lmt</b> (the words your bank uses for available limit). Choose <b>Run Immediately</b>, then <b>Next</b>.</li><li>Tap <b>New Blank Automation</b>, add <b>Copy to Clipboard</b> and set it to <b>Shortcut Input</b>. Then add <b>Show Notification</b> with the text “Bank SMS copied, open PiKa”.</li><li>When the notification shows, open PiKa and tap <b>Paste bank SMS</b>. The limit updates.</li></ol>
+      ${smsWebOk()?`<p class="mu smsn">Using PiKa in Safari instead of from the Home Screen? Replace step 3 with <b>URL Encode</b> (input: Shortcut Input) and <b>Open URLs</b> set to the link below plus the encoded text. PiKa then updates without the paste.</p><div class="upirow"><b class="upid">${esc(smsHost())}?sms=</b><button type="button" class="cdb" onclick="payCopy('${esc(smsHost())}?sms=','Link')">Copy</button></div>`:''}
+      <p class="mu smsn">Shortcut names can differ a little between iOS versions. Make one automation for each wording your bank uses, like “Avl Lmt” and “available limit”.</p>`}</div>`:''}</div>`}
+const SMSTXT='AXISBK: Rs 2,450 spent on card XX2168 at Swiggy. Avl Lmt Rs 87,550';
+const smsBub=(x,y,w)=>`<g><rect x="${x}" y="${y}" width="${w}" height="54" rx="12" class="sd-bub"/><text x="${x+10}" y="${y+16}" class="sd-t sd-b">AXISBK</text><text x="${x+10}" y="${y+30}" class="sd-t">Rs 2,450 spent on card XX2168</text><text x="${x+10}" y="${y+43}" class="sd-t">at Swiggy. <tspan class="sd-hl">Avl Lmt Rs 87,550</tspan></text></g>`;
+const smsPika=()=>`<rect x="14" y="40" width="172" height="300" rx="10" class="sd-scr"/><text x="26" y="66" class="sd-t sd-h">PiKa Miles</text><rect x="26" y="84" width="148" height="196" rx="14" class="sd-card"/><rect x="42" y="100" width="62" height="39" rx="5" fill="#2a0b1c"/><rect x="48" y="112" width="11" height="8" rx="2" fill="#e8c46a"/><circle cx="148" cy="120" r="18" class="sd-tr"/><circle cx="148" cy="120" r="18" class="sd-ring"/><text x="148" y="124" text-anchor="middle" class="sd-t sd-b">71%</text><text x="42" y="168" class="sd-t sd-b" style="font-size:11px">Limit updated</text><text x="42" y="186" class="sd-t">Axis Bank Atlas · ending 2168</text><text x="42" y="214" class="sd-big">₹87,550</text><text x="42" y="230" class="sd-t">available of ₹3,00,000</text><text x="42" y="256" class="sd-t sd-up">Used went up by ₹2,450</text><g class="sd-toast"><rect x="34" y="296" width="132" height="26" rx="13" class="sd-tst"/><text x="100" y="313" text-anchor="middle" class="sd-t sd-tt">✓ Card limit updated</text></g>`;
+const sdWrap=(cls,inner,lab)=>`<figure class="smsd ${cls}" role="img" aria-label="${esc(lab)}"><svg viewBox="0 0 200 360" font-family="inherit"><rect x="6" y="6" width="188" height="348" rx="28" class="sd-ph"/><rect x="80" y="16" width="40" height="8" rx="4" class="sd-nt"/>${inner}</svg><figcaption class="sd-cap"><span class="c1">1</span><span class="c2">2</span><span class="c3">3</span></figcaption></figure>`;
+function smsDemoAnd(){return sdWrap('and',`
+  <g class="sd-s sd-s1"><rect x="14" y="40" width="172" height="300" rx="10" class="sd-scr"/><text x="26" y="64" class="sd-t sd-h">Messages</text><text x="26" y="80" class="sd-t">AXISBK</text>${smsBub(22,96,156)}<circle cx="100" cy="124" r="14" class="sd-tap sd-lp"/></g>
+  <g class="sd-s sd-s2"><rect x="14" y="40" width="172" height="300" rx="10" class="sd-scr"/>${smsBub(22,96,156)}<rect x="14" y="200" width="172" height="140" rx="18" class="sd-sheet"/><text x="28" y="224" class="sd-t sd-b">Share</text>
+    ${[['WhatsApp','#25d366'],['Gmail','#ea4335'],['Notes','#f5b400']].map(([n,c],i)=>`<circle cx="${42+i*40}" cy="258" r="15" fill="${c}" opacity=".75"/><text x="${42+i*40}" y="290" text-anchor="middle" class="sd-t" style="font-size:7px">${n}</text>`).join('')}<g class="sd-pk"><circle cx="162" cy="258" r="15" class="sd-pki"/><text x="162" y="263" text-anchor="middle" class="sd-pkl">P</text><text x="162" y="290" text-anchor="middle" class="sd-t" style="font-size:7px">PiKa Miles</text></g><circle cx="162" cy="258" r="13" class="sd-tap sd-tp2"/></g>
+  <g class="sd-s sd-s3">${smsPika()}</g>`,'Animation: long-press the bank SMS, tap Share, pick PiKa Miles, and the card limit updates.')}
+function smsDemoIos(){return sdWrap('ios',`
+  <g class="sd-s sd-s1"><rect x="14" y="40" width="172" height="300" rx="10" class="sd-scr"/><text x="26" y="66" class="sd-t sd-h">Automation</text><rect x="22" y="82" width="156" height="66" rx="12" class="sd-bub"/><text x="34" y="102" class="sd-t sd-b">When I get a message</text><text x="34" y="118" class="sd-t">containing <tspan class="sd-hl">“Avl Lmt”</tspan></text><text x="34" y="136" class="sd-t">Run Immediately</text><rect x="140" y="127" width="26" height="14" rx="7" class="sd-sw"/><circle cx="147" cy="134" r="5.5" class="sd-swk"/>
+    <rect x="22" y="160" width="156" height="34" rx="10" class="sd-bub"/><text x="34" y="181" class="sd-t">Copy to Clipboard · Shortcut Input</text><rect x="22" y="200" width="156" height="34" rx="10" class="sd-bub"/><text x="34" y="221" class="sd-t">Show Notification</text><circle cx="153" cy="134" r="12" class="sd-tap sd-tp1"/></g>
+  <g class="sd-s sd-s2"><rect x="14" y="40" width="172" height="300" rx="10" class="sd-lock"/><text x="100" y="98" text-anchor="middle" class="sd-clk">19:06</text><g class="sd-n1">${smsBub(22,124,156)}</g><g class="sd-n2"><rect x="22" y="186" width="156" height="40" rx="12" class="sd-bub"/><text x="34" y="203" class="sd-t sd-b">Shortcuts</text><text x="34" y="217" class="sd-t">Bank SMS copied, open PiKa</text></g></g>
+  <g class="sd-s sd-s3">${smsPika()}<g class="sd-pst"><rect x="40" y="296" width="120" height="26" rx="13" class="sd-pb"/><text x="100" y="313" text-anchor="middle" class="sd-t sd-pbt">Paste bank SMS</text><circle cx="100" cy="309" r="12" class="sd-tap sd-tp3"/></g></g>`,'Animation: an iPhone Shortcut copies the bank SMS when it arrives, then Paste bank SMS in PiKa updates the card limit.')}
 </script>
 <form name="pika-reports" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="Summary"><input name="Report"><input name="Name"><input name="Email"><input name="Shop name"><input name="Shop UPI ID"><input name="Category"><input name="MCC"><input name="Message"><input name="Sent at"></form>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
