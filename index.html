@@ -1466,6 +1466,9 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .sphow[aria-expanded=true]{color:var(--tx);border-color:var(--mu)}.sphow:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .sphelp[hidden]{display:none}.sphelp{margin:6px 0 4px!important}
 .plring{margin-bottom:0}
+.adslot{margin-top:14px}.adslot.off{opacity:.65}.adsb{display:flex;gap:8px}
+.adpd{margin-top:14px}.adpd>summary{cursor:pointer;color:var(--ac);font-weight:700;font-size:14px;margin-bottom:8px}.adpd .btn{margin-top:10px}
+.adslot textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;background:var(--rs);color:var(--tx);border:1px solid var(--ln2);border-radius:var(--r1);padding:10px 12px;min-height:130px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2066,19 +2069,23 @@ async function chgPw(){const cp=$('cp').value,p=$('np').value;if(!(await okPw(cp
    the person doesn't already have that card, and the card would earn something on this purchase. */
 let SPARKS=[],ADMS=null,NOTES=[],ADMN=null;
 let ADS={on:false,id:'scapia',url:'',every:4,cta:'Apply with our referral link',why:["Instant Approval", "No joining or annual fee, ever", "Zero forex markup on international spends", "Up to 20% back in Scapia Coins on flights, hotels and buses booked in the Scapia app, redeemed instantly", "Scapia Coins on your everyday spends too (5 coins = ₹1)", "5% in Scapia Coins on UPI with the RuPay version, on payments of ₹500 or more", "Unlimited domestic airport lounge access when you spend ₹20,000 in the previous month", "Free airport shopping, dining or spa worth up to ₹1,000, unlimited times a month, on ₹20,000 monthly spend"],whyAt:'Dec 2026'};
-function adPick(){const A=ADS,m=me();S.ad=null;if(!A.on||!/^https:\/\//i.test(A.url||'')||!m)return;const c=cardById(A.id);if(!c||m.cards.some(id=>{const k=cardById(id);return id===c.id||(k&&k.name===c.name)}))return;
-  m.adN=(m.adN||0)+1;if(m.adN%Math.max(2,+A.every||4))return;
-  const f={...S.form,m:effM()},x={c,...score(c,f)};if(x.x||!(x.r>0))return;const a=S.amtUsed>0?S.amtUsed:0;let v=null;
+/* several cards can be advertised: each is a slot {id,url,why,whyAt,on}; older saves with one card become one slot */
+function adSlots(G){G=G||ADS;if(Array.isArray(G.slots)&&G.slots.length)return G.slots;return G.id?[{id:G.id,url:G.url||'',why:G.why||[],whyAt:G.whyAt||'',on:true}]:[]}
+function adPick(){const A=ADS,m=me();S.ad=null;if(!A.on||!m)return;
+  const owns=c=>m.cards.some(id=>{const k=cardById(id);return id===c.id||(k&&k.name===c.name)}),f={...S.form,m:effM()},a=S.amtUsed>0?S.amtUsed:0;
+  const C=adSlots(A).filter(g=>g.on!==false&&/^https:\/\//i.test(g.url||'')).map(g=>{const c=cardById(g.id);if(!c||owns(c))return null;const x={c,...score(c,f)};if(x.x||!(x.r>0))return null;return{g,c,x}}).filter(Boolean);
+  if(!C.length)return;m.adN=(m.adN||0)+1;if(m.adN%Math.max(2,+A.every||4))return;
+  const pick=C[(m.adK=(m.adK||0)+1)%C.length],{c,x,g}=pick;let v=null;
   if(a>0){const e0=earn(c,x.r,a);v=e0.v;try{v=capApply(c,x,a,v,f,[])}catch(e){}}
-  S.ad={id:c.id,r:x.r,n:x.n,v,a}}
-function adHTML(A,G,pv){A=A||S.ad;G=G||ADS;const c=A&&cardById(A.id);if(!c)return'';
+  S.ad={id:c.id,r:x.r,n:x.n,v,a,g}}
+function adHTML(A,G,pv){A=A||S.ad;G=G||(A&&A.g)||adSlots()[0]||ADS;const c=A&&cardById(A.id);if(!c)return'';
   return `<div class="res adres${S.fresh?' rin':''}" role="article" aria-label="Advertisement for ${esc(cname(c))}"><div class="band" style="background:${glowOf(c)}"></div><div class="in adin" style="--g:${glowOf(c)}">
   <div class="adimg${FACEIMG[c.id]&&FACEIMG[c.id].v?'':' h'}" aria-hidden="true"><div class="adimg-in">${faceSVG(c)}<i class="adshine"></i></div></div><div class="adbody">
   <div class="trow">${typeBadge(c)}<span class="adtag">#Ad</span></div>
   <div class="row"><div><b>${esc(cname(c))}</b><div class="mu">${A.v!=null&&A.a>0?'You could have earned this on this purchase':'What this card earns here'}</div></div>
   <div class="rwd"><div class="rate">${rr(A.r)}%</div>${A.v!=null&&A.a>0?`<div class="gain">${inr2(A.v)}</div><div class="mu">on ${inr2(A.a)}</div>`:''}</div></div>
   <div class="adcta"><a class="btn sm" href="${esc(G.url||'#')}" target="_blank" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()${pv?';event.preventDefault();toast(\'Preview: this opens your referral link.\')':''}" aria-label="Apply now (opens in a new tab)">Apply now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button type="button" class="lnkb inl" onclick="${pv?'adWhyPrev()':'adWhy()'}">Why should I get this card?</button></div></div></div></div>`}
-function adWhy(A,G,pv){A=A||S.ad;G=G||ADS;let d=$('discov');if(d)d.remove();const c=cardById((A||{}).id);if(!c)return;const W=(G.why||[]).filter(x=>String(x).trim());
+function adWhy(A,G,pv){A=A||S.ad;G=G||(A&&A.g)||adSlots()[0]||ADS;let d=$('discov');if(d)d.remove();const c=cardById((A||{}).id);if(!c)return;const W=(G.why||[]).filter(x=>String(x).trim());
   d=document.createElement('div');d.id='discov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
   d.innerHTML=`<div class="popbox whybox" role="dialog" aria-modal="true" aria-labelledby="whyh"><div class="poph">${popBk("$('discov').remove()")}<span class="adtag" style="margin-right:auto">#Ad</span>${popX("$('discov').remove()")}</div>
   ${cardArt(c)}<h2 id="whyh">Why get the ${esc(c.name)} card?</h2>
@@ -2491,22 +2498,26 @@ function rpStatusTxt(k){return RPDB.ok[k]!=null?' · listed now as accepts':RPDB
 
 
 /* Admin → Ads preview: shows the ad as people will see it, using the settings on screen (saved or not) */
-function adPrevData(){const G=ADMA||ADS,c=cardById(G.id);if(!c)return null;const a=5000,r=+(c.baseOn??c.base)||0;let v=null;try{v=earn(c,r,a).v}catch(e){}return{id:c.id,r,v,a,n:''}}
-function adPrevHTML(){const A=adPrevData();if(!A)return '<p class="mu">Choose a card above to see the preview.</p>';return `<p class="mu small" style="margin:0 0 8px">Sample: a ₹5,000 purchase at the card’s base rate. Real ads use the person’s actual purchase.</p><div class="adpv" onclick="event.stopPropagation()">${adHTML(A,ADMA||ADS,1)}</div>`}
-function adWhyPrev(){const A=adPrevData();if(A)adWhy(A,ADMA||ADS,1)}
-function admAdPrev(){const e=$('adprev');if(e)e.innerHTML=adPrevHTML();adFit();requestAnimationFrame(adFit)}
+function adPrevData(k){const g=(ADMA?ADMA.slots:adSlots())[k||0];const c=g&&cardById(g.id);if(!c)return null;const a=5000,r=+(c.baseOn??c.base)||0;let v=null;try{v=earn(c,r,a).v}catch(e){}return{id:c.id,r,v,a,n:'',g}}
+function adPrevHTML(k){const A=adPrevData(k);if(!A)return '<p class="mu">Choose a card above to see the preview.</p>';return `<p class="mu small" style="margin:0 0 8px">Sample: a ₹5,000 purchase at the card’s base rate. Real ads use the person’s actual purchase.</p><div class="adpv" onclick="event.stopPropagation()">${adHTML(A,A.g,1)}</div>`}
+function adWhyPrev(k){const A=adPrevData(k);if(A)adWhy(A,A.g,1)}
+function admAdPrev(k){(k==null?(ADMA?ADMA.slots.map((_,i)=>i):[]):[k]).forEach(i=>{const e=$('adprev'+i);if(e)e.innerHTML=adPrevHTML(i)});adFit();requestAnimationFrame(adFit)}
+
 let ADMA=null;
-function admAds(){if(!ADMA){ADMA=Object.assign({},ADS);if(!cardById(ADMA.id)){const sc=CARDS.find(c=>!c.own&&/scapia/i.test(c.name+' '+c.id));if(sc)ADMA.id=sc.id}}const A=ADMA,cs=CARDS.filter(c=>!c.own&&c.id!=='any').sort((a,b)=>cname(a).localeCompare(cname(b)));
-  return `<p class="mu">A referral ad appears as a result labelled <b>#Ad</b>, right under the recommended card, every few searches. It shows what that card would have earned on the purchase. It’s never shown to someone who already has the card, or when the card earns nothing there.</p>
+function admAds(){if(!ADMA){ADMA={on:!!ADS.on,every:+ADS.every||4,slots:adSlots().map(g=>({...g,why:[...(g.why||[])]}))};if(!ADMA.slots.length){const sc=CARDS.find(c=>!c.own&&/scapia/i.test(c.name+' '+c.id));ADMA.slots.push({id:sc?sc.id:'',url:'',why:[],whyAt:'',on:true})}}
+  const A=ADMA,cs=CARDS.filter(c=>!c.own&&c.id!=='any').sort((a,b)=>cname(a).localeCompare(cname(b))),live=A.slots.filter(g=>g.on!==false&&/^https:\/\//i.test(g.url||'')&&cardById(g.id)).length;
+  return `<p class="mu">A referral ad appears as a result labelled <b>#Ad</b>, right under the recommended card, every few searches. It shows what that card would have earned on the purchase. It’s never shown to someone who already has the card, or when the card earns nothing there. With several cards, the app takes turns between the ones that fit each search.</p>
   <div class="adset"><label class="chk"><input type="checkbox" ${A.on?'checked':''} onchange="ADMA.on=this.checked;admTouch()"><span>Show referral ads</span></label>
-  <label for="ada">Card to advertise</label><select id="ada" onchange="ADMA.id=this.value;admTouch();admAdPrev()">${cs.some(c=>c.id===A.id)?'':`<option value="" selected disabled>Choose a card${A.id?' (the saved one is no longer in the list)':''}</option>`}${cs.map(c=>`<option value="${esc(c.id)}"${c.id===A.id?' selected':''}>${esc(cname(c))}</option>`).join('')}</select>
-  <label for="adu">Your referral link</label><input type="text" id="adu" inputmode="url" placeholder="https://…" value="${esc(A.url||'')}" oninput="ADMA.url=this.value.trim();admTouch()">
-  <label for="ade">Show once every</label><select id="ade" onchange="ADMA.every=+this.value;admTouch()">${[3,4,5,6,8,10].map(n=>`<option value="${n}"${+A.every===n?' selected':''}>${n} searches</option>`).join('')}</select>
-  <label for="adw">Why get this card? (one reason per line)</label><textarea id="adw" rows="7" oninput="ADMA.why=this.value.split('\n');admTouch()">${esc((A.why||[]).join('\n'))}</textarea>
-  <label for="adwa">Benefits checked on</label><input type="text" id="adwa" maxlength="30" placeholder="e.g. Dec 2026" value="${esc(A.whyAt||'')}" oninput="ADMA.whyAt=this.value;admTouch()">
-  ${A.on&&!/^https:\/\//i.test(A.url||'')?'<p class="err">Add a referral link starting with https:// or the ad won’t show.</p>':''}</div>
-  <h2 class="hi" style="margin-top:22px">Preview</h2><div id="adprev">${adPrevHTML()}</div>
-  <button type="button" class="btn ghost" onclick="adWhyPrev()">Preview “Why should I get this card?”</button>`}
+  <label for="ade">Show an ad once every</label><select id="ade" onchange="ADMA.every=+this.value;admTouch()">${[3,4,5,6,8,10].map(n=>`<option value="${n}"${+A.every===n?' selected':''}>${n} searches</option>`).join('')}</select>
+  <p class="mu small" style="margin:8px 0 0">${live} of ${A.slots.length} card ad${A.slots.length===1?'':'s'} ready to show.</p></div>
+  ${A.slots.map((g,i)=>{const c=cardById(g.id);return `<div class="box adslot${g.on===false?' off':''}"><div class="sphd"><b>Ad ${i+1}${c?': '+esc(cname(c)):''}${g.on===false?' · paused':''}</b><span class="adsb"><button type="button" class="ed" onclick="ADMA.slots[${i}].on=${g.on===false?'true':'false'};admTouch();renderAdm()">${g.on===false?'Resume':'Pause'}</button>${A.slots.length>1?`<button type="button" class="ed" onclick="ADMA.slots.splice(${i},1);admTouch();renderAdm()">Remove</button>`:''}</span></div>
+   <label for="ada${i}">Card to advertise</label><select id="ada${i}" onchange="ADMA.slots[${i}].id=this.value;admTouch();renderAdm()">${cs.some(c=>c.id===g.id)?'':`<option value="" selected disabled>Choose a card${g.id?' (the saved one is no longer in the list)':''}</option>`}${cs.map(c=>`<option value="${esc(c.id)}"${c.id===g.id?' selected':''}>${esc(cname(c))}</option>`).join('')}</select>
+   <label for="adu${i}">Your referral link</label><input type="text" id="adu${i}" inputmode="url" placeholder="https://…" value="${esc(g.url||'')}" oninput="ADMA.slots[${i}].url=this.value.trim();admTouch()">
+   ${g.url&&!/^https:\/\//i.test(g.url)?'<p class="err">The link must start with https:// or this ad won’t show.</p>':''}
+   <label for="adw${i}">Why get this card? (one reason per line)</label><textarea id="adw${i}" rows="6" oninput="ADMA.slots[${i}].why=this.value.split(String.fromCharCode(10));admTouch()">${esc((g.why||[]).join('\n'))}</textarea>
+   <label for="adwa${i}">Benefits checked on</label><input type="text" id="adwa${i}" maxlength="30" placeholder="e.g. Dec 2026" value="${esc(g.whyAt||'')}" oninput="ADMA.slots[${i}].whyAt=this.value;admTouch()">
+   <details class="adpd" ontoggle="if(this.open){adFit();requestAnimationFrame(adFit)}"><summary>Preview</summary><div id="adprev${i}">${adPrevHTML(i)}</div><button type="button" class="btn ghost" onclick="adWhyPrev(${i})">Preview “Why should I get this card?”</button></details></div>`}).join('')}
+  <button type="button" class="btn ghost" onclick="ADMA.slots.push({id:'',url:'',why:[],whyAt:'',on:true});admTouch();renderAdm()">+ Add another card ad</button>`}
 function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants'],['ads','Ads'],['sparks','Slice Sparks'],['notes','Notifications']];
   return `<header class="admbar"><button type="button" class="ed" id="admback" onclick="admBack()">← Back</button><h1>Admin</h1></header>
   <p class="err" id="lmsg" role="alert"></p>
@@ -2559,7 +2570,8 @@ function admCards(){const banks=[...new Set(CARDS.filter(c=>!c.own).map(c=>c.ban
   return `<p class="mu">These are the cards everyone sees. Edit opens the full card editor.</p><button type="button" class="btn sm" onclick="admEdit()">Add a card for everyone</button>
   <div class="bgrid">${banks.map(b=>{const L=CARDS.filter(c=>!c.own&&c.bank===b);return `<div class="bcol"><div class="bh">${logo(b)}<span class="mu">${L.length} card${L.length===1?'':'s'}</span></div>${L.map(c=>`<div class="crow"><div class="chk" style="cursor:default"><span style="width:10px;height:28px;border-radius:4px;background:${c.col}"></span><span><b>${esc(c.name)}</b><small>Base ${bt(c)}</small></span></div><button type="button" class="ed" onclick="admEdit('${c.id}')" aria-label="Edit ${esc(c.name)}">Edit</button></div>`).join('')}</div>`}).join('')}</div>`}
 function admCats(){return `<p class="mu">One category per line. Merchants can only use categories from this list.</p><textarea id="lc" aria-label="Categories" class="admta" oninput="ADMC=this.value;admTouch()">${esc(ADMC)}</textarea>`}
-async function saveLists(){if(ADMN){NOTES=ADMN.filter(x=>String(x.t||'').trim()).map(x=>({id:x.id||uid(),t:String(x.t).trim().slice(0,80),b:String(x.b||'').trim().slice(0,300),aud:x.aud||'all',act:x.act||'',btn:String(x.btn||'').trim().slice(0,30),url:/^https:\/\//i.test(x.url||'')?x.url.trim():'',ts:+x.ts||Date.now(),exp:x.e?new Date(x.e+'T23:59:59+05:30').getTime():0}));ADMN=null}if(ADMS){SPARKS=ADMS.filter(x=>String(x.m||'').trim()&&+x.v>0).map(x=>({id:x.id||uid(),m:String(x.m).trim(),t:x.t==='flat'?'flat':'pct',v:+x.v,cap:x.t==='flat'?0:(+x.cap||0),min:+x.min||0,note:String(x.note||'').trim().slice(0,140),exp:x.e?new Date(x.e+'T23:59:59+05:30').getTime():0}));ADMS=null}if(ADMA){ADS=Object.assign({},ADS,{on:!!ADMA.on,id:ADMA.id,url:/^https:\/\//i.test(ADMA.url||'')?ADMA.url:'',cta:(ADMA.cta||'').trim().slice(0,40)||'Apply with our referral link',every:+ADMA.every||4,why:(ADMA.why||[]).map(x=>String(x).trim()).filter(Boolean).slice(0,12),whyAt:String(ADMA.whyAt||'').trim().slice(0,30)});ADMA=null}if(ADMR){const ok={},no={};ADMR.forEach(r=>{const k=(r.pa||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+$/.test(k))return;(r.ok?ok:no)[k]=(r.n||'').trim()});RPDB={ok,no}}admInit();
+async function saveLists(){if(ADMN){NOTES=ADMN.filter(x=>String(x.t||'').trim()).map(x=>({id:x.id||uid(),t:String(x.t).trim().slice(0,80),b:String(x.b||'').trim().slice(0,300),aud:x.aud||'all',act:x.act||'',btn:String(x.btn||'').trim().slice(0,30),url:/^https:\/\//i.test(x.url||'')?x.url.trim():'',ts:+x.ts||Date.now(),exp:x.e?new Date(x.e+'T23:59:59+05:30').getTime():0}));ADMN=null}if(ADMS){SPARKS=ADMS.filter(x=>String(x.m||'').trim()&&+x.v>0).map(x=>({id:x.id||uid(),m:String(x.m).trim(),t:x.t==='flat'?'flat':'pct',v:+x.v,cap:x.t==='flat'?0:(+x.cap||0),min:+x.min||0,note:String(x.note||'').trim().slice(0,140),exp:x.e?new Date(x.e+'T23:59:59+05:30').getTime():0}));ADMS=null}if(ADMA){const sl=ADMA.slots.filter(g=>g.id).map(g=>({id:g.id,url:/^https:\/\//i.test(g.url||'')?g.url:'',why:(g.why||[]).map(x=>String(x).trim()).filter(Boolean).slice(0,12),whyAt:String(g.whyAt||'').trim().slice(0,30),on:g.on!==false})),f=sl[0]||{};
+    ADS=Object.assign({},ADS,{on:!!ADMA.on,every:+ADMA.every||4,slots:sl,id:f.id||'',url:f.url||'',why:f.why||[],whyAt:f.whyAt||''});ADMA=null}if(ADMR){const ok={},no={};ADMR.forEach(r=>{const k=(r.pa||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+$/.test(k))return;(r.ok?ok:no)[k]=(r.n||'').trim()});RPDB={ok,no}}admInit();
   const c=[...new Set(ADMC.split('\n').map(x=>x.trim()).filter(Boolean))];if(!c.includes('Other'))c.push('Other');
   const seen=new Set(),rows=[],bad=[],noi=[],dupi=[];
   ADM.forEach(r=>{const n=r.n.trim();if(!n||seen.has(n))return;seen.add(n);
