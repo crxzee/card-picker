@@ -4201,11 +4201,10 @@ function admNotes(){if(!ADMN)ADMN=NOTES.map(x=>({...x,e:x.exp?spD(x.exp):''}));c
    <label for="ne${i}">Show until (optional)</label><input type="date" id="ne${i}" value="${esc(x.e||'')}" oninput="ADMN[${i}].e=this.value;admTouch()"></div>`).join('')}
   <button type="button" class="btn ghost" onclick="ADMN.unshift({id:uid(),t:'',b:'',aud:'all',act:'',btn:'',url:'',ts:Date.now(),e:''});admTouch();renderAdm()">+ Add a notification</button>`}
 /* ---------- Air: the in-app guide ----------
-   Answers "which card for X" itself, from the person's own cards. Other questions are matched against the Help
-   questions first; when the app runs inside Claude, anything else goes to Claude with a short guide to the app.
-   On the installed app (Netlify) there is no Claude, so Air answers from the Help questions and app guide only. */
+   Fully local: answers "which card for X" from the person's own cards, and everything else from the Help questions,
+   with buttons to the right part of the app. It never calls Claude or any other service. */
 const AIRI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>';
-let AIR=null,AIRSM;
+let AIR=null;
 const airFab=()=>S.auth&&me()&&S.tab!=='admin'?`<button type="button" class="airfab" onclick="airOpen()" aria-label="Ask Air, your PiKa guide">${AIRI}<span>Air</span></button>`:'';
 const AIRGO={pick:["Open Pick a card","tab('pick')"],travel:["Open Travel","tab('travel')"],scan:["Scan a QR","tab('scan')"],cards:["Open My Cards","tab('details')"],history:["Open History","tab('history')"],ms:["Open Milestones","tab('ms')"],add:["Add cards","airClose();S.side=true;S.sec='cards';renderSide()"],help:["Open Help","tab('help')"],contact:["Contact us","tab('contact')"],profile:["Profile & settings","airClose();S.side=true;S.sec='profile';renderSide()"],sparks:["See Slice Sparks","airSparks()"]};
 const AIRKW=[[/travel|flight|hotel|book|airline|gift ?card/,'travel'],[/scan|qr/,'scan'],[/limit|card details|cvv|card number|pre-?pay|my cards|sms/,'cards'],[/history|spent|spend chart|repay|pay (my|the) (card|bill)|owe|due/,'history'],[/milestone|goal|fee waiver/,'ms'],[/add (a |my |new )?card|select (new )?cards|custom card|missing card/,'add'],[/spark|slice/,'sparks'],[/theme|dark|royal|photo|picture|password|profile/,'profile'],[/contact|feedback|report|bug|wrong rate/,'contact']];
@@ -4238,12 +4237,6 @@ const airTok=t=>String(t).toLowerCase().replace(/[^a-z0-9₹ ]+/g,' ').split(/\s
 function airFaq(q){const qt=airTok(q);if(!qt.length)return null;let best=null;
   FAQ.forEach(([sec,L])=>L.forEach(([fq,fa])=>{const a=new Set(airTok(fq)),b=new Set(airTok(fa));let sc=0;qt.forEach(w=>{if(a.has(w))sc+=2;else if(b.has(w))sc+=.6});sc=sc/Math.max(2,qt.length);if(!best||sc>best.sc)best={sc,q:fq,a:fa}}));return best}
 function airActs(q){const t=String(q).toLowerCase(),out=[];AIRKW.forEach(([re,k])=>{if(re.test(t)&&AIRGO[k]&&!out.some(o=>o[0]===AIRGO[k][0]))out.push(AIRGO[k])});return out.slice(0,2)}
-function airGuide(){const m=me()||{},cs=myCards().map(c=>`${cname(c)} (base ${bt(c)}${isSlice(c)?', Slice Sparks':''})`).join('; ');
-  return `You are Air, the friendly in-app guide for PiKa Miles, an Indian credit card rewards app. Answer in plain, short English (2–5 sentences, or a few short steps). Only help with using PiKa Miles and general credit card questions in India. Never invent card reward rates: for "which card" questions call the best_card tool. Don't give financial advice; you can explain how things work. If you don't know, say so and suggest Help or Contact us. Use **bold** sparingly. No headings.
-Today is ${new Date().toDateString()}. The person is ${m.name||'a user'}. Their cards: ${cs||'none added yet'}.
-App guide: Home shows rewards this month, notifications, a spin wheel of your cards, and this month's spend chart. Pick a card: type a shop or app and amount, tap Find best card; cards are ranked by what you'd earn, swipe to confirm you used it, which logs it in History. Scan QR: scan a shop's UPI QR to find the best RuPay credit card on UPI and pay through a UPI app. Travel: choose flight or hotel, check the price on an OTA or airline site first, enter airline and amount, and see the best card and booking route (bank portals, OTAs, airline gift cards) plus ways to pay less. My Cards: card manager with saved card details (locked by your password), credit limits, pre-pay a card over UPI, and bank SMS limit updates. History: statement, what you owe, pay now or mark as paid, monthly and 6-month charts. Milestones: spend goals and fee waivers. Menu → Cards: select new cards, create a custom card, switch cards on or off, drag to set priority, and the gear for each card's settings. Slice Sparks: weekly extra cashback offers for Slice card holders, new every Friday 12 am; activate in the Slice app and pay with Slice UPI. Notifications appear on Home; dismissed ones stay under the bell. Profile: photo, theme (light, dark, Royal), password, repayment options.
-Help questions: ${FAQ.map(([s,L])=>L.map(([q,a])=>q+' '+a).join(' ')).join(' ').slice(0,6000)}`}
-async function airAI(){if(AIRSM!==undefined)return AIRSM;try{AIRSM=(typeof claude!=='undefined'&&claude.use)?await claude.use('sample'):null}catch(e){AIRSM=null}return AIRSM}
 async function airSend(q0){if(!AIR||AIR.busy)return;const inp=$('airq'),q=String(q0!=null?q0:(inp?inp.value:'')).trim();if(!q)return;if(inp)inp.value='';
   AIR.m.push({r:'u',t:q});const a={r:'a',t:'',acts:[]};AIR.m.push(a);AIR.busy=true;airDraw();
   const done=()=>{AIR.busy=false;airDraw();const i=$('airq');if(i)i.focus()};
@@ -4252,16 +4245,8 @@ async function airSend(q0){if(!AIR||AIR.busy)return;const inp=$('airq'),q=String
   if(b){a.t=airBestText(b);a.acts=[["See it in Pick a card",`tab('pick');S.q=${JSON.stringify(b.m)};S.amt='${b.amt||''}';render();setTimeout(go,50)`]];return done()}
   /* 2. a close Help match */
   const f=airFaq(q),acts=airActs(q);
-  const sm=await airAI();
-  if(f&&f.sc>=1.2||!sm){if(f&&f.sc>=.5){a.t=f.a;a.acts=acts;return done()}
-    a.t=acts.length?'I can take you to the right place for that:':'I’m not sure about that one yet. Try asking which card to use somewhere, or how a part of the app works. You can also browse Help or send us a message.';a.acts=acts.length?acts:[AIRGO.help,AIRGO.contact];return done()}
-  /* 3. Claude, with the app guide and a best_card tool */
-  try{const hist=AIR.m.slice(0,-1).filter(x=>x.t).slice(-8).map(x=>({role:x.r==='u'?'user':'assistant',content:x.t}));if(hist.length&&hist[0].role!=='user')hist.shift();
-    hist[0]={role:'user',content:airGuide()+'\n\nQuestion: '+hist[0].content};if(hist.length>1)hist[hist.length-1]={role:'user',content:hist[hist.length-1].content};
-    const r=await sm(hist,{modelTier:'quick',cache:false,onText:({text})=>{a.t=text;airDraw()},tools:[{name:'best_card',description:'Rank the person\'s own cards for a purchase at a merchant. Returns the top cards with reward %.',inputSchema:{type:'object',properties:{merchant:{type:'string'},amount:{type:'number'}},required:['merchant']},execute:({merchant,amount})=>{const x=airBest(merchant+' '+(amount||''));if(!x)return{error:'Unknown merchant. Ask the person to use Pick a card.'};return{merchant:x.m,category:x.c,amount:x.amt,top:x.R.map(y=>({card:cname(y.c),percent:rr(y.r),rupees:x.amt?Math.round(y.v!=null?y.v:earn(y.c,y.r,x.amt).v):null}))}}}]});
-    a.t=r.text||a.t||'Sorry, I couldn’t answer that.';a.acts=acts}
-  catch(e){a.t=f&&f.sc>=.5?f.a:'Sorry, I couldn’t reach my brain just now. Try again in a moment, or check Help.';a.acts=acts.length?acts:[AIRGO.help]}
-  done()}
+  if(f&&f.sc>=.5){a.t=f.a;a.acts=acts;return done()}
+  a.t=acts.length?'I can take you to the right place for that:':'I’m not sure about that one yet. Try asking which card to use somewhere, or how a part of the app works. You can also browse Help or send us a message.';a.acts=acts.length?acts:[AIRGO.help,AIRGO.contact];done()}
 const SLAPP=()=>/Android/i.test(navigator.userAgent)?'intent://#Intent;package=indwin.c3.shareapp;S.browser_fallback_url=https%3A%2F%2Fwww.sliceit.com%2F;end':'https://www.sliceit.com/';
 const SLC=t=>String(t||'').replace(/\bslice\b/g,'Slice');
 const SLBTN=()=>`<a class="spapp" href="${SLAPP()}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Slice app<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a>`;
