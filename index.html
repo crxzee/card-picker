@@ -1412,6 +1412,12 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .res .row.pkrow{min-height:96px}.res.sel .row.pkrow{min-height:112px}
 .res .row.pkrow>.pp3d.v{margin-left:22px}.res.sel .row.pkrow>.pp3d.v{margin-left:27px}
 .res.tvr .row.tvhd>.pp3d{margin-left:8px}
+.hyl{fill:var(--mu);font-size:17px;font-weight:600;text-anchor:end;font-variant-numeric:tabular-nums}
+.mdzc{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0 0 6px}
+.mdzb{width:32px;height:32px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit;font-size:17px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.mdzb:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}.mdzb:disabled{opacity:.35;cursor:default}.mdzb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.mdzl{font-size:12.5px;color:var(--mu);font-weight:600;min-width:84px;text-align:center}
+.mdz .scrub{touch-action:pan-y}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2773,8 +2779,8 @@ const kfmt=n=>n>=1e5?(n/1e5).toFixed(n>=1e6?0:1).replace(/\.0$/,'')+'L':n>=1e3?(
 function histMine(){const nm=me().name;let ch=false;S.hist.forEach(h=>{if(!h.id){h.id=uid();ch=true}});if(ch)save();return S.hist.filter(x=>x.who===nm).map(x=>({...x,hasT:!!x.ts,ts:entTs(x)})).sort((a,b)=>b.ts-a.ts)}
 function histMonths(){const out=[],n=new Date();for(let i=5;i>=0;i--)out.push(mKey(new Date(n.getFullYear(),n.getMonth()-i,1)));return out}
 /* halftone area chart: stacked smooth areas filled with a dot grid that fades away from each top edge */
-function halftoneChart(ser,months,sel,mx,opt){opt=opt||{};const W=600,H=190,T=14,pad=W/months.length/2,N=240,x0=pad,x1=W-pad,xs=i=>x0+(x1-x0)*i/(months.length-1);
-  const tot=months.map((k,i)=>ser.reduce((a,x)=>a+x.v[i],0)),top=Math.max(1,mx)*1.12,Y=v=>T+(H-T)*(1-v/top);
+function halftoneChart(ser,months,sel,mx,opt){opt=opt||{};const W=600,H=190,T=14,G=opt.yax?54:0,pad=(W-G)/months.length/2,N=240,x0=G+pad,x1=W-pad,xs=i=>x0+(x1-x0)*i/(months.length-1);
+  const tot=months.map((k,i)=>ser.reduce((a,x)=>a+x.v[i],0)),yst=(()=>{const r=Math.max(1,mx)/3,m=Math.pow(10,Math.floor(Math.log10(r)));return [1,2,2.5,5,10].map(f=>f*m).find(v=>v>=r)})(),top=opt.yax?Math.max(Math.max(1,mx)*1.08,yst*Math.ceil(Math.max(1,mx)*1.02/yst)):Math.max(1,mx)*1.12,Y=v=>T+(H-T)*(1-v/top);
   const mono=(px,py)=>{const n=px.length,d=[],m=new Array(n).fill(0);for(let i=0;i<n-1;i++)d[i]=(py[i+1]-py[i])/(px[i+1]-px[i]);m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
     for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=0;m[i+1]=0}else{const a=m[i]/d[i],b=m[i+1]/d[i],h=Math.hypot(a,b);if(h>3){m[i]=3*a/h*d[i];m[i+1]=3*b/h*d[i]}}}
     return x=>{let i=Math.min(n-2,Math.max(0,px.findIndex((q,j)=>x>=q&&x<=px[j+1])));if(i<0)i=0;const h=px[i+1]-px[i],t=(x-px[i])/h,t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*py[i]+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*py[i+1]+(t3-t2)*h*m[i+1]}};
@@ -2789,24 +2795,26 @@ function halftoneChart(ser,months,sel,mx,opt){opt=opt||{};const W=600,H=190,T=14
   const si=months.indexOf(sel),sx=si>=0?px[si]:null,ok=si>=0;
   const scd=opt.scrub?esc(JSON.stringify({W,px:px.map(v=>+v.toFixed(1)),ys:bounds.map(b=>b.up.map(v=>+Y(v).toFixed(1))),on:bounds.map(b=>b.up.map(v=>v>0?1:0))})):'';
   return `${opt.scrub?`<div class="scrub" data-sc="${scd}" data-scr="${opt.scrub}">`:''}<svg class="hta" viewBox="0 0 ${W} ${H+4}" role="img" aria-label="${opt.aria?esc(opt.aria):`Spend per month by card, last ${months.length} months. Month totals: ${months.map((k,i)=>mLab(k)+' '+inr2(tot[i])).join(', ')}.`}">
-    ${[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${(T+(H-T)*f).toFixed(1)}" y2="${(T+(H-T)*f).toFixed(1)}" class="hgl"/>`).join('')}<line x1="0" x2="${W}" y1="${H}" y2="${H}" class="hgl b"/>
+    ${opt.yax?(()=>{let o='';for(let v=yst;v<=top+.5;v+=yst){const y=Y(v).toFixed(1);o+=`<line x1="${G}" x2="${W}" y1="${y}" y2="${y}" class="hgl"/><text x="${G-8}" y="${(+y+5).toFixed(1)}" class="hyl">₹${kfmt(v)}</text>`}return o+`<text x="${G-8}" y="${H+5}" class="hyl">₹0</text>`})():[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${(T+(H-T)*f).toFixed(1)}" y2="${(T+(H-T)*f).toFixed(1)}" class="hgl"/>`).join('')}<line x1="${G}" x2="${W}" y1="${H}" y2="${H}" class="hgl b"/>
     ${bounds.map((b,k)=>`<path d="${dp(dots[k])}" fill="${b.x.col}" fill-opacity=".92"/><path d="${line(b.U)}" fill="none" stroke="${b.x.col}" stroke-width="1.6" stroke-linejoin="round"/>`).join('')}
     ${ok?`<line x1="${sx}" x2="${sx}" y1="${T-6}" y2="${H}" class="hsel"/>${bounds.map(b=>`<circle cx="${sx}" cy="${Y(b.up[si]).toFixed(1)}" r="4.5" fill="var(--bg)" stroke="${b.x.col}" stroke-width="2.2"${b.up[si]>0?'':' style="display:none"'}/>`).join('')}`:''}</svg>
   ${opt.scrub?'</div>':''}${opt.ticks?`<div class="dax" aria-hidden="true">${opt.ticks.map(i=>`<span style="left:${(px[i]/W*100).toFixed(2)}%">${esc(opt.lab(months[i]))}</span>`).join('')}</div>`:`<div class="mch" role="group" aria-label="Pick a month">${months.map((k,i)=>`<button type="button" class="mcol${k===sel?' on':''}" onclick="S.hm='${k}';render()" aria-pressed="${k===sel}" aria-label="${mLab(k,1)}: ${tot[i]?inr2(tot[i]):'no spend'}"><span class="mv">${tot[i]?kfmt(tot[i]):'–'}</span><span class="mt">${mLab(k)}</span></button>`).join('')}</div>`}
   <div class="leg">${ser.filter(x=>x.v.some(v=>v>0)).map(x=>`<span><i style="background:${x.col}"></i>${esc(x.n)}</span>`).join('')}</div>`}
 
 
-function scrdTxt(d,mn,day,sofar,cards){const t=new Date().getDate()===d?'Today':d+' '+mn,cs=cards.filter(c=>c.v>0);
-  return `<b>${esc(t)}</b> · ${day?inr2(day)+' spent':'no spend'}<span class="mu"> · ${inr2(sofar)} so far</span>${cs.length?`<span class="scc">${cs.map(c=>`<i style="background:${c.col}"></i>${esc(c.n)} ${inr2(c.v)}`).join(' · ')}</span>`:''}`}
+const ordn=d=>d+(d%100>=11&&d%100<=13?'th':['th','st','nd','rd'][d%10]||'th');
+function scrdTxt(d,mn,day,sofar,cards){const t=ordn(d)+' '+mn,cs=cards.filter(c=>c.v>0);
+  return `${day?`<b>${inr2(day)}</b> spent on ${esc(t)}`:`Nothing spent on ${esc(t)}`}${cs.length?`<span class="scc">${cs.map(c=>`<i style="background:${c.col}"></i>${esc(c.n)} ${inr2(c.v)}`).join(' · ')}</span>`:''}`}
 /* drag or tap across a daily chart to see each day's spend; the line follows */
 function scrubInit(){document.querySelectorAll('.scrub').forEach(w=>{if(w.dataset.on)return;w.dataset.on=1;let D;try{D=JSON.parse(w.dataset.sc)}catch(e){return}
   const svg=w.querySelector('svg'),ln=svg.querySelector('.hsel'),cs=[...svg.querySelectorAll('circle')],box=w.closest('.box'),rd=box&&box.querySelector('.scrd');let R=null;try{R=JSON.parse(rd.dataset.day)}catch(e){}
   const at=ev=>{const r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*D.W;let i=0,b=1e9;D.px.forEach((p,j)=>{const dd=Math.abs(p-x);if(dd<b){b=dd;i=j}});return i};
   const show=i=>{if(ln){ln.setAttribute('x1',D.px[i]);ln.setAttribute('x2',D.px[i])}cs.forEach((c,k)=>{c.setAttribute('cx',D.px[i]);c.setAttribute('cy',D.ys[k][i]);c.style.display=D.on[k][i]?'':'none'});
-    if(rd&&R)rd.innerHTML=scrdTxt(R.d[i],R.mn,R.per[i],R.tot[i],R.cards.map(c=>({n:c.n,col:c.col,v:c.v[i]})))};
+    if(rd&&R)rd.innerHTML=scrdTxt(R.d[i],R.mn,R.per[i],0,R.cards.map(c=>({n:c.n,col:c.col,v:c.v[i]})))};
   let down=false;w.addEventListener('pointerdown',e=>{down=true;try{w.setPointerCapture(e.pointerId)}catch(x){}show(at(e))});
   w.addEventListener('pointermove',e=>{if(down||e.pointerType==='mouse')show(at(e))});
   const up=()=>{down=false};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
+  if(w.closest('.mdz')){const P=new Map();let d0=0;const dist=()=>{const a=[...P.values()];return a.length<2?0:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};w.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2)d0=dist()});w.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2&&d0){const r=dist()/d0;if(r>1.3){d0=0;mdZ(1)}else if(r<.77){d0=0;mdZ(-1)}}});const rm=e=>{P.delete(e.pointerId);d0=0};w.addEventListener('pointerup',rm);w.addEventListener('pointercancel',rm);w.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();mdZ(e.deltaY<0?1:-1)},{passive:false})}
   w.tabIndex=0;w.setAttribute('role','slider');w.setAttribute('aria-label','Pick a day');let ki=D.px.length-1;w.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();ki=Math.max(0,Math.min(D.px.length-1,ki+(e.key==='ArrowRight'?1:-1)));show(ki)}})})}
 /* this month's spend as a running total per card, day 1 to today */
 /* chart colours: your own pick from the chart's colour settings, else the card's colour from its card settings (lifted if too dark to see), else a palette colour */
@@ -2816,13 +2824,22 @@ function liftCol(h){const m=/^#?([0-9a-f]{6})$/i.exec(String(h||'').trim());if(!
 function chartColFn(all,cn,names){const PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],UC=(me()||{}).ccol||{},CC={};
   all.forEach(e=>{const n=cn(e);if(CC[n])return;const c=entCard(e);if(c&&c.col)CC[n]=liftCol(c.col)});
   return nm=>UC[nm]||CC[nm]||PAL[Math.max(0,names.indexOf(nm))%PAL.length]}
-function monthDaily(all,cn,col){const n=new Date(),cur=mKey(n.getTime()),td=n.getDate(),days=[];for(let d=1;d<=Math.max(2,td);d++)days.push(d);
-  const names=[...new Set(all.filter(e=>mKey(e.ts)===cur&&e.amt>0).map(cn))].sort(),ser=names.map(nm=>({n:nm,col:col(nm),v:days.map(()=>0)}));
-  all.forEach(e=>{if(mKey(e.ts)!==cur||!(e.amt>0))return;const d=new Date(e.ts).getDate(),x=ser.find(q=>q.n===cn(e));if(!x)return;days.forEach((dd,i)=>{if(dd>=d)x.v[i]+=+e.amt})});
-  const tot=days.map((_,i)=>ser.reduce((a,x)=>a+x.v[i],0)),last=days.length-1,mx=Math.max(1,tot[last]),
-    ticks=[...new Set([0,Math.round(last/4),Math.round(last/2),Math.round(last*3/4),last])],mn=n.toLocaleString('en-IN',{month:'short'});
-  const per=tot.map((v,i)=>v-(i?tot[i-1]:0)),rd=`<p class="scrd" aria-live="polite" data-day="${esc(JSON.stringify({d:days,mn,per,tot,cards:ser.map(x=>({n:x.n,col:x.col,v:x.v.map((q,i)=>q-(i?x.v[i-1]:0))}))}))}">${scrdTxt(days[last],mn,per[last],tot[last],ser.map(x=>({n:x.n,col:x.col,v:x.v[last]-(last?x.v[last-1]:0)})))}</p>`;
-  return{rd,days,ser,tot:tot[last],chart:halftoneChart(ser,days.map(String),String(days[last]),mx,{scrub:'1',ticks,lab:k=>k+' '+mn,aria:`Running total of spend this month by card: ${inr2(tot[last])} so far.`}),rows:ser.map(x=>({n:x.n,col:x.col,v:x.v[last]})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)}}
+function monthDaily(all,cn,col){MDA={all,cn,col};const n=new Date(),cur=mKey(n.getTime()),td=n.getDate(),Z=mdZoom(td),days=[];for(let d=Z.a;d<=Z.b;d++)days.push(d);if(days.length<2)days.unshift(Math.max(1,days[0]-1));
+  const mine=all.filter(e=>mKey(e.ts)===cur&&e.amt>0),names=[...new Set(mine.map(cn))].sort(),ser=names.map(nm=>({n:nm,col:col(nm),v:days.map(()=>0),m:0}));
+  mine.forEach(e=>{const d=new Date(e.ts).getDate(),x=ser.find(q=>q.n===cn(e));if(!x)return;x.m+=+e.amt;const i=days.indexOf(d);if(i>=0)x.v[i]+=+e.amt});
+  const per=days.map((_,i)=>ser.reduce((a,x)=>a+x.v[i],0)),last=days.length-1,mx=Math.max(1,...per),monthTot=ser.reduce((a,x)=>a+x.m,0),mn=n.toLocaleString('en-IN',{month:'short'}),
+    L=days.length,ticks=L<=8?days.map((_,i)=>i):[...new Set([0,Math.round(last/4),Math.round(last/2),Math.round(last*3/4),last])];
+  const rd=`<p class="scrd" aria-live="polite" data-day="${esc(JSON.stringify({d:days,mn,per,cards:ser.map(x=>({n:x.n,col:x.col,v:x.v}))}))}">${scrdTxt(days[last],mn,per[last],0,ser.map(x=>({n:x.n,col:x.col,v:x.v[last]})))}</p>`;
+  const zb=(t,l,on,f)=>`<button type="button" class="mdzb" aria-label="${l}" ${on?'':'disabled'} onclick="${f}">${t}</button>`;
+  const zc=`<div class="mdzc" role="group" aria-label="Zoom the chart">${Z.lv>0?zb('‹','Earlier days',Z.a>1,'mdPan(-1)'):''}${zb('−','Zoom out',Z.lv>0,'mdZ(-1)')}<span class="mdzl">${Z.lv?L+' days':'Whole month'}</span>${zb('+','Zoom in',Z.lv<Z.max,'mdZ(1)')}${Z.lv>0?zb('›','Later days',Z.b<td,'mdPan(1)'):''}</div>`;
+  return{rd:zc+rd,days,ser,tot:monthTot,chart:halftoneChart(ser,days.map(String),String(days[last]),mx,{scrub:'1',yax:1,ticks,lab:k=>k+' '+mn,aria:`Spend each day this month by card: ${inr2(monthTot)} in total.`}),rows:ser.map(x=>({n:x.n,col:x.col,v:x.m})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)}}
+/* chart zoom: whole month, or the last 14 / 7 / 3 days, slid with the arrows; pinch or ctrl+scroll zooms too */
+let MDA=null;const MDZL=[0,14,7,3];
+function mdZoom(td){const L=MDZL.filter((v,i)=>i===0||v<td),max=L.length-1;let lv=Math.min(Math.max(0,S.dz||0),max);S.dz=lv;const w=L[lv];
+  if(!w)return{a:1,b:td,lv:0,max};let b=Math.min(td,Math.max(w,td-(S.dp||0)));S.dp=td-b;return{a:b-w+1,b,lv,max}}
+function mdZ(d){S.dz=Math.max(0,(S.dz||0)+d);S.dp=0;mdRefresh()}
+function mdPan(d){const td=new Date().getDate(),w=MDZL.filter((v,i)=>i===0||v<td)[S.dz||0]||0;S.dp=Math.max(0,(S.dp||0)-d*Math.max(1,Math.round(w/2)));mdRefresh()}
+function mdRefresh(){const z=document.querySelector('.mdz');if(!z||!MDA){render();return}const MD=monthDaily(MDA.all,MDA.cn,MDA.col);z.innerHTML=MD.rd+MD.chart;scrubInit()}
 function chartCol(n,v){const m=me();if(n==null){delete m.ccol}else{m.ccol=Object.assign({},m.ccol||{},{[n]:v})}save();render()}
 function historyTab(){const all=histMine(),months=histMonths(),cur=months[months.length-1];if(!S.hm||!months.includes(S.hm))S.hm=cur;
   const ppl=(me().prepays||[]).map(p=>({...p,pp:true,m:'Pre-payment',hasT:true,d:p.d||new Date(p.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}));
@@ -2846,7 +2863,7 @@ function historyTab(){const all=histMine(),months=histMonths(),cur=months[months
   ${dueH}
   <div class="hsrow"><h3 class="hs">${rng==='m'?'This month by card':'Monthly spend by card'}</h3><div class="seg rng" role="group" aria-label="Chart range">${[['m','This month'],['6','6 months']].map(([v,t])=>`<button type="button" class="${rng===v?'on':''}" aria-pressed="${rng===v}" onclick="S.hr='${v}';save();render()">${t}</button>`).join('')}</div><button type="button" class="cgear${S.hcs?' on':''}" aria-expanded="${!!S.hcs}" aria-controls="ccset" aria-label="Chart colours" title="Chart colours" onclick="S.hcs=!S.hcs;render()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
   ${S.hcs?`<div class="box ccset" id="ccset" style="margin-top:0"><div class="cchd"><b>Chart colours</b></div>${names.map(n=>`<label class="ccrow"><span class="sw2" style="background:${colN(n)}"></span><span class="bn">${esc(n)}</span><input type="color" value="${colN(n)}" data-n="${esc(n)}" aria-label="Colour for ${esc(n)}" onchange="chartCol(this.dataset.n,this.value)"></label>`).join('')}<div class="ccft">${Object.keys(UC).length?`<button type="button" class="btn ghost" onclick="chartCol(null)">Reset colours</button>`:''}<button type="button" class="btn" onclick="S.hcs=0;render()">Save</button></div></div>`:''}
-  <div class="box" style="margin-top:0">${MD&&MD.tot?MD.rd:''}${chart}${MD?`<div class="bhd"><b>${mLab(cur,1)} so far</b><span>${inr2(MD.tot)}</span></div>${MD.rows.map(x=>`<div class="brow"><span class="sw2" style="background:${x.col}"></span><span class="bn">${esc(x.n)}</span><span class="bv">${inr2(x.v)}</span><span class="bp mu">${Math.round(x.v/MD.tot*100)}%</span></div>`).join('')||'<p class="mu" style="margin:6px 0 0">No spend recorded this month yet.</p>'}`:`<div class="bhd"><b>${mLab(sel,1)}</b><span>${inr2(selT)}</span></div>${brk}`}</div>
+  <div class="box" style="margin-top:0">${MD&&MD.tot?'<div class="mdz">'+MD.rd+chart+'</div>':chart}${MD?`<div class="bhd"><b>${mLab(cur,1)} so far</b><span>${inr2(MD.tot)}</span></div>${MD.rows.map(x=>`<div class="brow"><span class="sw2" style="background:${x.col}"></span><span class="bn">${esc(x.n)}</span><span class="bv">${inr2(x.v)}</span><span class="bp mu">${Math.round(x.v/MD.tot*100)}%</span></div>`).join('')||'<p class="mu" style="margin:6px 0 0">No spend recorded this month yet.</p>'}`:`<div class="bhd"><b>${mLab(sel,1)}</b><span>${inr2(selT)}</span></div>${brk}`}</div>
   <h3 class="hs">Statement</h3><div class="fil"><select id="hfc" aria-label="Filter by card" onchange="S.hc=this.value;render()"><option value="">All cards</option>${cards.map(c=>`<option${c===fc?' selected':''}>${esc(c)}</option>`).join('')}</select><div class="seg" role="group" aria-label="Filter by status">${[['all','All'],['due','To pay'],['paid','Paid']].map(([v,t])=>`<button type="button" class="${fs===v?'on':''}" aria-pressed="${fs===v}" onclick="S.hs='${v}';render()">${t}</button>`).join('')}</div></div>${stm}`}
 
 /* ---------- history (moved to Profile) ---------- */
@@ -3331,7 +3348,7 @@ function homeTab(){const m=me(),due=S.hist.filter(e=>e.who===m.name&&e.pay==='du
   const t=(k,ic,ti,sub)=>`<button type="button" class="htile" onclick="${k}"><span class="lic">${ic}</span><b>${ti}</b><small class="mu">${sub}</small></button>`;
   const all=histMine(),PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],cn=e=>{const c=entCard(e);return c?cname(c):(e.card||'Card')},nms=[...new Set(all.map(cn))].sort(),MD=monthDaily(all,cn,chartColFn(all,cn,nms));
   return `${homeHero(m,all,dueAmt)}
-  ${homeWheel()}<div class="box hspend"><p class="mu" style="margin:0">Spent this month</p><b class="htot">${inr2(MD.tot)}</b>${MD.tot?MD.rd+MD.chart:`<p class="mu" style="margin:8px 0 0">Nothing tracked yet this month. Pick a card or scan a QR, then swipe once you’ve paid, and it shows up here.</p>`}
+  ${homeWheel()}<div class="box hspend"><p class="mu" style="margin:0">Spent this month</p><b class="htot">${inr2(MD.tot)}</b>${MD.tot?'<div class="mdz">'+MD.rd+MD.chart+'</div>':`<p class="mu" style="margin:8px 0 0">Nothing tracked yet this month. Pick a card or scan a QR, then swipe once you’ve paid, and it shows up here.</p>`}
   ${MD.rows.length?MD.rows.map(x=>`<div class="brow"><span class="sw2" style="background:${x.col}"></span><span class="bn">${esc(x.n)}</span><span class="bv">${inr2(x.v)}</span><span class="bp mu">${Math.round(x.v/MD.tot*100)}%</span></div>`).join(''):''}<button type="button" class="hmore" onclick="tab('history')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>See full history</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i></button></div>
   <div class="hgrid"><button type="button" class="htile tvtile" onclick="tab('travel')"><span class="lic">${TVI}</span><div><b>Travel</b><small class="mu">Best card and where to book flights and hotels</small></div></button>${t("tab('scan')",SIC.upi,'Scan a QR','Find the best card at a shop')}${t("tab('pick')",SIC.card,'Pick a card','Search a shop or app')}${t("tab('ms')",'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+NAVI.ms+'</svg>','Milestones','Spend goals and fee waivers')}${t("tab('history')",SIC.rupee,'To pay',due.length?`${due.length} spend${due.length>1?'s':''} · ${inr2(dueAmt)}`:'All paid up')}</div>`}
 /* ---------- RuPay credit card on UPI: which merchants take it ----------
