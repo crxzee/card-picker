@@ -1504,6 +1504,14 @@ html.rail .airfab{bottom:24px}
 .airdots{display:inline-flex;gap:4px;padding:4px 0}.airdots i{width:7px;height:7px;border-radius:50%;background:var(--mu);animation:airdot 1s infinite ease-in-out}.airdots i:nth-child(2){animation-delay:.15s}.airdots i:nth-child(3){animation-delay:.3s}
 @keyframes airdot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.airdots i{animation:none}}
+.airthink{display:inline-flex;align-items:center;gap:8px}.airthink em{font-style:normal;font-size:13.5px;color:var(--mu);background:linear-gradient(90deg,var(--mu) 0%,var(--tx) 50%,var(--mu) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:airshim 1.4s linear infinite}
+@keyframes airshim{from{background-position:100% 0}to{background-position:-100% 0}}
+.aircar{display:inline-block;width:7px;height:1.05em;margin-left:2px;vertical-align:-2px;border-radius:2px;background:var(--ac);animation:aircar .8s steps(2) infinite}
+@keyframes aircar{50%{opacity:0}}
+.airm.nw{animation:airin .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes airin{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.airm.anw .airacts .ntgo{animation:airin .35s cubic-bezier(.2,.9,.3,1) backwards}.airm.anw .airacts .ntgo:nth-child(2){animation-delay:.08s}
+@media (prefers-reduced-motion:reduce){.airthink em,.aircar,.airm.nw,.airm.anw .airacts .ntgo{animation:none}.airthink em{color:var(--mu)}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4220,7 +4228,8 @@ function airEsc(e){if(e.key==='Escape')airClose()}
 function airClose(){const d=$('airov');if(d)d.remove();document.removeEventListener('keydown',airEsc)}
 const airMd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 function airDraw(){const l=$('airlog');if(!l||!AIR)return;
-  l.innerHTML=AIR.m.map((x,i)=>`<div class="airm ${x.r}">${x.r==='a'?`<span class="airav" aria-hidden="true">${AIRI}</span>`:''}<div class="airbub">${x.t?airMd(x.t):'<span class="airdots" aria-label="Air is typing"><i></i><i></i><i></i></span>'}${x.acts&&x.acts.length?`<div class="airacts">${x.acts.map(([lb,js])=>`<button type="button" class="ntgo" onclick="airClose();${esc(js)}">${esc(lb)}${CHEVI}</button>`).join('')}</div>`:''}</div></div>`).join('');
+  l.innerHTML=AIR.m.map((x,i)=>`<div class="airm ${x.r}${x.sh?'':' nw'}${x.acts&&x.acts.length&&!x.ash?' anw':''}">${x.r==='a'?`<span class="airav" aria-hidden="true">${AIRI}</span>`:''}<div class="airbub">${x.t?airMd(x.t):`<span class="airthink" aria-label="Air is thinking"><span class="airdots"><i></i><i></i><i></i></span><em>${esc(x.st||'Thinking')}…</em></span>`}${x.acts&&x.acts.length?`<div class="airacts">${x.acts.map(([lb,js])=>`<button type="button" class="ntgo" onclick="airClose();${esc(js)}">${esc(lb)}${CHEVI}</button>`).join('')}</div>`:''}</div></div>`).join('');
+  AIR.m.forEach(x=>{x.sh=1;if(x.acts&&x.acts.length)x.ash=1});
   const sg=$('airsug');if(sg)sg.innerHTML=AIR.m.length<3?AIRSUG.map(q=>`<button type="button" class="airchip" onclick="airSend(${esc(JSON.stringify(q))})">${esc(q)}</button>`).join(''):'';
   l.scrollTop=l.scrollHeight}
 /* which of my cards is best at a merchant: same engine as Pick a card, without changing what's on screen */
@@ -4238,15 +4247,26 @@ function airFaq(q){const qt=airTok(q);if(!qt.length)return null;let best=null;
   FAQ.forEach(([sec,L])=>L.forEach(([fq,fa])=>{const a=new Set(airTok(fq)),b=new Set(airTok(fa));let sc=0;qt.forEach(w=>{if(a.has(w))sc+=2;else if(b.has(w))sc+=.6});sc=sc/Math.max(2,qt.length);if(!best||sc>best.sc)best={sc,q:fq,a:fa}}));return best}
 function airActs(q){const t=String(q).toLowerCase(),out=[];AIRKW.forEach(([re,k])=>{if(re.test(t)&&AIRGO[k]&&!out.some(o=>o[0]===AIRGO[k][0]))out.push(AIRGO[k])});return out.slice(0,2)}
 async function airSend(q0){if(!AIR||AIR.busy)return;const inp=$('airq'),q=String(q0!=null?q0:(inp?inp.value:'')).trim();if(!q)return;if(inp)inp.value='';
-  AIR.m.push({r:'u',t:q});const a={r:'a',t:'',acts:[]};AIR.m.push(a);AIR.busy=true;airDraw();
-  const done=()=>{AIR.busy=false;airDraw();const i=$('airq');if(i)i.focus()};
-  /* 1. which card for a shop */
+  AIR.m.push({r:'u',t:q});const a={r:'a',t:'',acts:[],st:'Thinking'};AIR.m.push(a);AIR.busy=true;airDraw();
+  /* work out the answer straight away, then "think" for a moment and type it out */
+  let T='',A=[],steps=['Thinking'];
   const lc=q.toLowerCase(),b=/(which|what|best|use|should|pay|buy|order|card for|at )/.test(lc)?airBest(q):null;
-  if(b){a.t=airBestText(b);a.acts=[["See it in Pick a card",`tab('pick');S.q=${JSON.stringify(b.m)};S.amt='${b.amt||''}';render();setTimeout(go,50)`]];return done()}
-  /* 2. a close Help match */
-  const f=airFaq(q),acts=airActs(q);
-  if(f&&f.sc>=.5){a.t=f.a;a.acts=acts;return done()}
-  a.t=acts.length?'I can take you to the right place for that:':'I’m not sure about that one yet. Try asking which card to use somewhere, or how a part of the app works. You can also browse Help or send us a message.';a.acts=acts.length?acts:[AIRGO.help,AIRGO.contact];done()}
+  if(b){T=airBestText(b);A=[["See it in Pick a card",`tab('pick');S.q=${JSON.stringify(b.m)};S.amt='${b.amt||''}';render();setTimeout(go,50)`]];steps=['Thinking',`Checking ${b.m}`,'Comparing your cards']}
+  else{const f=airFaq(q),acts=airActs(q);
+    if(f&&f.sc>=.5){T=f.a;A=acts;steps=['Thinking','Looking that up']}
+    else{T=acts.length?'I can take you to the right place for that:':'I’m not sure about that one yet. Try asking which card to use somewhere, or how a part of the app works. You can also browse Help or send us a message.';A=acts.length?acts:[AIRGO.help,AIRGO.contact];steps=['Thinking','Hmm, let me see']}}
+  await airReveal(a,T,A,steps);AIR.busy=false;airDraw();const i=$('airq');if(i)i.focus()}
+const airWait=ms=>new Promise(r=>setTimeout(r,ms));
+async function airReveal(a,T,A,steps){const fast=calm();
+  for(const st of steps){a.st=st;airDraw();await airWait(fast?150:520+Math.random()*380)}
+  a.st='';if(fast){a.t=T;a.acts=A;return}
+  /* type it out word by word: quicker for long answers, about 1.4 s at most */
+  const W=T.split(/(\s+)/),per=Math.max(12,Math.min(45,1400/Math.max(1,W.length/2)));let out='';
+  for(let k=0;k<W.length;k++){out+=W[k];if(!/^\s+$/.test(W[k])){a.t=out;airType(a);await airWait(per)}}
+  a.t=T;a.acts=A}
+/* while typing, update just the last bubble so the log doesn't flicker */
+function airType(a){const l=$('airlog');if(!l)return;const b=l.lastElementChild&&l.lastElementChild.querySelector('.airbub');if(!b){airDraw();return}
+  const open=(a.t.match(/\*\*/g)||[]).length%2?a.t+'**':a.t;b.innerHTML=airMd(open)+'<span class="aircar" aria-hidden="true"></span>';l.scrollTop=l.scrollHeight}
 const SLAPP=()=>/Android/i.test(navigator.userAgent)?'intent://#Intent;package=indwin.c3.shareapp;S.browser_fallback_url=https%3A%2F%2Fwww.sliceit.com%2F;end':'https://www.sliceit.com/';
 const SLC=t=>String(t||'').replace(/\bslice\b/g,'Slice');
 const SLBTN=()=>`<a class="spapp" href="${SLAPP()}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Slice app<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a>`;
