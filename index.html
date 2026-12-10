@@ -1390,6 +1390,15 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .tvdet{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln);cursor:default}
 .tvdet .tvhow{margin:12px 0 4px;font-size:14px}.tvdet .tvptl{margin:0;font-size:13px;display:flex;align-items:center;gap:6px}
 .tvdet .tvdd{margin:8px 0 0}.tvdet .cdbtn .cdb{width:100%}
+.spapp svg{flex:none}.spapp{margin:12px 0 0}
+.res.tvr .tvhd{align-items:center;gap:14px}.res.tvr .tvtx{flex:1;min-width:0}
+.res.tvr .pp3d.tvcard{width:92px;perspective:520px}.res.tvr .pp3d.tvcard.v{width:48px;margin:0 22px}
+.res.tvr.sel .pp3d.tvcard{width:112px}.res.tvr.sel .pp3d.tvcard.v{width:58px;margin:0 27px}
+.res.tvr .pp3di.adimg-in{border-radius:7px;transform:rotateZ(-6deg) rotateY(-8deg) rotateX(4deg);box-shadow:-8px 12px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1)}
+.res.tvr:not(.sel) .pp3di.adimg-in{animation:none}
+.res.tvr.sel .pp3di.adimg-in{box-shadow:-12px 18px 28px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1),0 0 22px color-mix(in srgb,var(--ac) 20%,transparent)}
+.res.tvr .rwd{flex:none}
+.res.tvr .row.tvhd>.pp3d{flex:none!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2083,7 +2092,7 @@ function render(){
       const le=S.saved&&S.hist.find(q=>q.id===S.lastId),SWX=S.saved?`<p class="mu">Marked as used. ${le&&le.amt?`<button type="button" class="lnkb inl" onclick="payOpen('${le.id}','pay')">Pay now</button> or `:''}<button type="button" class="lnkb inl" onclick="tab('history')">see History</button>.</p>`:swipeHTML();
       h+=resHero();
       h+=S.res.map((x,i)=>`<div class="res${i===S.sel?' sel':''}${S.fresh?' rin':''}" style="--i:${i+1}" role="button" tabindex="0" aria-pressed="${i===S.sel}" onclick="selCard(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selCard(${i})}"><div class="band" style="background:${x.c.col}"></div><div class="in">
-      <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.hp?'<span class="tag" style="background:none;border:1px solid var(--ac);color:var(--ac)">Higher priority</span>':''}${typeBadge(x.c)}${msTag(x)}${x.sp?'<span class="tag sptag">⚡ Spark applied</span>':''}</div>${msPopHTML(x)}<div class="row"><div><b>${esc(cname(x.c))}</b><div class="mu">${x.x?'<b>Excluded.</b> ':''}${esc(x.n)}</div>${x.sp?'':aboutHTML(x.c)+limHTML(x.c.id)+`<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div>`}</div><div class="rwd"><div class="rate">${rr(x.r)}%</div>${S.amtUsed>0?(()=>{const e={v:x.v!=null?x.v:earn(x.c,x.r,S.amtUsed).v},e0={pt:x.v!=null?x.pt:earn(x.c,x.r,S.amtUsed).pt};return `<div class="gain">${inr2(e.v)}</div>${e0.pt!=null?`<div class="mu">${fpt(e0.pt)} ${ptu(x.c)}</div>`:''}<div class="mu">on ${inr2(S.amtUsed)}</div>`})():''}</div></div>${x.sp?spBox(x)+aboutHTML(x.c)+limHTML(x.c.id)+`<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div>`:''}</div></div><div class="cddrop" id="cdd${i}">${i===S.sel?cdDrop(x.c.id):''}</div>${i===S.sel?SWX:''}`).reduce((A,h1,i)=>A+h1+(i===0&&S.ad?adHTML():''),'');
+      <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.hp?'<span class="tag" style="background:none;border:1px solid var(--ac);color:var(--ac)">Higher priority</span>':''}${typeBadge(x.c)}${msTag(x)}${x.sp?'<span class="tag sptag">⚡ Spark applied</span>':''}</div>${msPopHTML(x)}<div class="row"><div><b>${esc(cname(x.c))}</b><div class="mu">${x.x?'<b>Excluded.</b> ':''}${esc(x.n)}</div>${x.sp?'':aboutHTML(x.c)+limHTML(x.c.id)+`<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div>`}</div><div class="rwd"><div class="rate">${rr(x.r)}%</div>${S.amtUsed>0?(()=>{const e={v:x.v!=null?x.v:earn(x.c,x.r,S.amtUsed).v},e0={pt:x.v!=null?x.pt:earn(x.c,x.r,S.amtUsed).pt};return `<div class="gain">${inr2(e.v)}</div>${e0.pt!=null?`<div class="mu">${fpt(e0.pt)} ${ptu(x.c)}</div>`:''}<div class="mu">on ${inr2(S.amtUsed)}</div>`})():''}</div></div>${x.sp?spBox(x)+aboutHTML(x.c)+limHTML(x.c.id)+SLBTN()+`<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div>`:''}</div></div><div class="cddrop" id="cdd${i}">${i===S.sel?cdDrop(x.c.id):''}</div>${i===S.sel?SWX:''}`).reduce((A,h1,i)=>A+h1+(i===0&&S.ad?adHTML():''),'');
     }
   }
   if(S.tab==='home')h+=homeTab();
@@ -3926,7 +3935,7 @@ function tvDetail(x,kind,brand,amt,what,ev){const b=x.best,p=b.portal,id=x.c.id;
     ${b.sp?tvSpBox(b.sp,amt):''}<p class="tvhow"><b>How to book</b></p><ol class="tvsteps">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     ${p&&p.note?`<p class="mu tvn">${esc(p.note)}</p>`:b.n?`<p class="mu tvn">${esc(b.n)}</p>`:''}${b.cap?`<p class="tvcap">${esc(b.cap)}</p>`:''}${warn.map(w=>`<p class="tvwarn">${esc(w)}</p>`).join('')}
     ${p&&p.url?`<a class="hmore tvgo" href="${p.url}" target="_blank" rel="noopener"><span>Open ${esc(p.name)}</span><i aria-hidden="true">${CHEVI}</i></a>`:''}
-    <div class="cdbtn dtb" data-id="${id}">${cdBtn(id)}</div><div class="cddrop dtd tvdd" data-id="${id}">${S.pop===id?'':cdDrop(id)}</div></div>`}
+    ${b.sp?SLBTN():''}<div class="cdbtn dtb" data-id="${id}">${cdBtn(id)}</div><div class="cddrop dtd tvdd" data-id="${id}">${S.pop===id?'':cdDrop(id)}</div></div>`}
 function tvResults(){const v=S.tv,kind=v.k,raw=String(v.q||'').trim(),bl=TRV.brands[kind],brand=bl.find(b=>b.toLowerCase()===raw.toLowerCase())||(raw?raw:''),amt=+String(v.amt||'').replace(/[^0-9.]/g,'')||0,R=tvOptions(kind,brand,v.intl,amt);
   if(!R.length)return `<div class="box" id="tvres"><p>Add your cards first, from <b>My Cards</b>.</p></div>`;
   const what=kind==='flight'?(brand?brand+' flight':'flight'):(brand?brand+' hotel stay':'hotel stay'),top=R[0],b=top.best;
@@ -3938,7 +3947,7 @@ function tvResults(){const v=S.tv,kind=v.k,raw=String(v.q||'').trim(),bl=TRV.bra
   h+=`<h3 class="tvh3">Your cards for this ${kind==='flight'?'flight':'stay'}</h3><p class="mu tvtap">Tap a card to see how to book with it.</p>`;
   h+=L.map((x,i)=>{const bb=x.best,on=i===sel;return `<div class="res tvr${on?' sel':''}" id="tvr${i}" role="button" tabindex="0" aria-pressed="${on}" aria-expanded="${on}" onclick="tvSel(${i})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();tvSel(${i})}"><div class="band" style="background:${x.c.col}"></div><div class="in">
     <div class="trow">${i===0?'<span class="tag">Best way</span>':''}${bb.sp?'<span class="tag sptag">⚡ Spark applied</span>':''}${bb.pts?'<span class="tb">Points</span>':''}</div>
-    <div class="row"><div><b>${esc(cname(x.c))}</b><div class="mu">${esc(bb.how)}${bb.cap&&!on?' · '+esc(bb.cap):''}</div></div><div class="rwd"><div class="rate">${bb.up?'≤':''}${rr(bb.r)}%</div>${amt?`<div class="gain">${inr2(ev(x))}</div><div class="mu">on ${inr2(amt)}</div>`:''}</div></div>
+    <div class="row tvhd"><div class="pp3d tvcard${FACEIMG[x.c.id]&&FACEIMG[x.c.id].v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(x.c)}<span class="adshine"></span></div></div><div class="tvtx"><b>${esc(cname(x.c))}</b><div class="mu">${esc(bb.how)}${bb.cap&&!on?' · '+esc(bb.cap):''}</div></div><div class="rwd"><div class="rate">${bb.up?'≤':''}${rr(bb.r)}%</div>${amt?`<div class="gain">${inr2(ev(x))}</div><div class="mu">on ${inr2(amt)}</div>`:''}</div></div>
     ${on?tvDetail(x,kind,brand,amt,what,ev):''}</div></div>`}).join('');
   if(hk.length)h+=`<h3 class="tvh3">Ways to pay less</h3>${hk.map(k=>`<div class="box tvhack"><b>${esc(k.t)}</b><p>${esc(k.d)}</p>${k.lines.length?`<ul>${k.lines.map(l=>`<li>${l.b!=='*'?`<b>${esc(l.b)}:</b> `:''}${esc(l.t)}</li>`).join('')}</ul>`:''}${k.url?`<a class="lnkb" href="${k.url}" target="_blank" rel="noopener">Where to buy</a>`:''}</div>`).join('')}`;
   h+=`<p class="mu tvfoot">Rates researched ${TRV.asOf} and estimated at typical point values. Banks change them often, so check the portal before you pay.</p></div>`;return h}
@@ -3990,14 +3999,14 @@ const SPI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><d
 
 const SLAPP=()=>/Android/i.test(navigator.userAgent)?'intent://#Intent;package=indwin.c3.shareapp;S.browser_fallback_url=https%3A%2F%2Fwww.sliceit.com%2F;end':'https://www.sliceit.com/';
 const SLC=t=>String(t||'').replace(/\bslice\b/g,'Slice');
-const SLBTN=()=>`<a class="spapp" href="${SLAPP()}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span aria-hidden="true">S</span>Open Slice app</a>`;
+const SLBTN=()=>`<a class="spapp" href="${SLAPP()}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Slice app<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a>`;
 function spBox(x){const p=x.sp.x,lg=p.logo||SPLOGO[p.m],a=S.amtUsed>0;
   return `<div class="spbox" onclick="event.stopPropagation()"><div class="spbh"><span class="spic${lg?' splg':''}" aria-hidden="true">${lg?`<img src="${lg}" alt="">`:SPI}</span><div><b>Slice Spark included${a?': +'+inr2(Math.round(x.sp.b)):''}</b><small>${esc(spDesc(p))} at ${esc(p.m)}${p.exp?' · till '+spDate(p.exp):''}</small>${p.note?`<small>${esc(SLC(p.note))}</small>`:''}</div></div>
-   <p class="spmust"><b>You only get this if you:</b></p><ol class="spsteps"><li><b>Activate</b> this spark in the Slice app (Sparks) before you pay.</li><li><b>Pay with Slice UPI</b> using your Slice credit card. Other UPI apps don’t count.</li></ol>${SLBTN()}</div>`}
+   <p class="spmust"><b>You only get this if you:</b></p><ol class="spsteps"><li><b>Activate</b> this spark in the Slice app (Sparks) before you pay.</li><li><b>Pay with Slice UPI</b> using your Slice credit card. Other UPI apps don’t count.</li></ol></div>`}
 
 function tvSpBox(sp,amt){const p=sp.x,lg=p.logo||SPLOGO[p.m];
   return `<div class="spbox"><div class="spbh"><span class="spic${lg?' splg':''}" aria-hidden="true">${lg?`<img src="${lg}" alt="">`:SPI}</span><div><b>Slice Spark included${amt?': +'+inr2(Math.round(sp.b)):''}</b><small>${esc(spDesc(p))} at ${esc(p.m)}${p.exp?' · till '+spDate(p.exp):''}</small>${p.note?`<small>${esc(SLC(p.note))}</small>`:''}</div></div>
-   <p class="spmust"><b>You only get this if you:</b></p><ol class="spsteps"><li><b>Activate</b> this spark in the Slice app (Sparks) before you pay.</li><li><b>Pay with Slice UPI</b> using your Slice credit card. Other UPI apps don’t count.</li></ol>${SLBTN()}</div>`}
+   <p class="spmust"><b>You only get this if you:</b></p><ol class="spsteps"><li><b>Activate</b> this spark in the Slice app (Sparks) before you pay.</li><li><b>Pay with Slice UPI</b> using your Slice credit card. Other UPI apps don’t count.</li></ol></div>`}
 
 function tvPtsInfo(b,kind,amt){const [base,fx,hx]=b.pts,bx=kind==='flight'?fx:hx,tot=base+bx,per=tot*b.pv,what=kind==='flight'?'flights':'hotels';
   const pts=amt?Math.floor(amt/150)*tot:0;
