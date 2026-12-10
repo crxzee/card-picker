@@ -1526,6 +1526,22 @@ html.rail .airfab{bottom:24px}
 .otht{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.otht b{font-size:14.5px}.otht small{font-size:12.5px;color:var(--mu)}
 .othbtn>i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--on)}.othbtn>i svg{width:14px;height:14px}
 .l4tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--ln);background:color-mix(in srgb,var(--tx) 6%,transparent);font-size:12px;font-weight:600;color:var(--mu);letter-spacing:.06em;vertical-align:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.glance{padding:16px 16px 14px}.glh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}.glh .htop{margin:0}.glm{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
+.glg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gt{--gc:var(--ac);position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:14px;border-radius:18px;border:1px solid var(--ln);background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--gc) 16%,transparent),transparent 60%),var(--bg);color:var(--tx);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s}
+.gt:hover{border-color:color-mix(in srgb,var(--gc) 55%,var(--ln))}.gt:active{transform:scale(.98)}.gt:focus-visible{outline:2px solid var(--gc);outline-offset:2px}
+.gti{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px;color:var(--gc);background:color-mix(in srgb,var(--gc) 16%,transparent)}
+.gtl{font-size:12.5px;color:var(--mu);font-weight:600}
+.gtv{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gts{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:6px;min-height:18px}
+.gt-rw{--gc:#39d98a}.gt-rw.t-warn{--gc:#f5b942}.gt-rw.t-bad{--gc:#ff6b6b}.gt-rw.t-none{--gc:var(--mu)}.gt-rw .gtv{color:var(--gc)}
+.gt-sp{--gc:#4aa8ff}
+.gt-due.bad{--gc:#ff6b6b}.gt-due.bad .gtv{color:var(--gc)}.gt-due.ok{--gc:#39d98a}
+.gt-lim{--gc:#b388ff}.gt-lim.t-warn{--gc:#f5b942}.gt-lim.t-bad{--gc:#ff6b6b}.gt-lim.add .gtv{font-size:18px;color:var(--gc)}
+.gtd{font-weight:700}.gtd.up{color:#ff8a65}.gtd.dn{color:#39d98a}
+.gtbar{display:inline-block;width:46px;height:5px;border-radius:5px;background:color-mix(in srgb,var(--tx) 12%,transparent);overflow:hidden}.gtbar i{display:block;height:100%;background:var(--gc);border-radius:5px}
+.glc{margin:12px 2px 0;font-size:13.5px;line-height:1.45;color:var(--mu)}.glc b{color:var(--tx)}
+@media (max-width:360px){.gtv{font-size:20px}.gt{padding:12px}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3493,16 +3509,28 @@ function histHero(all,due,dueT,spent,rew,cur,cn){const paidT=all.filter(e=>e.pay
   return heroHTML({lab:'Rewards in '+mLab(cur),v:Math.round(rew),tone:'good',frac:1,sub:spent?`on ${inr2(spent)} spent`:'Nothing spent yet',coach:`Everything is paid off. Nice work.${rew>0?` You’ve earned <b>${inr2(rew)}</b> back this month.`:''}`,foot:''})}
 const TVI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5 3 11l1.5-1.5 8 1L17 6c.8-.8 2.2-.8 3 0s.8 2.2 0 3l-4.5 4.5 1 8L15 23l-2.5-7.5L9 19v2.5L7.5 23l-1-3.5L3 18.5 4.5 17H7l3.5-3.5z"/></svg>';
 const CHEVI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
-function homeHero(m,all,dueAmt){const cur=mKey(Date.now()),th=all.filter(e=>mKey(e.ts)===cur&&e.amt>0),sp=th.reduce((a,e)=>a+(+e.amt||0),0),rw=Math.round(th.reduce((a,e)=>a+(+e.rw||0),0)),rate=sp?rw/sp:0;
+function homeHero(m,all,dueAmt){const now=new Date(),cur=mKey(now.getTime()),td=now.getDate(),th=all.filter(e=>mKey(e.ts)===cur&&e.amt>0),sp=th.reduce((a,e)=>a+(+e.amt||0),0),rw=Math.round(th.reduce((a,e)=>a+(+e.rw||0),0)),rate=sp?rw/sp:0;
   const by={};th.forEach(e=>{const c=entCard(e),n=c?cname(c):e.card;by[n]=(by[n]||0)+(+e.rw||0)});const top=Object.keys(by).sort((a,b)=>by[b]-by[a])[0];
+  /* same point last month */
+  const pm=new Date(now.getFullYear(),now.getMonth()-1,1),pk=mKey(pm.getTime()),pd=Math.min(td,new Date(now.getFullYear(),now.getMonth(),0).getDate()),pAll=all.filter(e=>mKey(e.ts)===pk&&e.amt>0),pSp=pAll.filter(e=>new Date(e.ts).getDate()<=pd).reduce((a,e)=>a+(+e.amt),0),pmn=pm.toLocaleString('en-IN',{month:'short'});
+  const due=all.filter(e=>e.pay==='due'&&e.amt>0);
+  const L=myCards().map(c=>lim(c.id)).filter(l=>l&&+l.a>0),la=L.reduce((a,l)=>a+(+l.a),0),lu=L.reduce((a,l)=>a+Math.min(+l.u||0,+l.a),0),left=la-lu,lpc=la?Math.round(lu/la*100):0;
   const tone=!sp?'none':toneOf(rate,.025,.01),per=rr(rate*100);
-  let coach=!sp?'Nothing tracked yet this month. Pick a card before you pay, then swipe to confirm, and your rewards start counting here.'
-    :tone==='good'?`Strong month. You’re getting <b>₹${per} back on every ₹100</b> you spend${top&&by[top]>0?`, mostly from ${esc(top)}`:''}.`
+  const diff=sp-pSp,cmp=pAll.length&&sp?`<span class="gtd ${diff>0?'up':'dn'}">${diff>0?'▲':'▼'} ${inr2(Math.abs(Math.round(diff)))}</span> vs ${pmn}`:th.length?`${th.length} spend${th.length>1?'s':''}`:'Nothing yet';
+  const I=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const tile=(cls,ic,lab,v,sub,go,aria)=>`<button type="button" class="gt ${cls}" onclick="${go}" aria-label="${esc(aria)}"><span class="gti">${ic}</span><span class="gtl">${lab}</span><b class="gtv hnum" data-v="${Math.round(v)}">${inr2(Math.round(v))}</b><span class="gts">${sub}</span></button>`;
+  let coach=!sp?'Pick a card before you pay, then swipe to confirm, and this fills up.'
+    :tone==='good'?`Strong month: <b>₹${per} back on every ₹100</b>${top&&by[top]>0?`, mostly from ${esc(top)}`:''}.`
     :tone==='warn'?`You’re getting ₹${per} back per ₹100. Check <b>Pick a card</b> before each spend to push this higher.`
-    :`Most of your spends earned very little. Check <b>Pick a card</b> before you pay, the right card usually earns more.`;
-  if(dueAmt>0)coach+=` <span class="cbad">${inr2(dueAmt)} is still to pay on your cards.</span>`;
-  return heroHTML({lab:'Rewards this month',v:rw,tone,frac:sp?rate/.05:0,sub:sp?`${per}% back on ${inr2(sp)}`:'Nothing tracked yet',coach,
-    top:`<p class="htop"><span class="mu" id="hgreet">${greet()},</span> <b>${esc(m.name)}</b></p>`})}
+    :`Most spends earned very little. Check <b>Pick a card</b> before you pay.`;
+  return `<div class="box glance"><div class="glh"><p class="htop"><span class="mu" id="hgreet">${greet()},</span> <b>${esc(m.name)}</b></p><span class="glm">${now.toLocaleString('en-IN',{month:'long'})} so far</span></div>
+   <div class="glg">
+    ${tile('gt-rw t-'+tone,I('<path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>'),'Rewards earned',rw,sp?`${per}% back`:'Nothing yet',"tab('history')",`Rewards earned this month: ${inr2(rw)}`)}
+    ${tile('gt-sp',I('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),'Spent',sp,cmp,"tab('history')",`Spent this month: ${inr2(sp)}`)}
+    ${tile('gt-due'+(dueAmt>0?' bad':' ok'),I(dueAmt>0?'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>':'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/>'),'To pay',dueAmt,dueAmt>0?`${due.length} spend${due.length>1?'s':''} to clear`:'All paid up',"tab('history')",`To pay: ${inr2(dueAmt)}`)}
+    ${la?tile('gt-lim t-'+(lpc>=90?'bad':lpc>=60?'warn':'good'),I('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Limit left',left,`<span class="gtbar" aria-hidden="true"><i style="width:${Math.max(2,100-lpc)}%"></i></span>${100-lpc}% free`,"tab('details')",`Credit limit left: ${inr2(left)} of ${inr2(la)}`)
+      :`<button type="button" class="gt gt-lim add" onclick="tab('details')"><span class="gti">${I('<path d="M12 5v14M5 12h14"/>')}</span><span class="gtl">Limit left</span><b class="gtv">Add limits</b><span class="gts">See what you can still spend</span></button>`}
+   </div><p class="glc">${coach}</p></div>`}
 function homeTab(){const m=me(),due=S.hist.filter(e=>e.who===m.name&&e.pay==='due'),dueAmt=due.reduce((a,e)=>a+(+e.amt||0),0),g=greet();
   const t=(k,ic,ti,sub)=>`<button type="button" class="htile" onclick="${k}"><span class="lic">${ic}</span><b>${ti}</b><small class="mu">${sub}</small></button>`;
   const all=histMine(),PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],cn=e=>{const c=entCard(e);return c?cname(c):(e.card||'Card')},nms=[...new Set(all.map(cn))].sort(),MD=monthDaily(all,cn,chartColFn(all,cn,nms));
