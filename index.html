@@ -1121,6 +1121,23 @@ input.ckb:checked::after{content:'';width:15px;height:15px;background:var(--on,#
 input.ckb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .ck2:active input.ckb{transform:scale(.9)}
 
+/* ---------- Setup top: eyebrow, bold title, pill search, list header ---------- */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sethd{margin:6px 2px 18px}
+.eyb{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin:0 0 10px}
+.sethd .tplh{margin:0;font-size:clamp(26px,7.4vw,34px);line-height:1.12;letter-spacing:-.02em;display:block}.sethd .tplh .ib{vertical-align:middle;margin:-4px 0 0 8px}
+.sethd .tplh .ib{width:24px;height:24px;font-size:13px;border-width:1.5px;color:var(--mu)}
+.setsub{margin:10px 0 0;color:var(--mu);font-size:15.5px;line-height:1.5}
+.box.setbx{background:none;border:0;box-shadow:none;padding:0}
+.srch{position:sticky;top:8px;z-index:6;display:flex;align-items:center;gap:10px;height:54px;padding:0 18px;border-radius:999px;background:var(--sf);border:1px solid var(--ln2);color:var(--mu);box-shadow:0 10px 24px -16px rgba(0,0,0,.5);margin:0 0 18px;transition:border-color .2s,box-shadow .2s}
+.srch:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+.srch input{flex:1;min-width:0;height:100%;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;outline:none;font-size:16px;color:var(--tx)}
+.srch input::-webkit-search-cancel-button{filter:grayscale(1)}
+.lsth{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.selpill{letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1px solid var(--ln2);color:var(--mu)}
+.selpill.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.setbx #pfin{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;margin-top:14px}
+
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1646,7 +1663,8 @@ function cardPicker(sel,ed,q,noOther){q=(q||'').trim().toLowerCase();const mt=c=
 }
 function psList(){const l=$('plist');if(!l)return;const h=cardPicker(S.pick||[],false,S.psq,!!(me()&&me().setup));l.innerHTML=h||'<p>No cards match your search.</p>';
   l.querySelectorAll('.chk input').forEach(i=>i.onchange=()=>{S.pick=i.checked?[...new Set([...(S.pick||[]),i.value])]:(S.pick||[]).filter(x=>x!==i.value);pc()});pc()}
-function pc(){const e=$('pcnt');if(e)e.textContent=(S.pick||[]).length+' selected'}
+function pc(){const n=(S.pick||[]).length,e=$('pcnt');if(e){e.textContent=n+' selected';e.classList.toggle('on',n>0)}const f=$('pfin');if(f&&me()&&me().setup)f.textContent=n?`Continue with ${n} card${n>1?'s':''}`:'Continue';
+  document.querySelectorAll('details.bk2').forEach(d=>{const k=[...d.querySelectorAll('input.ckb')].filter(i=>i.checked).length,sm=d.querySelector('summary'),b=sm.querySelector('.bksel');if(k){if(b)b.textContent=k+' selected';else sm.querySelector('.bkchev').insertAdjacentHTML('beforebegin',`<span class="bksel">${k} selected</span>`)}else if(b)b.remove()})}
 function finishSetup(){if(!(S.pick||[]).length)return err('Pick at least one card.','pmsg');const m=me();coachEnd(true);m.cards=[...S.pick];delete m.setup;S.pick=null;S.psq='';S.res=null;save();render();if(!m.toured&&!S.coSkip)setTimeout(tourMain,450)}
 const picked=()=>[...document.querySelectorAll('.chk input:checked')].map(i=>i.value);
 
@@ -1762,7 +1780,7 @@ function render(){
   if(S.tab==='admin'){if(SH.admin&&SH.on&&!m.setup){a.classList.add('adm-on');a.innerHTML=adminPage();renderSide();return}S.tab=S.prevTab&&S.prevTab!=='admin'?S.prevTab:'pick'}
   a.classList.remove('adm-on');
   if(m.setup){if(!S.editId)S.side=false;if(!S.pick)S.pick=[...m.cards];if(S.psq==null)S.psq='';
-    a.innerHTML=`<h1 class="tplh">Select a card template <button type="button" class="ib" aria-expanded="${!!S.tplTip}" aria-controls="tpltip" aria-label="About card templates" onclick="S.tplTip=!S.tplTip;render()">i</button></h1>${S.tplTip?`<div class="ihelp" id="tpltip">These are ready-made <b>templates</b> for popular cards. Reward rates change often, so a template <b>might not be accurate</b>. You can edit any card after adding it. Can't find your card? Scroll to the bottom and <b>create your own custom card</b>.</div>`:''}<p>Tick the cards you carry. You can change them later from the menu.</p><div class="box"><label style="margin-top:0" for="psq">Search cards</label><input type="text" id="psq" value="${esc(S.psq)}" placeholder="Search by bank or card, e.g. Atlas" autocomplete="off" oninput="S.psq=this.value;psList()"><p class="mu" id="pcnt" style="margin:8px 0 0"></p><div id="plist" style="margin-top:8px"></div><p class="err" id="pmsg"></p><button type="button" class="btn ghost" id="pcust" onclick="setupCustom()">+ Create a custom card</button><p class="mu" style="margin:6px 0 0;font-size:13px">Make as many custom cards as you need. Each one is added to your wallet.</p><button class="btn" id="pfin" onclick="finishSetup()">Continue</button></div>`;
+    a.innerHTML=`<header class="sethd"><span class="eyb">Your wallet · Step 1</span><h1 class="tplh">Select a card template <button type="button" class="ib" aria-expanded="${!!S.tplTip}" aria-controls="tpltip" aria-label="About card templates" onclick="S.tplTip=!S.tplTip;render()">i</button></h1>${S.tplTip?`<div class="ihelp" id="tpltip">These are ready-made <b>templates</b> for popular cards. Reward rates change often, so a template <b>might not be accurate</b>. You can edit any card after adding it. Can't find your card? Scroll to the bottom and <b>create your own custom card</b>.</div>`:''}<p class="setsub">Tick the cards you carry. You can change them later from the menu.</p></header><div class="box setbx"><div class="srch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><label for="psq" class="vh">Search cards</label><input type="search" id="psq" value="${esc(S.psq)}" placeholder="Search bank or card, e.g. Atlas" autocomplete="off" enterkeyhint="search" oninput="S.psq=this.value;psList()"></div><div class="lsth"><span>${S.psq?'Results':'All banks'}</span><span class="selpill" id="pcnt" aria-live="polite"></span></div><div id="plist"></div><p class="err" id="pmsg"></p><button type="button" class="btn ghost" id="pcust" onclick="setupCustom()">+ Create a custom card</button><p class="mu" style="margin:6px 0 0;font-size:13px">Make as many custom cards as you need. Each one is added to your wallet.</p><button class="btn" id="pfin" onclick="finishSetup()">Continue</button></div>`;
     psList();renderSide();if(!m.toured&&!S.coS&&!CO){S.coS=1;setTimeout(()=>coachStart(SETUP_STEPS),500)}return}
   S.oshow=isCustom();
   let h=`<div class="bar"><div class="hd"><button class="menu" onclick="openSide()" aria-label="Open menu">☰</button><h1 class="brandh">PiKa Miles</h1></div><button type="button" class="mu chipb" onclick="openProf()" aria-label="Open your profile, ${esc(m.name)}"><span class="av2" aria-hidden="true">${esc(m.name.slice(0,1).toUpperCase())}</span><span class="nm">${esc(m.name)}</span></button></div>
