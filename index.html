@@ -1344,7 +1344,7 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .tvd .tv-t2{animation-name:tvt2}@keyframes tvt2{0%,53%{opacity:0}56%,61%{opacity:1}64%,100%{opacity:0}}
 .tvd .tv-ring{animation-name:tvrg}@keyframes tvrg{0%,68%{stroke-dashoffset:251.3}80%,100%{stroke-dashoffset:80}}
 .tvisteps{text-align:left;margin:12px auto 14px;padding-left:22px;max-width:300px;line-height:1.5;font-size:14.5px}.tvisteps li::marker{color:var(--ac);font-weight:700}
-#tvib:disabled{opacity:.55;filter:saturate(.4);cursor:default}
+#tvib:disabled{opacity:.55;filter:saturate(.4);cursor:default}.tvskip{display:block!important;margin:10px auto 0!important}
 
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
@@ -3844,13 +3844,15 @@ function tvGo(){const v=S.tv,a=+String(v.amt||'').replace(/[^0-9.]/g,'')||0;
   if(!(a>0)){err(`Add the ${v.k==='flight'?'ticket':'hotel'} price you saw.`,'tverr');const q=$('tvamt');if(q)q.focus();return}
   S.tv.run=true;render();setTimeout(()=>{const r=$('tvres');if(r)r.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},60)}
 /* Non-skippable explainer: check the real price first, then come back */
-function tvIntro(kind,again){S.tvSeen=S.tvSeen||{};S.tvSeen[kind]=1;let d=$('tvov');if(d)d.remove();const fl=kind==='flight',T=calm()?2:9;
-  d=document.createElement('div');d.id='tvov';d.className='popbg tvov';
-  d.innerHTML=`<div class="popbox paybox tvib" role="dialog" aria-modal="true" aria-labelledby="tvit"><h2 class="payh" id="tvit">${fl?'Check the fare first':'Check the hotel price first'}</h2>
+function tvIntro(kind,again){S.tvSeen=S.tvSeen||{};S.tvSeen[kind]=1;let d=$('tvov');if(d)d.remove();const fl=kind==='flight',m=me()||{},done=!!(m.tvDone&&m.tvDone[kind]),T=done?0:(calm()?2:9);
+  d=document.createElement('div');d.id='tvov';d.className='popbg tvov';if(done){d.onclick=e=>{if(e.target===d)tvClose()}}
+  d.innerHTML=`<div class="popbox paybox tvib" role="dialog" aria-modal="true" aria-labelledby="tvit">${done?`<div class="payxc">${popX('tvClose()')}</div>`:''}<h2 class="payh" id="tvit">${fl?'Check the fare first':'Check the hotel price first'}</h2>
    <p class="mu payc">PiKa doesn’t sell tickets. Look up the price on ${fl?'MakeMyTrip, Cleartrip or the airline’s own site':'MakeMyTrip, Cleartrip or the hotel’s own site'}, then come back and enter ${fl?'the airline and fare':'the price'}. We’ll show the card and the way to book that earns the most.</p>
    ${tvDemo(fl)}
-   <button type="button" class="btn" id="tvib" disabled onclick="$('tvov').remove()">Please watch… ${T}</button></div>`;
-  document.body.appendChild(d);let n=T;const b=$('tvib'),iv=setInterval(()=>{n--;if(!document.body.contains(b)){clearInterval(iv);return}if(n<=0){clearInterval(iv);b.disabled=false;b.textContent=fl?'Got it, I’ll check the fare':'Got it, I’ll check the price';b.focus()}else b.textContent='Please watch… '+n},1000)}
+   ${done?`<button type="button" class="btn" id="tvib" onclick="tvClose()">${fl?'Got it, I’ll check the fare':'Got it, I’ll check the price'}</button><button type="button" class="lnkb tvskip" onclick="tvClose()">Skip</button>`:`<button type="button" class="btn" id="tvib" disabled onclick="tvClose()">Please watch… ${T}</button>`}</div>`;
+  document.body.appendChild(d);if(done)return;let n=T;const b=$('tvib'),iv=setInterval(()=>{n--;if(!document.body.contains(b)){clearInterval(iv);return}if(n<=0){clearInterval(iv);b.disabled=false;b.textContent=fl?'Got it, I’ll check the fare':'Got it, I’ll check the price';b.focus();const u=me();if(u){u.tvDone=u.tvDone||{};u.tvDone[kind]=1;save()}}else b.textContent='Please watch… '+n},1000)}
+function tvClose(){const d=$('tvov');if(d)d.remove()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tvov')&&!$('tvov').querySelector('#tvib:disabled'))tvClose()});
 function tvDemo(fl){const scr='<rect x="14" y="40" width="172" height="300" rx="10" class="sd-scr"/>';
   const ota=fl?`<text x="26" y="64" class="sd-t sd-h">MakeMyTrip</text><text x="26" y="80" class="sd-t">DEL → BOM · 20 Dec</text>
     ${[['IndiGo','06:10','₹6,980',0],['Air India','07:00','₹6,240',1],['Akasa Air','09:35','₹7,410',0]].map(([a,t,p,h],i)=>`<rect x="22" y="${94+i*52}" width="156" height="44" rx="10" class="sd-bub${h?' tv-hl':''}"/><text x="34" y="${112+i*52}" class="sd-t sd-b">${a}</text><text x="34" y="${126+i*52}" class="sd-t">${t} · non-stop</text><text x="166" y="${119+i*52}" text-anchor="end" class="sd-t sd-b" style="font-size:10px">${p}</text>`).join('')}`
