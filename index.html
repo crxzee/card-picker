@@ -1331,6 +1331,7 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .tvfoot{font-size:12.5px;text-align:center;margin:16px 0 8px}
 .htile.tvtile{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}.htile.tvtile>div{display:flex;flex-direction:column;gap:2px}
 
+.tvinfo{width:20px!important;height:20px!important;font-size:12px!important;vertical-align:middle;margin-left:4px}.tvpi{margin:10px 0 0;line-height:1.55}
 .tvchk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;font-size:13.5px}.tvchk a.tvchip{text-decoration:none}
 .tvov{z-index:80}.tvib{text-align:center}.tvib .payc{margin-bottom:10px}
 .tvd{width:min(210px,58vw)}
@@ -3824,8 +3825,8 @@ const TRV={asOf:'Dec 2026',
       note:'Premier earns 6X on flights and 12X on hotels; TravelOne and Platinum earn 4X and 6X.'},
     {id:'idfc',name:'IDFC FIRST app (Travel)',url:'https://www.idfcfirst.bank.in/',k:['flight','hotel'],
       how:['Open the IDFC FIRST Bank app (not the website) and go to Travel.','Book the {what} there with your IDFC FIRST card.','Bonus points arrive the month after your trip is completed.'],
-      cards:{idfcashva:{f:20,h:40,up:1},idfcmayura:{f:20,h:40,up:1},idfcprivate:{f:20,h:40,up:1},idfcwealth:{f:4,h:9},idfcselect:{f:4,h:9},idfcmillennia:{f:4,h:9},idfcclassic:{f:4,h:9},idfcpower:{f:5,h:9},idfcpowerplus:{f:5,h:9}},
-      note:'Bonus points on flights (20–30X) and hotels (50X) booked in the app. Ashva, Mayura and Private points are worth more when used for travel.'},
+      cards:{idfcashva:{f:9.3,h:14.7,pts:[5,30,50],pv:.4,pc:'Ashva'},idfcmayura:{f:11.7,h:18.3,pts:[5,30,50],pv:.5,pc:'Mayura'},idfcprivate:{f:20,h:40,up:1,pts:[10,20,50],pv:1,pc:'FIRST Private',pvx:'about ₹1 (our estimate)'},idfcwealth:{f:3.8,h:8.8,pts:[3,20,50],pv:.25},idfcselect:{f:3.8,h:8.8,pts:[3,20,50],pv:.25},idfcmillennia:{f:3.8,h:8.8,pts:[3,20,50],pv:.25},idfcclassic:{f:3.8,h:8.8,pts:[3,20,50],pv:.25},idfcpower:{f:5.3,h:8.7,pts:[2,30,50],pv:.25},idfcpowerplus:{f:5.5,h:8.8,pts:[3,30,50],pv:.25}},
+      note:'Points can pay for up to 70% of a later booking in the app. Bonus points have monthly limits.'},
     {id:'scapia',name:'Scapia app',url:'https://www.scapia.cards/',k:['flight','hotel'],
       how:['Open the Scapia app and search your {what}.','Pay with your Scapia card.','You get 20% back as Scapia Coins (5 coins = ₹1), used for future travel in the app.'],
       cards:{scapia:{f:4,h:4}},note:'20% back in Scapia Coins on travel booked in the app, with zero forex markup abroad.'}
@@ -3855,7 +3856,7 @@ function tvOptions(kind,brand,intl,amt){amt=+amt||0;const cs=myCards().filter(c=
   cs.forEach(c=>{const cand=[],f={ch:'online',c:'Travel'};
     const d=score(c,{...f,m:B?brand:'__none__'}),dsp=B&&isSlice(c)?sparkBonus(c.id,brand,amt):null;cand.push({sp:dsp,r:(+d.r||0)+(dsp?dsp.bp:0),how:B?`Book on ${TRV.web[brand]||brand}`:(kind==='flight'?'Book on the airline’s website':'Book on the hotel’s website'),n:d.n,kind:'direct',x:d.x});
     TRV.ota[kind].forEach(m=>{if(MCAT[m]===undefined&&!/edge|unbox/i.test(m))return;const s=score(c,{...f,m}),sp=isSlice(c)&&!s.x?sparkBonus(c.id,m,amt):null,rs=+s.r+(sp?sp.bp:0);if((rs>+d.r+.01||sp)&&!s.x)cand.push({sp,r:rs,how:m==='Axis Travel EDGE'&&/^(atlas|horizon)$/.test(c.id)?(kind==='flight'?'Book direct on the airline’s website':'Book direct on the hotel’s website')+' (or Axis Travel EDGE)':`Book on ${m}`,n:s.n,kind:'ota',m:m==='Axis Travel EDGE'&&/^(atlas|horizon)$/.test(c.id)?'':m})});
-    TRV.portals.forEach(p=>{const q=p.cards[c.id];if(!q||!p.k.includes(kind))return;cand.push({r:kind==='flight'?q.f:q.h,how:`Book on ${p.name}`,portal:p,cap:q.cap,up:q.up,kind:'portal'})});
+    TRV.portals.forEach(p=>{const q=p.cards[c.id];if(!q||!p.k.includes(kind))return;cand.push({r:kind==='flight'?q.f:q.h,how:`Book on ${p.name}`,portal:p,cap:q.cap,up:q.up,kind:'portal',pts:q.pts,pv:q.pv,pc:q.pc,pvx:q.pvx})});
     cand.sort((a,b)=>b.r-a.r||(a.kind==='direct'?-1:1));out.push({c,best:cand[0],alt:cand.slice(1,3)})});
   return out.sort((a,b)=>b.best.r-a.best.r)}
 function tvHacks(kind,brand,intl){const banks=new Set(myCards().map(c=>c.bank));
@@ -3914,7 +3915,7 @@ function tvResults(){const v=S.tv,kind=v.k,raw=String(v.q||'').trim(),bl=TRV.bra
   const tone=toneOf(b.r,6,2.5);
   let h=`<div id="tvres">`+heroHTML({lab:amt?'You get back':'Best return',v:amt?Math.round(ev(top)):rr(b.r),fmt:amt?'inr':'pct',tone,frac:b.r/20,sub:amt?`${b.up?'up to ':''}${rr(b.r)}% on ${inr2(amt)}`:esc(cname(top.c)),
     coach:`Use <b>${esc(cname(top.c))}</b> and ${esc(b.how.charAt(0).toLowerCase()+b.how.slice(1))}.${R[1]&&R[1].best.r<b.r?` That’s ${rr(b.r-R[1].best.r)}% more than your next best card.`:''}`,cls:'hres tvhero'});
-  h+=`<div class="box tvbest"><div class="tvbh"><span class="ckart${FACEIMG[top.c.id]&&FACEIMG[top.c.id].v?' v':''}">${faceSVG(top.c)}</span><div><span class="tag">Best way</span><b>${esc(b.how)}</b><small class="mu">${esc(cname(top.c))} · ${b.up?'up to ':''}${rr(b.r)}% back${amt?' · about '+inr2(ev(top)):''}</small></div></div>
+  h+=`<div class="box tvbest"><div class="tvbh"><span class="ckart${FACEIMG[top.c.id]&&FACEIMG[top.c.id].v?' v':''}">${faceSVG(top.c)}</span><div><span class="tag">Best way</span><b>${esc(b.how)}</b><small class="mu">${esc(cname(top.c))} · ${b.up?'up to ':''}${rr(b.r)}% back${b.pts?' in points':''}${amt?' · about '+inr2(ev(top))+(b.pts?' in points':''):''}${b.pts?` <button type="button" class="info tvinfo" aria-label="How these points work" aria-expanded="false" onclick="const h=$('tvpi');h.hidden=!h.hidden;this.setAttribute('aria-expanded',!h.hidden)">i</button>`:''}</small></div></div>${b.pts?tvPtsInfo(b,kind,amt):''}
     ${b.sp?tvSpBox(b.sp,amt):''}<ol class="tvsteps">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     ${p&&p.note?`<p class="mu tvn">${esc(p.note)}</p>`:b.n?`<p class="mu tvn">${esc(b.n)}</p>`:''}${b.cap?`<p class="tvcap">${esc(b.cap)}</p>`:''}${warn.map(w=>`<p class="tvwarn">${esc(w)}</p>`).join('')}
     ${p&&p.url?`<a class="hmore tvgo" href="${p.url}" target="_blank" rel="noopener"><span>Open ${esc(p.name)}</span><i aria-hidden="true">${CHEVI}</i></a>`:''}</div>`;
@@ -3975,6 +3976,13 @@ function spBox(x){const p=x.sp.x,lg=p.logo||SPLOGO[p.m],a=S.amtUsed>0;
 function tvSpBox(sp,amt){const p=sp.x,lg=p.logo||SPLOGO[p.m];
   return `<div class="spbox"><div class="spbh"><span class="spic${lg?' splg':''}" aria-hidden="true">${lg?`<img src="${lg}" alt="">`:SPI}</span><div><b>slice Spark included${amt?': +'+inr2(Math.round(sp.b)):''}</b><small>${esc(spDesc(p))} at ${esc(p.m)}${p.exp?' · till '+spDate(p.exp):''}</small>${p.note?`<small>${esc(p.note)}</small>`:''}</div></div>
    <p class="spmust"><b>You only get this if you:</b></p><ol class="spsteps"><li><b>Activate</b> this spark in the slice app (Sparks) before you pay.</li><li><b>Pay with slice UPI</b> using your slice credit card. Other UPI apps don’t count.</li></ol></div>`}
+
+function tvPtsInfo(b,kind,amt){const [base,fx,hx]=b.pts,bx=kind==='flight'?fx:hx,tot=base+bx,per=tot*b.pv,what=kind==='flight'?'flights':'hotels';
+  const pts=amt?Math.floor(amt/150)*tot:0;
+  return `<div class="ihelp tvpi" id="tvpi" hidden><b>How the ${rr(b.r)}% works</b><br>
+   Your card earns <b>${base} points</b> for every ₹150 you spend. Booking ${what} in the IDFC FIRST app adds <b>${bx} bonus points</b> per ₹150 (that’s what “${bx}X” means: ${bx} extra points, not ${bx}%). So you get <b>${tot} points per ₹150</b>.<br>
+   ${b.pc?`On ${esc(b.pc)}, each point is worth <b>${b.pvx?esc(b.pvx):'₹'+b.pv.toFixed(2)}</b> when you use it to pay for flights or hotels in the IDFC FIRST app (up to 70% of a booking). Used for anything else, points are worth less.`:`Each point is worth about <b>₹${b.pv.toFixed(2)}</b>.`}<br>
+   ${tot} × ${b.pvx?'₹1':'₹'+b.pv.toFixed(2)} = ₹${per.toFixed(2).replace(/\.00$/,'')} back per ₹150, about <b>${rr(b.r)}%</b>.${amt?` On ${inr2(amt)} that’s about <b>${pts.toLocaleString('en-IN')} points</b>.`:''}${base>=5&&/Ashva|Mayura/.test(b.pc||'')?' Spend ₹20,000+ in a month and the card’s own rate goes to 10 points per ₹150, so you earn a bit more.':''}</div>`}
 </script>
 <form name="pika-reports" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="Summary"><input name="Report"><input name="Name"><input name="Email"><input name="Shop name"><input name="Shop UPI ID"><input name="Category"><input name="MCC"><input name="Message"><input name="Sent at"></form>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
