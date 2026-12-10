@@ -1484,6 +1484,26 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .selrow.c3s .pp3d.c3p{width:60px}.selrow.c3s .pp3d.c3p.v{width:32px;margin:0 14px 0 18px}
 .selrow.c3s .c3t b{font-size:14.5px}
 .adup{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);line-height:1;margin-bottom:2px}
+.airfab{position:fixed;right:16px;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:16;display:flex;align-items:center;gap:6px;height:48px;padding:0 16px 0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 50%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 28%,var(--sf)),var(--sf));color:var(--ac);font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 18px color-mix(in srgb,var(--ac) 25%,transparent)}
+.airfab:hover{filter:brightness(1.1)}.airfab:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+html.rail .airfab{bottom:24px}
+.airbox{display:flex;flex-direction:column;height:min(86vh,720px);max-height:86vh;padding:0;overflow:hidden}
+.airhd{display:flex;align-items:center;gap:12px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--ln)}.airhd>div{flex:1;min-width:0;display:flex;flex-direction:column}.airhd b{font-size:18px}.airhd small{font-size:12.5px}
+.airlogo{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--on);background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#fff))}
+.airlog{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.airm{display:flex;gap:8px;align-items:flex-end;max-width:100%}.airm.u{justify-content:flex-end}
+.airav{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}.airav svg{width:16px;height:16px}
+.airbub{max-width:84%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.5;background:var(--rs);border:1px solid var(--ln);border-bottom-left-radius:6px;overflow-wrap:anywhere}
+.airm.u .airbub{background:var(--ac);color:var(--on);border-color:transparent;border-bottom-left-radius:16px;border-bottom-right-radius:6px}
+.airacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.airacts .ntgo{margin-top:8px}
+.airsug{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 8px;scrollbar-width:none}.airsug::-webkit-scrollbar{display:none}.airsug:empty{display:none}
+.airchip{flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.airchip:hover{border-color:var(--ac);color:var(--ac)}
+.airin{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln)}
+.airin input{flex:1;min-width:0;margin:0;border-radius:999px;padding:0 16px;min-height:46px}
+.airsend{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--ac);color:var(--on);display:grid;place-items:center;cursor:pointer}.airsend:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.airdots{display:inline-flex;gap:4px;padding:4px 0}.airdots i{width:7px;height:7px;border-radius:50%;background:var(--mu);animation:airdot 1s infinite ease-in-out}.airdots i:nth-child(2){animation-delay:.15s}.airdots i:nth-child(3){animation-delay:.3s}
+@keyframes airdot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.airdots i{animation:none}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2202,7 +2222,7 @@ function render(){
 }
 const NAVI={travel:'<path d="M10.5 13.5 3 11l1.5-1.5 8 1L17 6c.8-.8 2.2-.8 3 0s.8 2.2 0 3l-4.5 4.5 1 8L15 23l-2.5-7.5L9 19v2.5L7.5 23l-1-3.5L3 18.5 4.5 17H7l3.5-3.5z"/>',home:'<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',history:'<path d="M12 7.5V12l3 1.8"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8"/>',pick:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',details:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16.4c.6-1.5 1.8-2.2 3.2-2.2s2.6.7 3.2 2.2M14.5 9.5h3.5M14.5 13.5h2.5"/>',ms:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3" rx=".5"/><rect x="13" y="8" width="3" height="3" rx=".5"/><rect x="8" y="13" width="3" height="3" rx=".5"/><path d="M13 13h3v3"/>'};
 function navHTML(){const it=(k,l)=>`<button type="button" class="gb${S.tab===k?' on':''}" onclick="tab('${k}')" aria-label="${l}"${S.tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAVI[k]}</svg><span class="nl">${l}</span><span class="ns" aria-hidden="true">${({home:'Home',pick:'Pick',travel:'Travel',details:'Cards',history:'History',ms:'Goals',scan:'Scan'})[k]||l}</span></button>`;
-  return `<div class="gsp" aria-hidden="true"></div><nav class="gnav" aria-label="Main"><div class="gpill">${it('home','Home')}${it('pick','Pick a card')}${it('travel','Travel')}${it('details','My Cards')}${it('history','History')}</div><div class="gcirc${S.tab==='scan'?' on':''}">${it('scan','Scan QR')}</div></nav>`}
+  return `<div class="gsp" aria-hidden="true"></div><nav class="gnav" aria-label="Main"><div class="gpill">${it('home','Home')}${it('pick','Pick a card')}${it('travel','Travel')}${it('details','My Cards')}${it('history','History')}</div><div class="gcirc${S.tab==='scan'?' on':''}">${it('scan','Scan QR')}</div></nav>${airFab()}`}
 const calm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 function countUps(root){if(calm()||!root)return;root.querySelectorAll('[data-v]').forEach(el=>{const v=+el.dataset.v;if(!(v>0))return;const fin=el.textContent,F=el.dataset.f,fm=x=>F==='num'?(v%1?x.toFixed(v<10?2:1):String(Math.round(x))):F==='inrn'?inr2(Math.round(x)).replace('₹',''):F==='pct'?(v%1?x.toFixed(v<10?2:1):Math.round(x))+'%':F==='n'?String(Math.round(x)):inr2(Math.round(x)),t0=performance.now(),D=el.classList.contains('hnum')?1300:800,f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=k<1?fm(v*e):fin;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 function pageIn(){if(calm())return;const a=$('app');if(!a)return;a.classList.remove('tabin');void a.offsetWidth;a.classList.add('tabin');clearTimeout(a._ti);a._ti=setTimeout(()=>a.classList.remove('tabin'),1400);countUps(a)}
@@ -4180,6 +4200,68 @@ function admNotes(){if(!ADMN)ADMN=NOTES.map(x=>({...x,e:x.exp?spD(x.exp):''}));c
    ${x.act==='url'?`<label for="nu${i}">Link (https://…)</label><input type="url" id="nu${i}" value="${esc(x.url||'')}" placeholder="https://" oninput="ADMN[${i}].url=this.value;admTouch()">`:''}
    <label for="ne${i}">Show until (optional)</label><input type="date" id="ne${i}" value="${esc(x.e||'')}" oninput="ADMN[${i}].e=this.value;admTouch()"></div>`).join('')}
   <button type="button" class="btn ghost" onclick="ADMN.unshift({id:uid(),t:'',b:'',aud:'all',act:'',btn:'',url:'',ts:Date.now(),e:''});admTouch();renderAdm()">+ Add a notification</button>`}
+/* ---------- Air: the in-app guide ----------
+   Answers "which card for X" itself, from the person's own cards. Other questions are matched against the Help
+   questions first; when the app runs inside Claude, anything else goes to Claude with a short guide to the app.
+   On the installed app (Netlify) there is no Claude, so Air answers from the Help questions and app guide only. */
+const AIRI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>';
+let AIR=null,AIRSM;
+const airFab=()=>S.auth&&me()&&S.tab!=='admin'?`<button type="button" class="airfab" onclick="airOpen()" aria-label="Ask Air, your PiKa guide">${AIRI}<span>Air</span></button>`:'';
+const AIRGO={pick:["Open Pick a card","tab('pick')"],travel:["Open Travel","tab('travel')"],scan:["Scan a QR","tab('scan')"],cards:["Open My Cards","tab('details')"],history:["Open History","tab('history')"],ms:["Open Milestones","tab('ms')"],add:["Add cards","airClose();S.side=true;S.sec='cards';renderSide()"],help:["Open Help","tab('help')"],contact:["Contact us","tab('contact')"],profile:["Profile & settings","airClose();S.side=true;S.sec='profile';renderSide()"],sparks:["See Slice Sparks","airSparks()"]};
+const AIRKW=[[/travel|flight|hotel|book|airline|gift ?card/,'travel'],[/scan|qr/,'scan'],[/limit|card details|cvv|card number|pre-?pay|my cards|sms/,'cards'],[/history|spent|spend chart|repay|pay (my|the) (card|bill)|owe|due/,'history'],[/milestone|goal|fee waiver/,'ms'],[/add (a |my |new )?card|select (new )?cards|custom card|missing card/,'add'],[/spark|slice/,'sparks'],[/theme|dark|royal|photo|picture|password|profile/,'profile'],[/contact|feedback|report|bug|wrong rate/,'contact']];
+function airSparks(){const c=myCards().find(isSlice);airClose();if(c){openPop(c.id);setTimeout(()=>{const e=$('psp');if(e)e.scrollIntoView({block:'start'})},120)}else tab('details')}
+const AIRSUG=['Which card for Swiggy ₹500?','How do I add my cards?','How does Travel work?','What are Slice Sparks?','How do I pay my card bill?'];
+function airOpen(){if(!AIR)AIR={m:[{r:'a',t:`Hi ${(me()||{}).name||''}! I’m **Air**, your PiKa guide. Ask me which card to use somewhere, or how anything in the app works.`.replace(' !','!')}],busy:false};
+  let d=$('airov');if(d)d.remove();d=document.createElement('div');d.id='airov';d.className='popbg airbg';d.onclick=e=>{if(e.target===d)airClose()};
+  d.innerHTML=`<div class="popbox airbox" role="dialog" aria-modal="true" aria-labelledby="airt"><div class="airhd"><span class="airlogo" aria-hidden="true">${AIRI}</span><div><b id="airt">Air</b><small class="mu">Your PiKa guide</small></div>${popX('airClose()')}</div>
+   <div class="airlog" id="airlog" aria-live="polite"></div><div class="airsug" id="airsug"></div>
+   <form class="airin" onsubmit="event.preventDefault();airSend()"><input type="text" id="airq" placeholder="Ask Air anything about the app" autocomplete="off" maxlength="300" aria-label="Your question"><button type="submit" class="airsend" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>`;
+  document.body.appendChild(d);document.addEventListener('keydown',airEsc);airDraw();setTimeout(()=>{const q=$('airq');if(q)q.focus()},60)}
+function airEsc(e){if(e.key==='Escape')airClose()}
+function airClose(){const d=$('airov');if(d)d.remove();document.removeEventListener('keydown',airEsc)}
+const airMd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+function airDraw(){const l=$('airlog');if(!l||!AIR)return;
+  l.innerHTML=AIR.m.map((x,i)=>`<div class="airm ${x.r}">${x.r==='a'?`<span class="airav" aria-hidden="true">${AIRI}</span>`:''}<div class="airbub">${x.t?airMd(x.t):'<span class="airdots" aria-label="Air is typing"><i></i><i></i><i></i></span>'}${x.acts&&x.acts.length?`<div class="airacts">${x.acts.map(([lb,js])=>`<button type="button" class="ntgo" onclick="airClose();${esc(js)}">${esc(lb)}${CHEVI}</button>`).join('')}</div>`:''}</div></div>`).join('');
+  const sg=$('airsug');if(sg)sg.innerHTML=AIR.m.length<3?AIRSUG.map(q=>`<button type="button" class="airchip" onclick="airSend(${esc(JSON.stringify(q))})">${esc(q)}</button>`).join(''):'';
+  l.scrollTop=l.scrollHeight}
+/* which of my cards is best at a merchant: same engine as Pick a card, without changing what's on screen */
+function airBest(text){const t=' '+String(text).toLowerCase()+' ',ms=MERCH.filter(x=>x!=='Other'&&x.length>2&&t.includes(x.toLowerCase())).sort((a,b)=>b.length-a.length);if(!ms.length)return null;
+  const mt=String(text).replace(/,/g,'').match(/(?:₹|rs\.?|inr)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:₹|rs|rupees|inr)|\b(\d{3,7})\b/i),amt=mt?+(mt[1]||mt[2]||mt[3]):0,m=ms[0];
+  const keep={form:S.form,eff:S.eff,amt:S.amtUsed};let R=[];
+  try{S.form={...S.form,m,c:MCAT[m]||'Other',i:'',ov:false,ova:false,itc:false};S.eff=m;S.amtUsed=amt;R=recommend()}catch(e){R=[]}finally{S.form=keep.form;S.eff=keep.eff;S.amtUsed=keep.amt}
+  return{m,amt,c:MCAT[m]||'Other',R:R.filter(x=>!x.x).slice(0,3),ex:R.filter(x=>x.x).length}}
+function airBestText(b){if(!b.R.length)return `None of your cards earn rewards at **${b.m}** (${b.c}). Any card works, so pick the one with the most limit left.`;
+  const top=b.R[0],v=b.amt?(top.v!=null?top.v:earn(top.c,top.r,b.amt).v):0;
+  return `For **${b.m}**${b.amt?' on '+inr2(b.amt):''}, use your **${cname(top.c)}**: ${rr(top.r)}% back${b.amt?', about '+inr2(Math.round(v)):''}.`+(b.R[1]?`\nNext best: ${b.R.slice(1).map(x=>cname(x.c)+' ('+rr(x.r)+'%)').join(', ')}.`:'')+(top.sp?'\nThat includes a Slice Spark, so activate it in the Slice app and pay with Slice UPI.':'')}
+const AIRSTOP=new Set('a an the i me my is are was do does did how what why when where which who can could should would will to of in on for and or it its this that with at by from be my your you we our use using get there any about app pika'.split(' '));
+const airTok=t=>String(t).toLowerCase().replace(/[^a-z0-9₹ ]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!AIRSTOP.has(w)).map(w=>w.replace(/(ies|es|s)$/,''));
+function airFaq(q){const qt=airTok(q);if(!qt.length)return null;let best=null;
+  FAQ.forEach(([sec,L])=>L.forEach(([fq,fa])=>{const a=new Set(airTok(fq)),b=new Set(airTok(fa));let sc=0;qt.forEach(w=>{if(a.has(w))sc+=2;else if(b.has(w))sc+=.6});sc=sc/Math.max(2,qt.length);if(!best||sc>best.sc)best={sc,q:fq,a:fa}}));return best}
+function airActs(q){const t=String(q).toLowerCase(),out=[];AIRKW.forEach(([re,k])=>{if(re.test(t)&&AIRGO[k]&&!out.some(o=>o[0]===AIRGO[k][0]))out.push(AIRGO[k])});return out.slice(0,2)}
+function airGuide(){const m=me()||{},cs=myCards().map(c=>`${cname(c)} (base ${bt(c)}${isSlice(c)?', Slice Sparks':''})`).join('; ');
+  return `You are Air, the friendly in-app guide for PiKa Miles, an Indian credit card rewards app. Answer in plain, short English (2–5 sentences, or a few short steps). Only help with using PiKa Miles and general credit card questions in India. Never invent card reward rates: for "which card" questions call the best_card tool. Don't give financial advice; you can explain how things work. If you don't know, say so and suggest Help or Contact us. Use **bold** sparingly. No headings.
+Today is ${new Date().toDateString()}. The person is ${m.name||'a user'}. Their cards: ${cs||'none added yet'}.
+App guide: Home shows rewards this month, notifications, a spin wheel of your cards, and this month's spend chart. Pick a card: type a shop or app and amount, tap Find best card; cards are ranked by what you'd earn, swipe to confirm you used it, which logs it in History. Scan QR: scan a shop's UPI QR to find the best RuPay credit card on UPI and pay through a UPI app. Travel: choose flight or hotel, check the price on an OTA or airline site first, enter airline and amount, and see the best card and booking route (bank portals, OTAs, airline gift cards) plus ways to pay less. My Cards: card manager with saved card details (locked by your password), credit limits, pre-pay a card over UPI, and bank SMS limit updates. History: statement, what you owe, pay now or mark as paid, monthly and 6-month charts. Milestones: spend goals and fee waivers. Menu → Cards: select new cards, create a custom card, switch cards on or off, drag to set priority, and the gear for each card's settings. Slice Sparks: weekly extra cashback offers for Slice card holders, new every Friday 12 am; activate in the Slice app and pay with Slice UPI. Notifications appear on Home; dismissed ones stay under the bell. Profile: photo, theme (light, dark, Royal), password, repayment options.
+Help questions: ${FAQ.map(([s,L])=>L.map(([q,a])=>q+' '+a).join(' ')).join(' ').slice(0,6000)}`}
+async function airAI(){if(AIRSM!==undefined)return AIRSM;try{AIRSM=(typeof claude!=='undefined'&&claude.use)?await claude.use('sample'):null}catch(e){AIRSM=null}return AIRSM}
+async function airSend(q0){if(!AIR||AIR.busy)return;const inp=$('airq'),q=String(q0!=null?q0:(inp?inp.value:'')).trim();if(!q)return;if(inp)inp.value='';
+  AIR.m.push({r:'u',t:q});const a={r:'a',t:'',acts:[]};AIR.m.push(a);AIR.busy=true;airDraw();
+  const done=()=>{AIR.busy=false;airDraw();const i=$('airq');if(i)i.focus()};
+  /* 1. which card for a shop */
+  const lc=q.toLowerCase(),b=/(which|what|best|use|should|pay|buy|order|card for|at )/.test(lc)?airBest(q):null;
+  if(b){a.t=airBestText(b);a.acts=[["See it in Pick a card",`tab('pick');S.q=${JSON.stringify(b.m)};S.amt='${b.amt||''}';render();setTimeout(go,50)`]];return done()}
+  /* 2. a close Help match */
+  const f=airFaq(q),acts=airActs(q);
+  const sm=await airAI();
+  if(f&&f.sc>=1.2||!sm){if(f&&f.sc>=.5){a.t=f.a;a.acts=acts;return done()}
+    a.t=acts.length?'I can take you to the right place for that:':'I’m not sure about that one yet. Try asking which card to use somewhere, or how a part of the app works. You can also browse Help or send us a message.';a.acts=acts.length?acts:[AIRGO.help,AIRGO.contact];return done()}
+  /* 3. Claude, with the app guide and a best_card tool */
+  try{const hist=AIR.m.slice(0,-1).filter(x=>x.t).slice(-8).map(x=>({role:x.r==='u'?'user':'assistant',content:x.t}));if(hist.length&&hist[0].role!=='user')hist.shift();
+    hist[0]={role:'user',content:airGuide()+'\n\nQuestion: '+hist[0].content};if(hist.length>1)hist[hist.length-1]={role:'user',content:hist[hist.length-1].content};
+    const r=await sm(hist,{modelTier:'quick',cache:false,onText:({text})=>{a.t=text;airDraw()},tools:[{name:'best_card',description:'Rank the person\'s own cards for a purchase at a merchant. Returns the top cards with reward %.',inputSchema:{type:'object',properties:{merchant:{type:'string'},amount:{type:'number'}},required:['merchant']},execute:({merchant,amount})=>{const x=airBest(merchant+' '+(amount||''));if(!x)return{error:'Unknown merchant. Ask the person to use Pick a card.'};return{merchant:x.m,category:x.c,amount:x.amt,top:x.R.map(y=>({card:cname(y.c),percent:rr(y.r),rupees:x.amt?Math.round(y.v!=null?y.v:earn(y.c,y.r,x.amt).v):null}))}}}]});
+    a.t=r.text||a.t||'Sorry, I couldn’t answer that.';a.acts=acts}
+  catch(e){a.t=f&&f.sc>=.5?f.a:'Sorry, I couldn’t reach my brain just now. Try again in a moment, or check Help.';a.acts=acts.length?acts:[AIRGO.help]}
+  done()}
 const SLAPP=()=>/Android/i.test(navigator.userAgent)?'intent://#Intent;package=indwin.c3.shareapp;S.browser_fallback_url=https%3A%2F%2Fwww.sliceit.com%2F;end':'https://www.sliceit.com/';
 const SLC=t=>String(t||'').replace(/\bslice\b/g,'Slice');
 const SLBTN=()=>`<a class="spapp" href="${SLAPP()}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Slice app<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a>`;
