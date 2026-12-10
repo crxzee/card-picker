@@ -1331,6 +1331,21 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .tvfoot{font-size:12.5px;text-align:center;margin:16px 0 8px}
 .htile.tvtile{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}.htile.tvtile>div{display:flex;flex-direction:column;gap:2px}
 
+.tvchk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;font-size:13.5px}.tvchk a.tvchip{text-decoration:none}
+.tvov{z-index:80}.tvib{text-align:center}.tvib .payc{margin-bottom:10px}
+.tvd{width:min(210px,58vw)}
+.tv-hl{stroke:#f5b400;stroke-width:2}.tv-on{fill:#fff4d6;stroke:#e0a800}
+.tv-ring{fill:none;stroke:url(#rg-good);stroke-width:9;stroke-linecap:round;stroke-dasharray:251.3;stroke-dashoffset:80;transform:rotate(-90deg);transform-origin:100px 128px}
+.smsd .tv-t1,.smsd .tv-t2,.smsd .tv-ty1,.smsd .tv-ty2,.smsd .tv-ring,.smsd .tv-hl{animation-duration:12s;animation-iteration-count:infinite}
+.tvd .tv-t1{animation-name:tvt1}@keyframes tvt1{0%,14%{opacity:0}17%,24%{opacity:1}27%,100%{opacity:0}}
+.tvd .tv-hl{animation-name:tvhl}@keyframes tvhl{0%,16%{stroke-width:0}19%,100%{stroke-width:2}}
+.tvd .tv-ty1{animation-name:tvty1}@keyframes tvty1{0%,38%{opacity:0}41%,100%{opacity:1}}
+.tvd .tv-ty2{animation-name:tvty2}@keyframes tvty2{0%,45%{opacity:0}48%,100%{opacity:1}}
+.tvd .tv-t2{animation-name:tvt2}@keyframes tvt2{0%,53%{opacity:0}56%,61%{opacity:1}64%,100%{opacity:0}}
+.tvd .tv-ring{animation-name:tvrg}@keyframes tvrg{0%,68%{stroke-dashoffset:251.3}80%,100%{stroke-dashoffset:80}}
+.tvisteps{text-align:left;margin:12px auto 14px;padding-left:22px;max-width:300px;line-height:1.5;font-size:14.5px}.tvisteps li::marker{color:var(--ac);font-weight:700}
+#tvib:disabled{opacity:.55;filter:saturate(.4);cursor:default}
+
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3786,6 +3801,9 @@ const TRV={asOf:'Dec 2026',
       d:'Buy Air India e-gift vouchers, add them to your Air India Wallet (number + PIN), then pay for the ticket from the wallet. Vouchers are valid about 6 months.',
       by:{'HDFC Bank':'On SmartBuy (Gyftr): about 16.5% back on Infinia, 9.9% on Diners Club Black, 6.6% on Regalia Gold or Diners Privilege, 5% cashback on other HDFC cards. Vouchers share a 3,000 bonus-point monthly cap.','ICICI Bank':'On iShop: 6X points on vouchers (up to about 18% on Emeralde Private Metal).','Standard Chartered':'Standard Chartered’s Gyftr store has offered up to 9% off Air India domestic gift cards and 5% off the regular ones.','*':'No HDFC or ICICI card? Gyftr, Amazon and CRED also sell Air India vouchers, often at 2–5.5% off.'},
       url:'https://www.gyftr.com/instantvouchers/air-india-gift-vouchers'},
+    {when:{brand:'IndiGo'},t:'Pay with IndiGo gift vouchers',d:'IndiGo sells its own gift vouchers on its gift voucher site, and they can be used to pay on goindigo.in. Buy them with your best card, and look for wallet offers on that page (one recent offer gave 20% back up to ₹500 with MobiKwik).',by:{'*':'Buying the voucher earns your card’s normal rate on IndiGo, so an IndiGo co-branded card still gets its higher IndiGo rate.'},url:'https://giftvoucher.goindigo.in/'},
+    {when:{brand:'SpiceJet'},t:'Pay with SpiceJet gift cards',d:'SpiceJet e-gift cards work on spicejet.com (not the app). You can use up to 3 cards on one booking and pay the rest by card.',by:{'*':'Cashback sites like Zingoy and BuyHatke list them with about 2.5% back.'},url:'https://www.zingoy.com/gift-cards/spicejet-e-gift-card'},
+    {when:{kind:'flight',other:1},t:'Check for airline gift vouchers',d:'Many airlines sell gift vouchers that you can buy through your bank’s rewards store for extra points, then use on the airline’s own site.',by:{'HDFC Bank':'Search the airline on SmartBuy (Gyftr) vouchers.','ICICI Bank':'Search the airline on iShop vouchers.','*':'Gyftr, Amazon and CRED also list airline vouchers, sometimes at a small discount.'},url:'https://www.gyftr.com/'},
     {when:{kind:'hotel',brand:'Taj'},t:'Pay with Taj Experiences gift vouchers',d:'Taj Experiences vouchers work at Taj, SeleQtions and Vivanta hotels.',by:{'HDFC Bank':'Buy them on SmartBuy (Gyftr) for 5X points, inside the 3,000-point voucher cap.','*':'Gyftr and your bank’s voucher store sometimes list them at a small discount.'},url:'https://www.gyftr.com/taj-hotels'},
     {when:{kind:'hotel'},t:'MakeMyTrip Hotel e-Pay vouchers',d:'Buy a MakeMyTrip Hotel e-Pay voucher and use it to pay for a hotel on MakeMyTrip.',by:{'HDFC Bank':'Flat 5% off plus 5X points on SmartBuy (Gyftr).','*':'Gyftr lists them at about 5% off.'},url:'https://www.gyftr.com/'},
     {when:{},t:'Look for a bank offer at checkout',d:'Airlines, MakeMyTrip, Cleartrip and the bank portals run instant discounts for specific cards most weeks. If one of your cards has a 10% instant discount, it can beat the points shown here.'},
@@ -3804,19 +3822,51 @@ function tvOptions(kind,brand,intl){const cs=myCards().filter(c=>c.id!=='any'&&!
     cand.sort((a,b)=>b.r-a.r||(a.kind==='direct'?-1:1));out.push({c,best:cand[0],alt:cand.slice(1,3)})});
   return out.sort((a,b)=>b.best.r-a.best.r)}
 function tvHacks(kind,brand,intl){const banks=new Set(myCards().map(c=>c.bank));
-  return TRV.hacks.filter(h=>{const w=h.when;if(w.kind&&w.kind!==kind)return false;if(w.brand&&w.brand!==brand)return false;if(w.intl&&!intl)return false;if(h.when.brand==='Air India'&&kind!=='flight')return false;return true})
+  return TRV.hacks.filter(h=>{const w=h.when;if(w.kind&&w.kind!==kind)return false;if(w.brand&&w.brand!==brand)return false;if(w.other&&['Air India','IndiGo','SpiceJet'].includes(brand))return false;if(w.intl&&!intl)return false;if(h.when.brand==='Air India'&&kind!=='flight')return false;return true})
     .map(h=>({...h,lines:h.by?Object.entries(h.by).filter(([b])=>b==='*'||banks.has(b)).map(([b,t])=>({b,t})):[]}))}
-function travelTab(){const v=S.tv||(S.tv={k:'flight',q:'',amt:'',intl:false,run:false});if(v.k==='hotel')v.q='';const bl=TRV.brands.flight;
-  const go="S.tv.run=true;render();setTimeout(()=>{const r=$('tvres');if(r)r.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},60)";
+function travelTab(){const v=S.tv||(S.tv={k:'flight',q:'',amt:'',intl:false,run:false});const bl=TRV.brands.flight,fl=v.k==='flight';
+  if(!S.tvSeen||!S.tvSeen[v.k])setTimeout(()=>tvIntro(v.k),250);
+  const go="tvGo()";
+  const links=fl?[['MakeMyTrip','https://www.makemytrip.com/flights/'],['Cleartrip','https://www.cleartrip.com/flights'],...(TRV.web[v.q]?[[v.q,'https://www.'+TRV.web[v.q]+'/']]:[['Google Flights','https://www.google.com/travel/flights']])]:[['MakeMyTrip','https://www.makemytrip.com/hotels/'],['Cleartrip','https://www.cleartrip.com/hotels'],['Booking.com','https://www.booking.com/']];
   return `<section class="tvw"><div class="box tvf">
-   <div class="schd" style="margin-bottom:8px"><label class="big" style="margin:0">I want to book a</label></div>
-   <div class="seg tvk" role="group" aria-label="I want to book a">${[['flight','Flight'],['hotel','Hotel']].map(([k,t])=>`<button type="button" class="${v.k===k?'on':''}" aria-pressed="${v.k===k}" onclick="S.tv.k='${k}';S.tv.run=false;render()">${t}</button>`).join('')}</div>
-   ${v.k==='flight'?`<label class="big" for="tvq" style="display:flex;align-items:center;gap:8px">Which airline? <span class="opt">(optional)</span></label><input type="text" id="tvq" list="tvql" value="${esc(v.q)}" placeholder="e.g. Air India, IndiGo" autocomplete="off" oninput="S.tv.q=this.value;document.querySelectorAll('.tvchip').forEach(x=>x.classList.toggle('on',x.textContent===this.value))" onkeydown="if(event.key==='Enter'){${go}}"><datalist id="tvql">${bl.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
-   <div class="tvchips">${bl.slice(0,5).map(b=>`<button type="button" class="tvchip${v.q===b?' on':''}" onclick="S.tv.q=S.tv.q===${esc(JSON.stringify(b))}?'':${esc(JSON.stringify(b))};$('tvq').value=S.tv.q;document.querySelectorAll('.tvchip').forEach(x=>x.classList.toggle('on',x.textContent===S.tv.q))">${esc(b)}</button>`).join('')}</div>`:''}
+   <div class="schd" style="margin-bottom:8px"><label class="big" style="margin:0">I want to book a</label><button type="button" class="howb" onclick="tvIntro(S.tv.k,true)"><span aria-hidden="true">?</span>How does this work?</button></div>
+   <div class="seg tvk" role="group" aria-label="I want to book a">${[['flight','Flight'],['hotel','Hotel']].map(([k,t])=>`<button type="button" class="${v.k===k?'on':''}" aria-pressed="${v.k===k}" onclick="S.tv.k='${k}';S.tv.run=false;S.tv.q='';render()">${t}</button>`).join('')}</div>
+   <div class="tvchk"><span class="mu">First check the price on</span>${links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="tvchip">${esc(n)} ↗</a>`).join('')}</div>
+   ${fl?`<label class="big" for="tvq">Airline</label><input type="text" id="tvq" list="tvql" value="${esc(v.q)}" placeholder="e.g. Air India, IndiGo" autocomplete="off" oninput="S.tv.q=this.value;err('','tverr');document.querySelectorAll('.tvf .tvchips .tvchip').forEach(x=>x.classList.toggle('on',x.textContent===this.value))" onkeydown="if(event.key==='Enter')${go}"><datalist id="tvql">${bl.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
+   <div class="tvchips">${bl.slice(0,5).map(b=>`<button type="button" class="tvchip${v.q===b?' on':''}" onclick="S.tv.q=${esc(JSON.stringify(b))};render()">${esc(b)}</button>`).join('')}</div>`:''}
+   <label class="big" for="tvamt">${fl?'Ticket price':'Hotel price'} (₹)</label><input type="text" id="tvamt" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(v.amt))}" placeholder="${fl?'The fare you saw, e.g. 6,240':'The total you saw, e.g. 14,500'}" oninput="S.tv.amt=nf(this);err('','tverr')" onkeydown="if(event.key==='Enter')${go}">
    <label>Domestic or international?</label><div class="seg">${[[false,'Domestic'],[true,'International']].map(([x,t])=>`<button type="button" class="${!!v.intl===x?'on':''}" aria-pressed="${!!v.intl===x}" onclick="S.tv.intl=${x};render()">${t}</button>`).join('')}</div>
-   <label for="tvamt">Amount (₹)</label><input type="text" id="tvamt" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(v.amt))}" placeholder="e.g. ${v.k==='flight'?'12,000':'8,000'}" oninput="S.tv.amt=nf(this)" onkeydown="if(event.key==='Enter'){${go}}">
+   <p class="err" id="tverr" role="alert"></p>
    <button type="button" class="btn" onclick="${go}">Find the best way to book</button>${v.run?`<button type="button" class="btn ghost" onclick="S.tv={k:S.tv.k,q:'',amt:'',intl:false,run:false};render()">Reset</button>`:''}</div>
   ${v.run?tvResults():''}</section>`}
+function tvGo(){const v=S.tv,a=+String(v.amt||'').replace(/[^0-9.]/g,'')||0;
+  if(v.k==='flight'&&!String(v.q||'').trim()){err('Add the airline you’re flying.','tverr');const q=$('tvq');if(q)q.focus();return}
+  if(!(a>0)){err(`Add the ${v.k==='flight'?'ticket':'hotel'} price you saw.`,'tverr');const q=$('tvamt');if(q)q.focus();return}
+  S.tv.run=true;render();setTimeout(()=>{const r=$('tvres');if(r)r.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},60)}
+/* Non-skippable explainer: check the real price first, then come back */
+function tvIntro(kind,again){S.tvSeen=S.tvSeen||{};S.tvSeen[kind]=1;let d=$('tvov');if(d)d.remove();const fl=kind==='flight',T=calm()?2:9;
+  d=document.createElement('div');d.id='tvov';d.className='popbg tvov';
+  d.innerHTML=`<div class="popbox paybox tvib" role="dialog" aria-modal="true" aria-labelledby="tvit"><h2 class="payh" id="tvit">${fl?'Check the fare first':'Check the hotel price first'}</h2>
+   <p class="mu payc">PiKa doesn’t sell tickets. Look up the price on ${fl?'MakeMyTrip, Cleartrip or the airline’s own site':'MakeMyTrip, Cleartrip or the hotel’s own site'}, then come back and enter ${fl?'the airline and fare':'the price'}. We’ll show the card and the way to book that earns the most.</p>
+   ${tvDemo(fl)}
+   <button type="button" class="btn" id="tvib" disabled onclick="$('tvov').remove()">Please watch… ${T}</button></div>`;
+  document.body.appendChild(d);let n=T;const b=$('tvib'),iv=setInterval(()=>{n--;if(!document.body.contains(b)){clearInterval(iv);return}if(n<=0){clearInterval(iv);b.disabled=false;b.textContent=fl?'Got it, I’ll check the fare':'Got it, I’ll check the price';b.focus()}else b.textContent='Please watch… '+n},1000)}
+function tvDemo(fl){const scr='<rect x="14" y="40" width="172" height="300" rx="10" class="sd-scr"/>';
+  const ota=fl?`<text x="26" y="64" class="sd-t sd-h">MakeMyTrip</text><text x="26" y="80" class="sd-t">DEL → BOM · 20 Dec</text>
+    ${[['IndiGo','06:10','₹6,980',0],['Air India','07:00','₹6,240',1],['Akasa Air','09:35','₹7,410',0]].map(([a,t,p,h],i)=>`<rect x="22" y="${94+i*52}" width="156" height="44" rx="10" class="sd-bub${h?' tv-hl':''}"/><text x="34" y="${112+i*52}" class="sd-t sd-b">${a}</text><text x="34" y="${126+i*52}" class="sd-t">${t} · non-stop</text><text x="166" y="${119+i*52}" text-anchor="end" class="sd-t sd-b" style="font-size:10px">${p}</text>`).join('')}`
+    :`<text x="26" y="64" class="sd-t sd-h">MakeMyTrip</text><text x="26" y="80" class="sd-t">Goa · 2 nights</text>${[['Taj Fort Aguada','₹14,500',1],['Novotel Goa','₹9,200',0]].map(([a,p,h],i)=>`<rect x="22" y="${94+i*70}" width="156" height="62" rx="10" class="sd-bub${h?' tv-hl':''}"/><rect x="30" y="${102+i*70}" width="46" height="46" rx="6" fill="#cfd8d6"/><text x="84" y="${118+i*70}" class="sd-t sd-b">${a}</text><text x="84" y="${140+i*70}" class="sd-t sd-b" style="font-size:10px">${p}</text>`).join('')}`;
+  const tapY=fl?171:125;
+  return `<figure class="smsd tvd" role="img" aria-label="${fl?'Animation: check the Air India fare on MakeMyTrip, enter Air India and ₹6,240 in PiKa, see the best card.':'Animation: check the hotel price on MakeMyTrip, enter ₹14,500 in PiKa, see the best card.'}"><svg viewBox="0 0 200 360" font-family="inherit"><rect x="6" y="6" width="188" height="348" rx="28" class="sd-ph"/><rect x="80" y="16" width="40" height="8" rx="4" class="sd-nt"/>
+   <g class="sd-s sd-s1">${scr}${ota}<circle cx="120" cy="${tapY}" r="13" class="sd-tap tv-t1"/></g>
+   <g class="sd-s sd-s2">${scr}<text x="26" y="66" class="sd-t sd-h">PiKa · Travel</text><text x="26" y="90" class="sd-t sd-b">I want to book a</text><rect x="26" y="98" width="70" height="22" rx="8" class="tv-on"/><text x="61" y="113" text-anchor="middle" class="sd-t sd-b">${fl?'Flight':'Hotel'}</text><rect x="104" y="98" width="70" height="22" rx="8" class="sd-bub"/><text x="139" y="113" text-anchor="middle" class="sd-t">${fl?'Hotel':'Flight'}</text>
+     ${fl?`<text x="26" y="142" class="sd-t sd-b">Airline</text><rect x="26" y="148" width="148" height="24" rx="8" class="sd-bub"/><text x="34" y="164" class="sd-t sd-b tv-ty1">Air India</text>`:''}
+     <text x="26" y="${fl?192:142}" class="sd-t sd-b">${fl?'Ticket':'Hotel'} price (₹)</text><rect x="26" y="${fl?198:148}" width="148" height="24" rx="8" class="sd-bub"/><text x="34" y="${fl?214:164}" class="sd-t sd-b tv-ty2">${fl?'6,240':'14,500'}</text>
+     <rect x="26" y="${fl?236:186}" width="148" height="26" rx="13" class="sd-pb"/><text x="100" y="${fl?253:203}" text-anchor="middle" class="sd-t sd-pbt">Find the best way</text><circle cx="100" cy="${fl?249:199}" r="12" class="sd-tap tv-t2"/></g>
+   <g class="sd-s sd-s3">${scr}<text x="26" y="66" class="sd-t sd-h">Best way to book</text><circle cx="100" cy="128" r="40" class="sd-tr" style="stroke-width:9"/><circle cx="100" cy="128" r="40" class="tv-ring"/><text x="100" y="128" text-anchor="middle" class="sd-big" style="font-size:17px">${fl?'₹1,030':'₹4,785'}</text><text x="100" y="142" text-anchor="middle" class="sd-t">you get back</text>
+     <rect x="22" y="186" width="156" height="66" rx="12" class="sd-card"/><rect x="32" y="198" width="44" height="28" rx="4" fill="#123a7a"/><text x="84" y="208" class="sd-t sd-b">HDFC Infinia</text><text x="84" y="222" class="sd-t">Book on SmartBuy</text><text x="84" y="240" class="sd-t sd-up" style="fill:#1d9a4f">${fl?'16.5% back':'33% back'}</text>
+     ${fl?`<rect x="22" y="262" width="156" height="46" rx="12" class="sd-bub"/><text x="32" y="280" class="sd-t sd-b">Pay less</text><text x="32" y="294" class="sd-t">Air India gift vouchers</text>`:''}</g>
+   </svg><figcaption class="sd-cap"><span class="c1">1</span><span class="c2">2</span><span class="c3">3</span></figcaption></figure>
+   <ol class="tvisteps"><li><b>Check</b> the ${fl?'fare':'price'} on an app or website</li><li><b>Enter</b> ${fl?'the airline and fare':'the price'} in PiKa</li><li><b>Book</b> the way PiKa shows to earn the most</li></ol>`}
 function tvResults(){const v=S.tv,kind=v.k,raw=String(v.q||'').trim(),bl=TRV.brands[kind],brand=bl.find(b=>b.toLowerCase()===raw.toLowerCase())||(raw?raw:''),amt=+String(v.amt||'').replace(/[^0-9.]/g,'')||0,R=tvOptions(kind,brand,v.intl);
   if(!R.length)return `<div class="box" id="tvres"><p>Add your cards first, from <b>My Cards</b>.</p></div>`;
   const what=kind==='flight'?(brand?brand+' flight':'flight'):(brand?brand+' hotel stay':'hotel stay'),top=R[0],b=top.best,p=b.portal;
