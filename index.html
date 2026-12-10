@@ -1399,7 +1399,7 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .res.tvr.sel .pp3di.adimg-in{box-shadow:-12px 18px 28px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1),0 0 22px color-mix(in srgb,var(--ac) 20%,transparent)}
 .res.tvr .rwd{flex:none}
 .res.tvr .row.tvhd>.pp3d{flex:none!important}
-.res .row.pkrow{display:flex;align-items:center;gap:14px}.res .row.pkrow>.pp3d{flex:none!important;align-self:flex-start;margin-top:4px}.res .row.pkrow>.pktx{flex:1;min-width:0}.res .row.pkrow>.rwd{flex:none}
+.res .row.pkrow{display:flex;align-items:center;gap:14px}.res .row.pkrow>.pp3d{flex:none!important;align-self:center;margin:6px 0 6px 8px}.res .row.pkrow>.pktx{flex:1;min-width:0}.res .row.pkrow>.rwd{flex:none}
 .res .pp3d.tvcard{width:92px;perspective:520px;transition:width .25s ease,margin .25s ease}.res .pp3d.tvcard.v{width:48px;margin:0 22px}
 .res.sel .pp3d.tvcard{width:112px}.res.sel .pp3d.tvcard.v{width:58px;margin:0 27px}
 .res .pp3d.tvcard .pp3di.adimg-in{border-radius:7px;transform:rotateZ(-6deg) rotateY(-8deg) rotateX(4deg);box-shadow:-8px 12px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1)}
@@ -1407,6 +1407,11 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .res.sel .pp3d.tvcard .pp3di.adimg-in{box-shadow:-12px 18px 28px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1),0 0 22px color-mix(in srgb,var(--ac) 20%,transparent)}
 @media (max-width:420px){.res .pp3d.tvcard{width:78px}.res.sel .pp3d.tvcard{width:92px}.res .pp3d.tvcard.v{width:42px;margin:0 18px}.res.sel .pp3d.tvcard.v{width:50px;margin:0 21px}}
 .res .in:has(.spbox) .row.pkrow{padding-right:0}
+.res .in:has(.spbox):has(.pkrow) .rwd{position:static;margin:0}
+.res .in:has(.spbox):has(.pkrow) .trow{padding-right:0;min-height:0}
+.res .row.pkrow{min-height:96px}.res.sel .row.pkrow{min-height:112px}
+.res .row.pkrow>.pp3d.v{margin-left:22px}.res.sel .row.pkrow>.pp3d.v{margin-left:27px}
+.res.tvr .row.tvhd>.pp3d{margin-left:8px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
