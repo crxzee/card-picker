@@ -1430,7 +1430,8 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .mdcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cc)}
 .mdcard:hover{border-color:var(--cc)}.mdcard:active{transform:scale(.99)}.mdcard:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .mdcard .pp3d.mdc3{flex:none;width:78px;perspective:520px;margin-left:6px}.mdcard .pp3d.mdc3.v{width:40px;margin:0 19px 0 25px}
-.mdcard .pp3di.adimg-in{border-radius:6px;transform:rotateZ(-6deg) rotateY(-8deg) rotateX(4deg);animation:none;box-shadow:-8px 12px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1)}
+.mdcard .pp3di.adimg-in{border-radius:6px;transform:rotateZ(-6deg) rotateY(-8deg) rotateX(4deg);animation:none;box-shadow:-8px 12px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1),0 0 26px 4px color-mix(in srgb,var(--cc) 60%,transparent)}
+.mdcard .pp3d.mdc3{position:relative}.mdcard .pp3d.mdc3::before{content:"";position:absolute;inset:-14% -18%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cc) 55%,transparent),transparent);filter:blur(8px);pointer-events:none}
 .mdcdot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--cc);margin:0 10px}
 .mdct{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.mdct b{font-size:15px;line-height:1.25}.mdct small{font-size:12px}
 .mdbar{display:block;height:5px;border-radius:5px;background:color-mix(in srgb,var(--tx) 10%,transparent);overflow:hidden}.mdbar i{display:block;height:100%;border-radius:5px;background:var(--cc)}
@@ -2856,7 +2857,7 @@ function chartColFn(all,cn,names){const PAL=['#f5c542','#39d98a','#4aa8ff','#ff6
   return nm=>UC[nm]||CC[nm]||PAL[Math.max(0,names.indexOf(nm))%PAL.length]}
 /* this month's cards, each in its own rounded box with the 3D card picture */
 function mdCardRow(x,tot){const c=x.c,pc=tot?Math.round(x.v/tot*100):0,v=c&&FACEIMG[c.id]&&FACEIMG[c.id].v;
-  return `<div class="mdcard" style="--cc:${x.col}"${c?` role="button" tabindex="0" onclick="openPop('${c.id}')" onkeydown="if(event.key==='Enter'){openPop('${c.id}')}" aria-label="${esc(x.n)}: ${inr2(x.v)} this month. Open card details."`:''}>${c?`<div class="pp3d mdc3${v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}<span class="adshine"></span></div></div>`:`<span class="mdcdot" aria-hidden="true"></span>`}
+  return `<div class="mdcard" style="--cc:${x.col}"${c?` role="button" tabindex="0" onclick="openPop('${c.id}')" onkeydown="if(event.key==='Enter'){openPop('${c.id}')}" aria-label="${esc(x.n)}: ${inr2(x.v)} this month. Open card details."`:''}>${c?`<div class="pp3d mdc3${v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`:`<span class="mdcdot" aria-hidden="true"></span>`}
     <div class="mdct"><b>${esc(x.n)}</b><span class="mdbar" aria-hidden="true"><i style="width:${Math.max(2,pc)}%"></i></span><small class="mu">${pc}% of this month</small></div><div class="mdcv"><b>${inr2(x.v)}</b></div></div>`}
 function monthDaily(all,cn,col){MDA={all,cn,col};const n=new Date(),cur=mKey(n.getTime()),td=n.getDate(),Z=mdZoom(td),days=[];for(let d=Z.a;d<=Z.b;d++)days.push(d);if(days.length<2)days.unshift(Math.max(1,days[0]-1));
   const mine=all.filter(e=>mKey(e.ts)===cur&&e.amt>0),names=[...new Set(mine.map(cn))].sort(),ser=names.map(nm=>({n:nm,col:col(nm),v:days.map(()=>0),m:0}));
