@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><script>var _t=null;try{_t=localStorage.getItem("cardpicker_theme")}catch(e){}if(_t!=="light")document.documentElement.setAttribute("data-theme","dark")</script>
+<html lang="en"><head><meta charset="utf-8"><script>var _t=null;try{_t=localStorage.getItem("cardpicker_theme")}catch(e){}if(_t==="royal")document.documentElement.setAttribute("data-skin","royal");else if(_t!=="light")document.documentElement.setAttribute("data-theme","dark")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PiKa Miles</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1229,6 +1229,33 @@ input.ckb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .ios .sd-ring{animation-name:sdrg}
 .ios .sd-toast{animation-name:sdts}
 
+/* ---------- Royal theme: navy and soft gold on white (a light theme with its own palette) ---------- */
+:root[data-skin=royal]{--bg:#ffffff;--sf:#f4f6fb;--rs:#ffffff;--tx:#16203a;--mu:#6f7891;--ln:#e2e6f0;--ln2:#b9c0d3;--ln3:#8a93ab;--ring:#e7eaf3;
+  --teal:#13294b;--teal2:#1d3a66;--teal3:#2f5288;--teal4:#e6c66e;--teal5:#fdf0c4;--nav:#eef1f8;--lb:#16203a;--ph:#8a93ab;
+  --ac:#13294b;--ac2:#fdf0c4;--hi:#b07a1a;--on:#ffffff;--gold:linear-gradient(135deg,#1f3d6b 0%,#13294b 55%,#0c1c36 100%);
+  --royal:#13294b;--rgold:#b07a1a;--rcream:#fde9a3;--shade:rgba(19,41,75,.16);--scrim:rgba(12,22,40,.45);--sw:#c5cbe0;
+  --warn:#b07a1a;--disc:#fff;--bezel:#fff;--rsh:rgba(19,41,75,.16);--gl-sh:rgba(19,41,75,.18)}
+:root[data-skin=royal] body{background:var(--sf)}
+:root[data-skin=royal] .bar{background:var(--royal);color:#fff;border-radius:0 0 22px 22px;margin:calc(-1*env(safe-area-inset-top,0px) - 16px) -16px 16px;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 18px}
+:root[data-skin=royal] .bar .brandh{color:#fff}
+:root[data-skin=royal] .bar .menu{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fde9a3}
+:root[data-skin=royal] .bar .chipb{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+:root[data-skin=royal] .bar .av2{background:#fde9a3;color:#13294b}
+:root[data-skin=royal] .tag{background:var(--rcream);color:#7a4f06}
+:root[data-skin=royal] .res .rate,:root[data-skin=royal] .gain{color:var(--rgold)}
+:root[data-skin=royal] .eyb,:root[data-skin=royal] .bksel{color:var(--rgold)}
+:root[data-skin=royal] .selpill.on{border-color:var(--rgold);color:var(--rgold);background:#fff6d8}
+:root[data-skin=royal] .seg button.on{background:var(--rcream)!important;color:#13294b!important;border-color:#e6c66e!important;box-shadow:none!important}
+:root[data-skin=royal] .gb.on{color:#13294b}
+:root[data-skin=royal] .hero{background:#fff}
+:root[data-skin=royal] .hero .htop{background:var(--royal);color:#fde9a3;margin:-18px -18px 14px;padding:14px 18px;border-radius:24px 24px 0 0}
+:root[data-skin=royal] .hero .htop .mu,:root[data-skin=royal] .hero .htop b{color:#fff}
+:root[data-skin=royal] .coach{border:1px solid color-mix(in srgb,var(--tc) 25%,transparent)}
+:root[data-skin=royal] .smsic{color:var(--rgold);background:#fff6d8}
+:root[data-skin=royal] input.ckb:checked{background:var(--royal);border-color:var(--royal)}
+:root[data-skin=royal] .swt{background:var(--royal)!important;color:#fde9a3!important}
+:root[data-skin=royal] .swp::before{background:linear-gradient(90deg,#fde9a3,#f3d27a)!important}
+
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -1783,8 +1810,8 @@ async function doSignup(){const n=$('nm').value.trim(),p=$('pw').value;
   if(S.members.some(m=>m.name.toLowerCase()===n.toLowerCase()))return err('That name is taken. Pick another.');
   const s=Math.random().toString(36).slice(2);
   S.members.push({id:'u'+Date.now(),name:n,s,h:await hp(p,s),cards:[],setup:true});PW=p;S.pick=[];S.psq='';S.active=S.members.length-1;S.auth=true;S.tab='pick';S.res=null;S.msg='';save();render()}
-const themeCur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
-function setTheme(t){if(t==='dark')document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('cardpicker_theme',t)}catch(e){}renderSide()}
+const themeCur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':document.documentElement.getAttribute('data-skin')==='royal'?'royal':'light';
+function setTheme(t){const R=document.documentElement;if(t==='dark')R.setAttribute('data-theme','dark');else R.removeAttribute('data-theme');if(t==='royal')R.setAttribute('data-skin','royal');else R.removeAttribute('data-skin');document.querySelectorAll('.lens').forEach(l=>l.remove());render();try{localStorage.setItem('cardpicker_theme',t)}catch(e){}renderSide()}
 /* ---------- fingerprint / Face ID (device lock; the password still protects saved card numbers) ---------- */
 let bioOK=false;
 try{if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(v=>{bioOK=!!v;if(S.mode==='login'&&!S.auth)render();else if(S.side)renderSide()}).catch(()=>{})}catch(e){}
@@ -1980,7 +2007,7 @@ function picDel(){delete me().pic;save();renderSide();render();toast('Profile pi
 function profBody(m){return `<div class="pf"><button type="button" class="av avb" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${avIn(m)}<i aria-hidden="true">${CAMI}</i></button><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} card${m.cards.length===1?'':'s'} in your wallet</div><div class="avact"><button type="button" class="ed" onclick="picPick()">${m.pic?'Change photo':'Add photo'}</button>${m.pic?'<button type="button" class="ed" onclick="picDel()">Remove</button>':''}</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
   <button class="btn ghost" style="margin:0 0 8px" onclick="closeProfTour()">Take the quick tour</button><button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 189</p>
-  <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
+  <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button><button type="button" class="${themeCur()==='royal'?'on':''}" aria-pressed="${themeCur()==='royal'}" onclick="setTheme('royal')">Royal</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
   ${`<h2 class="hi" style="margin-top:24px">${SI('finger')}Fingerprint or Face ID</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="bsw" style="margin:0">Log in with fingerprint or Face ID</label><input type="checkbox" role="switch" id="bsw" class="sw" ${m.bio?'checked':''} onchange="bioTog(this)"></div><p class="mu" style="margin-top:6px">Off by default. Works on this device only. Saved card numbers still ask for your password.${bioOK?'':' This browser did not confirm support, but you can still try.'}</p>`}
