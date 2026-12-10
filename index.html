@@ -1365,6 +1365,7 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .spic.splg{background:none;overflow:hidden;width:40px;height:40px}.spic.splg img{width:100%;height:100%;border-radius:50%;display:block}
 .spwait{display:flex;gap:12px;align-items:center;margin-top:10px;padding:14px;border:1px dashed var(--ln2);border-radius:16px}.spwait>div{display:flex;flex-direction:column;gap:3px}.spwait small{font-size:13px}
 
+.spin2{color:#e8199a;font-weight:700}
 .sptag{background:color-mix(in srgb,#e8199a 16%,transparent)!important;color:#ff5cc0!important;border:1px solid color-mix(in srgb,#e8199a 45%,transparent)}
 :root:not([data-theme=dark]) .sptag{color:#b0106f!important}
 .spbox{margin:10px 0 4px;padding:12px;border-radius:14px;border:1px solid color-mix(in srgb,#e8199a 40%,transparent);background:color-mix(in srgb,#e8199a 8%,transparent);cursor:default}
@@ -3829,7 +3830,7 @@ const TRV={asOf:'Dec 2026',
       how:['Open the Scapia app and search your {what}.','Pay with your Scapia card.','You get 20% back as Scapia Coins (5 coins = ₹1), used for future travel in the app.'],
       cards:{scapia:{f:4,h:4}},note:'20% back in Scapia Coins on travel booked in the app, with zero forex markup abroad.'}
   ],
-  ota:{flight:['Axis Travel EDGE','Kotak Unbox','MakeMyTrip','Cleartrip','EaseMyTrip','Ixigo','Yatra','Goibibo','Paytm Travel','Adani One'],hotel:['Axis Travel EDGE','Kotak Unbox','MakeMyTrip Hotels','MakeMyTrip','Cleartrip','EaseMyTrip','Goibibo','Yatra','Paytm Travel','OYO']},
+  ota:{flight:['Axis Travel EDGE','Kotak Unbox','MakeMyTrip','Cleartrip','EaseMyTrip','Ixigo','Yatra','Goibibo','Paytm Travel','Adani One'],hotel:['Axis Travel EDGE','Kotak Unbox','MakeMyTrip Hotels','MakeMyTrip','Cleartrip','EaseMyTrip','Ixigo','Goibibo','Yatra','Paytm Travel','OYO']},
   brands:{flight:['Air India','IndiGo','Akasa Air','SpiceJet','Air India Express','Emirates','Etihad','Singapore Airlines','Qatar Airways','British Airways','Lufthansa'],hotel:['Taj','Marriott','ITC Hotels','Hyatt','Oberoi','Radisson','OYO']},
   web:{'Air India':'airindia.com','IndiGo':'goindigo.in','Akasa Air':'akasaair.com','SpiceJet':'spicejet.com','Air India Express':'airindiaexpress.com','Emirates':'emirates.com','Etihad':'etihad.com','Singapore Airlines':'singaporeair.com','Qatar Airways':'qatarairways.com','British Airways':'britishairways.com','Lufthansa':'lufthansa.com','Taj':'tajhotels.com','Marriott':'marriott.com','ITC Hotels':'itchotels.com','Hyatt':'hyatt.com','Oberoi':'oberoihotels.com','Radisson':'radissonhotels.com','OYO':'oyorooms.com'},
   hacks:[
@@ -3850,10 +3851,10 @@ const TRV={asOf:'Dec 2026',
     {ids:['magnus','burgundy'],t:'Card-only payments on Axis Travel EDGE have been paused, so check that the 5X shows before you pay, or book direct.'},
     {ids:['amexplatinumtravel','amexgold','amexmrcc','amexsmartearn','amexplatreserve','amexplatinum'],t:'American Express closed Reward Multiplier on 30 September 2026, so MakeMyTrip and other travel bookings now earn the base rate.'}
   ]};
-function tvOptions(kind,brand,intl){const cs=myCards().filter(c=>c.id!=='any'&&!(me().off||[]).includes(c.id)),out=[],B=brand&&brand!=='Any';
+function tvOptions(kind,brand,intl,amt){amt=+amt||0;const cs=myCards().filter(c=>c.id!=='any'&&!(me().off||[]).includes(c.id)),out=[],B=brand&&brand!=='Any';
   cs.forEach(c=>{const cand=[],f={ch:'online',c:'Travel'};
-    const d=score(c,{...f,m:B?brand:'__none__'});cand.push({r:+d.r||0,how:B?`Book on ${TRV.web[brand]||brand}`:(kind==='flight'?'Book on the airline’s website':'Book on the hotel’s website'),n:d.n,kind:'direct',x:d.x});
-    TRV.ota[kind].forEach(m=>{if(MCAT[m]===undefined&&!/edge|unbox/i.test(m))return;const s=score(c,{...f,m});if(+s.r>+d.r+.01&&!s.x)cand.push({r:+s.r,how:m==='Axis Travel EDGE'&&/^(atlas|horizon)$/.test(c.id)?(kind==='flight'?'Book direct on the airline’s website':'Book direct on the hotel’s website')+' (or Axis Travel EDGE)':`Book on ${m}`,n:s.n,kind:'ota',m:m==='Axis Travel EDGE'&&/^(atlas|horizon)$/.test(c.id)?'':m})});
+    const d=score(c,{...f,m:B?brand:'__none__'}),dsp=B&&isSlice(c)?sparkBonus(c.id,brand,amt):null;cand.push({sp:dsp,r:(+d.r||0)+(dsp?dsp.bp:0),how:B?`Book on ${TRV.web[brand]||brand}`:(kind==='flight'?'Book on the airline’s website':'Book on the hotel’s website'),n:d.n,kind:'direct',x:d.x});
+    TRV.ota[kind].forEach(m=>{if(MCAT[m]===undefined&&!/edge|unbox/i.test(m))return;const s=score(c,{...f,m}),sp=isSlice(c)&&!s.x?sparkBonus(c.id,m,amt):null,rs=+s.r+(sp?sp.bp:0);if((rs>+d.r+.01||sp)&&!s.x)cand.push({sp,r:rs,how:m==='Axis Travel EDGE'&&/^(atlas|horizon)$/.test(c.id)?(kind==='flight'?'Book direct on the airline’s website':'Book direct on the hotel’s website')+' (or Axis Travel EDGE)':`Book on ${m}`,n:s.n,kind:'ota',m:m==='Axis Travel EDGE'&&/^(atlas|horizon)$/.test(c.id)?'':m})});
     TRV.portals.forEach(p=>{const q=p.cards[c.id];if(!q||!p.k.includes(kind))return;cand.push({r:kind==='flight'?q.f:q.h,how:`Book on ${p.name}`,portal:p,cap:q.cap,up:q.up,kind:'portal'})});
     cand.sort((a,b)=>b.r-a.r||(a.kind==='direct'?-1:1));out.push({c,best:cand[0],alt:cand.slice(1,3)})});
   return out.sort((a,b)=>b.best.r-a.best.r)}
@@ -3905,7 +3906,7 @@ function tvDemo(fl){const scr='<rect x="14" y="40" width="172" height="300" rx="
      ${fl?`<rect x="22" y="262" width="156" height="46" rx="12" class="sd-bub"/><text x="32" y="280" class="sd-t sd-b">Pay less</text><text x="32" y="294" class="sd-t">Air India gift vouchers</text>`:''}</g>
    </svg><figcaption class="sd-cap"><span class="c1">1</span><span class="c2">2</span><span class="c3">3</span></figcaption></figure>
    <ol class="tvisteps"><li><b>Check</b> the ${fl?'fare':'price'} on an app or website</li><li><b>Enter</b> ${fl?'the airline and fare':'the price'} in PiKa</li><li><b>Book</b> the way PiKa shows to earn the most</li></ol>`}
-function tvResults(){const v=S.tv,kind=v.k,raw=String(v.q||'').trim(),bl=TRV.brands[kind],brand=bl.find(b=>b.toLowerCase()===raw.toLowerCase())||(raw?raw:''),amt=+String(v.amt||'').replace(/[^0-9.]/g,'')||0,R=tvOptions(kind,brand,v.intl);
+function tvResults(){const v=S.tv,kind=v.k,raw=String(v.q||'').trim(),bl=TRV.brands[kind],brand=bl.find(b=>b.toLowerCase()===raw.toLowerCase())||(raw?raw:''),amt=+String(v.amt||'').replace(/[^0-9.]/g,'')||0,R=tvOptions(kind,brand,v.intl,amt);
   if(!R.length)return `<div class="box" id="tvres"><p>Add your cards first, from <b>My Cards</b>.</p></div>`;
   const what=kind==='flight'?(brand?brand+' flight':'flight'):(brand?brand+' hotel stay':'hotel stay'),top=R[0],b=top.best,p=b.portal;
   const steps=(p?p.how:[b.kind==='ota'?(b.m?`Search on ${b.m} and pick your {what}.`:`Go to the ${kind==='flight'?'airline’s':'hotel’s'} own website or app, or Axis Travel EDGE, and pick your {what}.`):`Go to ${brand&&TRV.web[brand]?TRV.web[brand]:kind==='flight'?'the airline’s own website or app':'the hotel’s own website or app'} and pick your {what}.`,`Pay with your ${cname(top.c)}.`]).map(s=>s.replace('{what}',what));
@@ -3914,11 +3915,11 @@ function tvResults(){const v=S.tv,kind=v.k,raw=String(v.q||'').trim(),bl=TRV.bra
   let h=`<div id="tvres">`+heroHTML({lab:amt?'You get back':'Best return',v:amt?Math.round(ev(top)):rr(b.r),fmt:amt?'inr':'pct',tone,frac:b.r/20,sub:amt?`${b.up?'up to ':''}${rr(b.r)}% on ${inr2(amt)}`:esc(cname(top.c)),
     coach:`Use <b>${esc(cname(top.c))}</b> and ${esc(b.how.charAt(0).toLowerCase()+b.how.slice(1))}.${R[1]&&R[1].best.r<b.r?` That’s ${rr(b.r-R[1].best.r)}% more than your next best card.`:''}`,cls:'hres tvhero'});
   h+=`<div class="box tvbest"><div class="tvbh"><span class="ckart${FACEIMG[top.c.id]&&FACEIMG[top.c.id].v?' v':''}">${faceSVG(top.c)}</span><div><span class="tag">Best way</span><b>${esc(b.how)}</b><small class="mu">${esc(cname(top.c))} · ${b.up?'up to ':''}${rr(b.r)}% back${amt?' · about '+inr2(ev(top)):''}</small></div></div>
-    <ol class="tvsteps">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    ${b.sp?tvSpBox(b.sp,amt):''}<ol class="tvsteps">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     ${p&&p.note?`<p class="mu tvn">${esc(p.note)}</p>`:b.n?`<p class="mu tvn">${esc(b.n)}</p>`:''}${b.cap?`<p class="tvcap">${esc(b.cap)}</p>`:''}${warn.map(w=>`<p class="tvwarn">${esc(w)}</p>`).join('')}
     ${p&&p.url?`<a class="hmore tvgo" href="${p.url}" target="_blank" rel="noopener"><span>Open ${esc(p.name)}</span><i aria-hidden="true">${CHEVI}</i></a>`:''}</div>`;
   const others=R.slice(1,5);
-  if(others.length)h+=`<h3 class="tvh3">Your other cards</h3><div class="box tvlist">${others.map(x=>`<div class="tvrow"><span class="ckart${FACEIMG[x.c.id]&&FACEIMG[x.c.id].v?' v':''}">${faceSVG(x.c)}</span><div class="tvrt"><b>${esc(cname(x.c))}</b><small class="mu">${esc(x.best.how)}${x.best.cap?' · '+esc(x.best.cap):''}</small></div><div class="tvrv"><b>${x.best.up?'≤':''}${rr(x.best.r)}%</b>${amt?`<small class="mu">${inr2(ev(x))}</small>`:''}</div></div>`).join('')}</div>`;
+  if(others.length)h+=`<h3 class="tvh3">Your other cards</h3><div class="box tvlist">${others.map(x=>`<div class="tvrow"><span class="ckart${FACEIMG[x.c.id]&&FACEIMG[x.c.id].v?' v':''}">${faceSVG(x.c)}</span><div class="tvrt"><b>${esc(cname(x.c))}</b><small class="mu">${esc(x.best.how)}${x.best.cap?' · '+esc(x.best.cap):''}${x.best.sp?' · <span class="spin2">⚡ slice Spark included</span>':''}</small></div><div class="tvrv"><b>${x.best.up?'≤':''}${rr(x.best.r)}%</b>${amt?`<small class="mu">${inr2(ev(x))}</small>`:''}</div></div>`).join('')}</div>`;
   if(hk.length)h+=`<h3 class="tvh3">Ways to pay less</h3>${hk.map(k=>`<div class="box tvhack"><b>${esc(k.t)}</b><p>${esc(k.d)}</p>${k.lines.length?`<ul>${k.lines.map(l=>`<li>${l.b!=='*'?`<b>${esc(l.b)}:</b> `:''}${esc(l.t)}</li>`).join('')}</ul>`:''}${k.url?`<a class="lnkb" href="${k.url}" target="_blank" rel="noopener">Where to buy</a>`:''}</div>`).join('')}`;
   h+=`<p class="mu tvfoot">Rates researched ${TRV.asOf} and estimated at typical point values. Banks change them often, so check the portal before you pay.</p></div>`;return h}
 
@@ -3969,6 +3970,10 @@ const SPI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><d
 
 function spBox(x){const p=x.sp.x,lg=p.logo||SPLOGO[p.m],a=S.amtUsed>0;
   return `<div class="spbox" onclick="event.stopPropagation()"><div class="spbh"><span class="spic${lg?' splg':''}" aria-hidden="true">${lg?`<img src="${lg}" alt="">`:SPI}</span><div><b>slice Spark included${a?': +'+inr2(Math.round(x.sp.b)):''}</b><small>${esc(spDesc(p))} at ${esc(p.m)}${p.exp?' · till '+spDate(p.exp):''}</small>${p.note?`<small>${esc(p.note)}</small>`:''}</div></div>
+   <p class="spmust"><b>You only get this if you:</b></p><ol class="spsteps"><li><b>Activate</b> this spark in the slice app (Sparks) before you pay.</li><li><b>Pay with slice UPI</b> using your slice credit card. Other UPI apps don’t count.</li></ol></div>`}
+
+function tvSpBox(sp,amt){const p=sp.x,lg=p.logo||SPLOGO[p.m];
+  return `<div class="spbox"><div class="spbh"><span class="spic${lg?' splg':''}" aria-hidden="true">${lg?`<img src="${lg}" alt="">`:SPI}</span><div><b>slice Spark included${amt?': +'+inr2(Math.round(sp.b)):''}</b><small>${esc(spDesc(p))} at ${esc(p.m)}${p.exp?' · till '+spDate(p.exp):''}</small>${p.note?`<small>${esc(p.note)}</small>`:''}</div></div>
    <p class="spmust"><b>You only get this if you:</b></p><ol class="spsteps"><li><b>Activate</b> this spark in the slice app (Sparks) before you pay.</li><li><b>Pay with slice UPI</b> using your slice credit card. Other UPI apps don’t count.</li></ol></div>`}
 </script>
 <form name="pika-reports" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="Summary"><input name="Report"><input name="Name"><input name="Email"><input name="Shop name"><input name="Shop UPI ID"><input name="Category"><input name="MCC"><input name="Message"><input name="Sent at"></form>
