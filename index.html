@@ -1253,6 +1253,13 @@ input.ckb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 :root[data-skin=royal] .av2{background:#fde9a3;color:#13294b}
 :root[data-skin=royal] .swp,:root[data-skin=royal] .pur,:root[data-skin=royal] .hist,:root[data-skin=royal] .selrow,:root[data-skin=royal] .rr{background:var(--rs)!important}
 
+/* Profile header: more room between avatar, name, count and photo buttons */
+#prof .pf,#side .pf{gap:18px;margin:10px 0 26px;align-items:center}
+#prof .avb,#side .avb{width:76px;height:76px;font-size:28px}
+#prof .avb i,#side .avb i{width:28px;height:28px;right:-2px;bottom:-2px}#prof .avb i svg,#side .avb i svg{width:14px;height:14px}
+.pf>div{display:flex;flex-direction:column;gap:4px;min-width:0}.pf>div>b{font-size:20px;line-height:1.2}
+.pf .avact{margin-top:10px;gap:10px}.pf .avact .ed{padding:8px 14px}
+
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2044,7 +2051,6 @@ function renderSide0(){
       :`<div class="mpromo"><span class="mpi mpi2">${sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>')}</span><p>Add every card you carry</p><button type="button" onclick="sec('cards')">Add cards</button></div>`;
     sd.innerHTML=`<div class="mtop">${popBk('closeSide()','Close menu')}<button type="button" class="mpill" onclick="S.side=false;tab('contact')">${sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/>')}Support</button></div>
     <div class="mprof"><span class="mavw"><button type="button" class="mav" onclick="openProf()" aria-label="Open your profile">${avIn(m)}</button><button type="button" class="mcam" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${CAMI}</button></span><div class="mpn"><b>${esc(m.name)}</b><span>${since?shd+'Member since '+since:m.cards.length+' card'+(m.cards.length===1?'':'s')+' in your wallet'}</span></div><button type="button" class="mpen" onclick="openProf()" aria-label="Edit profile"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg></button></div>
-    ${promo}
     <nav aria-label="Menu"><div class="mgrp">${li("sec('cards')",sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'My cards',m.cards.length)}${li("S.side=false;tab('ms')",sv(NAVI.ms),'Milestones',null)}</div>
     <h3 class="mhd">Spending</h3>${li("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI shops',null)}
     <h3 class="mhd">Help &amp; support</h3>${li("S.side=false;tab('help')",sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),'Help',null)}${li("S.side=false;tab('contact')",sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),'Contact us',null)}
@@ -2650,7 +2656,7 @@ function historyTab(){const all=histMine(),months=histMonths(),cur=months[months
   const tot=k=>Object.values(byM[k]).reduce((a,x)=>a+x.v,0),mx=Math.max(1,...months.map(tot));
   const thisM=all.filter(e=>mKey(e.ts)===cur),spent=thisM.reduce((a,e)=>a+(+e.amt||0),0),rew=thisM.reduce((a,e)=>a+(+e.rw||0),0),due=all.filter(e=>e.pay==='due'&&e.amt>0),dueT=due.reduce((a,e)=>a+(+e.amt),0);
   const sel=S.hm,selRows=Object.values(byM[sel]).sort((a,b)=>b.v-a.v),selT=tot(sel);
-  const rng=S.hr==='m'?'m':'6',MD=rng==='m'?monthDaily(all,cn,colN):null;
+  const rng=S.hr==='6'?'6':'m',MD=rng==='m'?monthDaily(all,cn,colN):null;
   const chart=MD?MD.chart:halftoneChart(names.map((n,i)=>({n,col:colN(n),v:months.map(k=>(byM[k][n]||{v:0}).v)})),months,sel,mx);
   const brk=selRows.length?selRows.map(x=>`<div class="brow"><span class="sw2" style="background:${x.col}"></span><span class="bn">${esc(x.n)}</span><span class="bv">${inr2(x.v)}</span><span class="bp mu">${Math.round(x.v/selT*100)}%</span></div>`).join(''):'<p class="mu" style="margin:6px 0 0">No spend recorded in '+mLab(sel,1)+'.</p>';
   const dueH=due.length?`<h3 class="hs">To pay <span class="mu">· ${inr2(dueT)}</span></h3>${due.map(e=>`<div class="hist due"><div><b>${esc(e.m)}</b><div class="mu">${esc(cn(e))} · ${esc(entDT(e))}</div><div class="dact"><button type="button" class="cdb" onclick="payOpen('${e.id}','pay')">Pay now</button><button type="button" class="cdb" onclick="markPaid('${e.id}',true)">Mark as paid</button></div></div><div class="hr"><b>${inr2(e.amt)}</b></div></div>`).join('')}`:'';
@@ -2694,7 +2700,7 @@ function detailsTab(){const cs=myCards();
   if(!cs.length)return '<div class="box"><p style="margin:0">No cards selected yet. Open the menu and tap Select new cards.</p></div>';
   const banks=[...new Set(cs.map(c=>c.bank))].sort((a,b)=>a.localeCompare(b));if(S.dbank&&!banks.includes(S.dbank))S.dbank='';
   const so=S.dsort||'';
-  return `${cardsHero()}${smsBox()}<div class="box"><h2 style="font-size:23px;line-height:1.2;margin-bottom:8px">Your Card Manager.</h2><p class="mu" style="margin-top:0;font-size:16px;line-height:1.5">Your card manager stores all your card details securely and keeps your cards ready for your next payment.</p>
+  return `${smsBox()}<div class="box"><h2 style="font-size:23px;line-height:1.2;margin-bottom:8px">Your Card Manager.</h2><p class="mu" style="margin-top:0;font-size:16px;line-height:1.5">Your card manager stores all your card details securely and keeps your cards ready for your next payment.</p>
   <label for="dq" style="margin-top:6px">Search cards</label><input type="text" id="dq" value="${esc(S.dq||'')}" placeholder="Search by bank or card, e.g. Atlas" autocomplete="off" oninput="S.dq=this.value;dRefresh()">
   <div class="g2"><div><label for="dbk">Bank</label><select id="dbk" onchange="S.dbank=this.value;dRefresh()"><option value="">All banks</option>${banks.map(b=>`<option value="${esc(b)}"${S.dbank===b?' selected':''}>${esc(b)}</option>`).join('')}</select></div>
   <div><label for="dso">Sort by</label><select id="dso" onchange="S.dsort=this.value;dRefresh()"><option value="">Wallet order</option><option value="hi"${so==='hi'?' selected':''}>Highest limit</option><option value="lo"${so==='lo'?' selected':''}>Lowest limit</option><option value="bank"${so==='bank'?' selected':''}>Bank A to Z</option></select></div></div>
@@ -3535,7 +3541,7 @@ initShared();
   addEventListener('pointerup',end);addEventListener('pointercancel',end);addEventListener('blur',end)})();
 
 /* Glass tabs: one lens per segmented control / nav pill, travelling from the old selection to the new one. */
-;(()=>{const G='.seg,.gpill';let prev=new Map(),q=0;
+;(()=>{const G='.seg:not(.rng),.gpill';let prev=new Map(),q=0;
   const keyOf=(g,i)=>(g.getAttribute('aria-label')||g.className.split(' ')[0])+'#'+i;
   const pass=()=>{q=0;const now=new Map(),cnt={};
     document.querySelectorAll(G).forEach(g=>{const b0=g.className.split(' ')[0];cnt[b0]=(cnt[b0]||0)+1;const k=keyOf(g,cnt[b0]),sel=g.querySelector(':scope>.on');
