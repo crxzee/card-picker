@@ -3332,12 +3332,12 @@ function car3Init(){const el=$('car3');if(!el||el.dataset.on)return;el.dataset.o
     fb.style.background=`linear-gradient(135deg,${mx(.35)},${mx(.75)})`;fb.classList.remove('on');
     fb.innerHTML=`<div class="bh"><img src="${LOGO}" alt="">PiKa picks</div><div class="bn">${esc(nm(c))}</div>${c3top(c).map(r=>`<div class="rw"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}<div class="pk">PiKa Miles</div>`};
   const fw=el.querySelector('.f3w'),shape=c=>{fw.classList.toggle('v',!!(FACEIMG[c.id]&&FACEIMG[c.id].v));fw.style.setProperty('--glow',glowOf(c))};
-  let i=0,rot=0;const cap=$('c3cap'),show=k=>{shape(cs[k]);ff.innerHTML=faceSVG(cs[k]);back(cs[k]);dots.forEach((d,j)=>d.classList.toggle('on',j===k));if(cap){const t=c3top(cs[k])[0];cap.innerHTML=`<b>${esc(nm(cs[k]))}</b><span>${t?esc(t[0])+' on '+esc(t[1].toLowerCase()==='on every spend'?'every spend':t[1]):''}</span>`;cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in')}};show(0);
+  let i=0,rot=0;const cap=$('c3cap'),capSet=k=>{if(!cap)return;const t=c3top(cs[k])[0];cap.innerHTML=`<b>${esc(nm(cs[k]))}</b><span>${t?esc(t[0])+' on '+esc(t[1].toLowerCase()==='on every spend'?'every spend':t[1]):''}</span>`;cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in')},show=k=>{shape(cs[k]);ff.innerHTML=faceSVG(cs[k]);back(cs[k]);dots.forEach((d,j)=>d.classList.toggle('on',j===k));capSet(k)};show(0);
   if(calm())return;
   const alive=()=>document.body.contains(el);
   const step=()=>{if(!alive())return;rot+=180;fin.style.transform=`rotateY(${rot}deg)`;setTimeout(()=>{if(!alive())return;fb.classList.add('on')},650);
     setTimeout(()=>{if(!alive())return;i=(i+1)%cs.length;const c=cs[i];
-      rot+=180;fin.style.transform=`rotateY(${rot}deg)`;setTimeout(()=>{if(!alive())return;shape(c);ff.innerHTML=faceSVG(c);dots.forEach((d,j)=>d.classList.toggle('on',j===i))},300);
+      rot+=180;fin.style.transform=`rotateY(${rot}deg)`;setTimeout(()=>{if(!alive())return;shape(c);ff.innerHTML=faceSVG(c);dots.forEach((d,j)=>d.classList.toggle('on',j===i));capSet(i)},300);
       setTimeout(()=>{if(!alive())return;back(c);setTimeout(step,1700)},950)},2600)};
   setTimeout(step,1800)}
 /* bank picker in the card editor (custom dropdown; browser datalists often show nothing on phones) */
