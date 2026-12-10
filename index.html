@@ -1438,6 +1438,23 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .mdcv{flex:none;text-align:right}.mdcv b{font-size:16px;font-variant-numeric:tabular-nums}
 @media (max-width:420px){.mdcard .pp3d.mdc3{width:64px}.mdcard .pp3d.mdc3.v{width:34px;margin:0 15px 0 21px}}
 .popsetb{width:100%;margin-top:10px}
+.ntbell{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0;margin-left:auto}
+.ntbell:hover{border-color:var(--ac);color:var(--ac)}.ntbell:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ntdot{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e5383b;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg);line-height:1}
+.ntbox{padding:16px}.ntbox .whlh{margin:0}.nthd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ntn{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--ac);color:var(--on);font-size:13px;font-weight:800;display:grid;place-items:center}
+.ntc{display:flex;gap:12px;align-items:flex-start;padding:14px;margin-top:10px;border:1px solid var(--ln);border-radius:16px;background:var(--bg);position:relative;transition:opacity .25s,transform .25s}
+.ntc.out{opacity:0;transform:translateX(30px)}.ntc.old{opacity:.7}
+.ntic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
+.ntic.sp{background:color-mix(in srgb,#e8199a 14%,transparent)}.ntic.sp svg{width:22px;height:22px}
+.ntb{flex:1;min-width:0;padding-right:26px}.ntb b{display:block;font-size:15.5px;line-height:1.3}.ntb p{margin:4px 0 2px;font-size:13.5px;line-height:1.45;color:var(--tx);opacity:.85}.ntb small{display:block;font-size:12px}
+.ntgo{margin-top:10px;display:inline-flex;width:auto;text-decoration:none}
+.ntx{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--mu);display:grid;place-items:center;cursor:pointer;padding:0}
+.ntx:hover{color:var(--tx);border-color:var(--mu)}.ntx:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ntpanel{max-height:min(80vh,640px);overflow:auto}.ntpanel .ntb{padding-right:0}
+.ntempty{text-align:center;padding:24px 8px;color:var(--mu)}.ntempty svg{width:34px;height:34px}.ntempty p{margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){.ntc{transition:none}}
+.ntta{width:100%;min-height:90px;height:96px;resize:vertical;font:inherit}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2036,7 +2053,7 @@ async function chgPw(){const cp=$('cp').value,p=$('np').value;if(!(await okPw(cp
 /* ---------- referral ads: a clearly labelled #Ad result, shown every few searches ----------
    Settings live in the shared catalog (Admin → Ads). Shown only when: ads are on, a referral link is set,
    the person doesn't already have that card, and the card would earn something on this purchase. */
-let SPARKS=[],ADMS=null;
+let SPARKS=[],ADMS=null,NOTES=[],ADMN=null;
 let ADS={on:false,id:'scapia',url:'',every:4,cta:'Apply with our referral link',why:["Instant Approval", "No joining or annual fee, ever", "Zero forex markup on international spends", "Up to 20% back in Scapia Coins on flights, hotels and buses booked in the Scapia app, redeemed instantly", "Scapia Coins on your everyday spends too (5 coins = ₹1)", "5% in Scapia Coins on UPI with the RuPay version, on payments of ₹500 or more", "Unlimited domestic airport lounge access when you spend ₹20,000 in the previous month", "Free airport shopping, dining or spa worth up to ₹1,000, unlimited times a month, on ₹20,000 monthly spend"],whyAt:'Dec 2026'};
 function adPick(){const A=ADS,m=me();S.ad=null;if(!A.on||!/^https:\/\//i.test(A.url||'')||!m)return;const c=cardById(A.id);if(!c||m.cards.some(id=>{const k=cardById(id);return id===c.id||(k&&k.name===c.name)}))return;
   m.adN=(m.adN||0)+1;if(m.adN%Math.max(2,+A.every||4))return;
@@ -2098,7 +2115,7 @@ function render(){
     a.innerHTML=`<header class="sethd"><span class="eyb">Your wallet · Step 1</span><h1 class="tplh">Select a card template <button type="button" class="ib" aria-expanded="${!!S.tplTip}" aria-controls="tpltip" aria-label="About card templates" onclick="S.tplTip=!S.tplTip;render()">i</button></h1>${S.tplTip?`<div class="ihelp" id="tpltip">These are ready-made <b>templates</b> for popular cards. Reward rates change often, so a template <b>might not be accurate</b>. You can edit any card after adding it. Can't find your card? Scroll to the bottom and <b>create your own custom card</b>.</div>`:''}<p class="setsub">Tick the cards you carry. You can change them later from the menu.</p></header><div class="box setbx"><div class="srch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><label for="psq" class="vh">Search cards</label><input type="search" id="psq" value="${esc(S.psq)}" placeholder="Search bank or card, e.g. Atlas" autocomplete="off" enterkeyhint="search" oninput="S.psq=this.value;psList()"></div><div class="lsth"><span>${S.psq?'Results':'All banks'}</span><span class="selpill" id="pcnt" aria-live="polite"></span></div><div id="plist"></div><p class="err" id="pmsg"></p><button type="button" class="btn ghost" id="pcust" onclick="setupCustom()">+ Create a custom card</button><p class="mu" style="margin:6px 0 0;font-size:13px">Make as many custom cards as you need. Each one is added to your wallet.</p><button class="btn" id="pfin" onclick="finishSetup()">Continue</button></div>`;
     psList();renderSide();if(!m.toured&&!S.coS&&!CO){S.coS=1;setTimeout(()=>coachStart(SETUP_STEPS),500)}return}
   S.oshow=isCustom();
-  let h=`<div class="bar"><div class="hd"><button class="menu" onclick="openSide()" aria-label="Open menu">☰</button><h1 class="brandh">PiKa Miles</h1></div><button type="button" class="mu chipb" onclick="openProf()" aria-label="Open your profile, ${esc(m.name)}"><span class="av2" aria-hidden="true">${esc(m.name.slice(0,1).toUpperCase())}</span><span class="nm">${esc(m.name)}</span></button></div>
+  let h=`<div class="bar"><div class="hd"><button class="menu" onclick="openSide()" aria-label="Open menu">☰</button><h1 class="brandh">PiKa Miles</h1></div>${ntBell()}<button type="button" class="mu chipb" onclick="openProf()" aria-label="Open your profile, ${esc(m.name)}"><span class="av2" aria-hidden="true">${esc(m.name.slice(0,1).toUpperCase())}</span><span class="nm">${esc(m.name)}</span></button></div>
 `;
   if(S.tab==='pick'){
     h+=`<div class="box"><button type="button" class="pdemo" onclick="stutOpen(true,PTUT)" aria-label="Demo: type a merchant and amount, tap Find best card, and see your cards ranked. It also shows how excluded categories, like jewellery on a grocery app, are caught. Tap for the full walkthrough."><svg viewBox="0 0 300 140" font-family="Arial,Helvetica,sans-serif" aria-hidden="true">
@@ -2381,7 +2398,7 @@ function applyCat(x){
   if(x.bcol)Object.assign(BCOL,x.bcol)
   if(x.mccx)applyMCCX(x.mccx);
   if(x.ads&&typeof x.ads==='object')ADS=Object.assign({},ADS,x.ads);
-  if(Array.isArray(x.sparks))SPARKS=x.sparks;
+  if(Array.isArray(x.sparks))SPARKS=x.sparks;if(Array.isArray(x.notes))NOTES=x.notes;
   if(x.rpdb&&x.rpdb.ok)RPDB={ok:x.rpdb.ok||{},no:x.rpdb.no||{}};
   bankNorm();saveDB()}
 function applyShared(d){try{const x=JSON.parse(d.json);if(x&&Array.isArray(x.cards))applyCat(x)}catch(e){}}
@@ -2399,12 +2416,12 @@ function applySnap(o){if(SH.pushing){SH.pend=o;return}
   const m=o.main,pk=m&&Array.isArray(m.parts)?m.parts.join(','):'';
   if(pk&&SH.stale&&pk===SH.stale)return;
   applyCatalog(o);if(pk)SH.parts=pk;
-  if(S.tab==='admin'&&!S.admDirty){ADMS=null;ADM=null;ADMC=null;ADMI=null;ADMA=null;ADMR=null;ADMX=null}
+  if(S.tab==='admin'&&!S.admDirty){ADMS=null;ADMN=null;ADM=null;ADMC=null;ADMI=null;ADMA=null;ADMR=null;ADMX=null}
   render()}
 async function pushShared(){if(!SH.db||!SH.admin)return false;
   SH.pushing=true;SH.stale=SH.parts;
   try{const cs=CARDS.filter(c=>!c.own),enc=new TextEncoder();
-  const meta={cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,mccx:MCCX,rpdb:RPDB,ads:ADS,sparks:SPARKS.filter(x=>!x.exp||x.exp>Date.now()-14*864e5),bcol:Object.fromEntries(Object.entries(BCOL).filter(([b])=>cs.some(c=>c.bank===b)))},metaJ=JSON.stringify(meta);
+  const meta={cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,mccx:MCCX,rpdb:RPDB,ads:ADS,sparks:SPARKS.filter(x=>!x.exp||x.exp>Date.now()-14*864e5),notes:NOTES.filter(x=>!x.exp||x.exp>Date.now()-30*864e5),bcol:Object.fromEntries(Object.entries(BCOL).filter(([b])=>cs.some(c=>c.bank===b)))},metaJ=JSON.stringify(meta);
   const parts=[];let cur={cards:[],excl:{}},sz=0;
   cs.forEach(c=>{const e=EXCL[c.id]||{z:[],o:{}},n=enc.encode(JSON.stringify([c,e])).length;
     if(cur.cards.length&&sz+n>140000){parts.push(cur);cur={cards:[],excl:{}};sz=0}
@@ -2429,7 +2446,7 @@ async function initShared(){
 let ADM=null,ADMC=null;
 let ADMI=null;
 function admInit(){if(!ADM)ADM=MERCH.map(n=>({n,e:(MM[n]&&MM[n].length?MM[n]:[{c:MCAT[n]||'Other',m:''}]).map((x,k)=>k?{t:x.t||(ITEMS[x.i]&&ITEMS[x.i].t)||'',i:x.i||'',m:x.m||'',s:x.s||'',c:x.c||'Other'}:{c:x.c,m:x.m||''})}));if(ADMC==null)ADMC=CATS.join('\n');if(!ADMI){ADMI={};Object.keys(ITEMS).forEach(k=>ADMI[k]={c:ITEMS[k].c,mcc:ITEMS[k].mcc||'',s:ITEMS[k].s||ITEMS[k].c})}}
-function openAdmin(){ADMS=null;ADMX=null;ADMR=null;ADMREP=null;ADMA=null;clearCd();stopCam();if(S.tab!=='admin')S.prevTab=S.tab;S.tab='admin';S.side=false;S.editId=null;ED=null;S.at=S.at||'merch';ADM=null;ADMC=null;ADMI=null;S.admDirty=false;S.admq='';S.admiq='';S.abk=0;renderSide();render();window.scrollTo(0,0);pageIn()}
+function openAdmin(){ADMS=null;ADMN=null;ADMX=null;ADMR=null;ADMREP=null;ADMA=null;clearCd();stopCam();if(S.tab!=='admin')S.prevTab=S.tab;S.tab='admin';S.side=false;S.editId=null;ED=null;S.at=S.at||'merch';ADM=null;ADMC=null;ADMI=null;S.admDirty=false;S.admq='';S.admiq='';S.abk=0;renderSide();render();window.scrollTo(0,0);pageIn()}
 function admBack(){if(S.admDirty)toast('Unsaved changes were not published.');
   S.tab=S.prevTab&&S.prevTab!=='admin'?S.prevTab:'pick';ADM=null;ADMC=null;S.admDirty=false;S.abk=0;render();window.scrollTo(0,0)}
 function admTouch(){S.admDirty=true;S.abk=0;document.querySelectorAll('.admsv').forEach(b=>b.classList.add('dirty'))}
@@ -2479,12 +2496,12 @@ function admAds(){if(!ADMA){ADMA=Object.assign({},ADS);if(!cardById(ADMA.id)){co
   ${A.on&&!/^https:\/\//i.test(A.url||'')?'<p class="err">Add a referral link starting with https:// or the ad won’t show.</p>':''}</div>
   <h2 class="hi" style="margin-top:22px">Preview</h2><div id="adprev">${adPrevHTML()}</div>
   <button type="button" class="btn ghost" onclick="adWhyPrev()">Preview “Why should I get this card?”</button>`}
-function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants'],['ads','Ads'],['sparks','Slice Sparks']];
+function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants'],['ads','Ads'],['sparks','Slice Sparks'],['notes','Notifications']];
   return `<header class="admbar"><button type="button" class="ed" id="admback" onclick="admBack()">← Back</button><h1>Admin</h1></header>
   <p class="err" id="lmsg" role="alert"></p>
   <p class="mu" style="margin:0 0 10px">Changes you publish here update the card and merchant lists for everyone who opens this app.</p>
   <div class="admtabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${at===k}" class="${at===k?'on':''}" onclick="S.at='${k}';renderAdm()">${l}</button>`).join('')}</div>
-  ${at==='merch'?admMerch():at==='items'?admItems():at==='mcc'?admMcc():at==='cards'?admCards():at==='rupay'?admRp():at==='ads'?admAds():at==='sparks'?admSparks():admCats()}
+  ${at==='merch'?admMerch():at==='items'?admItems():at==='mcc'?admMcc():at==='cards'?admCards():at==='rupay'?admRp():at==='ads'?admAds():at==='sparks'?admSparks():at==='notes'?admNotes():admCats()}
   ${at!=='merch'?`<div class="admsvbar"><button type="button" class="btn admsv${S.admDirty?' dirty':''}${admOkNow()?' done':''}" data-l="Save and publish" onclick="admSave(this)">${admOkNow()?'✓ Saved and published':'Save and publish'}</button></div>`:''}`}
 function admMerch(){return `<p class="mu">Each merchant has a main category. To code something differently at one merchant, add the thing they buy and its MCC code, then press Calculate sub category. The app works out the sub category for you. When someone buys that item at this merchant, this is used instead of the normal rules; anything not listed uses the normal rules.</p>
   <div class="admtool"><input type="search" id="admq" placeholder="Search merchants" aria-label="Search merchants" value="${esc(S.admq||'')}" oninput="admFilter(this.value)"><button type="button" class="btn sm" onclick="addM()">+ Add merchant</button><span class="mu" id="admc">${ADM.length} merchants</span></div>
@@ -2531,7 +2548,7 @@ function admCards(){const banks=[...new Set(CARDS.filter(c=>!c.own).map(c=>c.ban
   return `<p class="mu">These are the cards everyone sees. Edit opens the full card editor.</p><button type="button" class="btn sm" onclick="admEdit()">Add a card for everyone</button>
   <div class="bgrid">${banks.map(b=>{const L=CARDS.filter(c=>!c.own&&c.bank===b);return `<div class="bcol"><div class="bh">${logo(b)}<span class="mu">${L.length} card${L.length===1?'':'s'}</span></div>${L.map(c=>`<div class="crow"><div class="chk" style="cursor:default"><span style="width:10px;height:28px;border-radius:4px;background:${c.col}"></span><span><b>${esc(c.name)}</b><small>Base ${bt(c)}</small></span></div><button type="button" class="ed" onclick="admEdit('${c.id}')" aria-label="Edit ${esc(c.name)}">Edit</button></div>`).join('')}</div>`}).join('')}</div>`}
 function admCats(){return `<p class="mu">One category per line. Merchants can only use categories from this list.</p><textarea id="lc" aria-label="Categories" class="admta" oninput="ADMC=this.value;admTouch()">${esc(ADMC)}</textarea>`}
-async function saveLists(){if(ADMS){SPARKS=ADMS.filter(x=>String(x.m||'').trim()&&+x.v>0).map(x=>({id:x.id||uid(),m:String(x.m).trim(),t:x.t==='flat'?'flat':'pct',v:+x.v,cap:x.t==='flat'?0:(+x.cap||0),min:+x.min||0,note:String(x.note||'').trim().slice(0,140),exp:x.e?new Date(x.e+'T23:59:59+05:30').getTime():0}));ADMS=null}if(ADMA){ADS=Object.assign({},ADS,{on:!!ADMA.on,id:ADMA.id,url:/^https:\/\//i.test(ADMA.url||'')?ADMA.url:'',cta:(ADMA.cta||'').trim().slice(0,40)||'Apply with our referral link',every:+ADMA.every||4,why:(ADMA.why||[]).map(x=>String(x).trim()).filter(Boolean).slice(0,12),whyAt:String(ADMA.whyAt||'').trim().slice(0,30)});ADMA=null}if(ADMR){const ok={},no={};ADMR.forEach(r=>{const k=(r.pa||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+$/.test(k))return;(r.ok?ok:no)[k]=(r.n||'').trim()});RPDB={ok,no}}admInit();
+async function saveLists(){if(ADMN){NOTES=ADMN.filter(x=>String(x.t||'').trim()).map(x=>({id:x.id||uid(),t:String(x.t).trim().slice(0,80),b:String(x.b||'').trim().slice(0,300),aud:x.aud||'all',act:x.act||'',btn:String(x.btn||'').trim().slice(0,30),url:/^https:\/\//i.test(x.url||'')?x.url.trim():'',ts:+x.ts||Date.now(),exp:x.e?new Date(x.e+'T23:59:59+05:30').getTime():0}));ADMN=null}if(ADMS){SPARKS=ADMS.filter(x=>String(x.m||'').trim()&&+x.v>0).map(x=>({id:x.id||uid(),m:String(x.m).trim(),t:x.t==='flat'?'flat':'pct',v:+x.v,cap:x.t==='flat'?0:(+x.cap||0),min:+x.min||0,note:String(x.note||'').trim().slice(0,140),exp:x.e?new Date(x.e+'T23:59:59+05:30').getTime():0}));ADMS=null}if(ADMA){ADS=Object.assign({},ADS,{on:!!ADMA.on,id:ADMA.id,url:/^https:\/\//i.test(ADMA.url||'')?ADMA.url:'',cta:(ADMA.cta||'').trim().slice(0,40)||'Apply with our referral link',every:+ADMA.every||4,why:(ADMA.why||[]).map(x=>String(x).trim()).filter(Boolean).slice(0,12),whyAt:String(ADMA.whyAt||'').trim().slice(0,30)});ADMA=null}if(ADMR){const ok={},no={};ADMR.forEach(r=>{const k=(r.pa||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+$/.test(k))return;(r.ok?ok:no)[k]=(r.n||'').trim()});RPDB={ok,no}}admInit();
   const c=[...new Set(ADMC.split('\n').map(x=>x.trim()).filter(Boolean))];if(!c.includes('Other'))c.push('Other');
   const seen=new Set(),rows=[],bad=[],noi=[],dupi=[];
   ADM.forEach(r=>{const n=r.n.trim();if(!n||seen.has(n))return;seen.add(n);
@@ -3384,7 +3401,7 @@ function homeTab(){const m=me(),due=S.hist.filter(e=>e.who===m.name&&e.pay==='du
   const t=(k,ic,ti,sub)=>`<button type="button" class="htile" onclick="${k}"><span class="lic">${ic}</span><b>${ti}</b><small class="mu">${sub}</small></button>`;
   const all=histMine(),PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],cn=e=>{const c=entCard(e);return c?cname(c):(e.card||'Card')},nms=[...new Set(all.map(cn))].sort(),MD=monthDaily(all,cn,chartColFn(all,cn,nms));
   return `${homeHero(m,all,dueAmt)}
-  ${homeWheel()}<div class="box hspend"><p class="mu" style="margin:0">Spent this month</p><b class="htot hnum" data-v="${Math.round(MD.tot)}">${inr2(MD.tot)}</b>${MD.tot?'<div class="mdz">'+MD.rd+MD.chart+'</div>':`<p class="mu" style="margin:8px 0 0">Nothing tracked yet this month. Pick a card or scan a QR, then swipe once you’ve paid, and it shows up here.</p>`}
+  ${homeNotes()}${homeWheel()}<div class="box hspend"><p class="mu" style="margin:0">Spent this month</p><b class="htot hnum" data-v="${Math.round(MD.tot)}">${inr2(MD.tot)}</b>${MD.tot?'<div class="mdz">'+MD.rd+MD.chart+'</div>':`<p class="mu" style="margin:8px 0 0">Nothing tracked yet this month. Pick a card or scan a QR, then swipe once you’ve paid, and it shows up here.</p>`}
   ${MD.rows.length?MD.rows.map(x=>mdCardRow(x,MD.tot)).join(''):''}<button type="button" class="hmore" onclick="tab('history')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>See full history</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i></button></div>
   <div class="hgrid"><button type="button" class="htile tvtile" onclick="tab('travel')"><span class="lic">${TVI}</span><div><b>Travel</b><small class="mu">Best card and where to book flights and hotels</small></div></button>${t("tab('scan')",SIC.upi,'Scan a QR','Find the best card at a shop')}${t("tab('pick')",SIC.card,'Pick a card','Search a shop or app')}${t("tab('ms')",'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+NAVI.ms+'</svg>','Milestones','Spend goals and fee waivers')}${t("tab('history')",SIC.rupee,'To pay',due.length?`${due.length} spend${due.length>1?'s':''} · ${inr2(dueAmt)}`:'All paid up')}</div>`}
 /* ---------- RuPay credit card on UPI: which merchants take it ----------
@@ -4074,6 +4091,48 @@ function admSparks(){if(!ADMS)ADMS=SPARKS.map(x=>({...x,e:spD(x.exp)}));
   <button type="button" class="btn ghost" onclick="ADMS.push({id:uid(),m:'',t:'pct',v:'',cap:'',min:'',note:'',e:spThu()});admTouch();renderAdm()">+ Add a spark</button>`}
 const SPI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#e8199a"/></linearGradient></defs><path d="M12 1.5c.6 5.2 2.6 8.4 9.5 10.5-6.9 2.1-8.9 5.3-9.5 10.5-.6-5.2-2.6-8.4-9.5-10.5C9.4 9.9 11.4 6.7 12 1.5z" fill="url(#spg)"/></svg>';
 
+/* ---------- Notifications ----------
+   Admin writes them in Admin → Notifications (shared, like Sparks). One is automatic: when this week's Slice Sparks are
+   published, everyone with a Slice card gets "Slice Sparks are updated". Dismissed ones move to the bell. */
+const BELLI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
+const NTACT={sparks:'Open Slice Sparks',travel:'Open Travel',pick:'Open Pick a card',cards:'Open My Cards',url:'Open a link'};
+function ntAuto(){const out=[],m=me();if(!m)return out;const sl=myCards().find(isSlice),live=SPARKS.filter(x=>!spExp(x));
+  if(sl&&live.length){const wk=spThu(),start=spReset()-7*864e5;out.push({id:'spk-'+wk,auto:1,ic:'spark',t:'Slice Sparks are updated',b:`${live.length} new spark${live.length>1?'s are':' is'} live till Thursday${live.length?': '+[...new Set(live.map(x=>x.m))].slice(0,3).join(', ')+(live.length>3?' and more':''):''}. Check them out and plan your spends around them.`,act:'sparks',btn:'See this week’s Sparks',ts:Math.max(start,Math.max(0,...live.map(x=>+x.ts||0)))})}
+  return out}
+function ntAud(x){const a=x.aud||'all';if(a==='all')return true;if(a==='slice')return !!myCards().find(isSlice);if(a.startsWith('card:'))return myCards().some(c=>c.id===a.slice(5));return false}
+function myNotes(){return [...ntAuto(),...NOTES.filter(x=>(!x.exp||x.exp>Date.now())&&ntAud(x))].sort((a,b)=>(b.ts||0)-(a.ts||0))}
+const ntSt=id=>((me()||{}).nt||{})[id]||{};
+function ntSet(id,k){const m=me();m.nt=m.nt||{};m.nt[id]=Object.assign({},m.nt[id],{[k]:Date.now()});
+  const keep=new Set([...myNotes().map(x=>x.id)]);Object.keys(m.nt).forEach(k2=>{if(!keep.has(k2)&&Date.now()-(m.nt[k2].d||m.nt[k2].r||0)>60*864e5)delete m.nt[k2]});save()}
+function ntAgo(t){if(!t)return'';const d=Date.now()-t,h=d/36e5;if(h<1)return 'Just now';if(h<24)return Math.floor(h)+'h ago';if(h<48)return 'Yesterday';return new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+function ntIcon(x){return x.ic==='spark'?`<span class="ntic sp" aria-hidden="true">${SPI}</span>`:`<span class="ntic" aria-hidden="true">${BELLI}</span>`}
+function ntBtn(x){if(!x.act)return'';const l=esc(x.btn||NTACT[x.act]||'Open');if(x.act==='url'&&x.url)return `<a class="btn sm ntgo" href="${esc(x.url)}" target="_blank" rel="noopener" onclick="ntSet('${x.id}','r')">${l}</a>`;return `<button type="button" class="btn sm ntgo" onclick="ntGo('${x.id}')">${l}</button>`}
+function ntCard(x,inPanel){const st=ntSt(x.id);return `<div class="ntc${inPanel&&st.d?' old':''}" data-id="${esc(x.id)}">${ntIcon(x)}<div class="ntb"><b>${esc(x.t)}</b>${x.b?`<p>${esc(x.b)}</p>`:''}<small class="mu">${ntAgo(x.ts)}${inPanel&&st.d?' · dismissed':''}</small>${ntBtn(x)}</div>${inPanel?'':`<button type="button" class="ntx" onclick="ntDismiss('${x.id}')" aria-label="Dismiss: ${esc(x.t)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`}</div>`}
+function homeNotes(){const L=myNotes().filter(x=>!ntSt(x.id).d);if(!L.length)return'';
+  return `<div class="box ntbox"><div class="nthd"><h2 class="whlh">Notifications</h2><span class="ntn">${L.length}</span></div>${L.map(x=>ntCard(x,false)).join('')}</div>`}
+function ntUnread(){return myNotes().filter(x=>{const s=ntSt(x.id);return !s.r&&!s.d}).length}
+function ntBell(){const n=ntUnread();return `<button type="button" class="ntbell" onclick="ntOpen()" aria-label="Notifications${n?', '+n+' new':''}">${BELLI}${n?`<span class="ntdot">${n>9?'9+':n}</span>`:''}</button>`}
+function ntDismiss(id){ntSet(id,'d');const el=document.querySelector(`.ntbox .ntc[data-id="${CSS.escape(id)}"]`);if(el&&!calm()){el.classList.add('out');setTimeout(render,260)}else render();toast('Moved to your notifications. Tap the bell to see it again.')}
+function ntGo(id){const x=myNotes().find(y=>y.id===id);if(!x)return;ntSet(id,'r');ntClose();
+  if(x.act==='sparks'){const c=myCards().find(isSlice);if(!c){tab('details');return}openPop(c.id);setTimeout(()=>{const e=$('psp');if(e)e.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},120);return}
+  if(x.act==='travel')tab('travel');else if(x.act==='pick')tab('pick');else if(x.act==='cards')tab('details');else render()}
+function ntOpen(){const L=myNotes();L.forEach(x=>{if(!ntSt(x.id).r)ntSet(x.id,'r')});let d=$('ntov');if(d)d.remove();d=document.createElement('div');d.id='ntov';d.className='popbg';d.onclick=e=>{if(e.target===d)ntClose()};
+  d.innerHTML=`<div class="popbox ntpanel" role="dialog" aria-modal="true" aria-labelledby="ntt"><div class="poph"><span></span><b id="ntt">Notifications</b>${popX('ntClose()')}</div>${L.length?L.map(x=>ntCard(x,true)).join(''):`<div class="ntempty">${BELLI}<p><b>You’re all caught up.</b><br><span class="mu">New alerts, like when Slice Sparks update, show up here.</span></p></div>`}</div>`;
+  document.body.appendChild(d);document.addEventListener('keydown',ntEsc);const b=document.querySelector('.ntbell .ntdot');if(b)b.remove()}
+function ntEsc(e){if(e.key==='Escape')ntClose()}
+function ntClose(){const d=$('ntov');if(d)d.remove();document.removeEventListener('keydown',ntEsc);const b=document.querySelector('.ntbell');if(b)b.outerHTML=ntBell()}
+/* Admin: notifications */
+function admNotes(){if(!ADMN)ADMN=NOTES.map(x=>({...x,e:x.exp?spD(x.exp):''}));const cs=CARDS.filter(c=>!c.own);
+  return `<h2 class="hi">Notifications</h2><p class="mu">Write alerts that show on people’s Home screen above Your Cards. When someone closes one with ×, it moves to the bell at the top. One alert is automatic: when you publish this week’s Slice Sparks, everyone with a Slice card gets “Slice Sparks are updated” with a button to see them.</p>
+  ${ADMN.map((x,i)=>`<div class="box spadm"><div class="sphd"><b>Notification ${i+1}${x.e&&new Date(x.e+'T23:59:59')<Date.now()?' · ended':''}</b><button type="button" class="ed" onclick="ADMN.splice(${i},1);admTouch();renderAdm()">Remove</button></div>
+   <label for="nt${i}">Title</label><input type="text" id="nt${i}" maxlength="80" value="${esc(x.t||'')}" placeholder="e.g. New: Travel tab" oninput="ADMN[${i}].t=this.value;admTouch()">
+   <label for="nb${i}">Message</label><textarea id="nb${i}" maxlength="300" rows="3" class="ntta" oninput="ADMN[${i}].b=this.value;admTouch()">${esc(x.b||'')}</textarea>
+   <label for="na${i}">Who sees it</label><select id="na${i}" onchange="ADMN[${i}].aud=this.value;admTouch()"><option value="all"${(x.aud||'all')==='all'?' selected':''}>Everyone</option><option value="slice"${x.aud==='slice'?' selected':''}>People with a Slice card</option>${cs.map(c=>`<option value="card:${c.id}"${x.aud==='card:'+c.id?' selected':''}>People with ${esc(cname(c))}</option>`).join('')}</select>
+   <label for="nx${i}">Button</label><select id="nx${i}" onchange="ADMN[${i}].act=this.value;admTouch();renderAdm()"><option value="">No button</option>${Object.entries(NTACT).map(([k,l])=>`<option value="${k}"${x.act===k?' selected':''}>${l}</option>`).join('')}</select>
+   ${x.act?`<label for="nl${i}">Button text</label><input type="text" id="nl${i}" maxlength="30" value="${esc(x.btn||'')}" placeholder="${esc(NTACT[x.act])}" oninput="ADMN[${i}].btn=this.value;admTouch()">`:''}
+   ${x.act==='url'?`<label for="nu${i}">Link (https://…)</label><input type="url" id="nu${i}" value="${esc(x.url||'')}" placeholder="https://" oninput="ADMN[${i}].url=this.value;admTouch()">`:''}
+   <label for="ne${i}">Show until (optional)</label><input type="date" id="ne${i}" value="${esc(x.e||'')}" oninput="ADMN[${i}].e=this.value;admTouch()"></div>`).join('')}
+  <button type="button" class="btn ghost" onclick="ADMN.unshift({id:uid(),t:'',b:'',aud:'all',act:'',btn:'',url:'',ts:Date.now(),e:''});admTouch();renderAdm()">+ Add a notification</button>`}
 const SLAPP=()=>/Android/i.test(navigator.userAgent)?'intent://#Intent;package=indwin.c3.shareapp;S.browser_fallback_url=https%3A%2F%2Fwww.sliceit.com%2F;end':'https://www.sliceit.com/';
 const SLC=t=>String(t||'').replace(/\bslice\b/g,'Slice');
 const SLBTN=()=>`<a class="spapp" href="${SLAPP()}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Slice app<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a>`;
