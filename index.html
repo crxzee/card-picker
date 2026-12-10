@@ -1358,7 +1358,7 @@ a.tvgo{text-decoration:none;margin-top:14px}
 .spdel{flex:none;width:30px!important;height:30px!important}
 .spform{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin-top:4px}.spform label:first-child{margin-top:0}
 .spform .btn{margin-top:12px}.spform .btn.ghost{margin-top:8px}
-.spadd{margin-top:2px}.spadd>svg{width:20px;height:20px}
+.spadm{padding:14px;margin-bottom:10px}.spadm.off{opacity:.6}.spadm label:first-of-type{margin-top:8px}
 
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
@@ -1958,6 +1958,7 @@ async function chgPw(){const cp=$('cp').value,p=$('np').value;if(!(await okPw(cp
 /* ---------- referral ads: a clearly labelled #Ad result, shown every few searches ----------
    Settings live in the shared catalog (Admin → Ads). Shown only when: ads are on, a referral link is set,
    the person doesn't already have that card, and the card would earn something on this purchase. */
+let SPARKS=[],ADMS=null;
 let ADS={on:false,id:'scapia',url:'',every:4,cta:'Apply with our referral link',why:["Instant Approval", "No joining or annual fee, ever", "Zero forex markup on international spends", "Up to 20% back in Scapia Coins on flights, hotels and buses booked in the Scapia app, redeemed instantly", "Scapia Coins on your everyday spends too (5 coins = ₹1)", "5% in Scapia Coins on UPI with the RuPay version, on payments of ₹500 or more", "Unlimited domestic airport lounge access when you spend ₹20,000 in the previous month", "Free airport shopping, dining or spa worth up to ₹1,000, unlimited times a month, on ₹20,000 monthly spend"],whyAt:'Dec 2026'};
 function adPick(){const A=ADS,m=me();S.ad=null;if(!A.on||!/^https:\/\//i.test(A.url||'')||!m)return;const c=cardById(A.id);if(!c||m.cards.some(id=>{const k=cardById(id);return id===c.id||(k&&k.name===c.name)}))return;
   m.adN=(m.adN||0)+1;if(m.adN%Math.max(2,+A.every||4))return;
@@ -2302,6 +2303,7 @@ function applyCat(x){
   if(x.bcol)Object.assign(BCOL,x.bcol)
   if(x.mccx)applyMCCX(x.mccx);
   if(x.ads&&typeof x.ads==='object')ADS=Object.assign({},ADS,x.ads);
+  if(Array.isArray(x.sparks))SPARKS=x.sparks;
   if(x.rpdb&&x.rpdb.ok)RPDB={ok:x.rpdb.ok||{},no:x.rpdb.no||{}};
   bankNorm();saveDB()}
 function applyShared(d){try{const x=JSON.parse(d.json);if(x&&Array.isArray(x.cards))applyCat(x)}catch(e){}}
@@ -2319,12 +2321,12 @@ function applySnap(o){if(SH.pushing){SH.pend=o;return}
   const m=o.main,pk=m&&Array.isArray(m.parts)?m.parts.join(','):'';
   if(pk&&SH.stale&&pk===SH.stale)return;
   applyCatalog(o);if(pk)SH.parts=pk;
-  if(S.tab==='admin'&&!S.admDirty){ADM=null;ADMC=null;ADMI=null;ADMA=null;ADMR=null;ADMX=null}
+  if(S.tab==='admin'&&!S.admDirty){ADMS=null;ADM=null;ADMC=null;ADMI=null;ADMA=null;ADMR=null;ADMX=null}
   render()}
 async function pushShared(){if(!SH.db||!SH.admin)return false;
   SH.pushing=true;SH.stale=SH.parts;
   try{const cs=CARDS.filter(c=>!c.own),enc=new TextEncoder();
-  const meta={cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,mccx:MCCX,rpdb:RPDB,ads:ADS,bcol:Object.fromEntries(Object.entries(BCOL).filter(([b])=>cs.some(c=>c.bank===b)))},metaJ=JSON.stringify(meta);
+  const meta={cats:CATS,merch:MERCH,mcat:MCAT,mm:MM,im:IM,mccx:MCCX,rpdb:RPDB,ads:ADS,sparks:SPARKS.filter(x=>!x.exp||x.exp>Date.now()-14*864e5),bcol:Object.fromEntries(Object.entries(BCOL).filter(([b])=>cs.some(c=>c.bank===b)))},metaJ=JSON.stringify(meta);
   const parts=[];let cur={cards:[],excl:{}},sz=0;
   cs.forEach(c=>{const e=EXCL[c.id]||{z:[],o:{}},n=enc.encode(JSON.stringify([c,e])).length;
     if(cur.cards.length&&sz+n>140000){parts.push(cur);cur={cards:[],excl:{}};sz=0}
@@ -2349,7 +2351,7 @@ async function initShared(){
 let ADM=null,ADMC=null;
 let ADMI=null;
 function admInit(){if(!ADM)ADM=MERCH.map(n=>({n,e:(MM[n]&&MM[n].length?MM[n]:[{c:MCAT[n]||'Other',m:''}]).map((x,k)=>k?{t:x.t||(ITEMS[x.i]&&ITEMS[x.i].t)||'',i:x.i||'',m:x.m||'',s:x.s||'',c:x.c||'Other'}:{c:x.c,m:x.m||''})}));if(ADMC==null)ADMC=CATS.join('\n');if(!ADMI){ADMI={};Object.keys(ITEMS).forEach(k=>ADMI[k]={c:ITEMS[k].c,mcc:ITEMS[k].mcc||'',s:ITEMS[k].s||ITEMS[k].c})}}
-function openAdmin(){ADMX=null;ADMR=null;ADMREP=null;ADMA=null;clearCd();stopCam();if(S.tab!=='admin')S.prevTab=S.tab;S.tab='admin';S.side=false;S.editId=null;ED=null;S.at=S.at||'merch';ADM=null;ADMC=null;ADMI=null;S.admDirty=false;S.admq='';S.admiq='';S.abk=0;renderSide();render();window.scrollTo(0,0);pageIn()}
+function openAdmin(){ADMS=null;ADMX=null;ADMR=null;ADMREP=null;ADMA=null;clearCd();stopCam();if(S.tab!=='admin')S.prevTab=S.tab;S.tab='admin';S.side=false;S.editId=null;ED=null;S.at=S.at||'merch';ADM=null;ADMC=null;ADMI=null;S.admDirty=false;S.admq='';S.admiq='';S.abk=0;renderSide();render();window.scrollTo(0,0);pageIn()}
 function admBack(){if(S.admDirty)toast('Unsaved changes were not published.');
   S.tab=S.prevTab&&S.prevTab!=='admin'?S.prevTab:'pick';ADM=null;ADMC=null;S.admDirty=false;S.abk=0;render();window.scrollTo(0,0)}
 function admTouch(){S.admDirty=true;S.abk=0;document.querySelectorAll('.admsv').forEach(b=>b.classList.add('dirty'))}
@@ -2399,12 +2401,12 @@ function admAds(){if(!ADMA){ADMA=Object.assign({},ADS);if(!cardById(ADMA.id)){co
   ${A.on&&!/^https:\/\//i.test(A.url||'')?'<p class="err">Add a referral link starting with https:// or the ad won’t show.</p>':''}</div>
   <h2 class="hi" style="margin-top:22px">Preview</h2><div id="adprev">${adPrevHTML()}</div>
   <button type="button" class="btn ghost" onclick="adWhyPrev()">Preview “Why should I get this card?”</button>`}
-function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants'],['ads','Ads']];
+function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants'],['ads','Ads'],['sparks','slice Sparks']];
   return `<header class="admbar"><button type="button" class="ed" id="admback" onclick="admBack()">← Back</button><h1>Admin</h1></header>
   <p class="err" id="lmsg" role="alert"></p>
   <p class="mu" style="margin:0 0 10px">Changes you publish here update the card and merchant lists for everyone who opens this app.</p>
   <div class="admtabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${at===k}" class="${at===k?'on':''}" onclick="S.at='${k}';renderAdm()">${l}</button>`).join('')}</div>
-  ${at==='merch'?admMerch():at==='items'?admItems():at==='mcc'?admMcc():at==='cards'?admCards():at==='rupay'?admRp():at==='ads'?admAds():admCats()}
+  ${at==='merch'?admMerch():at==='items'?admItems():at==='mcc'?admMcc():at==='cards'?admCards():at==='rupay'?admRp():at==='ads'?admAds():at==='sparks'?admSparks():admCats()}
   ${at!=='merch'?`<div class="admsvbar"><button type="button" class="btn admsv${S.admDirty?' dirty':''}${admOkNow()?' done':''}" data-l="Save and publish" onclick="admSave(this)">${admOkNow()?'✓ Saved and published':'Save and publish'}</button></div>`:''}`}
 function admMerch(){return `<p class="mu">Each merchant has a main category. To code something differently at one merchant, add the thing they buy and its MCC code, then press Calculate sub category. The app works out the sub category for you. When someone buys that item at this merchant, this is used instead of the normal rules; anything not listed uses the normal rules.</p>
   <div class="admtool"><input type="search" id="admq" placeholder="Search merchants" aria-label="Search merchants" value="${esc(S.admq||'')}" oninput="admFilter(this.value)"><button type="button" class="btn sm" onclick="addM()">+ Add merchant</button><span class="mu" id="admc">${ADM.length} merchants</span></div>
@@ -2451,7 +2453,7 @@ function admCards(){const banks=[...new Set(CARDS.filter(c=>!c.own).map(c=>c.ban
   return `<p class="mu">These are the cards everyone sees. Edit opens the full card editor.</p><button type="button" class="btn sm" onclick="admEdit()">Add a card for everyone</button>
   <div class="bgrid">${banks.map(b=>{const L=CARDS.filter(c=>!c.own&&c.bank===b);return `<div class="bcol"><div class="bh">${logo(b)}<span class="mu">${L.length} card${L.length===1?'':'s'}</span></div>${L.map(c=>`<div class="crow"><div class="chk" style="cursor:default"><span style="width:10px;height:28px;border-radius:4px;background:${c.col}"></span><span><b>${esc(c.name)}</b><small>Base ${bt(c)}</small></span></div><button type="button" class="ed" onclick="admEdit('${c.id}')" aria-label="Edit ${esc(c.name)}">Edit</button></div>`).join('')}</div>`}).join('')}</div>`}
 function admCats(){return `<p class="mu">One category per line. Merchants can only use categories from this list.</p><textarea id="lc" aria-label="Categories" class="admta" oninput="ADMC=this.value;admTouch()">${esc(ADMC)}</textarea>`}
-async function saveLists(){if(ADMA){ADS=Object.assign({},ADS,{on:!!ADMA.on,id:ADMA.id,url:/^https:\/\//i.test(ADMA.url||'')?ADMA.url:'',cta:(ADMA.cta||'').trim().slice(0,40)||'Apply with our referral link',every:+ADMA.every||4,why:(ADMA.why||[]).map(x=>String(x).trim()).filter(Boolean).slice(0,12),whyAt:String(ADMA.whyAt||'').trim().slice(0,30)});ADMA=null}if(ADMR){const ok={},no={};ADMR.forEach(r=>{const k=(r.pa||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+$/.test(k))return;(r.ok?ok:no)[k]=(r.n||'').trim()});RPDB={ok,no}}admInit();
+async function saveLists(){if(ADMS){SPARKS=ADMS.filter(x=>String(x.m||'').trim()&&+x.v>0).map(x=>({id:x.id||uid(),m:String(x.m).trim(),t:x.t==='flat'?'flat':'pct',v:+x.v,cap:x.t==='flat'?0:(+x.cap||0),min:+x.min||0,exp:x.e?new Date(x.e+'T23:59:59').getTime():0}));ADMS=null}if(ADMA){ADS=Object.assign({},ADS,{on:!!ADMA.on,id:ADMA.id,url:/^https:\/\//i.test(ADMA.url||'')?ADMA.url:'',cta:(ADMA.cta||'').trim().slice(0,40)||'Apply with our referral link',every:+ADMA.every||4,why:(ADMA.why||[]).map(x=>String(x).trim()).filter(Boolean).slice(0,12),whyAt:String(ADMA.whyAt||'').trim().slice(0,30)});ADMA=null}if(ADMR){const ok={},no={};ADMR.forEach(r=>{const k=(r.pa||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+$/.test(k))return;(r.ok?ok:no)[k]=(r.n||'').trim()});RPDB={ok,no}}admInit();
   const c=[...new Set(ADMC.split('\n').map(x=>x.trim()).filter(Boolean))];if(!c.includes('Other'))c.push('Other');
   const seen=new Set(),rows=[],bad=[],noi=[],dupi=[];
   ADM.forEach(r=>{const n=r.n.trim();if(!n||seen.has(n))return;seen.add(n);
@@ -3907,35 +3909,36 @@ function tvResults(){const v=S.tv,kind=v.k,raw=String(v.q||'').trim(),bl=TRV.bra
    Kept per person in me().sparks: {id,m,t:'pct'|'flat',v,cap,min,exp,used}. Pick a card adds an active spark's
    cashback to the slice card's result for that merchant. */
 const isSlice=c=>!!c&&(c.id==='slice'||/slice/i.test(String(c.bank||'')));
-const spLive=x=>!x.used&&!(x.exp&&x.exp<Date.now()-864e5+1);
-function sparkBonus(cid,mer,a){if(!isSlice(cardById(cid)))return null;const L=((me()||{}).sparks||[]).filter(x=>spLive(x)&&(x.m==='Any merchant'||String(x.m).toLowerCase()===String(mer||'').toLowerCase()));if(!L.length)return null;
+const spExp=x=>!!(x.exp&&x.exp<Date.now());
+const spUsed=x=>!!(((me()||{}).spUsed||{})[x.id]);
+const spLive=x=>!spExp(x)&&!spUsed(x);
+function sparkBonus(cid,mer,a){if(!isSlice(cardById(cid)))return null;const L=SPARKS.filter(x=>spLive(x)&&(x.m==='Any merchant'||String(x.m).toLowerCase()===String(mer||'').toLowerCase()));if(!L.length)return null;
   let best=null;L.forEach(x=>{let b,bp;if(x.t==='pct'){if(a>0){if(x.min&&a<x.min)return;b=a*x.v/100;if(x.cap)b=Math.min(b,x.cap);bp=b/a*100}else{b=0;bp=x.v}}else{if(!(a>0)||a<(x.min||0))return;b=+x.v;bp=b/a*100}
     if(!best||bp>best.bp)best={bp,b,x}});if(!best)return null;const x=best.x;
-  return{...best,txt:`Includes a slice Spark: ${x.t==='pct'?x.v+'% back'+(x.cap?' up to '+inr2(x.cap):''):inr2(x.v)+' back'}${x.min?' on '+inr2(x.min)+'+':''} at ${x.m}${a>0?' ('+inr2(Math.round(best.b))+')':''}. Activate it in the slice app before you pay`}}
+  return{...best,txt:`Includes a slice Spark: ${spDesc(x)} at ${x.m}${a>0?' ('+inr2(Math.round(best.b))+')':''}. Activate it in the slice app before you pay`}}
 const spDesc=x=>`${x.t==='pct'?x.v+'% back'+(x.cap?' up to '+inr2(x.cap):''):inr2(x.v)+' back'}${x.min?' on '+inr2(x.min)+'+':''}`;
 const spDate=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-function sparkSec(){const m=me(),L=(m.sparks||[]).slice().sort((a,b)=>(spLive(b)-spLive(a))||((a.exp||9e15)-(b.exp||9e15))),F=S.spF;
-  const row=x=>{const live=spLive(x),exp=x.exp&&x.exp<Date.now()-864e5+1;return `<div class="sprow${live?'':' off'}"><span class="spic" aria-hidden="true">${SPI}</span><div class="sptx"><b>${esc(x.m)}</b><small>${esc(spDesc(x))}${x.exp?' · '+(exp?'expired '+spDate(x.exp):'till '+spDate(x.exp)):''}${x.used?' · used':''}</small></div>
-    ${!exp?`<button type="button" class="cdb" onclick="spUse('${x.id}')" aria-label="${x.used?'Mark '+esc(x.m)+' spark as not used':'Mark '+esc(x.m)+' spark as used'}">${x.used?'Undo':'Used'}</button>`:''}<button type="button" class="popx spdel" onclick="spDel('${x.id}')" aria-label="Remove ${esc(x.m)} spark"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`};
-  return `<div class="sphd"><b class="popt">slice Sparks</b>${L.filter(spLive).length?`<span class="spn">${L.filter(spLive).length} active</span>`:''}</div>
-   <p class="mu sphelp">Sparks are extra cashback offers in the slice app. Add the ones you’ve activated, and Pick a card counts them when you pay at that merchant.</p>
-   ${L.length?`<div class="splist">${L.map(row).join('')}</div>`:''}
-   ${F?`<div class="spform"><label for="spm">Merchant</label><input type="text" id="spm" list="spml" value="${esc(F.m||'')}" placeholder="e.g. Blinkit, or Any merchant" autocomplete="off" oninput="S.spF.m=this.value"><datalist id="spml"><option value="Any merchant">${MERCH.filter(x=>x!=='Other').map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
-     <label>Type of offer</label><div class="seg"><button type="button" class="${F.t!=='flat'?'on':''}" onclick="S.spF.t='pct';spRe()">% back</button><button type="button" class="${F.t==='flat'?'on':''}" onclick="S.spF.t='flat';spRe()">₹ back</button></div>
-     <div class="g2"><div><label for="spv">${F.t==='flat'?'Cashback (₹)':'Cashback (%)'}</label><input type="text" id="spv" inputmode="decimal" autocomplete="off" value="${esc(F.v||'')}" placeholder="${F.t==='flat'?'e.g. 75':'e.g. 10'}" oninput="S.spF.v=this.value"></div>
-     <div><label for="spc">${F.t==='flat'?'Min spend (₹)':'Up to (₹)'}</label><input type="text" id="spc" inputmode="decimal" autocomplete="off" value="${esc(F.c||'')}" placeholder="${F.t==='flat'?'e.g. 400':'e.g. 200'}" oninput="S.spF.c=this.value"></div></div>
-     <label for="spe">Valid till (optional)</label><input type="date" id="spe" value="${esc(F.e||'')}" oninput="S.spF.e=this.value">
-     <p class="err" id="sperr"></p><button type="button" class="btn" onclick="spSave()">Save spark</button><button type="button" class="btn ghost" onclick="S.spF=null;spRe()">Cancel</button></div>`
-   :`<button type="button" class="hmore spadd" onclick="S.spF={t:'pct'};spRe();setTimeout(()=>{const i=$('spm');if(i)i.focus()},30)">${SPI}<span>Add a spark</span><i aria-hidden="true">${CHEVI}</i></button>`}`}
+function sparkSec(){const L=SPARKS.filter(x=>!spExp(x)).slice().sort((a,b)=>(spLive(b)-spLive(a))||((a.exp||9e15)-(b.exp||9e15)));
+  const row=x=>{const u=spUsed(x);return `<div class="sprow${u?' off':''}"><span class="spic" aria-hidden="true">${SPI}</span><div class="sptx"><b>${esc(x.m)}</b><small>${esc(spDesc(x))}${x.exp?' · till '+spDate(x.exp):''}${u?' · used':''}</small></div><button type="button" class="cdb" onclick="spUse('${x.id}')" aria-label="${u?'Mark the '+esc(x.m)+' spark as not used':'Mark the '+esc(x.m)+' spark as used'}">${u?'Undo':'Used'}</button></div>`};
+  const n=L.filter(spLive).length;
+  return `<div class="sphd"><b class="popt">slice Sparks this week</b>${n?`<span class="spn">${n} active</span>`:''}</div>
+   <p class="mu sphelp">Extra cashback offers from the slice app, updated every week by PiKa. Activate a spark in the slice app before you pay, and Pick a card adds it to your slice card. Tap <b>Used</b> once you’ve used a one-time spark.</p>
+   ${L.length?`<div class="splist">${L.map(row).join('')}</div>`:'<p class="mu" style="margin:0">No sparks this week yet. Check back soon.</p>'}`}
+function spUse(id){const m=me();m.spUsed=m.spUsed||{};if(m.spUsed[id])delete m.spUsed[id];else m.spUsed[id]=1;save();spRe();spRes()}
 function spRe(){const e=$('psp');if(e)e.innerHTML=sparkSec()}
-function spSave(){const F=S.spF||{},n=x=>+String(x||'').replace(/[^0-9.]/g,'')||0,m=String(F.m||'').trim(),v=n(F.v),c=n(F.c);
-  const k=m.toLowerCase()==='any merchant'?'Any merchant':(MERCH.find(x=>x.toLowerCase()===m.toLowerCase())||m);
-  if(!m)return err('Add the merchant the spark is for.','sperr');if(!(v>0))return err(F.t==='flat'?'Add the cashback amount.':'Add the cashback %.','sperr');if(F.t!=='flat'&&v>100)return err('Cashback % can’t be more than 100.','sperr');
-  const me0=me();me0.sparks=me0.sparks||[];me0.sparks.push({id:uid(),m:k,t:F.t==='flat'?'flat':'pct',v,cap:F.t==='flat'?0:c,min:F.t==='flat'?c:0,exp:F.e?new Date(F.e+'T23:59:59').getTime():0,used:false});
-  S.spF=null;save();spRe();spRes();toast('Spark saved. Pick a card now counts it at '+k+'.')}
-function spUse(id){const x=(me().sparks||[]).find(y=>y.id===id);if(!x)return;x.used=!x.used;save();spRe();spRes()}
-function spDel(id){const m=me();m.sparks=(m.sparks||[]).filter(y=>y.id!==id);save();spRe();spRes()}
 function spRes(){if(S.res&&S.auth){const k=S.res[S.sel]&&S.res[S.sel].c.id;S.res=recommend();const i=S.res.findIndex(x=>x.c.id===k);S.sel=i>=0?i:0}}
+/* Admin: this week's sparks */
+const spD=t=>{if(!t)return'';const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function admSparks(){if(!ADMS)ADMS=SPARKS.map(x=>({...x,e:spD(x.exp)}));
+  return `<h2 class="hi">slice Sparks</h2><p class="mu">Add this week’s sparks from the slice app. Everyone with a slice card sees them in their card details, and Pick a card adds them to the slice card at that merchant. Expired sparks drop off by themselves.</p><datalist id="spml"><option value="Any merchant">${MERCH.filter(x=>x!=='Other').map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+  ${ADMS.map((x,i)=>`<div class="box spadm${x.e&&new Date(x.e+'T23:59:59')<Date.now()?' off':''}"><div class="sphd"><b>Spark ${i+1}${x.e&&new Date(x.e+'T23:59:59')<Date.now()?' · expired':''}</b><button type="button" class="ed" onclick="ADMS.splice(${i},1);admTouch();renderAdm()">Remove</button></div>
+   <label for="sm${i}">Merchant</label><input type="text" id="sm${i}" list="spml" value="${esc(x.m||'')}" placeholder="e.g. Blinkit, or Any merchant" autocomplete="off" oninput="ADMS[${i}].m=this.value;admTouch()">
+   <label>Type</label><div class="seg"><button type="button" class="${x.t!=='flat'?'on':''}" onclick="ADMS[${i}].t='pct';admTouch();renderAdm()">% back</button><button type="button" class="${x.t==='flat'?'on':''}" onclick="ADMS[${i}].t='flat';admTouch();renderAdm()">₹ back</button></div>
+   <div class="g2"><div><label for="sv${i}">${x.t==='flat'?'Cashback (₹)':'Cashback (%)'}</label><input type="text" id="sv${i}" inputmode="decimal" value="${esc(x.v||'')}" oninput="ADMS[${i}].v=this.value.replace(/[^0-9.]/g,'');admTouch()"></div>
+   <div><label for="sc${i}">${x.t==='flat'?'Min spend (₹)':'Up to (₹)'}</label><input type="text" id="sc${i}" inputmode="decimal" value="${esc((x.t==='flat'?x.min:x.cap)||'')}" oninput="ADMS[${i}][ADMS[${i}].t==='flat'?'min':'cap']=this.value.replace(/[^0-9.]/g,'');admTouch()"></div></div>
+   ${x.t!=='flat'?`<label for="sn${i}">Min spend (₹, optional)</label><input type="text" id="sn${i}" inputmode="decimal" value="${esc(x.min||'')}" oninput="ADMS[${i}].min=this.value.replace(/[^0-9.]/g,'');admTouch()">`:''}
+   <label for="se${i}">Valid till</label><input type="date" id="se${i}" value="${esc(x.e||'')}" oninput="ADMS[${i}].e=this.value;admTouch()"></div>`).join('')}
+  <button type="button" class="btn ghost" onclick="ADMS.push({id:uid(),m:'',t:'pct',v:'',cap:'',min:'',e:''});admTouch();renderAdm()">+ Add a spark</button>`}
 const SPI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#e8199a"/></linearGradient></defs><path d="M12 1.5c.6 5.2 2.6 8.4 9.5 10.5-6.9 2.1-8.9 5.3-9.5 10.5-.6-5.2-2.6-8.4-9.5-10.5C9.4 9.9 11.4 6.7 12 1.5z" fill="url(#spg)"/></svg>';
 </script>
 <form name="pika-reports" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="Summary"><input name="Report"><input name="Name"><input name="Email"><input name="Shop name"><input name="Shop UPI ID"><input name="Category"><input name="MCC"><input name="Message"><input name="Sent at"></form>
