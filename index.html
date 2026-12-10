@@ -3159,9 +3159,13 @@ function tourRender(){const t=S.tour;if(!t)return;let d=$('tour');
 
 /* ---------- login: 3D card carousel ---------- */
 const C3IDS=['infinia','atlas','swiggy','amzicici','sbicb','regalia','scapia','millennia','flipaxis','ace'];
+/* Merchant list label: two or more airline/hotel brands read as "airlines/hotels", since that's how the card earns */
+function mrLab(k){const L=[].concat(k),B=(typeof TRV!=='undefined'&&TRV.brands)||{flight:[],hotel:[]},fl=L.filter(x=>B.flight.includes(x)),ht=L.filter(x=>B.hotel.includes(x));
+  if(fl.length+ht.length<2)return L.slice(0,2).join(', ');const rest=L.filter(x=>!fl.includes(x)&&!ht.includes(x));
+  return [...rest.slice(0,1),fl.length&&ht.length?'airlines/hotels':fl.length?'airlines':'hotels'].join(', ')}
 function c3best(c){let b=null;(c.rules||[]).forEach(k=>{if(!b||+k.r>+b.r)b=k});const base=+(c.baseOn??c.base)||0;
-  if(!b||+b.r<=base)return 'Up to '+rr(base)+'% on everything';const w=k=>[].concat(k).slice(0,2).join(', ');return 'Up to '+rr(b.r)+'% · '+(b.m?w(b.m):b.c||'select spends')}
-function c3top(c){const out=[],seen=new Set(),w=k=>[].concat(k).slice(0,2).join(', ');
+  if(!b||+b.r<=base)return 'Up to '+rr(base)+'% on everything';const w=mrLab;return 'Up to '+rr(b.r)+'% · '+(b.m?w(b.m):b.c||'select spends')}
+function c3top(c){const out=[],seen=new Set(),w=mrLab;
   const B=+(c.baseOn??c.base)||0;[...(c.rules||[])].filter(k=>+k.r>B).sort((x,y)=>(+y.r)-(+x.r)).forEach(k=>{const l=k.m?w(k.m):k.c;if(!l||seen.has(l)||out.length>=3)return;seen.add(l);out.push([rr(k.r)+'%',l])});
   out.push([rr(B)+'%',out.length?'Everything else':'On every spend']);return out}
 function car3Init(){const el=$('car3');if(!el||el.dataset.on)return;el.dataset.on='1';
