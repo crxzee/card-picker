@@ -3938,7 +3938,7 @@ initShared();
   addEventListener('pointerup',end);addEventListener('pointercancel',end);addEventListener('blur',end)})();
 
 /* Glass tabs: one lens per segmented control / nav pill, travelling from the old selection to the new one. */
-;(()=>{const G='.seg:not(.rng),.gpill';let prev=new Map(),q=0;
+;(()=>{const G='.gpill';/* only the bottom bar; toggles (.seg) show their selected button directly */let prev=new Map(),q=0;
   const keyOf=(g,i)=>(g.getAttribute('aria-label')||g.className.split(' ')[0])+'#'+i;
   const pass=()=>{q=0;const now=new Map(),cnt={};
     document.querySelectorAll(G).forEach(g=>{const b0=g.className.split(' ')[0];cnt[b0]=(cnt[b0]||0)+1;const k=keyOf(g,cnt[b0]),sel=g.querySelector(':scope>.on');
