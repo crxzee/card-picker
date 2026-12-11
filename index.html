@@ -2118,8 +2118,12 @@ async function doLogin(){const i=+$('lu').value,m=S.members[i],pw=$('lp').value;
   if(!m.h){m.s=Math.random().toString(36).slice(2);m.h=await hp(pw,m.s)}
   else if(await hp(pw,m.s)!==m.h){lgShake();return err('Wrong password. Try again.')}
   PW=pw;S.active=i;S.auth=true;S.tab='home';S.msg='';save();render();
-  if(bioOK&&!m.bio&&!m.bioNo&&(S.bioNext||!m.bioAsk)){m.bioAsk=1;S.bioNext=0;save();setTimeout(()=>bioOffer(),700)}}
+  if(bioOK&&!m.bio&&!m.bioNo&&(S.bioNext||!m.bioAsk)){S.bioNext=0;S.bioPend=1}}
 /* after a password login on a device with Face ID or a fingerprint, offer to turn it on (once, or when asked from the login screen) */
+/* ask about Face ID / fingerprint only once the person is fully set up: cards picked, tours and intro animations done, nothing else open */
+setInterval(()=>{if(!S.bioPend||!S.auth)return;const m=me();if(!m||m.bio||m.bioNo){S.bioPend=0;return}
+  if(m.setup||!m.toured||CO||S.side||document.querySelector('.popbg,#coach,#tvov,#stut,#tour')||S.tab==='admin')return;
+  S.bioPend=0;m.bioAsk=1;save();bioOffer()},1500);
 function bioOffer(){let d=$('bioov');if(d)d.remove();d=document.createElement('div');d.id='bioov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
   d.innerHTML=`<div class="popbox bioask" role="dialog" aria-modal="true" aria-labelledby="biot"><div class="bioic">${BIOI(BIOK.k)}</div><h2 id="biot">Use ${esc(BIOK.l)} next time?</h2><p class="mu">Log in with ${esc(BIOK.l)} instead of typing your password. Your saved card numbers still need your password.</p><button type="button" class="btn" onclick="$('bioov').remove();bioOn()">Turn on ${esc(BIOK.l)}</button><button type="button" class="btn ghost" onclick="me().bioNo=1;save();$('bioov').remove()">Not now</button></div>`;document.body.appendChild(d)}
 async function doSignup(){const n=$('nm').value.trim(),p=$('pw').value;
@@ -2128,7 +2132,7 @@ async function doSignup(){const n=$('nm').value.trim(),p=$('pw').value;
   if(p!==$('pw2').value)return err('The passwords don’t match.');
   if(S.members.some(m=>m.name.toLowerCase()===n.toLowerCase()))return err('That name is taken. Pick another.');
   const s=Math.random().toString(36).slice(2);
-  S.members.push({id:'u'+Date.now(),name:n,s,h:await hp(p,s),cards:[],setup:true});PW=p;S.pick=[];S.psq='';S.active=S.members.length-1;S.auth=true;S.tab='pick';S.res=null;S.msg='';save();render()}
+  S.members.push({id:'u'+Date.now(),name:n,s,h:await hp(p,s),cards:[],setup:true});PW=p;if(bioOK)S.bioPend=1;S.pick=[];S.psq='';S.active=S.members.length-1;S.auth=true;S.tab='pick';S.res=null;S.msg='';save();render()}
 const themeCur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
 function setTheme(t){if(t==='royal')t='dark';const R=document.documentElement;if(t==='dark'||t==='royal')R.setAttribute('data-theme','dark');else R.removeAttribute('data-theme');if(t==='royal')R.setAttribute('data-skin','royal');else R.removeAttribute('data-skin');document.querySelectorAll('.lens').forEach(l=>l.remove());render();try{localStorage.setItem('cardpicker_theme',t)}catch(e){}renderSide()}
 /* ---------- fingerprint / Face ID (device lock; the password still protects saved card numbers) ---------- */
