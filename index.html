@@ -3270,7 +3270,7 @@ const qs=s=>typeof s==='function'?s():document.querySelector(s);
 const SETUP_STEPS=[
 {sel:'#psq',t:'Find your cards',d:'Type a bank or a card name, like Atlas or Infinia, to jump straight to it.'},
 {sel:'#plist details.bank',t:'Cards are grouped by bank',d:'Tap a bank to open it and see all of its cards.'},
-{sel:()=>{const d=document.querySelector('#plist details.bank');if(d&&!d.open)d.open=true;return document.querySelector('#plist details.bank[open] .crow')},t:'Tick the cards you carry',d:'Each row shows the card\'s base reward rate and the spends that earn nothing on it, so you know its weak spots before you pay.'},
+{sel:()=>{const d=document.querySelector('#plist details.bank');if(d&&!d.open){d.open=true;if(CO)CO.opened=1}return document.querySelector('#plist details.bank[open] .crow .ck2')||document.querySelector('#plist details.bank[open] .crow')},t:'Tick the cards you carry',d:'Each row shows the card\'s base reward rate and the spends that earn nothing on it, so you know its weak spots before you pay.'},
 {sel:'#pcust',t:'Can\'t find your card?',d:'Create your own custom card here, with its own reward rates. You can make as many as you need.'},
 {sel:'#pfin',t:'Done? Tap Continue',d:'You can add or remove cards any time from the menu, so it does not have to be perfect now.'}];
 const MAIN_STEPS=[
@@ -3284,18 +3284,21 @@ const MAIN_STEPS=[
 {sel:'.menu',t:'Menu',d:'Change your cards and use the gear next to each to set its limit, rewards and exclusions. Milestones and your UPI shop lists are here too.'},
 {sel:'.chipb',t:'Your profile',d:'Switch the theme, turn Pay card later on or off, and replay this tour any time. Next, a quick animated look at how repaying works.'}];
 function coachStart(steps,done){coachEnd(true);CO={steps,i:0,done};document.addEventListener('keydown',coachKey);window.addEventListener('resize',coachPos);window.addEventListener('scroll',coachPos,true);coachShow()}
-function coachEnd(quiet){if(!CO)return;const d=$('coach');if(d)d.remove();document.removeEventListener('keydown',coachKey);window.removeEventListener('resize',coachPos);window.removeEventListener('scroll',coachPos,true);const f=CO.done;CO=null;if(!quiet&&f)f()}
+function coachEnd(quiet){if(!CO)return;coachShut();const d=$('coach');{const up=()=>window.scrollTo({top:0,behavior:'auto'});setTimeout(up,60);setTimeout(up,450)}if(d)d.remove();document.removeEventListener('keydown',coachKey);window.removeEventListener('resize',coachPos);window.removeEventListener('scroll',coachPos,true);const f=CO.done;CO=null;if(!quiet&&f)f()}
 function coachSkip(){coachEnd(true);S.coSkip=1;const m=me();if(m){m.toured=1;save()}}
 function coachKey(e){if(!CO)return;if(e.key==='Escape')coachSkip();else if(e.key==='ArrowRight')coachGo(1);else if(e.key==='ArrowLeft')coachGo(-1)}
-function coachGo(k){if(!CO)return;const n=CO.i+k;if(n<0)return;if(n>=CO.steps.length)return coachEnd();CO.i=n;coachShow(k)}
+function coachShut(){if(CO&&CO.opened){document.querySelectorAll('#plist details.bank[open]').forEach(d=>d.open=false);CO.opened=0}}
+function coachGo(k){if(!CO)return;const n=CO.i+k;if(n<0)return;if(CO.opened)coachShut();if(n>=CO.steps.length)return coachEnd();CO.i=n;coachShow(k)}
 function coachShow(k){const st=CO.steps[CO.i],el=qs(st.sel);if(!el||!el.getClientRects().length){if(CO.i+(k||1)>=0&&CO.i+(k||1)<CO.steps.length){CO.i+=(k||1);return coachShow(k)}return coachEnd()}
   CO.el=el;let d=$('coach');
   if(!d){d=document.createElement('div');d.id='coach';d.innerHTML='<div class="cohole"></div><div class="cotip" role="dialog" aria-modal="true" aria-live="polite"></div>';document.body.appendChild(d)}
   const n=CO.steps.length,lastS=CO.i===n-1;
   d.querySelector('.cotip').innerHTML=`<i class="coar"></i><div class="costep">Step ${CO.i+1} of ${n}</div><b class="cott">${esc(st.t)}</b><p>${esc(st.d)}</p><div class="cobtn"><button type="button" class="skip" onclick="${CO.steps.replay?'coachEnd(true)':'coachSkip()'}">${CO.steps.replay?'Close':'Skip tour'}</button><span style="flex:1"></span>${CO.i?'<button type="button" class="btn ghost" onclick="coachGo(-1)">Back</button>':''}<button type="button" class="btn" id="conext" onclick="coachGo(1)">${esc(lastS?(st.last||'Got it'):'Next')}</button></div>`;
   const r=el.getBoundingClientRect(),vh=innerHeight;if(r.top<70||r.bottom>vh-150)el.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});
-  coachPos();setTimeout(coachPos,380);const b=$('conext');if(b)b.focus({preventScroll:true})}
-function coachPos(){if(!CO||!CO.el)return;const d=$('coach');if(!d)return;const h=d.querySelector('.cohole'),tp=d.querySelector('.cotip'),r=CO.el.getBoundingClientRect(),p=8,vw=innerWidth,vh=innerHeight;
+  coachPos();setTimeout(()=>{if(!CO)return;const e=CO.el,r1=e&&e.getBoundingClientRect();if(r1&&(r1.top<60||r1.bottom>innerHeight-140))e.scrollIntoView({block:'center',behavior:'auto'});coachPos()},380);const b=$('conext');if(b)b.focus({preventScroll:true})}
+function coachPos(){if(!CO||!CO.el)return;const d=$('coach');if(!d)return;
+  /* the list can re-render under us (e.g. a bank opening fills in its cards), so find the target again if it was replaced */
+  if(!document.body.contains(CO.el)||!CO.el.getClientRects().length){const e=qs(CO.steps[CO.i].sel);if(e&&e.getClientRects().length){CO.el=e;const r0=e.getBoundingClientRect();if(r0.top<70||r0.bottom>innerHeight-150)e.scrollIntoView({block:'center',behavior:'auto'})}}const h=d.querySelector('.cohole'),tp=d.querySelector('.cotip'),r=CO.el.getBoundingClientRect(),p=8,vw=innerWidth,vh=innerHeight;
   const L=Math.max(4,r.left-p),T=Math.max(4,r.top-p),W=Math.min(vw-8,r.width+p*2),H=r.height+p*2;
   Object.assign(h.style,{left:L+'px',top:T+'px',width:W+'px',height:H+'px'});
   const th=tp.offsetHeight,tw=tp.offsetWidth,below=vh-(T+H)>th+22||T<th+22;
