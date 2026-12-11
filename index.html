@@ -3942,6 +3942,8 @@ initShared();
   const keyOf=(g,i)=>(g.getAttribute('aria-label')||g.className.split(' ')[0])+'#'+i;
   const pass=()=>{q=0;const now=new Map(),cnt={};
     document.querySelectorAll(G).forEach(g=>{const b0=g.className.split(' ')[0];cnt[b0]=(cnt[b0]||0)+1;const k=keyOf(g,cnt[b0]),sel=g.querySelector(':scope>.on');
+      /* watch sizes too: buttons can change width after fonts load, a panel slides in, or the box resizes, with no DOM change */
+      if(RO){if(!g._ro){g._ro=1;RO.observe(g)}if(sel&&!sel._ro){sel._ro=1;RO.observe(sel)}}
       let L=g.querySelector(':scope>.lens'),fresh=false;
       if(!sel){if(L)L.style.opacity='0';return}
       if(!L){fresh=true;const cs=getComputedStyle(sel);L=document.createElement('span');L.className='lens nt';L.setAttribute('aria-hidden','true');
@@ -3954,9 +3956,10 @@ initShared();
       if(moved){if(fresh){put(o,false);void L.offsetWidth}L.classList.add('mv');put(r,true);clearTimeout(L._t);L._t=setTimeout(()=>L.classList.remove('mv'),480)}else put(r,false);
       L.dataset.r=rs;L.dataset.sel=sel.textContent});
     prev=now};
-  const kick=()=>{if(!q)q=requestAnimationFrame(pass)};
-  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'&&m.target.classList&&m.target.classList.contains('lens'))continue;kick();return}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-  addEventListener('resize',kick);kick()})();
+  const kick=()=>{if(!q)q=requestAnimationFrame(pass)},late=()=>{kick();clearTimeout(late.t);late.t=setTimeout(kick,450)};
+  const RO=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>kick()):null;
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'&&m.target.classList&&m.target.classList.contains('lens'))continue;late();return}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('resize',kick);addEventListener('transitionend',e=>{if(!(e.target.classList&&e.target.classList.contains('lens')))kick()},true);try{document.fonts&&document.fonts.ready.then(kick)}catch(e){}kick()})();
 
 /* Sweep: tapping a UPI app plays a ring of colour out of the tile across the screen, then opens the app. */
 ;(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)');let busy=false;
