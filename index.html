@@ -1647,6 +1647,17 @@ html.rail .airfab{bottom:24px}
 .itst{display:block}.itc{inset:0!important;margin:auto;width:min(100%,350px);height:min(100%,500px);transform:translateY(calc(var(--d) * 8px)) rotate(calc(var(--r,0) * 1deg)) scale(calc(1 - var(--d) * .03))!important}
 .itc.itdrag,.itc.gone{transform:var(--tx2)!important}.itc.gone{--tx2:translateX(-125%) rotate(-14deg)}
 .itc.nost .itsteps{display:none}.itc.nonote .itnote{display:none}
+#cxov{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;animation:fadein .35s ease;pointer-events:none;overflow:hidden}
+#cxov.out{animation:cxbg .9s ease .35s forwards}@keyframes cxbg{to{background:transparent}}
+#cxov.out .cxh{transition:opacity .3s,transform .3s;opacity:0;transform:translateY(-10px)}
+.cxh{text-align:center;display:flex;flex-direction:column;gap:6px;animation:rise .6s cubic-bezier(.2,.8,.2,1) .1s backwards}.cxh b{font-size:26px;color:var(--tx)}.cxh span{color:var(--mu);font-size:15px}
+.cxsc{perspective:1100px;width:100%;height:150px;display:grid;place-items:center;animation:cxin .7s cubic-bezier(.2,.9,.25,1) backwards}@keyframes cxin{from{opacity:0;transform:scale(.6)}}
+.cxring{--cw:118px;position:relative;width:var(--cw);height:calc(var(--cw) * .63);transform-style:preserve-3d;animation:cxspin 5s linear infinite}
+@keyframes cxspin{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(-360deg)}}
+.cxc{position:absolute;inset:0;border-radius:8px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.55);backface-visibility:hidden}.cxc>svg{width:100%;height:100%;display:block}
+.cxf{position:fixed;inset:auto;z-index:2;backface-visibility:visible}
+#plist.cxin .bk2{animation:cxrow .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(1.6s + var(--i,0) * .04s)}@keyframes cxrow{from{opacity:0;transform:translateY(14px)}}
+.bk2.cxhit>summary .bkav{animation:cxhit .7s cubic-bezier(.2,1.5,.4,1)}@keyframes cxhit{40%{transform:scale(1.3);box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 35%,transparent)}}
 /* UX tips */
 :is(button,a,[role=button],.res,input,label){touch-action:manipulation}
 :is(.btn,.cdb,.lnkb,.res,.chipb,.othbtn,.cpy,.popx,.airchip,.gb,.howb):active{transition-duration:0s!important}
@@ -2248,7 +2259,24 @@ function introInit(){$('app').classList.add('itmode');window.scrollTo(0,0);intro
   document.onkeydown=e=>{if(!$('itst'))return;if(e.key==='ArrowRight')introGo(1);if(e.key==='ArrowLeft')introGo(-1)}}
 function introGo(k){const n=ITI+k;if(n<0||n>=INTRO.length)return;ITI=n;introLay()}
 function introNext(){ITI<INTRO.length-1?introGo(1):introDone()}
-function introDone(){const m=me();if(!m)return;$('app').classList.remove('itmode');delete m.intro;ITI=0;save();render();window.scrollTo({top:0})}
+function introDone(){const m=me();if(!m)return;const anim=!calm();$('app').classList.remove('itmode');delete m.intro;ITI=0;save();
+  if(!anim){render();window.scrollTo({top:0});setTimeout(setupGuide,400);return}cxRun()}
+function setupGuide(){const m=me();if(m&&m.setup&&!m.toured&&!CO&&!S.coSkip){S.coS=1;coachStart(SETUP_STEPS)}}
+function cxRun(){const ids=POPC.filter(id=>cardById(id)&&!(FACEIMG[id]&&FACEIMG[id].v)).slice(0,10),n=ids.length,st=360/n;
+  const o=document.createElement('div');o.id='cxov';o.setAttribute('aria-hidden','true');
+  o.innerHTML=`<div class="cxh"><b>Let’s add your cards</b><span>Pick the ones in your wallet</span></div><div class="cxsc"><div class="cxring" style="--R:${Math.round(59/Math.tan(Math.PI/n)+10)}px">${ids.map((id,i)=>`<div class="cxc" data-id="${id}" style="transform:rotateY(${i*st}deg) translateZ(var(--R))">${faceSVG(cardById(id))}</div>`).join('')}</div></div>`;
+  document.body.appendChild(o);
+  setTimeout(()=>{render();window.scrollTo(0,0);const pl=$('plist');if(pl){pl.classList.add('cxin');setTimeout(()=>pl.classList.remove('cxin'),3200)}document.querySelectorAll('#plist .bk2').forEach((e,i)=>e.style.setProperty('--i',i))},350);
+  setTimeout(()=>{const ring=o.querySelector('.cxring');const fly=[];
+    o.querySelectorAll('.cxc').forEach(c=>{const r=c.getBoundingClientRect(),cd=cardById(c.dataset.id);fly.push({c,r,cd})});
+    ring.style.animationPlayState='paused';
+    fly.forEach(({c,r,cd},i)=>{const front=r.width>80;const cl=document.createElement('div');cl.className='cxc cxf';cl.innerHTML=c.innerHTML;const W0=118,H0=74;r={left:r.left+r.width/2-W0/2,top:r.top+r.height/2-H0/2,width:W0,height:H0};cl.style.cssText=`left:${r.left}px;top:${r.top}px;width:${W0}px;height:${H0}px`;o.appendChild(cl);c.style.visibility='hidden';
+      const t=document.querySelector(`#plist .bk2[data-b="${CSS.escape(cd.bank)}"] .bkav`);let tr=t&&t.getBoundingClientRect();if(!tr||tr.top>innerHeight-40)tr={left:innerWidth/2-20,top:innerHeight+40,width:40,height:40};
+      const dx=tr.left+tr.width/2-(r.left+r.width/2),dy=tr.top+tr.height/2-(r.top+r.height/2),sc=Math.max(.15,tr.width/r.width);
+      cl.animate([{transform:front?'none':'scale(.7)',opacity:front?1:0},{opacity:front?1:.5,offset:.25},{transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(${i%2?8:-8}deg)`,opacity:.9,offset:.85},{transform:`translate(${dx}px,${dy}px) scale(${sc*.6})`,opacity:0}],{duration:900,delay:i*45,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'})});
+    o.classList.add('out');
+    setTimeout(()=>{const hit=new Set(fly.map(f=>f.cd.bank));document.querySelectorAll('#plist .bk2').forEach(e=>{if(hit.has(e.dataset.b))e.classList.add('cxhit')});},950);
+    setTimeout(()=>{o.remove();setTimeout(()=>document.querySelectorAll('.cxhit').forEach(e=>e.classList.remove('cxhit')),1200);setTimeout(setupGuide,350)},1500)},2300)}
 function setupView(){const pk=S.pick||[],tiles=POPC.map(cardById).filter(Boolean).map(c=>`<button type="button" class="ptile${pk.includes(c.id)?' on':''}" data-id="${c.id}" aria-pressed="${pk.includes(c.id)}" onclick="popTog('${c.id}')"><span class="pcf${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}">${faceSVG(c)}</span><span class="ptn"><small>${esc(c.bank)}</small>${esc(c.name)}</span><span class="ptk" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('');
   return `<header class="sethd"><h1 class="tplh">Which cards do you have?</h1><p class="setsub">Tap the cards in your wallet. You can change them anytime.</p></header><div class="setbx2"><div class="srch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><label for="psq" class="vh">Search cards</label><input type="search" id="psq" value="${esc(S.psq)}" placeholder="Search bank or card, e.g. Atlas" autocomplete="off" enterkeyhint="search" oninput="S.psq=this.value;psList();psView()"></div>
   <div id="ppop"><p class="lsth"><span>Popular cards</span></p><div class="pgrid">${tiles}</div></div>
