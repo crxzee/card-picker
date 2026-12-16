@@ -1679,6 +1679,7 @@ html.rail .airfab{bottom:24px}
 .a2me{animation:a2me .7s cubic-bezier(.2,1.5,.4,1) .3s backwards}.a2me img{box-shadow:0 0 0 2px #f5c542,0 0 16px #f5c542}@keyframes a2me{from{transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){.a2tap,.a2scroll{animation:none}}
 .a2adm{margin-top:10px}.a2adm small{color:var(--mu);font-weight:600}
+.popbg.a2g{background:var(--bg);align-items:center}.a2gh{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 16px}.a2gh img{width:56px;height:56px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.5)}.a2gh b{font-size:19px}.a2gh span{color:var(--mu);font-size:14px}.a2done{margin:14px 0 0;color:var(--mu);font-size:14px;line-height:1.45}.a2g .a2box{border:0;box-shadow:none;background:transparent}
 /* UX tips */
 :is(button,a,[role=button],.res,input,label){touch-action:manipulation}
 :is(.btn,.cdb,.lnkb,.res,.chipb,.othbtn,.cpy,.popx,.airchip,.gb,.howb):active{transition-duration:0s!important}
@@ -2237,7 +2238,7 @@ function finishSetup(){if(!(S.pick||[]).length)return err('Pick at least one car
 /* ---------- Add to Home Screen guide ---------- */
 let A2H=null,A2HP=null,A2HAUTO=0;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();A2HP=e;if(A2H)a2hRender()});
-window.addEventListener('appinstalled',()=>{A2HP=null;a2hClose(true)});
+window.addEventListener('appinstalled',()=>{A2HP=null;if(A2H&&A2H.gate){A2H.i=A2HS[A2H.os].length-1;a2hRender()}else a2hClose(true)});
 const a2hStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const a2hOS=()=>{const u=navigator.userAgent;if(/iP(hone|ad|od)/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return'ios';if(/Android/i.test(u))return'android';return''};
 function a2hAuto(){if(A2HAUTO||A2H)return;A2HAUTO=1;let skip=false;try{skip=localStorage.getItem('pk_a2hs')==='1'}catch(e){}let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
@@ -2255,6 +2256,8 @@ const A2HS={
   {t:'Tap Add',d:'Check the name says <b>PiKa Miles</b>, then tap <b>Add</b> at the top right.',
    a:()=>`<div class="a2ph"><div class="a2dlg"><div class="a2dh"><span>Cancel</span><b>Add to Home Screen</b><span class="a2hot a2add">Add${A2TAP}</span></div><div class="a2dr"><img src="${A2HI()}" alt=""><span><b>PiKa Miles</b><small>pikamiles.netlify.app</small></span></div></div></div>`},
   {t:'Open PiKa from your Home Screen',d:'PiKa now has its own icon. Open it from there: it runs full screen, like a normal app.',a:()=>a2hHome()}],
+ inapp:[{t:'Open PiKa in your browser',d:'You’re inside another app’s browser, which can’t add PiKa to your Home Screen. Tap the <b>⋯</b> or <b>⋮</b> menu and choose <b>Open in Safari</b> or <b>Open in Chrome</b>.',
+   a:()=>`<div class="a2ph a2top"><div class="a2bar"><span class="a2url">pikamiles.netlify.app</span><span class="a2ib a2hot"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>${A2TAP}</span></div><div class="a2menu a2r" style="margin-top:8px"><span>Copy link</span><span class="a2hot">Open in browser</span></div></div>`}],
  android:[
   {t:'Tap the ⋮ menu',d:'In Chrome, tap the <b>three dots</b> at the <b>top right</b>.',
    a:()=>`<div class="a2ph a2top"><div class="a2bar"><span class="a2ib"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/></svg></span><span class="a2url">pikamiles.netlify.app</span><span class="a2ib a2hot"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>${A2TAP}</span></div></div>`},
@@ -2264,15 +2267,19 @@ const A2HS={
    a:()=>`<div class="a2ph"><div class="a2dlg a2and"><b>Install app</b><div class="a2dr"><img src="${A2HI()}" alt=""><span><b>PiKa Miles</b><small>pikamiles.netlify.app</small></span></div><div class="a2btns"><span>Cancel</span><span class="a2hot">Install${A2TAP}</span></div></div></div>`},
   {t:'Open PiKa from your Home Screen',d:'PiKa now has its own icon. Open it from there: it runs full screen, like a normal app.',a:()=>a2hHome()}]};
 function a2hHome(){const ic=['#3a7bd5','#2fb36b','#e5484d','#8e5bd8','#f0a030','#1fa2c8','#555','#c94f8a'];return `<div class="a2ph a2home"><div class="a2grid">${ic.map((c,i)=>i===5?`<span class="a2app a2me"><img src="${A2HI()}" alt=""><small>PiKa</small></span>`:`<span class="a2app"><i style="background:${c}"></i><small></small></span>`).join('')}</div></div>`}
+const a2hInApp=()=>/FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat|LinkedInApp|; wv\)|GSA\//i.test(navigator.userAgent);
+function a2hMust(){if(!a2hOS()||a2hStandalone())return false;let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}if(framed)return false;
+  try{if(/[?&]pkweb=1/.test(location.search))localStorage.setItem('pk_web','1');if(localStorage.getItem('pk_web')==='1')return false}catch(e){}return true}
+function a2hGate(){if(A2H&&A2H.gate&&$('a2h'))return;A2H={os:a2hInApp()?'inapp':a2hOS(),i:0,gate:true};a2hRender()}
 function a2hOpen(os){A2H={os:os||a2hOS()||'ios',i:0};a2hRender()}
-function a2hRender(){if(!A2H)return;const L=A2HS[A2H.os],x=L[A2H.i],n=L.length,last=A2H.i===n-1;let d=$('a2h');if(!d){d=document.createElement('div');d.id='a2h';d.className='popbg';d.onclick=e=>{if(e.target===d)a2hClose()};document.body.appendChild(d)}
+function a2hRender(){if(!A2H)return;const L=A2HS[A2H.os],x=L[A2H.i],n=L.length,last=A2H.i===n-1;let d=$('a2h');if(!d){d=document.createElement('div');d.id='a2h';d.className='popbg'+(A2H.gate?' a2g':'');d.onclick=e=>{if(e.target===d&&!A2H.gate)a2hClose()};document.body.appendChild(d)}
   const inst=A2H.os==='android'&&A2HP&&A2H.i===0;
-  d.innerHTML=`<div class="popbox a2box" role="dialog" aria-modal="true" aria-labelledby="a2t"><div class="a2top2"><span class="a2eyb">Get the PiKa app</span><div class="a2os" role="tablist">${[['ios','iPhone'],['android','Android']].map(([k,l])=>`<button type="button" role="tab" aria-selected="${A2H.os===k}" class="${A2H.os===k?'on':''}" onclick="A2H={os:'${k}',i:0};a2hRender()">${l}</button>`).join('')}</div></div>
+  d.innerHTML=`<div class="popbox a2box" role="dialog" aria-modal="true" aria-labelledby="a2t">${A2H.gate?`<div class="a2gh"><img src="${A2HI()}" alt=""><b>PiKa Miles works as an app</b><span>Add it to your Home Screen to continue. It takes 10 seconds.</span></div>`:''}<div class="a2top2"><span class="a2eyb">${A2H.os==='inapp'?'First step':'Get the PiKa app'}</span><div class="a2os" role="tablist">${[['ios','iPhone'],['android','Android']].map(([k,l])=>`<button type="button" role="tab" aria-selected="${A2H.os===k}" class="${A2H.os===k?'on':''}" onclick="A2H={os:'${k}',i:0,gate:A2H.gate};a2hRender()">${l}</button>`).join('')}</div></div>
    <div class="a2art" aria-hidden="true">${x.a()}</div><p class="a2step">Step ${A2H.i+1} of ${n}</p><h2 id="a2t">${x.t}</h2><p class="a2d">${x.d}</p>
    ${inst?`<button type="button" class="btn" onclick="a2hInstall()">Install PiKa now</button>`:''}
-   <div class="a2nav">${A2H.i>0?`<button type="button" class="btn ghost" onclick="A2H.i--;a2hRender()">Back</button>`:''}<button type="button" class="btn${inst?' ghost':''}" onclick="${last?'a2hClose(true)':'A2H.i++;a2hRender()'}">${last?'Got it':'Next'}</button></div>
-   <button type="button" class="lnkb a2skip" onclick="a2hClose(true)">Continue in the browser</button></div>`}
-async function a2hInstall(){if(!A2HP)return;try{A2HP.prompt();const r=await A2HP.userChoice;if(r&&r.outcome==='accepted')a2hClose(true)}catch(e){}A2HP=null;a2hRender()}
+   <div class="a2nav">${A2H.i>0?`<button type="button" class="btn ghost" onclick="A2H.i--;a2hRender()">Back</button>`:''}${last&&A2H.gate?(n>1?'':''):`<button type="button" class="btn${inst?' ghost':''}" onclick="${last?'a2hClose(true)':'A2H.i++;a2hRender()'}">${last?'Got it':'Next'}</button>`}</div>
+   ${A2H.gate?(last&&n>1?`<p class="a2done">You can close this tab now. From here on, open PiKa from its icon.</p>`:''):`<button type="button" class="lnkb a2skip" onclick="a2hClose(true)">Continue in the browser</button>`}</div>`}
+async function a2hInstall(){if(!A2HP)return;try{A2HP.prompt();const r=await A2HP.userChoice;if(r&&r.outcome==='accepted'){if(A2H&&A2H.gate){A2H.i=A2HS[A2H.os].length-1;a2hRender();A2HP=null;return}a2hClose(true)}}catch(e){}A2HP=null;a2hRender()}
 function a2hClose(rem){const d=$('a2h');if(d)d.remove();A2H=null;if(rem){try{localStorage.setItem('pk_a2hs','1')}catch(e){}}}
 /* ---------- onboarding: intro cards, simple setup, first try ---------- */
 const POPC=['infinia','atlas','amzicici','sbicb','millennia','swiggy','flipaxis','ace','neu','regalia','scapia','slice'];
@@ -2493,7 +2500,8 @@ function delAcct(){const b=$('delgo');if(!b||b.disabled)return;clearInterval(DEL
 /* ---------- main page ---------- */
 function render(){
   const a=$('app');
-  if(!S.auth||!me()){a.classList.remove('adm-on');a.innerHTML=authView();renderSide();car3Init();a2hAuto();return}
+  if(a2hMust()){a.innerHTML='';a2hGate();return}
+  if(!S.auth||!me()){a.classList.remove('adm-on');a.innerHTML=authView();renderSide();car3Init();return}
   if(S.tab==='pick'?!S.res:S.tab!=='details')clearCd();
   const m=me();
   if(S.tab==='admin'){if(SH.admin&&SH.on&&!m.setup){a.classList.add('adm-on');a.innerHTML=adminPage();renderSide();return}S.tab=S.prevTab&&S.prevTab!=='admin'?S.prevTab:'pick'}
