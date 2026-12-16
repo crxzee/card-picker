@@ -1716,6 +1716,12 @@ html.rail .airfab{bottom:24px}
 .pkreset{display:block;margin:14px auto 0}
 .pkrh{font-size:20px;margin:24px 0 10px}
 .pk2 #sug:not(:empty){margin-top:8px}.pk2 .err:empty{display:none}
+.car3 .lgsc{position:relative;width:100%;height:150px;perspective:1000px;display:grid;place-items:center;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.lgring{position:relative;width:150px;height:95px;transform-style:preserve-3d;transform:translateZ(-250px) rotateX(-6deg);transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.lgc{position:absolute;inset:0;border-radius:10px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 28px rgba(0,0,0,.55);filter:brightness(.55);transition:filter .6s}
+.lgc>svg{width:100%;height:100%;display:block}.lgc.front{filter:none;box-shadow:0 16px 36px rgba(0,0,0,.6),0 0 30px color-mix(in srgb,var(--ac) 25%,transparent)}
+.lgsh{position:absolute;left:30%;right:30%;bottom:6px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);filter:blur(4px)}
+.car3:has(.lgsc){display:flex;flex-direction:column;align-items:center;gap:12px;height:auto!important}.car3:has(.lgsc) .f3dock{position:static}
 /* UX tips */
 :is(button,a,[role=button],.res,input,label){touch-action:manipulation}
 :is(.btn,.cdb,.lnkb,.res,.chipb,.othbtn,.cpy,.popx,.airchip,.gb,.howb):active{transition-duration:0s!important}
@@ -3738,22 +3744,14 @@ function c3top(c){const out=[],seen=new Set(),w=mrLab;
   const B=+(c.baseOn??c.base)||0;[...(c.rules||[])].filter(k=>+k.r>B).sort((x,y)=>(+y.r)-(+x.r)).forEach(k=>{const l=k.m?w(k.m):k.c;if(!l||seen.has(l)||out.length>=3)return;seen.add(l);out.push([rr(k.r)+'%',l])});
   out.push([rr(B)+'%',out.length?'Everything else':'On every spend']);return out}
 function car3Init(){const el=$('car3');if(!el||el.dataset.on)return;el.dataset.on='1';
-  let cs=C3IDS.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean);if(cs.length<3)cs=CARDS.slice(0,8);
-  const fin=el.querySelector('.f3in'),ff=el.querySelector('.f3f'),fb=el.querySelector('.f3b'),dock=el.querySelector('.f3dock');
-  dock.innerHTML=cs.map(c=>`<i style="background:${c.col}"></i>`).join('');const dots=[...dock.children];
-  const nm=cname;
-  const back=c=>{const h=/^#?([0-9a-f]{6})$/i.exec(glowOf(c)||''),rgb=h?[0,2,4].map(i=>parseInt(h[1].substr(i,2),16)):[60,60,70],mx=t=>'rgb('+rgb.map(v=>Math.round(v*(1-t))).join(',')+')';
-    fb.style.background=`linear-gradient(135deg,${mx(.35)},${mx(.75)})`;fb.classList.remove('on');
-    fb.innerHTML=`<div class="bh"><img src="${LOGO}" alt="">PiKa picks</div><div class="bn">${esc(nm(c))}</div>${c3top(c).map(r=>`<div class="rw"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}<div class="pk">PiKa Miles</div>`};
-  const fw=el.querySelector('.f3w'),shape=c=>{fw.classList.toggle('v',!!(FACEIMG[c.id]&&FACEIMG[c.id].v));fw.style.setProperty('--glow',glowOf(c))};
-  let i=0,rot=0;const cap=$('c3cap'),capSet=k=>{if(!cap)return;const t=c3top(cs[k])[0];cap.innerHTML=`<b>${esc(nm(cs[k]))}</b><span>${t?esc(t[0])+' on '+esc(t[1].toLowerCase()==='on every spend'?'every spend':t[1]):''}</span>`;cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in')},show=k=>{shape(cs[k]);ff.innerHTML=faceSVG(cs[k]);back(cs[k]);dots.forEach((d,j)=>d.classList.toggle('on',j===k));capSet(k)};show(0);
-  if(calm())return;
-  const alive=()=>document.body.contains(el);
-  const step=()=>{if(!alive())return;rot+=180;fin.style.transform=`rotateY(${rot}deg)`;setTimeout(()=>{if(!alive())return;fb.classList.add('on')},650);
-    setTimeout(()=>{if(!alive())return;i=(i+1)%cs.length;const c=cs[i];
-      rot+=180;fin.style.transform=`rotateY(${rot}deg)`;setTimeout(()=>{if(!alive())return;shape(c);ff.innerHTML=faceSVG(c);dots.forEach((d,j)=>d.classList.toggle('on',j===i));capSet(i)},300);
-      setTimeout(()=>{if(!alive())return;back(c);setTimeout(step,1700)},950)},2600)};
-  setTimeout(step,1800)}
+  let cs=C3IDS.map(id=>CARDS.find(c=>c.id===id)).filter(c=>c&&!(FACEIMG[c.id]&&FACEIMG[c.id].v));if(cs.length<3)cs=CARDS.filter(c=>!(FACEIMG[c.id]&&FACEIMG[c.id].v)).slice(0,8);
+  const n=cs.length,st=360/n,W=150,R=Math.round(W/2/Math.tan(Math.PI/n)+12);
+  el.innerHTML=`<div class="lgsc"><div class="lgring" style="--R:${R}px">${cs.map((c,k)=>`<div class="lgc" data-k="${k}" style="transform:rotateY(${k*st}deg) translateZ(var(--R))">${faceSVG(c)}</div>`).join('')}</div><div class="lgsh"></div></div><div class="f3dock">${cs.map(c=>`<i style="background:${c.col}"></i>`).join('')}</div>`;
+  const ring=el.querySelector('.lgring'),dots=[...el.querySelectorAll('.f3dock i')],cards=[...el.querySelectorAll('.lgc')],cap=$('c3cap');let i=0;
+  const capSet=k=>{if(!cap)return;const t=c3top(cs[k])[0];cap.innerHTML=`<b>${esc(cname(cs[k]))}</b><span>${t?esc(t[0])+' on '+esc(t[1].toLowerCase()==='on every spend'?'every spend':t[1]):''}</span>`;cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in')};
+  const show=k=>{ring.style.transform=`translateZ(${-R}px) rotateX(-6deg) rotateY(${-i*st}deg)`;const kk=((k%n)+n)%n;cards.forEach((c,j)=>c.classList.toggle('front',j===kk));dots.forEach((d,j)=>d.classList.toggle('on',j===kk));capSet(kk)};
+  show(0);if(calm())return;const alive=()=>document.body.contains(el);
+  const tick=()=>{if(!alive())return;i++;show(i);setTimeout(tick,2600)};setTimeout(tick,2200)}
 /* bank picker in the card editor (custom dropdown; browser datalists often show nothing on phones) */
 function bkList(inp,all){const l=$('bkl');if(!l)return;const q=all?'':String(inp.value||'').trim().toLowerCase(),bs=[...new Set(CARDS.map(c=>c.bank).filter(b=>b&&b!=='Other'))].sort((a,b)=>a.localeCompare(b));
   const m=bs.filter(b=>!q||b.toLowerCase().includes(q));const exact=bs.some(b=>b.toLowerCase()===q);
