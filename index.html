@@ -1667,12 +1667,12 @@ html.rail .airfab{bottom:24px}
 .a2bar{display:flex;align-items:center;gap:6px;background:#2a2a2c;border-radius:99px;padding:5px 6px;color:#ddd}.a2url{flex:1;font-size:11px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .a2ib{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
 .a2hot{position:relative;color:#f5c542!important;background:color-mix(in srgb,#f5c542 16%,transparent);box-shadow:0 0 0 1.5px #f5c542 inset}
-.a2tap{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 6px rgba(255,255,255,.25);animation:a2tap 1.6s ease-in-out infinite;pointer-events:none}
-@keyframes a2tap{0%{opacity:0;transform:translate(16px,22px) scale(1)}25%{opacity:1;transform:none}35%{transform:scale(.75)}45%{transform:none}70%,100%{opacity:0}}
+.a2tap{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 6px rgba(255,255,255,.25);animation:a2tap 1.1s ease-in-out .5s 1 both;pointer-events:none}
+@keyframes a2tap{0%{opacity:0;transform:translate(16px,22px) scale(1)}35%{opacity:1;transform:none}50%{transform:scale(.72)}65%{transform:none;opacity:1}100%{opacity:0;transform:none}}
 .a2menu{display:flex;flex-direction:column;background:#2a2a2c;border-radius:16px;overflow:hidden;text-align:left;width:80%;align-self:flex-start}.a2menu.a2r{align-self:flex-end}.a2menu span{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:12px;color:#ddd;border-bottom:1px solid #3a3a3c}.a2menu span:last-child{border:0}
 .a2sheet{background:#2a2a2c;border-radius:16px;padding:8px;height:100%;display:flex;flex-direction:column;gap:6px;overflow:hidden}.a2shh,.a2dr{display:flex;align-items:center;gap:8px;text-align:left}.a2shh img,.a2dr img{width:34px;height:34px;border-radius:9px}.a2shh b,.a2dr b{display:block;font-size:12px;color:#eee}.a2shh small,.a2dr small{font-size:10px;color:#999}
-.a2scroll{display:flex;flex-direction:column;border-radius:12px;background:#3a3a3c;animation:a2sc 3.2s ease-in-out infinite}.a2scroll span{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:11.5px;color:#ddd;text-align:left;border-bottom:1px solid #4a4a4c}
-@keyframes a2sc{0%,15%{transform:translateY(30px)}45%,100%{transform:translateY(-26px)}}
+.a2scroll{display:flex;flex-direction:column;border-radius:12px;background:#3a3a3c;animation:a2sc 1.2s ease-in-out .15s 1 both}.a2scroll span{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:11.5px;color:#ddd;text-align:left;border-bottom:1px solid #4a4a4c}
+@keyframes a2sc{from{transform:translateY(30px)}to{transform:translateY(-26px)}}
 .a2dlg{background:#2a2a2c;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:12px}.a2dh{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#9ad}.a2dh b{color:#eee;font-size:11.5px}.a2add{padding:3px 8px;border-radius:8px;font-weight:800}
 .a2and{text-align:left}.a2and>b{font-size:14px;color:#eee}.a2btns{display:flex;justify-content:flex-end;gap:14px;font-size:12px;color:#8ab4f8;font-weight:700}.a2btns span{padding:4px 8px;border-radius:8px;position:relative}
 .a2home{background:linear-gradient(160deg,#1b2a4a,#3a1e4a)}.a2grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}.a2app{display:flex;flex-direction:column;align-items:center;gap:3px}.a2app i,.a2app img{width:36px;height:36px;border-radius:10px;display:block}.a2app small{font-size:9px;color:#fff;min-height:11px}
@@ -1791,6 +1791,11 @@ html.rail .airfab{bottom:24px}
 .stpnav{display:flex;gap:10px;width:100%;max-width:520px;margin:0 auto}.stpnav .btn{margin:0!important;min-height:52px}.stpnav .stpbk{flex:0 0 auto;width:auto;padding:0 18px;display:inline-flex;align-items:center;gap:4px}.stpnav .btn:not(.stpbk){flex:1}
 .dtfin .stpnav .btn{width:auto}.stpnav .stpbk{background:var(--sf)!important;backdrop-filter:blur(8px)}.scnbot{margin:16px 0 0!important}
 .dwbox .btn.ghost{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px!important}
+/* no underlined text links anywhere: real buttons */
+.lnkb{text-decoration:none!important}
+.lnkb:not(.inl){display:flex!important;align-items:center;justify-content:center;gap:6px;width:fit-content!important;min-width:min(240px,100%);max-width:100%;min-height:46px;padding:10px 20px!important;margin:12px auto 0!important;border:1.5px solid color-mix(in srgb,var(--ac) 45%,var(--ln))!important;border-radius:99px!important;background:var(--sf)!important;color:var(--ac)!important;font-weight:700!important;font-size:14.5px!important;opacity:1!important;box-sizing:border-box}
+.lnkb:not(.inl):hover{border-color:var(--ac)!important}
+.lnkb.inl{display:inline-flex!important;align-items:center;padding:3px 10px!important;margin:2px 2px!important;border-radius:99px;background:color-mix(in srgb,var(--ac) 14%,transparent)!important;color:var(--ac)!important;font-weight:700!important;vertical-align:baseline}
 /* UX tips */
 :is(button,a,[role=button],.res,input,label){touch-action:manipulation}
 :is(.btn,.cdb,.lnkb,.res,.chipb,.othbtn,.cpy,.popx,.airchip,.gb,.howb):active{transition-duration:0s!important}
@@ -2402,10 +2407,10 @@ function a2hMust(){if(!a2hOS()||a2hStandalone())return false;let framed=false;tr
   try{if(/[?&]pkweb=1/.test(location.search))localStorage.setItem('pk_web','1');if(localStorage.getItem('pk_web')==='1')return false}catch(e){}return true}
 function a2hGate(){if(A2H&&A2H.gate&&$('a2h'))return;A2H={os:a2hInApp()?'inapp':a2hOS(),i:0,gate:true};a2hRender()}
 function a2hOpen(os){A2H={os:os||a2hOS()||'ios',i:0};a2hRender()}
-const A2HDUR=4200;
+const A2HDUR=2600;
 function a2hGo(k){if(!A2H)return;A2H.i=k;a2hRender()}
 function a2hRender(){if(!A2H)return;clearTimeout(A2H.t);const L=A2HS[A2H.os],x=L[A2H.i],n=L.length;let d=$('a2h');if(!d){d=document.createElement('div');d.id='a2h';d.className='popbg'+(A2H.gate?' a2g':'');d.onclick=e=>{if(e.target===d&&!A2H.gate)a2hClose()};document.body.appendChild(d)}
-  const inst=A2H.os==='android'&&A2HP,dur=calm()?7000:A2HDUR;
+  const inst=A2H.os==='android'&&A2HP,dur=calm()?5000:A2HDUR;
   d.innerHTML=`<div class="popbox a2box" role="dialog" aria-modal="true" aria-labelledby="a2t"><div class="a2gh"><img src="${A2HI()}" alt=""><span class="a2req">Required before you start</span><b>Add PiKa to your Home Screen</b><span>PiKa only works as an app. Add it first, then open it from the icon to sign up or log in.</span></div><div class="a2top2"><span class="a2eyb">${A2H.os==='inapp'?'First, open your browser':'How to add it'}</span><div class="a2os" role="tablist">${[['ios','iPhone'],['android','Android']].map(([k,l])=>`<button type="button" role="tab" aria-selected="${A2H.os===k}" class="${A2H.os===k?'on':''}" onclick="clearTimeout(A2H.t);A2H={os:'${k}',i:0,gate:A2H.gate};a2hRender()">${l}</button>`).join('')}</div></div>
    <div class="a2art" aria-hidden="true">${x.a()}</div>
    ${n>1?`<div class="a2prog" role="tablist" aria-label="Steps">${L.map((y,k)=>`<button type="button" role="tab" aria-selected="${k===A2H.i}" aria-label="Step ${k+1}: ${esc(y.t)}" class="${k<A2H.i?'done':k===A2H.i?'on':''}" style="--dur:${dur}ms" onclick="a2hGo(${k})"><i></i></button>`).join('')}</div>`:''}
