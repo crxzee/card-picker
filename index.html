@@ -1722,6 +1722,14 @@ html.rail .airfab{bottom:24px}
 .lgc>svg{width:100%;height:100%;display:block}.lgc.front{filter:none;box-shadow:0 16px 36px rgba(0,0,0,.6),0 0 30px color-mix(in srgb,var(--ac) 25%,transparent)}
 .lgsh{position:absolute;left:30%;right:30%;bottom:6px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);filter:blur(4px)}
 .car3:has(.lgsc){display:flex;flex-direction:column;align-items:center;gap:12px;height:auto!important}.car3:has(.lgsc) .f3dock{position:static}
+.car3 .dk{position:relative;width:100%;height:178px;display:grid;place-items:center}
+.dkst{position:relative;width:200px;height:126px;margin-top:34px}
+.dkc{position:absolute;inset:0;border-radius:12px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.55);transform:translateY(calc(var(--d) * -11px)) scale(calc(1 - var(--d) * .055)) rotate(calc(var(--r) * 1deg));z-index:calc(20 - var(--d));filter:brightness(calc(1 - var(--d) * .14));transition:transform .55s cubic-bezier(.2,.9,.25,1),filter .55s,opacity .4s}
+.dkc>svg{width:100%;height:100%;display:block}.dkc.hid{opacity:0}.dkc.deal{transition:none}
+.dkc.top{box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 34px color-mix(in srgb,var(--ac) 22%,transparent)}
+.dksh{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}.dkc.top .dksh{animation:dksh 2.9s ease-in-out .5s infinite}@keyframes dksh{0%,30%{transform:translateX(-120%)}70%,100%{transform:translateX(120%)}}
+.dkfl{position:absolute;left:calc(50% - 90px);right:calc(50% - 90px);bottom:2px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(4px)}
+.car3:has(.dk){display:flex;flex-direction:column;align-items:center;gap:10px;height:auto!important}.car3:has(.dk) .f3dock{position:static}
 /* UX tips */
 :is(button,a,[role=button],.res,input,label){touch-action:manipulation}
 :is(.btn,.cdb,.lnkb,.res,.chipb,.othbtn,.cpy,.popx,.airchip,.gb,.howb):active{transition-duration:0s!important}
@@ -3745,13 +3753,17 @@ function c3top(c){const out=[],seen=new Set(),w=mrLab;
   out.push([rr(B)+'%',out.length?'Everything else':'On every spend']);return out}
 function car3Init(){const el=$('car3');if(!el||el.dataset.on)return;el.dataset.on='1';
   let cs=C3IDS.map(id=>CARDS.find(c=>c.id===id)).filter(c=>c&&!(FACEIMG[c.id]&&FACEIMG[c.id].v));if(cs.length<3)cs=CARDS.filter(c=>!(FACEIMG[c.id]&&FACEIMG[c.id].v)).slice(0,8);
-  const n=cs.length,st=360/n,W=150,R=Math.round(W/2/Math.tan(Math.PI/n)+12);
-  el.innerHTML=`<div class="lgsc"><div class="lgring" style="--R:${R}px">${cs.map((c,k)=>`<div class="lgc" data-k="${k}" style="transform:rotateY(${k*st}deg) translateZ(var(--R))">${faceSVG(c)}</div>`).join('')}</div><div class="lgsh"></div></div><div class="f3dock">${cs.map(c=>`<i style="background:${c.col}"></i>`).join('')}</div>`;
-  const ring=el.querySelector('.lgring'),dots=[...el.querySelectorAll('.f3dock i')],cards=[...el.querySelectorAll('.lgc')],cap=$('c3cap');let i=0;
+  const n=cs.length,RT=[0,-4,5,-3,4];
+  el.innerHTML=`<div class="dk"><div class="dkst">${cs.map((c,k)=>`<div class="dkc" data-k="${k}">${faceSVG(c)}<i class="dksh"></i></div>`).join('')}</div><div class="dkfl"></div></div><div class="f3dock">${cs.map(c=>`<i style="background:${c.col}"></i>`).join('')}</div>`;
+  const cards=[...el.querySelectorAll('.dkc')],dots=[...el.querySelectorAll('.f3dock i')],cap=$('c3cap');let i=0;
   const capSet=k=>{if(!cap)return;const t=c3top(cs[k])[0];cap.innerHTML=`<b>${esc(cname(cs[k]))}</b><span>${t?esc(t[0])+' on '+esc(t[1].toLowerCase()==='on every spend'?'every spend':t[1]):''}</span>`;cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in')};
-  const show=k=>{ring.style.transform=`translateZ(${-R}px) rotateX(-6deg) rotateY(${-i*st}deg)`;const kk=((k%n)+n)%n;cards.forEach((c,j)=>c.classList.toggle('front',j===kk));dots.forEach((d,j)=>d.classList.toggle('on',j===kk));capSet(kk)};
-  show(0);if(calm())return;const alive=()=>document.body.contains(el);
-  const tick=()=>{if(!alive())return;i++;show(i);setTimeout(tick,2600)};setTimeout(tick,2200)}
+  const lay=()=>{cards.forEach((c,k)=>{const d=(k-i+n)%n;c.style.setProperty('--d',Math.min(d,4));c.style.setProperty('--r',RT[Math.min(d,4)]);c.classList.toggle('top',d===0);c.classList.toggle('hid',d>3)});dots.forEach((x,k)=>x.classList.toggle('on',k===i));capSet(i)};
+  lay();if(calm())return;const alive=()=>document.body.contains(el);
+  const deal=()=>{if(!alive())return;const c=cards[i],dir=i%2?-1:1;c.classList.add('deal');
+    const a=c.animate([{transform:'translateY(0) scale(1) rotate(0)',zIndex:30},{transform:`translate(${dir*62}%,-28px) rotate(${dir*14}deg) scale(1.02)`,zIndex:30,offset:.42},{transform:`translate(${dir*62}%,-30px) rotate(${dir*14}deg) scale(.96)`,zIndex:1,offset:.5},{transform:'translateY(-38px) scale(.78) rotate(3deg)',zIndex:1}],{duration:1100,easing:'cubic-bezier(.5,0,.25,1)'});
+    setTimeout(()=>{i=(i+1)%n;lay()},480);
+    a.onfinish=()=>{c.classList.remove('deal');if(alive())setTimeout(deal,1800)}};
+  setTimeout(deal,2000)}
 /* bank picker in the card editor (custom dropdown; browser datalists often show nothing on phones) */
 function bkList(inp,all){const l=$('bkl');if(!l)return;const q=all?'':String(inp.value||'').trim().toLowerCase(),bs=[...new Set(CARDS.map(c=>c.bank).filter(b=>b&&b!=='Other'))].sort((a,b)=>a.localeCompare(b));
   const m=bs.filter(b=>!q||b.toLowerCase().includes(q));const exact=bs.some(b=>b.toLowerCase()===q);
