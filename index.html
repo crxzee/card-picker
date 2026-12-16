@@ -3027,6 +3027,7 @@ function editorHTML(){
   <button class="ed" style="margin-top:10px" onclick="da(${i})">Remove offer</button></div>`).join('');
   return `<datalist id="ml">${MERCH.map(m=>`<option value="${esc(m)}">`).join('')}</datalist><datalist id="bl">${banks.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
   <div class="sh shi">${popBk("S.editId=null;ED=null;renderSide()")}<h2>${ED.isNew?(ED.shared?'New card for everyone':'Custom card'):'Edit card'}</h2></div>
+  ${!ED.isNew&&!ED.card.own&&SH.on&&SH.admin?'<p class="ihelp" style="margin:0 0 10px">You’re the admin, so changes to rates, exclusions and offers here update this card for everyone.</p>':''}
   <label style="margin-top:0">Card name</label><input type="text" value="${esc(c.name)}" placeholder="e.g. My travel card" oninput="ED.card.name=this.value">
   <label for="ebank">Bank</label><div class="ac sugl0" style="width:100%"><input type="text" id="ebank" value="${esc(c.bank)}" autocomplete="off" placeholder="Pick a bank or type a new one" style="width:100%" onfocus="bkList(this,1)" onclick="bkList(this,1)" oninput="ED.card.bank=this.value;bkList(this)" onblur="setTimeout(bkHide,150)" onkeydown="if(event.key==='Escape')bkHide()"><div class="acl sugl" id="bkl" hidden style="right:0"></div></div>
   <label>Bank colour</label><input type="color" value="${ED.bcol||BCOL[c.bank]||(BL[c.bank]||['','#5b6b69'])[1]}" style="width:56px;height:36px;border:0;background:none" oninput="ED.bcol=this.value"><p class="mu" style="margin:6px 0 0">The colour of this bank’s logo on the card list.</p>
@@ -3070,7 +3071,7 @@ async function saveEd(){if(edPersonal())return savePersonal();const c=ED.card;c.
   const sh=!c.own&&SH.on&&SH.admin;saveDB();save();S.open[c.bank]=true;S.editId=null;ED=null;S.res=null;render();if(sh)await pushShared()}
 
 /* An admin editing a shared card from the Menu only changes their own settings; shared rates are changed in Admin → Cards */
-const edPersonal=()=>!!ED&&!ED.isNew&&!ED.card.own&&SH.on&&SH.admin&&!ED.adm;
+const edPersonal=()=>false; /* everyone gets the full card editor again (Dec 2026) */
 function personalHTML(){const c=ED.card;return `<div class="sh shi">${popBk("S.editId=null;ED=null;renderSide()")}<h2>Your card settings</h2></div>
   <p style="margin:0 0 4px"><b>${esc(cname(c))}</b></p><p class="ihelp">Rates, exclusions and offers are shared with everyone, so they’re changed in <b>Admin → Cards</b>. Settings here are just for you.${SH.admin?` <button type="button" class="lnkb inl" onclick="openAdmin();S.at='cards';renderAdm();admEdit('${esc(c.id)}')">Edit for everyone</button>`:''}</p>
   <label>Credit limit (₹)</label><input type="text" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(ED.lim))}" placeholder="e.g. 1,00,000" oninput="ED.lim=nf(this)"><p class="mu" style="margin:6px 0 0">Only you see your own limit.</p>
@@ -3355,7 +3356,7 @@ const detSec=()=>{const v=(me().vault||{})[ED.card.id],d=ED.cd;return `<p class=
   <div class="g2"><div><label>Expiry (MM/YY)</label><input type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY" value="${esc(d.e)}" oninput="ED.cd.e=expFmt(this,event)"></div><div><label>CVV (optional)</label><input type="password" inputmode="numeric" autocomplete="off" maxlength="4" value="${esc(d.c)}" oninput="ED.cd.c=this.value"></div></div>
   ${v?`<button class="btn ghost" onclick="rmDet('${ED.card.id}')">Remove saved details</button>`:''}`};
 function pvField(){const c=ED&&ED.card;if(!c||ED.isNew)return'';const cc=CARDS.find(y=>y.id===c.id)||c;if(typeOf(cc)==='cashback'||!(pv0(cc)>0))return'';const dv=+cc.pv>0?+cc.pv:(PVDEF[cc.id]||pv0(cc)),u=ptu(cc)==='miles'?'mile':'point',v=String(ED.pv??'')!==''?ED.pv:rr(dv);
-  return `<label for="epv">1 ${u} is worth (₹)</label><input type="text" inputmode="decimal" id="epv" autocomplete="off" value="${esc(String(v))}" oninput="ED.pv=this.value.replace(/[^0-9.]/g,'')"><p class="mu" style="margin:6px 0 0">Used for every % on this card. Just for you.</p>`}
+  return `<label for="epv">1 ${u} is worth (₹)</label><input type="text" inputmode="decimal" id="epv" autocomplete="off" value="${esc(String(v))}" oninput="ED.pv=this.value.replace(/[^0-9.]/g,'')"><p class="mu" style="margin:6px 0 0">Used for every % on this card.</p>`}
 function pvSave(){if(!ED||!ED.card)return false;const mm=me(),cc=CARDS.find(y=>y.id===ED.card.id)||ED.card,dv=+cc.pv>0?+cc.pv:(PVDEF[cc.id]||pv0(cc)),v0=+String(ED.pv??'').replace(/[^0-9.]/g,''),v=Math.abs(v0-rr(dv))<1e-9?0:v0,old=+((mm.pv||{})[ED.card.id])||0;mm.pv=mm.pv||{};if(v>0)mm.pv[ED.card.id]=v;else delete mm.pv[ED.card.id];save();return (v>0?v:0)!==old}
 function detOnlyHTML(){const c=ED.card;return `<div class="sh shi">${popBk("S.editId=null;ED=null;renderSide()")}<h2>Card details</h2></div><p><b>${esc(c.name)}</b></p>${srcHTML(c)}${pvField()}${acc('cd','Card details',detSec(),true,'')}<p class="err" id="em"></p><button class="btn" onclick="saveDet()">Save details</button>`}
 async function saveDetails(id){const d=ED.cd||{},n=(d.n||'').replace(/\s/g,''),e=(d.e||'').trim(),c=(d.c||'').trim();
