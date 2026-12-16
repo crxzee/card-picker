@@ -1684,6 +1684,7 @@ html.rail .airfab{bottom:24px}
 .a2box h2{min-height:1.25em}.a2d{min-height:4.5em}
 .a2bot,.a2top{justify-content:center}.a2req{display:inline-block;font-size:11px!important;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1a1400!important;background:var(--ac);padding:4px 10px;border-radius:99px;margin-top:4px}.a2gh b{font-size:20px;line-height:1.2}.a2gh span:last-child{line-height:1.45;max-width:330px}.a2done b{color:var(--tx)}
 .popbg.a2g{align-items:flex-start}.a2g .a2box{margin:auto}.a2g .a2gh{margin-bottom:10px}.a2g .a2gh img{width:48px;height:48px}.a2g .a2top2{margin-bottom:8px}.a2g .a2art{height:158px;margin-bottom:6px}.a2g .a2ph{height:148px}.a2g .a2box h2{font-size:19px}.a2g .a2d{font-size:14px;margin-bottom:6px}.a2g .a2done{margin-top:8px}
+.dngo{color:#e5484d!important;border-color:color-mix(in srgb,#e5484d 60%,transparent)!important}
 /* UX tips */
 :is(button,a,[role=button],.res,input,label){touch-action:manipulation}
 :is(.btn,.cdb,.lnkb,.res,.chipb,.othbtn,.cpy,.popx,.airchip,.gb,.howb):active{transition-duration:0s!important}
@@ -2492,14 +2493,20 @@ function discOpen(){let d=$('discov');if(d)d.remove();d=document.createElement('
   document.body.appendChild(d);$('discok').focus();d.addEventListener('keydown',e=>{if(e.key==='Escape')d.remove()})}
 /* delete my account = factory reset: everything on this phone is erased; only an earlier backup can bring it back */
 let DELT=null;
-function delOpen(){const n=S.members.length;let d=$('delov');if(d)d.remove();d=document.createElement('div');d.id='delov';d.className='popbg';d.onclick=e=>{if(e.target===d)delClose()};
-  d.innerHTML=`<div class="popbox delbox" role="alertdialog" aria-modal="true" aria-labelledby="delh" aria-describedby="delp"><div class="delic" aria-hidden="true">!</div><h2 id="delh">Delete my account?</h2>
-  <div id="delp"><p>This <b>can’t be undone</b>. PiKa Miles will be <b>factory reset</b> on this phone:</p>
-  <ul><li>Your profile${n>1?` and the ${n-1} other profile${n>2?'s':''} on this phone`:''} will be deleted</li><li>All cards, custom cards, spend history, To pay, milestones and UPI shop lists will be erased</li><li>Saved card details will be permanently deleted</li></ul>
-  <p>Your profile can’t be used again unless you import it from an earlier backup (Profile → App data and backup). If you haven’t exported one, everything will be gone for good.</p></div>
-  <button type="button" class="btn dngf" id="delgo" disabled onclick="delAcct()">Delete my account (10)</button><button type="button" class="btn ghost" id="delno" onclick="delClose()">Cancel</button></div>`;
-  document.body.appendChild(d);$('delno').focus();let t=10;clearInterval(DELT);DELT=setInterval(()=>{t--;const b=$('delgo');if(!b){clearInterval(DELT);return}if(t<=0){clearInterval(DELT);b.disabled=false;b.textContent='Delete my account'}else b.textContent=`Delete my account (${t})`},1000);
+function delOpen(k){k=k==='me'?'me':'all';const n=S.members.length,m=me()||{},nm=esc(m.name||'');let d=$('delov');if(d)d.remove();d=document.createElement('div');d.id='delov';d.className='popbg';d.onclick=e=>{if(e.target===d)delClose()};
+  const lab=k==='me'?'Delete my profile':'Delete everything';
+  const body=k==='me'?`<h2 id="delh">Delete your profile?</h2><div id="delp"><p>This deletes <b>only ${nm}’s profile</b> on this phone. It <b>can’t be undone</b>.</p>
+   <ul><li>Your cards, custom cards, spend history, To pay and milestones will be erased</li><li>Your saved card details will be permanently deleted</li>${n>1?`<li>The ${n-1} other profile${n>2?'s':''} on this phone will <b>not</b> be touched</li>`:''}</ul>
+   <p>To get it back later, you’d need a backup from Profile → App data and backup.</p></div>`
+   :`<h2 id="delh">Delete everything?</h2><div id="delp"><p>This <b>can’t be undone</b>. PiKa Miles will be <b>reset to new</b> on this phone:</p>
+   <ul><li>${n>1?`<b>All ${n} profiles</b> on this phone will be deleted`:'Your profile will be deleted'}</li><li>All cards, custom cards, spend history, To pay, milestones and UPI shop lists will be erased</li><li>All saved card details will be permanently deleted</li></ul>
+   <p>Only a backup from Profile → App data and backup can bring it back.</p></div>`;
+  d.innerHTML=`<div class="popbox delbox" role="alertdialog" aria-modal="true" aria-labelledby="delh" aria-describedby="delp"><div class="delic" aria-hidden="true">!</div>${body}
+  <button type="button" class="btn dngf" id="delgo" disabled onclick="${k==='me'?'delProf()':'delAcct()'}">${lab} (10)</button><button type="button" class="btn ghost" id="delno" onclick="delClose()">Cancel</button></div>`;
+  document.body.appendChild(d);$('delno').focus();let t=10;clearInterval(DELT);DELT=setInterval(()=>{t--;const b=$('delgo');if(!b){clearInterval(DELT);return}if(t<=0){clearInterval(DELT);b.disabled=false;b.textContent=lab}else b.textContent=`${lab} (${t})`},1000);
   d.addEventListener('keydown',e=>{if(e.key==='Escape')delClose()})}
+function delProf(){const b=$('delgo');if(!b||b.disabled)return;clearInterval(DELT);const m=me();if(!m)return;const nm=m.name;
+  S.members.splice(S.active,1);S.hist=(S.hist||[]).filter(x=>x.who!==nm);S.active=0;delClose();authReset();clearCd();stopCam();PW=null;S.auth=false;S.res=null;S.editId=null;S.mode=S.members.length?'login':'signup';S.msg='';save();render();toast('Profile deleted')}
 function delClose(){clearInterval(DELT);const d=$('delov');if(d)d.remove()}
 function delAcct(){const b=$('delgo');if(!b||b.disabled)return;clearInterval(DELT);
   try{['cardpicker','cardpicker_db','pika_rq','pika_meta','cardpicker_theme'].forEach(k=>localStorage.removeItem(k));sessionStorage.clear()}catch(e){}
@@ -2663,7 +2670,7 @@ function profBody(m){return `<div class="pf"><button type="button" class="av avb
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
   ${`<h2 class="hi" style="margin-top:24px">${SI('finger')}${esc(bioLabel())}</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="bsw" style="margin:0">Log in with ${esc(BIOK.l)}</label><input type="checkbox" role="switch" id="bsw" class="sw" ${m.bio?'checked':''} onchange="bioTog(this)"></div><p class="mu" style="margin-top:6px">Off by default. Works on this device only. Saved card numbers still ask for your password.${bioOK?'':' This browser did not confirm support, but you can still try.'}</p>`}
   ${!SH.on||SH.admin?`<h2 class="hi" style="margin-top:24px">${SI('db')}App data and backup</h2><button class="btn ghost" style="margin-top:0" onclick="S.editId='__data';S.dm=null;renderSide()">Export or import app data</button>`:''}
-  <button class="btn ghost dng" style="margin-top:28px" onclick="delOpen()">Delete my account</button><button class="btn ghost" style="margin-top:12px" onclick="closeProfTour()">Replay tour</button>`}
+  <button class="btn ghost dngo" style="margin-top:28px" onclick="delOpen('me')">Delete my profile</button><button class="btn ghost dng" style="margin-top:12px" onclick="delOpen('all')">Delete everything on this phone</button><button class="btn ghost" style="margin-top:12px" onclick="closeProfTour()">Replay tour</button>`}
 function saveName(){const m=me(),v=$('pn').value.trim().replace(/\s+/g,' ');if(!v)return err('Enter a name.','pnm');
   if(S.members.some(x=>x!==m&&x.name.toLowerCase()===v.toLowerCase()))return err('Someone else already uses that name.','pnm');
   if(v===m.name)return err('That is already your name.','pnm');
@@ -3947,7 +3954,7 @@ const FAQ=[
   ['Can I use it on two phones?','Not yet. Each phone keeps its own data, so spends added on one won’t show on the other.'],
   ['I forgot my password. Can you reset it?','Your password is only stored on your phone, so we can’t see or reset it. If you turned on fingerprint or Face ID login, use that to get in. Saved card details still need the password itself to open.'],
   ['How do I back up or move my data?','Go to Menu → Profile → App data and backup. Export app data saves a backup file with everything except saved card details. On a new phone, use Import app data to restore it. Importing replaces everything that’s already on that phone.'],
-  ['How do I delete my account?','Go to Menu → Profile → Delete my account. This factory resets PiKa Miles on your phone and erases everything, including saved card details. It can’t be undone, so export a backup first if you might want your data back. Clearing your browser’s data for this site, or removing the app from your home screen, also erases everything.']]],
+  ['How do I delete my account?','Go to Menu → Profile. “Delete my profile” removes only your profile and its data, and leaves any other profiles on the phone. “Delete everything on this phone” resets PiKa Miles to new and erases every profile, including saved card details. It can’t be undone, so export a backup first if you might want your data back. Clearing your browser’s data for this site, or removing the app from your home screen, also erases everything.']]],
  ['Contacting us',[
   ['How do I report a wrong rate or a bug?','Use the Contact us form below. Tell us the card, the shop and what looked wrong.'],
   ['Will I get a reply?','If you leave your name and email, we can reply to you. If you send anonymously, we still read it but can’t write back.']]]];
