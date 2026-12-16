@@ -2142,7 +2142,7 @@ async function doLogin(){const i=+$('lu').value,m=S.members[i],pw=$('lp').value;
   if(!pw){lgShake();return err('Enter your password.')}
   if(!m.h){m.s=Math.random().toString(36).slice(2);m.h=await hp(pw,m.s)}
   else if(await hp(pw,m.s)!==m.h){lgShake();return err('Wrong password. Try again.')}
-  PW=pw;S.active=i;S.auth=true;S.tab='home';S.msg='';save();render();
+  authReset();PW=pw;S.active=i;S.auth=true;S.tab='home';S.msg='';save();render();
   if(bioOK&&!m.bio&&!m.bioNo&&(S.bioNext||!m.bioAsk)){S.bioNext=0;S.bioPend=1}}
 /* after a password login on a device with Face ID or a fingerprint, offer to turn it on (once, or when asked from the login screen) */
 /* ask about Face ID / fingerprint only once the person is fully set up: cards picked, tours and intro animations done, nothing else open */
@@ -2157,7 +2157,7 @@ async function doSignup(){const n=$('nm').value.trim(),p=$('pw').value;
   if(p!==$('pw2').value)return err('The passwords don’t match.');
   if(S.members.some(m=>m.name.toLowerCase()===n.toLowerCase()))return err('That name is taken. Pick another.');
   const s=Math.random().toString(36).slice(2);
-  S.members.push({id:'u'+Date.now(),name:n,s,h:await hp(p,s),cards:[],setup:true});PW=p;if(bioOK)S.bioPend=1;S.pick=[];S.psq='';S.active=S.members.length-1;S.auth=true;S.tab='pick';S.res=null;S.msg='';save();render()}
+  S.members.push({id:'u'+Date.now(),name:n,s,h:await hp(p,s),cards:[],setup:true});PW=p;if(bioOK)S.bioPend=1;S.pick=[];S.psq='';authReset();S.active=S.members.length-1;S.auth=true;S.tab='pick';S.res=null;S.msg='';save();render()}
 const themeCur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
 function setTheme(t){if(t==='royal')t='dark';const R=document.documentElement;if(t==='dark'||t==='royal')R.setAttribute('data-theme','dark');else R.removeAttribute('data-theme');if(t==='royal')R.setAttribute('data-skin','royal');else R.removeAttribute('data-skin');document.querySelectorAll('.lens').forEach(l=>l.remove());render();try{localStorage.setItem('cardpicker_theme',t)}catch(e){}renderSide()}
 /* ---------- fingerprint / Face ID (device lock; the password still protects saved card numbers) ---------- */
@@ -2181,7 +2181,7 @@ async function bioTog(cb){if(cb.checked)await bioOn();else bioOff()}
 function bioOff(){const m=me();delete m.bio;save();renderSide();toast(bioLabel()+' is off.')}
 async function bioLogin(){const i=+$('lu').value,m=S.members[i];if(!m)return;if(!m.bio){S.bioNext=1;err(`Enter your password once to turn on ${BIOK.l}.`);const l=$('lp');if(l)l.focus();return}try{
   const a=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:ub(m.bio),transports:['internal']}],userVerification:'required',timeout:60000}});
-  if(!a)throw 0;PW=null;S.active=i;S.auth=true;S.tab='home';S.msg='';save();render()}catch(e){err(bioMsg(e))}}
+  if(!a)throw 0;authReset();PW=null;S.active=i;S.auth=true;S.tab='home';S.msg='';save();render()}catch(e){err(bioMsg(e))}}
 /* after a fingerprint login the password is not in memory, so saved card numbers ask for it once */
 function askPw(){return new Promise(res=>{if(PW)return res(true);
   const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px';
@@ -2189,7 +2189,8 @@ function askPw(){return new Promise(res=>{if(PW)return res(true);
   document.body.appendChild(d);const done=v=>{d.remove();res(v)};$('ap').focus();
   const go=async()=>{const p=$('ap').value;if(await okPw(p)){PW=p;done(true)}else $('apm').textContent='Wrong password.'};
   $('apo').onclick=go;$('ap').onkeydown=e=>{if(e.key==='Enter')go()};$('apc').onclick=()=>done(false)})}
-function logout(){clearCd();stopCam();PW=null;S.auth=false;S.side=false;S.res=null;S.editId=null;S.mode='login';save();render()}
+function authReset(){S.prof=false;S.pop=null;S.popEd=false;S.side=false;S.editId=null;S.coS=0;['prof','pop','airov','ntov','bioov'].forEach(k=>{const d=$(k);if(d)d.remove()});document.querySelectorAll('.popbg').forEach(d=>d.remove())}
+function logout(){authReset();clearCd();stopCam();PW=null;S.auth=false;S.side=false;S.res=null;S.editId=null;S.mode='login';save();render()}
 async function chgPw(){const cp=$('cp').value,p=$('np').value;if(!(await okPw(cp)))return err('Current password is wrong.','pm');
   if(p.length<4)return err('Use a password of at least 4 characters.','pm');
   const m=me(),nv={};try{for(const id of Object.keys(m.vault||{})){const o=await vopen(cp,m.vault[id]),v=await vlock(p,o);v.l4=m.vault[id].l4;nv[id]=v}}catch(e){return err('Could not re-lock your saved card details, so the password was not changed.','pm')}
