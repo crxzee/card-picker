@@ -2294,14 +2294,21 @@ const me=()=>S.members[S.active];
 const vis=c=>!c.own||(S.auth&&me()&&c.own===me().id);
 const err=(t,id='amsg')=>{const e=$(id);if(e)e.textContent=t};
 
-const earn=(c,r,a)=>{const p=+c.per>0?+c.per:0,v=p?Math.floor(a/p)*p*r/100:a*r/100,B=c.base||c.baseOff||c.baseOn||0;let pt=null;if(p&&+c.pts>0&&B>0)pt=v/(B/100*p/+c.pts);return{v,pt}};
+const earn=(c,r,a)=>{const p=+c.per>0?+c.per:0,v=p?Math.floor(a/p)*p*r/100:a*r/100,B=c.base||c.baseOff||c.baseOn||0;let pt=null;if(p&&+c.pts>0&&B>0)pt=v/pvU(c);return{v,pt}};
 const ptu=c=>typeOf(c)==='miles'?'miles':'points';
 const fpt=n=>(Math.round(n*100)/100).toLocaleString('en-IN');
 const rr=n=>+(+n).toFixed(2);
-const bt=c=>{const a=rr(c.baseOn??c.base),b=rr(c.baseOff??c.base);return a===b?a+'%':a+'% online, '+b+'% offline'};
+const bt=c=>{const k=pk(c),a=rr((c.baseOn??c.base)*k),b=rr((c.baseOff??c.base)*k);return a===b?a+'%':a+'% online, '+b+'% offline'};
 /* rules marked sd only count on salary days: the 1st and the last day of the month (India time) */
 const salaryDay=()=>{const d=new Date(Date.now()+IST),t=d.getUTCDate(),last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();return t===1||t===last};
-function score(card,f){
+/* Point value: what 1 point/mile is worth in ₹. Catalogue rates are % at the card's standard value (pv0).
+   A person can set their own value per card (me().pv), e.g. ₹1 if they transfer to Accor; PVDEF sets our default. Every % then scales by pk(). */
+const PVDEF={regalia:1};
+const pv0=c=>{const B=+(c.base||c.baseOff||c.baseOn)||0;return c&&c.pts&&+c.per>0&&B>0?B/100*c.per/c.pts:0};
+const pvU=c=>{if(!c)return 0;const u=+((me()||{}).pv||{})[c.id];if(u>0)return u;if(+c.pv>0)return +c.pv;return PVDEF[c.id]||pv0(c)};
+const pk=c=>{if(!c||typeOf(c)==='cashback')return 1;const a=pv0(c),b=pvU(c);return a>0&&b>0?b/a:1};
+function score(card,f){const x=score0(card,f),k=pk(card);if(k===1)return x;const y={...x,r:(+x.r||0)*k};if(x.cp>0)y.cp=x.cp*k;return y}
+function score0(card,f){
   const e=EXCL[card.id]||{z:[],o:{}},xc=f.c,ex=e.z.includes(xc),mn=String(f.m).toLowerCase();let best=null,mb=null;
   for(const k of card.rules){
     if(k.sd&&!salaryDay())continue;
@@ -2323,7 +2330,7 @@ function score(card,f){
 const CAPW={month:'monthly',year:'yearly',txn:'per-transaction',m:'monthly',q:'quarterly',y:'yearly',t:'per purchase'};
 const pval=c=>{const B=c.base||c.baseOff||c.baseOn||0;return c.pts&&+c.per>0&&B>0?B/100*c.per/c.pts:0};
 /* limits: a rule limit (cp), a bonus-only limit (cx), card limits (c.caps) and your own limit (c.cap). Each limit counts this purchase on its own. */
-function capApply(c,x,a,v,f,nt){
+function capApply(c0,x,a,v,f,nt){const k=pk(c0),c=k===1?c0:{...c0,base:c0.base*k,baseOn:c0.baseOn!=null?c0.baseOn*k:undefined,baseOff:c0.baseOff!=null?c0.baseOff*k:undefined,caps:(c0.caps||[]).map(d=>({...d,v:d.v*k}))};
   const Bc=f.ch==='online'?(c.baseOn??c.base):(c.baseOff??c.base),B0=c.baseOff??c.base,mn=String(f.m).toLowerCase();let per=false;
   if(x.cp>0&&x.r>0){const cp=+x.cp,w=CAPW[x.cr]||'monthly';
     if(x.cx){const bon=a*Math.max(0,x.r-Bc)/100;if(bon>cp){v=a*Bc/100+cp;nt.push('The extra reward on this spend stops at '+inr2(cp)+' '+w);if(x.cr!=='t')per=true}}
@@ -2984,7 +2991,7 @@ function saveCards(){const c=picked();if(!c.length)return err('Pick at least one
 /* ---------- card editor ---------- */
 function editCard(id){const c=CARDS.find(x=>x.id===id),e=EXCL[id]||{z:[],o:{}},catOn={},catOff={},catn={},catex={},adv=[];
   c.rules.forEach(r=>{if(r.c&&!r.m){if(!r.ch||r.ch==='online')catOn[r.c]=r.r;if(!r.ch||r.ch==='offline')catOff[r.c]=r.r;catn[r.c]=r.n;if(r.ex)catex[r.c]=r.ex}else adv.push({...r,ms:[].concat(r.m||[]).join(', ')})});
-  S.eo={};ED={cd:{n:'',e:'',c:'',pw:''},rp:isRupay(c),upr:((me().upiR||{})[id]||{}).r??(c.upr||{}).r??'',upm:((me().upiR||{})[id]||{}).min??(c.upr||{}).min??'',detOnly:!canEd(c),lim:String((lim(id)||{}).a??''),lim0:String((lim(id)||{}).a??''),upi:upiOf(id),upi0:upiOf(id),ppu:ppUpi(id),ppu0:ppUpi(id),card:{id:c.id,bank:c.bank,name:c.name,col:c.col,type:typeOf(c),base:c.base,baseOn:c.baseOn??c.base,baseOff:c.baseOff??c.base,pts:c.pts??'',per:c.per??'',own:c.own,src:c.src,ver:c.ver,note:c.note},catOn,catOff,catn,catex,adv,z:[...e.z],o:{...e.o}};ED.card.cap=c.cap??'';ED.card.capPer=c.capPer||'month';S.editId=id;renderSide()}
+  S.eo={};ED={cd:{n:'',e:'',c:'',pw:''},rp:isRupay(c),upr:((me().upiR||{})[id]||{}).r??(c.upr||{}).r??'',upm:((me().upiR||{})[id]||{}).min??(c.upr||{}).min??'',detOnly:!canEd(c),lim:String((lim(id)||{}).a??''),pv:((me().pv||{})[id]??''),lim0:String((lim(id)||{}).a??''),upi:upiOf(id),upi0:upiOf(id),ppu:ppUpi(id),ppu0:ppUpi(id),card:{id:c.id,bank:c.bank,name:c.name,col:c.col,type:typeOf(c),base:c.base,baseOn:c.baseOn??c.base,baseOff:c.baseOff??c.base,pts:c.pts??'',per:c.per??'',own:c.own,src:c.src,ver:c.ver,note:c.note},catOn,catOff,catn,catex,adv,z:[...e.z],o:{...e.o}};ED.card.cap=c.cap??'';ED.card.capPer=c.capPer||'month';S.editId=id;renderSide()}
 const PPF=()=>{const c=ED&&ED.card;if(!c||ED.isNew||!PPB[c.bank])return'';return `<label for="eppu">UPI ID for pre-paying this card</label><input type="text" id="eppu" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ED.ppu||'')}" placeholder="${esc(PPB[c.bank].t.replace('{num}','cardnumber').replace('{mob}','mobile').replace('{l4}','last4'))}" oninput="ED.ppu=this.value.trim()"><p class="mu" style="margin:6px 0 0">Used by Pre-pay card. ${esc(PPB[c.bank].h)}. This can differ from the UPI ID above.</p>`};
 const ppSaveEd=id=>{if((ED.ppu||'')===(ED.ppu0||''))return true;if(ED.ppu&&!UPIRE.test(ED.ppu)){err('The pre-pay UPI ID does not look right. Check the format under it.','em');return false}const m=me();m.ppupi=m.ppupi||{};if(ED.ppu)m.ppupi[ED.card.id]=ED.ppu;else delete m.ppupi[ED.card.id];return true};
 function setupCustom(){S.side=true;newCard()}
@@ -3026,6 +3033,7 @@ function editorHTML(){
   <label>Reward type</label><div class="seg" role="group" aria-label="Reward type">${[['','Not set'],['miles','Miles'],['cashback','Cashback'],['points','Points']].map(([v,t])=>`<button type="button" class="${(c.type||'')===v?'on':''}" onclick="ED.card.type='${v}';renderSide()">${t}</button>`).join('')}</div>
   <label>Card colour</label><input type="color" value="${c.col}" style="width:56px;height:36px;border:0;background:none" oninput="ED.card.col=this.value">
   <label>Credit limit (₹)</label><input type="text" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(ED.lim))}" placeholder="e.g. 1,00,000" oninput="ED.lim=nf(this)"><p class="mu" style="margin:6px 0 0">Only you see your own limit.${lim(c.id)?` Last updated ${ago(lim(c.id).t)}.`:''}</p>
+  ${pvField()}
   <div class="swr" style="margin:14px 0 4px"><label for="erp" style="margin:0">RuPay credit card<small class="mu" style="display:block;font-weight:400">Turn on if your card is RuPay and linked to UPI. Scan QR then suggests it for UPI payments. Only you see this.</small></label><input type="checkbox" role="switch" id="erp" class="sw" ${ED.rp?'checked':''} onchange="ED.rp=this.checked;renderSide()"></div>${ED.rp?`<div class="cg2"><span>Reward rate on UPI (%)<small class="mu" style="display:block;font-size:12px">Leave blank to use the card’s normal rate${SH.on&&SH.admin&&!ED.detOnly&&ED.adm?'. As admin, this is shared with everyone':''}</small></span><input type="number" step="0.05" min="0" id="eupr" value="${esc(String(ED.upr??''))}" placeholder="e.g. 1" oninput="ED.upr=this.value"></div><div class="cg2"><span>Minimum UPI spend to earn (₹)<small class="mu" style="display:block;font-size:12px">Payments below this earn nothing</small></span><input type="text" inputmode="decimal" id="eupm" value="${esc(fmtRaw(ED.upm??''))}" placeholder="e.g. 2,000" oninput="ED.upm=nf(this)"></div>`:''}<label for="eupi">Custom UPI ID to make payments to the card/account</label><input type="text" id="eupi" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ED.upi||'')}" placeholder="e.g. name@okhdfcbank" oninput="ED.upi=this.value.trim()">${PPF()}<p class="mu" style="margin:6px 0 0">Used by Pay card now, after you confirm a spend. Use your spare account's UPI ID to move money across, or the card's own bill-payment UPI ID to pay the card directly. Only you see it.</p>
   ${ED.isNew||!me().cards.includes(c.id)?'':acc('cd','Card details',detSec(),false,(me().vault||{})[c.id]?'Saved •••• '+esc(me().vault[c.id].l4):'')}
   ${(()=>{const T=c.type==='cashback'?{t:'Cashback per spend',u:'cashback',ex:'₹4 cashback for every ₹100, only whole blocks count, so ₹190 earns ₹4, not ₹7.60',e:'Earns (₹ cashback)'}:c.type==='miles'?{t:'Miles per spend',u:'miles',ex:'4 miles for every ₹100, only whole blocks count, so ₹190 earns 4 miles, not 7.6',e:'Earns (miles)'}:{t:'Points per spend',u:'points',ex:'4 points for every ₹100, only whole blocks count, so ₹190 earns 4 points, not 7.6',e:'Earns (points)'};
@@ -3051,7 +3059,7 @@ async function saveEd(){if(edPersonal())return savePersonal();const c=ED.card;c.
   if(!ppSaveEd())return;
   if(me().cards.includes(c.id)){const r=await saveDetails(c.id);if(r===false)return}
   c.baseOn=+c.baseOn||0;c.baseOff=+c.baseOff||0;c.base=c.baseOff;if(c.baseOn===c.baseOff){delete c.baseOn;delete c.baseOff}
-  c.bank=String(c.bank||'').trim()||'Other';if(ED.bcol)BCOL[c.bank]=ED.bcol;if(ED.lim!==ED.lim0)setLimit(c.id,ED.lim);{const mm=me();mm.rupay=mm.rupay||{};mm.rupay[c.id]=!!ED.rp;mm.upiR=mm.upiR||{};const ur=String(ED.upr??'').trim(),um=+String(ED.upm??'').replace(/[^0-9.]/g,'');const uv=ED.rp&&(ur!==''||um>0)?{r:ur===''?null:Math.max(0,+ur),min:um>0?um:0}:null;if(SH.on&&SH.admin&&!ED.detOnly&&ED.adm){if(uv)c.upr=uv;else delete c.upr;delete mm.upiR[c.id]}else if(uv)mm.upiR[c.id]=uv;else delete mm.upiR[c.id]}if((ED.upi||'')!==(ED.upi0||'')){const mm=me();mm.upi=mm.upi||{};if(ED.upi)mm.upi[c.id]=ED.upi;else delete mm.upi[c.id]}
+  c.bank=String(c.bank||'').trim()||'Other';if(ED.bcol)BCOL[c.bank]=ED.bcol;if(ED.lim!==ED.lim0)setLimit(c.id,ED.lim);{const mm=me(),v=+String(ED.pv??'').replace(/[^0-9.]/g,'');mm.pv=mm.pv||{};if(v>0)mm.pv[c.id]=v;else delete mm.pv[c.id]}{const mm=me();mm.rupay=mm.rupay||{};mm.rupay[c.id]=!!ED.rp;mm.upiR=mm.upiR||{};const ur=String(ED.upr??'').trim(),um=+String(ED.upm??'').replace(/[^0-9.]/g,'');const uv=ED.rp&&(ur!==''||um>0)?{r:ur===''?null:Math.max(0,+ur),min:um>0?um:0}:null;if(SH.on&&SH.admin&&!ED.detOnly&&ED.adm){if(uv)c.upr=uv;else delete c.upr;delete mm.upiR[c.id]}else if(uv)mm.upiR[c.id]=uv;else delete mm.upiR[c.id]}if((ED.upi||'')!==(ED.upi0||'')){const mm=me();mm.upi=mm.upi||{};if(ED.upi)mm.upi[c.id]=ED.upi;else delete mm.upi[c.id]}
   const rules=[];CATS.forEach(k=>{if(ED.z.includes(k))return;const a=ED.catOn[k],b=ED.catOff[k],nt=ED.catn[k]||'Category reward',xe=(ED.catex||{})[k]?{ex:ED.catex[k]}:{};
     if(a!==undefined&&b!==undefined&&a===b)rules.push({c:k,r:a,n:nt,...xe});else{if(a!==undefined)rules.push({c:k,ch:'online',r:a,n:nt,...xe});if(b!==undefined)rules.push({c:k,ch:'offline',r:b,n:nt,...xe})}});
   ED.adv.forEach(r=>{const o={r:+r.r||0,n:r.n||''},m=(r.ms||'').split(',').map(x=>x.trim()).filter(Boolean);if(m.length)o.m=m;if(r.c)o.c=r.c;if(r.ch)o.ch=r.ch;if(r.ex&&r.ex.length)o.ex=r.ex;if(r.sd)o.sd=1;rules.push(o)});
@@ -3066,6 +3074,7 @@ const edPersonal=()=>!!ED&&!ED.isNew&&!ED.card.own&&SH.on&&SH.admin&&!ED.adm;
 function personalHTML(){const c=ED.card;return `<div class="sh shi">${popBk("S.editId=null;ED=null;renderSide()")}<h2>Your card settings</h2></div>
   <p style="margin:0 0 4px"><b>${esc(cname(c))}</b></p><p class="ihelp">Rates, exclusions and offers are shared with everyone, so they’re changed in <b>Admin → Cards</b>. Settings here are just for you.${SH.admin?` <button type="button" class="lnkb inl" onclick="openAdmin();S.at='cards';renderAdm();admEdit('${esc(c.id)}')">Edit for everyone</button>`:''}</p>
   <label>Credit limit (₹)</label><input type="text" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(ED.lim))}" placeholder="e.g. 1,00,000" oninput="ED.lim=nf(this)"><p class="mu" style="margin:6px 0 0">Only you see your own limit.</p>
+  ${pvField()}
   <div class="swr" style="margin:14px 0 4px"><label for="erp" style="margin:0">RuPay credit card<small class="mu" style="display:block;font-weight:400">Turn on if your card is RuPay and linked to UPI. Only you see this.</small></label><input type="checkbox" role="switch" id="erp" class="sw" ${ED.rp?'checked':''} onchange="ED.rp=this.checked;renderSide()"></div>
   ${ED.rp?`<div class="cg2"><span>Reward rate on UPI (%)<small class="mu" style="display:block;font-size:12px">Leave blank to use the card’s normal rate</small></span><input type="number" step="0.05" min="0" value="${esc(String(ED.upr??''))}" placeholder="e.g. 1" oninput="ED.upr=this.value"></div><div class="cg2"><span>Minimum UPI spend to earn (₹)</span><input type="text" inputmode="decimal" value="${esc(fmtRaw(ED.upm??''))}" placeholder="e.g. 2,000" oninput="ED.upm=nf(this)"></div>`:''}
   <label for="eupi">Custom UPI ID to make payments to the card/account</label><input type="text" id="eupi" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ED.upi||'')}" placeholder="e.g. name@okhdfcbank" oninput="ED.upi=this.value.trim()">${PPF()}
@@ -3074,7 +3083,7 @@ function personalHTML(){const c=ED.card;return `<div class="sh shi">${popBk("S.e
   <button class="btn ghost dng" onclick="delEd()">${ED.del?'Tap again to remove from your wallet':'Remove from my wallet'}</button>`}
 async function savePersonal(){const c=ED.card;if(ED.upi&&!UPIRE.test(ED.upi))return err('That UPI ID does not look right. It should look like name@bank.','em');if(!ppSaveEd())return;
   if(me().cards.includes(c.id)){const r=await saveDetails(c.id);if(r===false)return}
-  if(ED.lim!==ED.lim0)setLimit(c.id,ED.lim);const mm=me();mm.rupay=mm.rupay||{};mm.rupay[c.id]=!!ED.rp;mm.upiR=mm.upiR||{};
+  if(ED.lim!==ED.lim0)setLimit(c.id,ED.lim);{const mm=me(),v=+String(ED.pv??'').replace(/[^0-9.]/g,'');mm.pv=mm.pv||{};if(v>0)mm.pv[c.id]=v;else delete mm.pv[c.id]}const mm=me();mm.rupay=mm.rupay||{};mm.rupay[c.id]=!!ED.rp;mm.upiR=mm.upiR||{};
   const ur=String(ED.upr??'').trim(),um=+String(ED.upm??'').replace(/[^0-9.]/g,''),uv=ED.rp&&(ur!==''||um>0)?{r:ur===''?null:Math.max(0,+ur),min:um>0?um:0}:null;if(uv)mm.upiR[c.id]=uv;else delete mm.upiR[c.id];
   if((ED.upi||'')!==(ED.upi0||'')){mm.upi=mm.upi||{};if(ED.upi)mm.upi[c.id]=ED.upi;else delete mm.upi[c.id]}
   save();S.editId=null;ED=null;S.res=null;render();toast('Your settings are saved.')}
@@ -3187,7 +3196,7 @@ function rpStatusTxt(k){return RPDB.ok[k]!=null?' · listed now as accepts':RPDB
 
 
 /* Admin → Ads preview: shows the ad as people will see it, using the settings on screen (saved or not) */
-function adPrevData(k){const g=(ADMA?ADMA.slots:adSlots())[k||0];const c=g&&cardById(g.id);if(!c)return null;const a=5000,r=+g.r>0?+g.r:+(c.baseOn??c.base)||0;let v=null;try{v=earn(c,r,a).v}catch(e){}return{id:c.id,r,v,a,n:'',g}}
+function adPrevData(k){const g=(ADMA?ADMA.slots:adSlots())[k||0];const c=g&&cardById(g.id);if(!c)return null;const a=5000,r=+g.r>0?+g.r:(+(c.baseOn??c.base)||0)*pk(c);let v=null;try{v=earn(c,r,a).v}catch(e){}return{id:c.id,r,v,a,n:'',g}}
 function adPrevHTML(k){const A=adPrevData(k);if(!A)return '<p class="mu">Choose a card above to see the preview.</p>';return `<p class="mu small" style="margin:0 0 8px">Sample: a ₹5,000 purchase at the card’s base rate. Real ads use the person’s actual purchase.</p><div class="adpv" onclick="event.stopPropagation()">${adHTML(A,A.g,1)}</div>`}
 function adWhyPrev(k){const A=adPrevData(k);if(A)adWhy(A,A.g,1)}
 function admAdPrev(k){(k==null?(ADMA?ADMA.slots.map((_,i)=>i):[]):[k]).forEach(i=>{const e=$('adprev'+i);if(e)e.innerHTML=adPrevHTML(i)});adFit();requestAnimationFrame(adFit)}
@@ -3345,7 +3354,10 @@ const detSec=()=>{const v=(me().vault||{})[ED.card.id],d=ED.cd;return `<p class=
   <label>Card number</label><input type="text" inputmode="numeric" autocomplete="off" maxlength="23" value="${esc(d.n)}" oninput="ED.cd.n=this.value">
   <div class="g2"><div><label>Expiry (MM/YY)</label><input type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY" value="${esc(d.e)}" oninput="ED.cd.e=expFmt(this,event)"></div><div><label>CVV (optional)</label><input type="password" inputmode="numeric" autocomplete="off" maxlength="4" value="${esc(d.c)}" oninput="ED.cd.c=this.value"></div></div>
   ${v?`<button class="btn ghost" onclick="rmDet('${ED.card.id}')">Remove saved details</button>`:''}`};
-function detOnlyHTML(){const c=ED.card;return `<div class="sh shi">${popBk("S.editId=null;ED=null;renderSide()")}<h2>Card details</h2></div><p><b>${esc(c.name)}</b></p>${srcHTML(c)}${acc('cd','Card details',detSec(),true,'')}<p class="err" id="em"></p><button class="btn" onclick="saveDet()">Save details</button>`}
+function pvField(){const c=ED&&ED.card;if(!c||ED.isNew)return'';const cc=CARDS.find(y=>y.id===c.id)||c;if(typeOf(cc)==='cashback'||!(pv0(cc)>0))return'';const dv=+cc.pv>0?+cc.pv:(PVDEF[cc.id]||pv0(cc)),u=ptu(cc)==='miles'?'mile':'point';
+  return `<label for="epv">1 ${u} is worth (₹)</label><input type="text" inputmode="decimal" id="epv" autocomplete="off" value="${esc(String(ED.pv??''))}" placeholder="${rr(dv)} (default)" oninput="ED.pv=this.value.replace(/[^0-9.]/g,'')"><p class="mu" style="margin:6px 0 0">Set what you actually get for each ${u}, for example ₹1 if you transfer to Accor. Every % PiKa shows for this card uses it. Leave blank for the default, ₹${rr(dv)}. Only you see this.</p>`}
+function pvSave(){if(!ED||!ED.card)return false;const mm=me(),v=+String(ED.pv??'').replace(/[^0-9.]/g,''),old=+((mm.pv||{})[ED.card.id])||0;mm.pv=mm.pv||{};if(v>0)mm.pv[ED.card.id]=v;else delete mm.pv[ED.card.id];save();return (v>0?v:0)!==old}
+function detOnlyHTML(){const c=ED.card;return `<div class="sh shi">${popBk("S.editId=null;ED=null;renderSide()")}<h2>Card details</h2></div><p><b>${esc(c.name)}</b></p>${srcHTML(c)}${pvField()}${acc('cd','Card details',detSec(),true,'')}<p class="err" id="em"></p><button class="btn" onclick="saveDet()">Save details</button>`}
 async function saveDetails(id){const d=ED.cd||{},n=(d.n||'').replace(/\s/g,''),e=(d.e||'').trim(),c=(d.c||'').trim();
   if(!n&&!e&&!c)return'';
   if(!/^\d{13,19}$/.test(n))return err('Enter the full card number (13 to 19 digits).','em'),false;
@@ -3355,7 +3367,7 @@ async function saveDetails(id){const d=ED.cd||{},n=(d.n||'').replace(/\s/g,''),e
   if(!PW&&!(await askPw()))return err('Enter your password to save card details.','em'),false;
   try{const m=me();m.vault=m.vault||{};const v=await vlock(PW,{n,e,c});v.l4=n.slice(-4);m.vault[id]=v;save();ED.cd={n:'',e:'',c:'',pw:''};return true}catch(x){return err('Could not save the details. Try again.','em'),false}}
 function expFmt(i,e){let d=i.value.replace(/\D/g,'').slice(0,4);const del=e&&e.inputType&&e.inputType.startsWith('delete');if(d.length===1&&+d>1&&!del)d='0'+d;i.value=d.length>2||(d.length===2&&!del)?d.slice(0,2)+'/'+d.slice(2):d;return i.value}
-async function saveDet(){const r=await saveDetails(ED.card.id);if(r===false)return;if(r===''){err('Enter the card details first.','em');return}S.editId=null;ED=null;renderSide();toast('Card details saved.')}
+async function saveDet(){const pc=pvSave(),r=await saveDetails(ED.card.id);if(r===false)return;if(r===''&&!pc){err('Enter the card details or a point value first.','em');return}S.editId=null;ED=null;S.res=null;renderSide();render();toast(r===''?'Point value saved.':'Card details saved.')}
 function rmDet(id){const m=me();if(m.vault)delete m.vault[id];save();ED.cd={n:'',e:'',c:'',pw:''};renderSide();toast('Saved details removed.')}
 
 /* ---------- show card details on the result list (hides after 60s) ---------- */
@@ -4667,7 +4679,7 @@ const TRV={asOf:'Dec 2026',
   portals:[
     {id:'smartbuy',name:'HDFC SmartBuy',url:'https://offers.smartbuy.hdfcbank.com/',k:['flight','hotel'],
       how:['Open HDFC SmartBuy and log in with your HDFC card.','Search and book the {what} on SmartBuy (flights and hotels are run by partners like Yatra/Cleartrip).','At payment, check the page says SmartBuy before you enter the OTP, otherwise you only get base points.'],
-      cards:{infinia:{f:16.5,h:33,cap:'Up to 15,000 bonus points a month'},dinersblack:{f:16.5,h:33,cap:'Up to 7,500–10,000 bonus points a month'},regalia:{f:6.6,h:13.3,cap:'Up to 4,000 bonus points a month'},dinersprivilege:{f:6.6,h:13.3,cap:'Up to 4,000 bonus points a month'},millennia:{f:5,h:5,cap:'Up to ₹1,000 cashback a month'},moneybackplus:{f:5,h:5,cap:'Up to ₹1,000 cashback a month'}},
+      cards:{infinia:{f:16.5,h:33,cap:'Up to 15,000 bonus points a month'},dinersblack:{f:16.5,h:33,cap:'Up to 7,500–10,000 bonus points a month'},regalia:{f:6.25,h:12.5,cap:'Extra points stop at 4,000 a month (shared by flights, hotels and vouchers) and 2,000 a day'},dinersprivilege:{f:6.6,h:13.3,cap:'Up to 4,000 bonus points a month'},millennia:{f:5,h:5,cap:'Up to ₹1,000 cashback a month'},moneybackplus:{f:5,h:5,cap:'Up to ₹1,000 cashback a month'}},
       note:'5X points on flights and 10X on hotels. Caps reset every calendar month, so book the bigger trip first.'},
     {id:'ishop',name:'ICICI iShop',url:'https://www.icicibank.com/personal-banking/cards/credit-card/ishop',k:['flight','hotel'],
       how:['Open iShop in the iMobile app or on ICICI Bank’s website.','Book the {what} there and pay with your ICICI card.','Points show on the booking page before you pay.'],
@@ -4703,7 +4715,7 @@ function tvOptions(kind,brand,intl,amt){amt=+amt||0;const cs=myCards().filter(c=
   cs.forEach(c=>{const cand=[],f={ch:'online',c:'Travel'};
     const d=score(c,{...f,m:B?brand:'__none__'}),dsp=B&&isSlice(c)?sparkBonus(c.id,brand,amt):null;cand.push({sp:dsp,r:(+d.r||0)+(dsp?dsp.bp:0),how:B?`Book on ${TRV.web[brand]||brand}`:(kind==='flight'?'Book on the airline’s website':'Book on the hotel’s website'),n:d.n,kind:'direct',x:d.x});
     TRV.ota[kind].forEach(m=>{if(MCAT[m]===undefined&&!/edge|unbox/i.test(m))return;const s=score(c,{...f,m}),sp=isSlice(c)&&!s.x?sparkBonus(c.id,m,amt):null,rs=+s.r+(sp?sp.bp:0);if((rs>+d.r+.01||sp)&&!s.x)cand.push({sp,r:rs,how:m==='Axis Travel EDGE'&&/^(atlas|horizon)$/.test(c.id)?(kind==='flight'?'Book direct on the airline’s website':'Book direct on the hotel’s website')+' (or Axis Travel EDGE)':`Book on ${m}`,n:s.n,kind:'ota',m:m==='Axis Travel EDGE'&&/^(atlas|horizon)$/.test(c.id)?'':m})});
-    TRV.portals.forEach(p=>{const q=p.cards[c.id];if(!q||!p.k.includes(kind))return;cand.push({r:kind==='flight'?q.f:q.h,how:`Book on ${p.name}`,portal:p,cap:q.cap,up:q.up,kind:'portal',pts:q.pts,pv:q.pv,pc:q.pc,pvx:q.pvx})});
+    TRV.portals.forEach(p=>{const q=p.cards[c.id];if(!q||!p.k.includes(kind))return;cand.push({r:(kind==='flight'?q.f:q.h)*(q.pv?1:pk(c)),how:`Book on ${p.name}`,portal:p,cap:q.cap,up:q.up,kind:'portal',pts:q.pts,pv:q.pv,pc:q.pc,pvx:q.pvx})});
     cand.sort((a,b)=>b.r-a.r||(a.kind==='direct'?-1:1));out.push({c,best:cand[0],alt:cand.slice(1,3)})});
   return out.sort((a,b)=>b.best.r-a.best.r)}
 function tvHacks(kind,brand,intl){const banks=new Set(myCards().map(c=>c.bank));
@@ -4929,7 +4941,7 @@ const AIRPICK=(n,amt)=>[n?"Enter it in Pick a card":"Open Pick a card",`tab('pic
 /* "what's my best offline card": rank by everyday rate for that kind of spend, then point to Pick a card */
 function airGen(q){const cs=myCards().filter(c=>!((me().off||[]).includes(c.id)));if(!cs.length)return{t:'Add your cards first, then I can tell you which one to use.',a:[AIRGO.add]};
   const ch=/offline|in[- ]?store|shop\b|swipe|tap|pos\b/i.test(q)?'off':/online|internet|app\b|website/i.test(q)?'on':/upi|qr/i.test(q)?'upi':'';
-  const r=c=>ch==='off'?+(c.baseOff??c.base)||0:ch==='on'?+(c.baseOn??c.base)||0:Math.max(+(c.baseOn??c.base)||0,+(c.baseOff??c.base)||0);
+  const r=c=>pk(c)*(ch==='off'?+(c.baseOff??c.base)||0:ch==='on'?+(c.baseOn??c.base)||0:Math.max(+(c.baseOn??c.base)||0,+(c.baseOff??c.base)||0));
   let L=cs;if(ch==='upi'){L=cs.filter(c=>isRupay(c));if(!L.length)return{t:'None of your cards are set as RuPay credit cards on UPI yet. Turn on “RuPay credit card” in a card’s settings, or scan a QR and I’ll check.',a:[AIRGO.scan,AIRGO.add]}}
   L=L.slice().sort((a,b)=>r(b)-r(a));const w=ch==='off'?'offline (in-store) spends':ch==='on'?'online spends':ch==='upi'?'UPI payments':'everyday spends';
   return{t:`For ${w} in general, your best is the **${cname(L[0])}** at ${rr(r(L[0]))}%${L[1]?`, then ${L.slice(1,3).map(c=>cname(c)+' ('+rr(r(c))+'%)').join(' and ')}`:''}.\nThe best card often changes by shop, so tell me where you’re paying, like “₹500 at DMart”, or check it in Pick a card.`,a:[AIRPICK('',0)]}}
