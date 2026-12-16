@@ -1804,6 +1804,14 @@ html.rail .airfab{bottom:24px}
 .pksic{flex:none!important;width:40px;height:40px;border-radius:12px;background:var(--ac);color:#1a1400!important;display:grid;place-items:center;font-size:18px}
 .pkedit{flex:none;width:auto!important;margin:0!important;min-height:40px;padding:0 16px!important}
 .pksum~.pkreset{margin-top:10px!important}
+html.pkmorph{overflow-anchor:none}html.pkmorph .rin,html.pkmorph .tvr{animation-name:fadein!important;transform:none!important}
+/* pre-pay card: centred vertically */
+.ppcard .pp3d{top:50%!important;transform:translateY(-50%)}.ppcard .pp3d.v{top:50%!important}
+/* result cards: same look as the pre-pay card */
+.pkrow>.pp3d.tvcard{width:132px!important;margin:4px 4px 4px 6px!important}.pkrow>.pp3d.tvcard.v{width:70px!important;margin:4px 31px 4px 37px!important}
+.pkrow>.pp3d.tvcard .pp3di.adimg-in,.tvr .pp3d.tvcard .pp3di.adimg-in{border-radius:9px;transform:rotateZ(-8deg) rotateY(-10deg) rotateX(5deg);animation:none;box-shadow:-14px 24px 36px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1),0 0 28px color-mix(in srgb,var(--ac) 22%,transparent)}
+.tvr .pp3d.tvcard{width:132px!important}.tvr .pp3d.tvcard.v{width:70px!important;margin:0 31px!important}
+@media (max-width:480px){.pkrow>.pp3d.tvcard,.tvr .pp3d.tvcard{width:110px!important}.pkrow>.pp3d.tvcard.v,.tvr .pp3d.tvcard.v{width:58px!important;margin:4px 26px!important}}
 /* UX tips */
 :is(button,a,[role=button],.res,input,label){touch-action:manipulation}
 :is(.btn,.cdb,.lnkb,.res,.chipb,.othbtn,.cpy,.popx,.airchip,.gb,.howb):active{transition-duration:0s!important}
@@ -2366,10 +2374,10 @@ function pkMorph(sn){if(!sn)return;const sec=document.querySelector('.pk2');if(!
   sec.style.position='relative';sec.style.overflow='hidden';sec.appendChild(gh);
   const D=420,E='cubic-bezier(.2,.8,.2,1)';
   const a=sec.animate([{height:sn.h+'px'},{height:h1+'px'}],{duration:D,easing:E});
-  gh.animate([{opacity:1,transform:'none'},{opacity:0,transform:sn.h>h1?'translateY(-10px) scale(.985)':'none'}],{duration:D*.55,easing:'ease-out',fill:'forwards'});
-  kids.forEach((k,i)=>{if(k.classList.contains('pkhd'))return;k.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:D*.7,delay:D*.25+Math.min(i,6)*25,easing:E,fill:'backwards'})});
+  gh.animate([{opacity:1},{opacity:0}],{duration:D*.45,easing:'ease-out',fill:'forwards'});
+  kids.forEach(k=>{if(k.classList.contains('pkhd'))return;k.animate([{opacity:0},{opacity:1}],{duration:D*.6,delay:D*.3,easing:'ease-out',fill:'backwards'})});document.documentElement.classList.add('pkmorph');
   gh.querySelector('.pkhd')&&(gh.querySelector('.pkhd').style.visibility='hidden');
-  a.onfinish=a.oncancel=()=>{gh.remove();sec.style.position='';sec.style.overflow=''}}
+  a.onfinish=a.oncancel=()=>{gh.remove();sec.style.position='';sec.style.overflow='';setTimeout(()=>document.documentElement.classList.remove('pkmorph'),400)}}
 /* ---------- report a missing merchant ---------- */
 let RM=null;
 const rmPill=()=>`<button type="button" class="rmpill" onclick="rmOpen()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h10"/><path d="M3 10l1.6-5h12.8L19 10"/><path d="M3 10a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/><path d="M19 15v6M16 18h6"/></svg>Merchant not on PiKa? Suggest it</button>`;
