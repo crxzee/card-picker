@@ -1594,8 +1594,8 @@ html.rail .airfab{bottom:24px}
 .tryx{border:0;background:var(--ac);color:#1a1400;font:inherit;font-weight:800;border-radius:99px;padding:10px 14px;min-height:44px;cursor:pointer}
 .itnote{margin:14px 0 0!important;font-size:13px!important;color:var(--mu);display:block;text-align:left;line-height:1.45;width:100%;max-width:330px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--tx) 5%,transparent)}.itnote::before{content:'🔒 ';font-size:12px}.itnote b{color:var(--tx)}
 .itwel{position:relative;z-index:20;transform-origin:center}
-.itwel.rev span{animation:wrev 1.3s cubic-bezier(.3,.7,.2,1) .2s both}.itwel.rev b{animation:wrev 1.5s cubic-bezier(.3,.7,.2,1) .9s both}
-@keyframes wrev{from{opacity:0;filter:blur(12px);clip-path:inset(-20% 100% -20% 0);translate:0 8px}to{opacity:1;filter:blur(0);clip-path:inset(-20% -5% -20% 0);translate:0 0}}
+.itwel.rev span{animation:wrev 1.3s cubic-bezier(.3,.7,.2,1) .2s backwards}.itwel.rev b{animation:wrev 1.5s cubic-bezier(.3,.7,.2,1) .9s backwards}.itwel b{white-space:nowrap}
+@keyframes wrev{from{opacity:0;filter:blur(12px);clip-path:inset(-30% 100% -30% -10%);translate:0 8px}to{opacity:1;filter:blur(0);clip-path:inset(-30% -10% -30% -10%);translate:0 0}}
 .itw.pre .itst,.itw.pre .itdots,.itw.pre .itbtns,.itw.pre .itskip{opacity:0;pointer-events:none}
 .itw.cin .itc{animation:itin .8s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--d) * .12s)}
 @keyframes itin{from{translate:0 110px;opacity:0}}
@@ -1644,6 +1644,9 @@ html.rail .airfab{bottom:24px}
 @media (max-height:760px),(max-width:370px){.itc{padding:16px 16px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.itc::-webkit-scrollbar{display:none}.itart2,.itart{transform:scale(.88);transform-origin:top center;margin-bottom:-6px}.itc h2{font-size:21px}.itc p{font-size:14px}.itsteps li{font-size:13.5px}.ittop{margin:0 0 2vh}.itwel b{font-size:26px}.itdots{margin:22px 0 12px}}
 .itw{height:100svh;min-height:0;overflow:hidden}.itst{flex:1 1 auto;height:auto!important;min-height:0;margin-bottom:30px}.itc{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.itc::-webkit-scrollbar{display:none}.itdots{margin:6px 0 16px!important}.itbtns{margin-top:0}
 #app.itmode{padding:0!important;margin-top:0!important;margin-bottom:0!important}
+.itst{display:block}.itc{inset:0!important;margin:auto;width:min(100%,350px);height:min(100%,500px);transform:translateY(calc(var(--d) * 8px)) rotate(calc(var(--r,0) * 1deg)) scale(calc(1 - var(--d) * .03))!important}
+.itc.itdrag,.itc.gone{transform:var(--tx2)!important}.itc.gone{--tx2:translateX(-125%) rotate(-14deg)}
+.itc.nost .itsteps{display:none}.itc.nonote .itnote{display:none}
 /* UX tips */
 :is(button,a,[role=button],.res,input,label){touch-action:manipulation}
 :is(.btn,.cdb,.lnkb,.res,.chipb,.othbtn,.cpy,.popx,.airchip,.gb,.howb):active{transition-duration:0s!important}
@@ -2227,19 +2230,20 @@ const ifc=id=>{const c=cardById(id);return `<span class="ifc">${c?faceSVG(c):''}
 let ITI=0;
 function introView(){const n=INTRO.length,m=me()||{},c=INTRO.map((x,k)=>`<article class="itc" data-k="${k}">${x.h?`<div class="itart2" aria-hidden="true">${x.h()}</div>`:`<svg class="itart" viewBox="0 0 280 150" aria-hidden="true">${k?'':'<defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#d9a21b"/></linearGradient></defs>'}${x.a}</svg>`}<h2>${x.t}</h2><p>${x.d}</p><ol class="itsteps">${x.s.map(y=>`<li><span>${y}</span></li>`).join('')}</ol>${x.n?`<p class="itnote">${x.n}</p>`:''}</article>`).join('');
   return `<section class="itw" aria-roledescription="carousel" aria-label="How PiKa works"><div class="ittop"><div class="itwel"><span>Welcome to PiKa Miles,</span><b>${esc(m.name||'')}</b></div><button type="button" class="itskip" onclick="introDone()">Skip</button></div><div class="itst" id="itst">${c}</div><div class="itdots" id="itdots" aria-hidden="true"></div><div class="itbtns"><button type="button" class="btn ghost" id="itbk" onclick="introGo(-1)">Back</button><button type="button" class="btn" id="itnx" onclick="introNext()">Next</button></div><p class="sr" id="itsr" aria-live="polite"></p></section>`}
-function introLay(){const st=$('itst');if(!st)return;const n=INTRO.length;st.querySelectorAll('.itc').forEach(e=>{const d=+e.dataset.k-ITI;e.style.transform='';e.style.setProperty('--d',Math.max(0,Math.min(d,3)));e.className='itc'+(d<0?' gone':d===0?' on':d>2?' far':'');e.setAttribute('aria-hidden',d!==0)});
+function introLay(){const st=$('itst');if(!st)return;const n=INTRO.length;st.querySelectorAll('.itc').forEach(e=>{const d=+e.dataset.k-ITI;e.style.transform='';e.style.removeProperty('--tx2');e.style.setProperty('--d',Math.max(0,Math.min(d,3)));e.style.setProperty('--r',d<=0?0:[0,-5,6,-3][Math.min(d,3)]);e.classList.toggle('gone',d<0);e.classList.toggle('on',d===0);e.classList.toggle('far',d>2);e.setAttribute('aria-hidden',d!==0)});
   const dt=$('itdots');if(dt)dt.innerHTML=INTRO.map((x,k)=>`<span class="${k===ITI?'on':''}">${k===ITI?(k+1)+'/'+n:''}</span>`).join('');
   const bk=$('itbk'),nx=$('itnx');if(bk)bk.style.visibility=ITI?'visible':'hidden';if(nx)nx.textContent=ITI<n-1?'Next':'Proceed';const sr=$('itsr');if(sr)sr.textContent=`Card ${ITI+1} of ${n}: ${INTRO[ITI].t}`}
 let ITA=0;
 function introSeq(){const w=document.querySelector('.itw'),el=w&&w.querySelector('.itwel');if(!el||ITA||calm())return;ITA=1;w.classList.add('pre');
-  const r=el.getBoundingClientRect(),cx=innerWidth/2-(r.left+r.width/2),cy=innerHeight*.42-(r.top+r.height/2);el.style.transform=`translate(${cx}px,${cy}px) scale(${Math.max(1.3,Math.min(2.4,innerWidth*.86/r.width))})`;el.classList.add('rev');
+  const r=el.getBoundingClientRect(),cx=innerWidth/2-(r.left+r.width/2),cy=innerHeight*.42-(r.top+r.height/2);el.style.transform=`translate(${cx}px,${cy}px) scale(${Math.max(1,Math.min(2.4,Math.min(innerWidth,520)*.86/r.width))})`;el.classList.add('rev');
   setTimeout(()=>{el.style.transition='transform 1s cubic-bezier(.65,0,.25,1)';el.style.transform='';setTimeout(()=>{el.style.transition='';w.classList.remove('pre');w.classList.add('cin');setTimeout(()=>w.classList.remove('cin'),1600)},800)},2600)}
-function introInit(){$('app').classList.add('itmode');window.scrollTo(0,0);introLay();introSeq();const st=$('itst');if(!st)return;let x0=null,y0=0,dx=0,ax=null,t0=0,cur=null;
+function introFit(){document.querySelectorAll('.itc').forEach(e=>{e.classList.remove('nost','nonote');if(e.scrollHeight>e.clientHeight+2)e.classList.add('nonote');if(e.scrollHeight>e.clientHeight+2)e.classList.add('nost')})}
+function introInit(){$('app').classList.add('itmode');window.scrollTo(0,0);introLay();introFit();setTimeout(introFit,600);window.onresize=()=>{if($('itst'))introFit()};introSeq();const st=$('itst');if(!st)return;let x0=null,y0=0,dx=0,ax=null,t0=0,cur=null;
   st.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;y0=e.clientY;dx=0;ax=null;t0=Date.now();cur=st.querySelector('.itc.on')});
   st.addEventListener('pointermove',e=>{if(x0===null||!cur)return;dx=e.clientX-x0;const dy=e.clientY-y0;if(ax===null){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;ax=Math.abs(dx)>Math.abs(dy)?'x':'y';if(ax==='x'){try{st.setPointerCapture(e.pointerId)}catch(_){}cur.classList.add('itdrag')}}if(ax!=='x')return;
-    const edge=(dx>0&&ITI===0)||(dx<0&&ITI===INTRO.length-1),v=edge?dx*.3:dx;cur.style.transform=`translateX(${v}px)`});
-  const up=()=>{if(x0===null)return;x0=null;if(!cur)return;cur.classList.remove('itdrag');const fast=Math.abs(dx)>30&&Date.now()-t0<250;
-    if(ax==='x'&&(dx<-70||(fast&&dx<0))&&ITI<INTRO.length-1)introGo(1);else if(ax==='x'&&(dx>70||(fast&&dx>0))&&ITI>0)introGo(-1);else cur.style.transform='';cur=null};
+    const edge=(dx>0&&ITI===0)||(dx<0&&ITI===INTRO.length-1),v=edge?dx*.3:dx;cur.style.setProperty('--tx2',`translateX(${v}px) rotate(${v/28}deg)`)});
+  const up=()=>{if(x0===null)return;x0=null;if(!cur)return;const fast=Math.abs(dx)>30&&Date.now()-t0<250;
+    cur.classList.remove('itdrag');if(ax==='x'&&(dx<-70||(fast&&dx<0))&&ITI<INTRO.length-1)introGo(1);else if(ax==='x'&&(dx>70||(fast&&dx>0))&&ITI>0)introGo(-1);else{cur.classList.remove('itdrag');cur.style.removeProperty('--tx2')}cur=null};
   st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
   document.onkeydown=e=>{if(!$('itst'))return;if(e.key==='ArrowRight')introGo(1);if(e.key==='ArrowLeft')introGo(-1)}}
 function introGo(k){const n=ITI+k;if(n<0||n>=INTRO.length)return;ITI=n;introLay()}
