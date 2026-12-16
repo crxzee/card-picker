@@ -1765,6 +1765,7 @@ html.rail .airfab{bottom:24px}
 .scbtns{display:flex;flex-direction:column;gap:8px;margin-top:14px}.scbtns .btn{margin:0!important}
 .scpriv{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mu);margin:12px 0 0}.scpriv svg{flex:none;width:16px;height:16px;color:#1fb866}
 .scno{padding:16px;border:1px dashed var(--ln2);border-radius:16px;text-align:center}.scno p{margin:0 0 10px;color:var(--mu)}.scfile{display:inline-flex!important;align-items:center;gap:8px;cursor:pointer}.scfile input{position:absolute;width:1px;height:1px;opacity:0}
+.lgav{justify-content:flex-start!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;scroll-padding:0 24px}.lgav>:first-child{margin-left:auto}.lgav>:last-child{margin-right:auto}.lgav.drag{cursor:grabbing;user-select:none}
 /* UX tips */
 :is(button,a,[role=button],.res,input,label){touch-action:manipulation}
 :is(.btn,.cdb,.lnkb,.res,.chipb,.othbtn,.cpy,.popx,.airchip,.gb,.howb):active{transition-duration:0s!important}
@@ -3874,7 +3875,14 @@ function c3best(c){let b=null;(c.rules||[]).forEach(k=>{if(!b||+k.r>+b.r)b=k});c
 function c3top(c){const out=[],seen=new Set(),w=mrLab;
   const B=+(c.baseOn??c.base)||0;[...(c.rules||[])].filter(k=>+k.r>B).sort((x,y)=>(+y.r)-(+x.r)).forEach(k=>{const l=k.m?w(k.m):k.c;if(!l||seen.has(l)||out.length>=3)return;seen.add(l);out.push([rr(k.r)+'%',l])});
   out.push([rr(B)+'%',out.length?'Everything else':'On every spend']);return out}
-function car3Init(){const el=$('car3');if(!el||el.dataset.on)return;el.dataset.on='1';
+function lgavInit(){const l=document.querySelector('.lgav');if(!l||l.dataset.on)return;l.dataset.on='1';
+  const sel=l.querySelector('[aria-checked="true"],.on');if(sel)l.scrollLeft=Math.max(0,sel.offsetLeft-l.clientWidth/2+sel.offsetWidth/2);
+  l.addEventListener('wheel',e=>{if(l.scrollWidth<=l.clientWidth)return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){l.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+  let x0=null,s0=0,moved=false;l.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;x0=e.clientX;s0=l.scrollLeft;moved=false});
+  addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>4){moved=true;l.classList.add('drag')}l.scrollLeft=s0-d});
+  addEventListener('pointerup',()=>{if(x0===null)return;x0=null;setTimeout(()=>l.classList.remove('drag'),0)});
+  l.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
+function car3Init(){lgavInit();const el=$('car3');if(!el||el.dataset.on)return;el.dataset.on='1';
   let cs=C3IDS.map(id=>CARDS.find(c=>c.id===id)).filter(c=>c&&!(FACEIMG[c.id]&&FACEIMG[c.id].v));if(cs.length<3)cs=CARDS.filter(c=>!(FACEIMG[c.id]&&FACEIMG[c.id].v)).slice(0,8);
   const n=cs.length,RT=[0,-4,5,-3,4];
   el.innerHTML=`<div class="dk"><div class="dkst">${cs.map((c,k)=>`<div class="dkc" data-k="${k}">${faceSVG(c)}<i class="dksh"></i></div>`).join('')}</div><div class="dkfl"></div></div><div class="f3dock">${cs.map(c=>`<i style="background:${c.col}"></i>`).join('')}</div>`;
