@@ -2376,7 +2376,7 @@ async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';
   S.note=NM+(AL?`${S.eff} codes ${AT.toLowerCase()} as ${S.form.c}${mccs(AL)[0]?' (MCC '+mccs(AL)[0]+')':''}, so ${S.eff} offers are not applied. This is how the merchant is set up in the app. Your bank may code it differently.`:IT?`${IT.c==='Gift Cards'?'Gift cards have their own category code, separate from wallet top-ups':IT.t+' usually counts as '+IT.c+(IT.mcc?' (MCC '+IT.mcc+')':'')+' whatever the store'}, so card offers for ${S.eff||q} still apply, except on cards that exclude ${IT.c}. This is a general rule. Your bank may code it differently.`:r.m?'':(S.useOther&&S.other.mcc)?`${q} was treated as ${r.c} (MCC ${S.other.mcc} from the scanned QR code).`:r.hint?`${q} was treated as ${r.c}.`:`${q} was treated as ${r.c}${r.ai?' (AI guess)':' (best estimate)'}.`);S.other.mcc='';
   S.loading=false;if(S.auth&&me()){S.res=recommend();adPick()}S.fresh=true;save();render()}
 const inr2=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
-const resLim=()=>S.res?(S.resAll||S.sel>=3?S.res.length:Math.min(3,S.res.length)):0;
+const resLim=()=>S.res?S.res.length:0;
 function selCard(i){if(!S.res||!S.res[i])return;if(S.sel!==i)clearCd();S.sel=i;if(S.saved){S.saved=false;render();return}
   document.querySelectorAll('.res[data-ri]').forEach(e=>{const j=+e.dataset.ri;e.classList.toggle('sel',j===i);e.setAttribute('aria-pressed',j===i)});
   const l=$('swl');if(l)l.textContent='Swipe to confirm';const t=$('swt');if(t)t.setAttribute('aria-label','Swipe right to confirm you used '+S.res[i].c.name+'. Press Enter to confirm.');const sw=$('swp'),dd=$('cdd'+i);if(sw&&dd)dd.after(sw);cdFill()}
