@@ -1799,12 +1799,11 @@ html.rail .airfab{bottom:24px}
 .tvihd{margin:-4px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--ln);justify-content:flex-end}
 .tvchk2{margin:18px 0 6px!important;padding:12px 14px;border:1px solid var(--ln);border-radius:16px;background:color-mix(in srgb,var(--tx) 3%,transparent)}
 .tvfee{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#ffb020 12%,transparent);color:var(--tx);font-size:13.5px}.tvfee svg{flex:none;color:#ffb020}
-.pksum{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid color-mix(in srgb,var(--ac) 45%,var(--ln));border-radius:18px;background:var(--sf);margin:4px 0 0;animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.pksum{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid color-mix(in srgb,var(--ac) 45%,var(--ln));border-radius:18px;background:var(--sf);margin:4px 0 0}
 .pksum>div{flex:1;min-width:0}.pksum b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pksum span{color:var(--mu);font-size:13.5px}
 .pksic{flex:none!important;width:40px;height:40px;border-radius:12px;background:var(--ac);color:#1a1400!important;display:grid;place-items:center;font-size:18px}
 .pkedit{flex:none;width:auto!important;margin:0!important;min-height:40px;padding:0 16px!important}
 .pksum~.pkreset{margin-top:10px!important}
-html.pkmorph{overflow-anchor:none}html.pkmorph .rin,html.pkmorph .tvr{animation-name:fadein!important;transform:none!important}
 /* pre-pay card: centred vertically */
 .ppcard .pp3d{top:50%!important;transform:translateY(-50%)}.ppcard .pp3d.v{top:50%!important}
 /* result cards: same look as the pre-pay card */
@@ -2372,13 +2371,13 @@ function finishSetup(){if(!(S.pick||[]).length)return err('Pick at least one car
 function pkSnap(){const sec=document.querySelector('.pk2');if(!sec||calm())return null;const r=sec.getBoundingClientRect(),g=sec.cloneNode(true);g.removeAttribute('id');g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return {h:r.height,g}}
 function pkMorph(sn){if(!sn)return;const sec=document.querySelector('.pk2');if(!sec||!sec.animate)return;const h1=sec.getBoundingClientRect().height;if(Math.abs(h1-sn.h)<4)return;
   const kids=[...sec.children],gh=sn.g;gh.classList.add('pkghost');gh.setAttribute('aria-hidden','true');gh.style.cssText='position:absolute;left:0;right:0;top:0;margin:0;pointer-events:none';
-  sec.style.position='relative';sec.style.overflow='hidden';
+  sec.getAnimations({subtree:true}).forEach(x=>{try{x.finish()}catch(e){}});sec.style.position='relative';sec.style.overflow='hidden';
   const D=420,E='cubic-bezier(.2,.8,.2,1)';
   const a=sec.animate([{height:sn.h+'px'},{height:h1+'px'}],{duration:D,easing:E});
   
-  kids.forEach(k=>{if(k.classList.contains('pkhd'))return;k.animate([{opacity:0},{opacity:1}],{duration:D*.55,delay:D*.15,easing:'ease-out',fill:'backwards'})});document.documentElement.classList.add('pkmorph');
+  document.documentElement.style.overflowAnchor='none';
   
-  a.onfinish=a.oncancel=()=>{sec.style.position='';sec.style.overflow='';setTimeout(()=>document.documentElement.classList.remove('pkmorph'),400)}}
+  a.onfinish=a.oncancel=()=>{sec.style.position='';sec.style.overflow='';document.documentElement.style.overflowAnchor=''}}
 /* ---------- report a missing merchant ---------- */
 let RM=null;
 const rmPill=()=>`<button type="button" class="rmpill" onclick="rmOpen()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h10"/><path d="M3 10l1.6-5h12.8L19 10"/><path d="M3 10a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/><path d="M19 15v6M16 18h6"/></svg>Merchant not on PiKa? Suggest it</button>`;
@@ -2894,7 +2893,7 @@ async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';
   const[r]=await Promise.all([guessCat(q,hint),wait]);S.form.m=r.m||'Other';S.eff=r.m||q;S.form.c=r.c;let NM='';if(!S.form.i&&String(S.iq||'').trim()){const f=itemFind(S.iq)[0];if(f)S.form.i=f;else NM=`No item matched "${S.iq.trim()}", so this was treated as a regular purchase. `}let IT=ITEMS[S.form.i],IT0=IT,AL=null,PU=null;const nt=x=>String(x||'').toLowerCase().trim();if(r.m&&MM[r.m]){const x=MM[r.m].find((e,k)=>k&&((e.i&&e.i===S.form.i)||(nt(e.t)&&(nt(e.t)===nt(IT&&IT.t)||nt(e.t)===nt(S.iq)))));if(x){AL=x;PU=x;if(!IT0)NM=''}if(AL&&AL.c===r.c){AL=null;IT=null}}
   if(IT&&!AL&&(IT.c===r.c||(IT.c==='Dining'&&r.c==='Food Delivery')))IT=null;S.form.ov=!!(IT||AL);S.form.ova=!!AL;S.form.itc=!!(IT&&!AL);if(AL)S.form.c=CATS.includes(AL.c)?AL.c:'Other';else if(IT)S.form.c=IT.c;const AT=AL&&AL.t||(IT0&&IT0.t);{const dm=(S.useOther&&S.other.mcc)||mccs((MM[r.m]||[])[0])[0]||'',it=PU?{t:PU.t,s:PU.s||PU.c,m:mccs(PU)[0]}:IT0?{t:IT0.t,s:IT0.s||IT0.c,m:IT0.mcc}:{t:S.eff||q,s:(MCCT[dm]||[''])[0],m:dm};S.pur={...it,c:S.form.c}}
   S.note=NM+(AL?`${S.eff} codes ${AT.toLowerCase()} as ${S.form.c}${mccs(AL)[0]?' (MCC '+mccs(AL)[0]+')':''}, so ${S.eff} offers are not applied. This is how the merchant is set up in the app. Your bank may code it differently.`:IT?`${IT.c==='Gift Cards'?'Gift cards have their own category code, separate from wallet top-ups':IT.t+' usually counts as '+IT.c+(IT.mcc?' (MCC '+IT.mcc+')':'')+' whatever the store'}, so card offers for ${S.eff||q} still apply, except on cards that exclude ${IT.c}. This is a general rule. Your bank may code it differently.`:r.m?'':(S.useOther&&S.other.mcc)?`${q} was treated as ${r.c} (MCC ${S.other.mcc} from the scanned QR code).`:r.hint?`${q} was treated as ${r.c}.`:`${q} was treated as ${r.c}${r.ai?' (AI guess)':' (best estimate)'}.`);S.other.mcc='';
-  S.loading=false;if(S.auth&&me()){S.res=recommend();adPick()}S.fresh=true;save();const snap=pkSnap();render();pkMorph(snap)}
+  S.loading=false;if(S.auth&&me()){S.res=recommend();adPick()}const snap=pkSnap();S.fresh=!snap;save();render();pkMorph(snap)}
 const inr2=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const resLim=()=>S.res?S.res.length:0;
 function selCard(i){if(!S.res||!S.res[i])return;if(S.sel!==i)clearCd();S.sel=i;if(S.saved){S.saved=false;render();return}
