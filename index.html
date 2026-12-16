@@ -4705,7 +4705,7 @@ function tvHacks(kind,brand,intl){const banks=new Set(myCards().map(c=>c.bank));
   return TRV.hacks.filter(h=>{const w=h.when;if(w.kind&&w.kind!==kind)return false;if(w.brand&&w.brand!==brand)return false;if(w.other&&['Air India','IndiGo','SpiceJet'].includes(brand))return false;if(w.intl&&!intl)return false;if(h.when.brand==='Air India'&&kind!=='flight')return false;return true})
     .map(h=>({...h,lines:h.by?Object.entries(h.by).filter(([b])=>b==='*'||banks.has(b)).map(([b,t])=>({b,t})):[]}))}
 function travelTab(){const v=S.tv||(S.tv={k:'flight',q:'',amt:'',intl:false,run:false});const bl=TRV.brands.flight,fl=v.k==='flight';
-  if(!S.tvSeen||!S.tvSeen[v.k])setTimeout(()=>tvIntro(v.k),250);
+  {const _m=me()||{};if(!(S.tvSeen&&Object.keys(S.tvSeen).length)&&!(_m.tvDone&&Object.keys(_m.tvDone).length)&&!(_m.gd&&_m.gd.travel))setTimeout(()=>tvIntro(v.k),250)}
   const go="tvGo()";
   const site=TRV.web[v.q],links=fl?[['MakeMyTrip','https://www.makemytrip.com/flights/'],['Cleartrip','https://www.cleartrip.com/flights'],['ixigo','https://www.ixigo.com/flights'],...(site?[[v.q,'https://www.'+site+'/']]:[['Air India','https://www.airindia.com/'],['IndiGo','https://www.goindigo.in/']])]:[['MakeMyTrip','https://www.makemytrip.com/hotels/'],['Cleartrip','https://www.cleartrip.com/hotels'],['ixigo','https://www.ixigo.com/hotels'],['Booking.com','https://www.booking.com/']];
   return `<section class="tvw pk2 tvw2"><header class="pkhd"><div><h1>Book travel smarter</h1><p>The best card and the best place to book.</p></div><button type="button" class="pkq" onclick="tvIntro(S.tv.k,true)" aria-label="How does this work?">?</button></header>
