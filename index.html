@@ -1808,10 +1808,11 @@ html.pkmorph{overflow-anchor:none}html.pkmorph .rin,html.pkmorph .tvr{animation-
 /* pre-pay card: centred vertically */
 .ppcard .pp3d{top:50%!important;transform:translateY(-50%)}.ppcard .pp3d.v{top:50%!important}
 /* result cards: same look as the pre-pay card */
-.pkrow>.pp3d.tvcard{width:132px!important;margin:4px 4px 4px 6px!important}.pkrow>.pp3d.tvcard.v{width:70px!important;margin:4px 31px 4px 37px!important}
+.pkrow>.pp3d.tvcard{width:132px!important;margin:4px 18px 4px -4px!important}.pp3d .adshine{animation-iteration-count:1!important;animation-fill-mode:forwards!important;animation-delay:.3s}.pkrow>.pp3d.tvcard.v{width:70px!important;margin:4px 31px 4px 37px!important}
 .pkrow>.pp3d.tvcard .pp3di.adimg-in,.tvr .pp3d.tvcard .pp3di.adimg-in{border-radius:9px;transform:rotateZ(-8deg) rotateY(-10deg) rotateX(5deg);animation:none;box-shadow:-14px 24px 36px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1),0 0 28px color-mix(in srgb,var(--ac) 22%,transparent)}
 .tvr .pp3d.tvcard{width:132px!important}.tvr .pp3d.tvcard.v{width:70px!important;margin:0 31px!important}
-@media (max-width:480px){.pkrow>.pp3d.tvcard,.tvr .pp3d.tvcard{width:110px!important}.pkrow>.pp3d.tvcard.v,.tvr .pp3d.tvcard.v{width:58px!important;margin:4px 26px!important}}
+@media (max-width:480px){.pkrow>.pp3d.tvcard,.tvr .pp3d.tvcard{width:110px!important}.pkrow>.pp3d.tvcard{margin:4px 14px 4px -6px!important}.pkrow>.pp3d.tvcard.v,.tvr .pp3d.tvcard.v{width:58px!important;margin:4px 26px!important}}
+.pkgo.busy{opacity:.85}.spin.sm{width:16px;height:16px;border-width:2px;margin-right:8px;display:inline-block;vertical-align:-3px}
 /* UX tips */
 :is(button,a,[role=button],.res,input,label){touch-action:manipulation}
 :is(.btn,.cdb,.lnkb,.res,.chipb,.othbtn,.cpy,.popx,.airchip,.gb,.howb):active{transition-duration:0s!important}
@@ -2371,13 +2372,13 @@ function finishSetup(){if(!(S.pick||[]).length)return err('Pick at least one car
 function pkSnap(){const sec=document.querySelector('.pk2');if(!sec||calm())return null;const r=sec.getBoundingClientRect(),g=sec.cloneNode(true);g.removeAttribute('id');g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return {h:r.height,g}}
 function pkMorph(sn){if(!sn)return;const sec=document.querySelector('.pk2');if(!sec||!sec.animate)return;const h1=sec.getBoundingClientRect().height;if(Math.abs(h1-sn.h)<4)return;
   const kids=[...sec.children],gh=sn.g;gh.classList.add('pkghost');gh.setAttribute('aria-hidden','true');gh.style.cssText='position:absolute;left:0;right:0;top:0;margin:0;pointer-events:none';
-  sec.style.position='relative';sec.style.overflow='hidden';sec.appendChild(gh);
+  sec.style.position='relative';sec.style.overflow='hidden';
   const D=420,E='cubic-bezier(.2,.8,.2,1)';
   const a=sec.animate([{height:sn.h+'px'},{height:h1+'px'}],{duration:D,easing:E});
-  gh.animate([{opacity:1},{opacity:0}],{duration:D*.45,easing:'ease-out',fill:'forwards'});
-  kids.forEach(k=>{if(k.classList.contains('pkhd'))return;k.animate([{opacity:0},{opacity:1}],{duration:D*.6,delay:D*.3,easing:'ease-out',fill:'backwards'})});document.documentElement.classList.add('pkmorph');
-  gh.querySelector('.pkhd')&&(gh.querySelector('.pkhd').style.visibility='hidden');
-  a.onfinish=a.oncancel=()=>{gh.remove();sec.style.position='';sec.style.overflow='';setTimeout(()=>document.documentElement.classList.remove('pkmorph'),400)}}
+  
+  kids.forEach(k=>{if(k.classList.contains('pkhd'))return;k.animate([{opacity:0},{opacity:1}],{duration:D*.55,delay:D*.15,easing:'ease-out',fill:'backwards'})});document.documentElement.classList.add('pkmorph');
+  
+  a.onfinish=a.oncancel=()=>{sec.style.position='';sec.style.overflow='';setTimeout(()=>document.documentElement.classList.remove('pkmorph'),400)}}
 /* ---------- report a missing merchant ---------- */
 let RM=null;
 const rmPill=()=>`<button type="button" class="rmpill" onclick="rmOpen()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h10"/><path d="M3 10l1.6-5h12.8L19 10"/><path d="M3 10a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/><path d="M19 15v6M16 18h6"/></svg>Merchant not on PiKa? Suggest it</button>`;
@@ -2888,7 +2889,7 @@ function localGuess(n,h){const t=(n+' '+h).toLowerCase(),hit=CATS.find(x=>h&&(x.
 async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';
   if(S.useOther){q=S.other.n.trim();hint=S.other.c.trim();if(!q)return err('Enter the custom merchant name.','qerr')}
   else{if(!q)return err('Type a merchant name first.','qerr');const k=MERCH.find(x=>x!=='Other'&&x.toLowerCase()===q.toLowerCase());if(!k)return err('Pick a merchant from the list, or choose Other.','qerr');q=k}
-  if(S.tryIt===1)S.tryIt=2;me().tried=1;S.pkEd=0;S.loading=true;S.res=null;S.resAll=0;S.pur=null;S.saved=false;S.note='';S.sel=0;S.amtUsed=Math.max(0,parseFloat(S.amt)||0);render();
+  if(S.tryIt===1)S.tryIt=2;me().tried=1;S.pkEd=0;S.loading=true;S.res=null;S.resAll=0;S.pur=null;S.saved=false;S.note='';S.sel=0;S.amtUsed=Math.max(0,parseFloat(S.amt)||0);{const b=document.querySelector('.pkgo');if(b){b.disabled=true;b.classList.add('busy');b.innerHTML='<span class="spin sm" aria-hidden="true"></span>Checking your cards…'}else render()}
   const wait=new Promise(r=>setTimeout(r,280));
   const[r]=await Promise.all([guessCat(q,hint),wait]);S.form.m=r.m||'Other';S.eff=r.m||q;S.form.c=r.c;let NM='';if(!S.form.i&&String(S.iq||'').trim()){const f=itemFind(S.iq)[0];if(f)S.form.i=f;else NM=`No item matched "${S.iq.trim()}", so this was treated as a regular purchase. `}let IT=ITEMS[S.form.i],IT0=IT,AL=null,PU=null;const nt=x=>String(x||'').toLowerCase().trim();if(r.m&&MM[r.m]){const x=MM[r.m].find((e,k)=>k&&((e.i&&e.i===S.form.i)||(nt(e.t)&&(nt(e.t)===nt(IT&&IT.t)||nt(e.t)===nt(S.iq)))));if(x){AL=x;PU=x;if(!IT0)NM=''}if(AL&&AL.c===r.c){AL=null;IT=null}}
   if(IT&&!AL&&(IT.c===r.c||(IT.c==='Dining'&&r.c==='Food Delivery')))IT=null;S.form.ov=!!(IT||AL);S.form.ova=!!AL;S.form.itc=!!(IT&&!AL);if(AL)S.form.c=CATS.includes(AL.c)?AL.c:'Other';else if(IT)S.form.c=IT.c;const AT=AL&&AL.t||(IT0&&IT0.t);{const dm=(S.useOther&&S.other.mcc)||mccs((MM[r.m]||[])[0])[0]||'',it=PU?{t:PU.t,s:PU.s||PU.c,m:mccs(PU)[0]}:IT0?{t:IT0.t,s:IT0.s||IT0.c,m:IT0.mcc}:{t:S.eff||q,s:(MCCT[dm]||[''])[0],m:dm};S.pur={...it,c:S.form.c}}
