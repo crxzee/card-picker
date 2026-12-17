@@ -3666,7 +3666,7 @@ function halftoneChart(ser,months,sel,mx,opt){opt=opt||{};const W=600,H=190,T=14
     return x=>{let i=Math.min(n-2,Math.max(0,px.findIndex((q,j)=>x>=q&&x<=px[j+1])));if(i<0)i=0;const h=px[i+1]-px[i],t=(x-px[i])/h,t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*py[i]+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*py[i+1]+(t3-t2)*h*m[i+1]}};
   const px=months.map((k,i)=>xs(i));let cum=new Array(months.length).fill(0);const bounds=[];
   ser.forEach(x=>{const lo=cum.slice();cum=cum.map((c,i)=>c+x.v[i]);const up=cum.slice(),fl=mono(px,lo.map(Y)),fu=mono(px,up.map(Y)),L=[],U=[];for(let j=0;j<N;j++){const xx=x0+(x1-x0)*j/(N-1);L.push(fl(xx));U.push(fu(xx))}bounds.push({x,L,U,up})});
-  if(!tot.some(v=>v>0))return '<p class="mu" style="margin:0 0 8px">No spend recorded yet.</p>';
+  if(!tot.some(v=>v>0)&&!opt.empty)return '<p class="mu" style="margin:0 0 8px">No spend recorded yet.</p>';
   const sp=7,rmax=3.1,rows=Math.ceil(H/(sp*.866))+1,dots=bounds.map(()=>[]);
   for(let r=0;r<rows;r++){const y=r*sp*.866;for(let c=0;c*sp<=W+sp;c++){const x=c*sp+(r%2?sp/2:0);if(x<x0||x>x1)continue;const j=Math.round((x-x0)/(x1-x0)*(N-1));
     for(let k=0;k<bounds.length;k++){const u=bounds[k].U[j],l=bounds[k].L[j];if(y>=u&&y<=l-.5||(y>=u&&y<=l)){const th=l-u;if(th<1.5)break;const d=y-u,rad=rmax*Math.max(.16,1-Math.min(1,d/Math.min(th,70))*.86);dots[k].push([x,y,rad]);break}}}}
@@ -3715,6 +3715,12 @@ function liftCol(h){const m=/^#?([0-9a-f]{6})$/i.exec(String(h||'').trim());if(!
 function chartColFn(all,cn,names){const PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],UC=(me()||{}).ccol||{},CC={};
   all.forEach(e=>{const n=cn(e);if(CC[n])return;const c=entCard(e);if(c&&c.col)CC[n]=liftCol(c.col)});
   return nm=>UC[nm]||CC[nm]||PAL[Math.max(0,names.indexOf(nm))%PAL.length]}
+/* History before the first spend: an empty chart for this month and every card at ₹0, so the page shows what will fill in */
+function histEmptyChart(){const cs=myCards();if(!cs.length)return'';const n=new Date(),td=n.getDate(),mn=n.toLocaleString('en-IN',{month:'short'}),days=[];for(let d=1;d<=Math.max(2,td);d++)days.push(d);
+  const names=cs.map(cname),UC0=(me()||{}).ccol||{},cf0=chartColFn([],x=>x,names),colF=nm=>{const c=cs.find(k=>cname(k)===nm);return UC0[nm]||(c&&c.col?liftCol(c.col):cf0(nm))},ser=cs.map(c=>({n:cname(c),col:colF(cname(c)),v:days.map(()=>0)})),last=days.length-1,L=days.length,
+    ticks=L<=8?days.map((_,i)=>i):[...new Set([0,Math.round(last/4),Math.round(last/2),Math.round(last*3/4),last])];
+  const chart=halftoneChart(ser,days.map(String),String(days[last]),5000,{yax:1,ticks,lab:k=>k+' '+mn,aria:'No spends yet this month.',empty:1});
+  return `<div class="hsrow"><h3 class="hs">This month by card</h3></div><div class="box" style="margin-top:0"><div class="mdtop"><p class="scrd"><span class="sdbig">${inr2(0)}</span><span class="sdsub">No spends yet this month</span></p></div>${chart}<div class="bhd"><b>${mLab(mKey(n.getTime()),1)} so far</b><span>${inr2(0)}</span></div>${cs.map(c=>mdCardRow({n:cname(c),col:colF(cname(c)),v:0,c},0)).join('')}</div>`}
 /* this month's cards, each in its own rounded box with the 3D card picture */
 function mdCardRow(x,tot){const c=x.c,pc=tot?Math.round(x.v/tot*100):0,v=c&&FACEIMG[c.id]&&FACEIMG[c.id].v;
   return `<div class="mdcard" style="--cc:${x.col}"${c?` role="button" tabindex="0" onclick="openPop('${c.id}')" onkeydown="if(event.key==='Enter'){openPop('${c.id}')}" aria-label="${esc(x.n)}: ${inr2(x.v)} this month. Open card details."`:''}>${c?`<div class="pp3d mdc3${v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`:`<span class="mdcdot" aria-hidden="true"></span>`}
@@ -3739,7 +3745,7 @@ function chartCol(n,v){const m=me();if(n==null){delete m.ccol}else{m.ccol=Object
 function historyTab(){const all=histMine(),months=histMonths(),cur=months[months.length-1];if(!S.hm||!months.includes(S.hm))S.hm=cur;
   const ppl=(me().prepays||[]).map(p=>({...p,pp:true,m:'Pre-payment',hasT:true,d:p.d||new Date(p.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}));
   const cn=e=>{const c=entCard(e);return c?cname(c):(e.card||'Card')},PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],names=[...new Set(all.map(cn))].sort(),UC=me().ccol||{},colN=chartColFn(all,cn,names),ccol=e=>colN(cn(e));
-  if(!all.length)return `<h2 class="hi" style="margin-top:0">${SI('clock')}History</h2><div class="box"><p style="margin-top:0"><b>${ppl.length?'No spends yet.':'Nothing here yet.'}</b></p><p class="mu">Use Picker, then swipe to confirm you used it. Your statement, monthly spend per card and repayments show up here.</p><button class="btn" onclick="tab('pick')">Open Picker</button></div>${ppl.length?`<h3 class="hs">Statement</h3>${ppl.slice().sort((a,b)=>b.ts-a.ts).map(e=>ppRowHTML(e,cn)).join('')}`:''}`;
+  if(!all.length)return `<h2 class="hi" style="margin-top:0">${SI('clock')}History</h2>${histEmptyChart()}<div class="box"><p style="margin-top:0"><b>${ppl.length?'No spends yet.':'Nothing here yet.'}</b></p><p class="mu">Use Picker, then swipe to confirm you used it. Your statement, monthly spend per card and repayments show up here.</p><button class="btn" onclick="tab('pick')">Open Picker</button></div>${ppl.length?`<h3 class="hs">Statement</h3>${ppl.slice().sort((a,b)=>b.ts-a.ts).map(e=>ppRowHTML(e,cn)).join('')}`:''}`;
   const byM={};months.forEach(k=>byM[k]={});all.forEach(e=>{const k=mKey(e.ts);if(byM[k]&&e.amt>0){const n=cn(e);(byM[k][n]=byM[k][n]||{n,col:ccol(e),v:0}).v+=+e.amt}});
   const tot=k=>Object.values(byM[k]).reduce((a,x)=>a+x.v,0),mx=Math.max(1,...months.map(tot));
   const thisM=all.filter(e=>mKey(e.ts)===cur),spent=thisM.reduce((a,e)=>a+(+e.amt||0),0),rew=thisM.reduce((a,e)=>a+(+e.rw||0),0),due=all.filter(e=>e.pay==='due'&&e.amt>0),dueT=due.reduce((a,e)=>a+(+e.amt),0);
