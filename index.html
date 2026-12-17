@@ -2312,8 +2312,8 @@ const $=id=>document.getElementById(id);
   const lim=o=>{const r=o.r,half=(o.vert?o.h:o.w)/2-2;return o.vert?[r.top+half,r.bottom-half]:[r.left+half,r.right-half]};
   /* draw: shell gets the stretch, the magnified content never does */
   const draw=o=>{const r=o.r,[a0,a1]=lim(o);let c=Math.max(a0,Math.min(a1,o.x));
-    const ov=o.drag?(o.pt<a0?o.pt-a0:o.pt>a1?o.pt-a1:0):0,maxE=(o.vert?o.h:o.w)*.07,ext=Math.sign(ov)*maxE*(1-Math.exp(-Math.abs(ov)/40));
-    const vs=Math.min((o.vert?o.h:o.w)*.04,Math.abs(o.v)*.005);
+    const ov=o.drag?(o.pt<a0?o.pt-a0:o.pt>a1?o.pt-a1:0):0,maxE=(o.vert?o.h:o.w)*.1,ext=Math.sign(ov)*maxE*(1-Math.exp(-Math.abs(ov)/40));
+    const vs=Math.min((o.vert?o.h:o.w)*.05,Math.abs(o.v)*.006);
     let along=(o.vert?o.h:o.w)+Math.abs(ext)+vs,across=(o.vert?o.w:o.h);c+=ext/2;
     along*=o.g;across*=.94+.06*o.g;
     if(o.m>0){const t=o.m,e=t*t*(3-2*t),b=o.tr,bc=o.vert?b.top+b.height/2:b.left+b.width/2;c=c+(bc-c)*e;along=along+((o.vert?b.height:b.width)-along)*e;across=across+((o.vert?b.width:b.height)-across)*e}
@@ -4191,7 +4191,7 @@ let WHL=null,WHC=[];
 function wheelInit(){const w=$('whl');if(!w){if(WHL){cancelAnimationFrame(WHL.raf);WHL=null}return}if(WHL&&WHL.el===w)return;if(WHL)cancelAnimationFrame(WHL.raf);
   const cs=WHC.slice(),N=cs.length,step=360/WSL,cap=$('whlcap'),slots=[...w.querySelectorAll('.whl-c')],FACE_=cs.map(c=>faceSVG(c)),V=cs.map(c=>!!(FACEIMG[c.id]&&FACEIMG[c.id].v)),cur=slots.map(()=>-1),lv=slots.map(()=>-1),fl=slots.map(()=>null);
   const SPD=-.05,md=(x,n)=>((x%n)+n)%n;
-  const fit=()=>{const cw=w.clientWidth||w.parentElement.clientWidth||340,big=cw>520,W=big?Math.round(Math.min(290,cw*.4)):150,R=big?Math.round((cw/2-W*.2)/.707):Math.max(150,Math.min(250,Math.round(cw*.5)));w.style.setProperty('--cw',W+'px');w.style.setProperty('--r',R+'px')};fit();requestAnimationFrame(fit);addEventListener('resize',fit);
+  const fit=()=>{const cw=w.clientWidth||w.parentElement.clientWidth||340,big=cw>520,R=big?Math.round((cw/2-Math.min(290,cw*.4)*.2)/.707):Math.max(150,Math.min(250,Math.round(cw*.5))),W=Math.round(Math.min(big?Math.min(290,cw*.4):150,2*R*Math.sin(Math.PI/WSL)-12)); /* same 360 ring; cards sized so neighbours never overlap */w.style.setProperty('--cw',W+'px');w.style.setProperty('--r',R+'px')};fit();requestAnimationFrame(fit);addEventListener('resize',fit);
   const st=WHL={el:w,rot:0,v:calm()?0:SPD,drag:false,last:0,lx:0,idle:0,raf:0,front:-1};
   const draw=()=>{let fk=0,fb=-2;
     slots.forEach((c,k)=>{const u=k*step+st.rot,t=Math.floor((u+180)/360),a=u-t*360,idx=md(k-t*WSL,N),kc=Math.cos(a*Math.PI/180),L=Math.round((1-kc)/2*5),back=Math.abs(a)>90;
