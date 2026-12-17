@@ -1843,6 +1843,8 @@ body.staged .gnav,body.staged .airfab{opacity:.25}
 @keyframes mrev{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 :is(#app.tabin,.rin) .adimg-in>*:not(.adshine):not(.mdone){-webkit-mask-image:linear-gradient(100deg,#000 38%,transparent 62%);mask-image:linear-gradient(100deg,#000 38%,transparent 62%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:mrev .8s cubic-bezier(.3,.7,.2,1) .12s backwards}
 @media (prefers-reduced-motion:reduce){body.staged #app>*{transform:none!important;filter:brightness(.6)!important}}
+
+.whl-c{will-change:transform!important;filter:none!important}.whl-f{position:relative}.whl-f::after{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--sf,#0e0e0e);opacity:var(--dim,0);pointer-events:none;transition:opacity .25s}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3998,10 +4000,10 @@ function mrLab(k){const L=[].concat(k),B=(typeof TRV!=='undefined'&&TRV.brands)|
   if(fl.length+ht.length<2)return L.slice(0,2).join(', ');const rest=L.filter(x=>!fl.includes(x)&&!ht.includes(x));
   return [...rest.slice(0,1),fl.length&&ht.length?'Airlines/Hotels':fl.length?'Airlines':'Hotels'].join(', ')}
 function c3best(c){let b=null;(c.rules||[]).forEach(k=>{if(!b||+k.r>+b.r)b=k});const base=+(c.baseOn??c.base)||0;
-  if(!b||+b.r<=base)return 'Up to '+rr(base)+'% on everything';const w=mrLab;return 'Up to '+rr(b.r)+'% · '+(b.m?w(b.m):b.c||'select spends')}
+  const K=pk(c);if(!b||+b.r<=base)return 'Up to '+rr(base*K)+'% on everything';const w=mrLab;return 'Up to '+rr(b.r*K)+'% · '+(b.m?w(b.m):b.c||'select spends')}
 function c3top(c){const out=[],seen=new Set(),w=mrLab;
-  const B=+(c.baseOn??c.base)||0;[...(c.rules||[])].filter(k=>+k.r>B).sort((x,y)=>(+y.r)-(+x.r)).forEach(k=>{const l=k.m?w(k.m):k.c;if(!l||seen.has(l)||out.length>=3)return;seen.add(l);out.push([rr(k.r)+'%',l])});
-  out.push([rr(B)+'%',out.length?'Everything else':'On every spend']);return out}
+  const K=pk(c),B=+(c.baseOn??c.base)||0;[...(c.rules||[])].filter(k=>+k.r>B).sort((x,y)=>(+y.r)-(+x.r)).forEach(k=>{const l=k.m?w(k.m):k.c;if(!l||seen.has(l)||out.length>=3)return;seen.add(l);out.push([rr(k.r*K)+'%',l])});
+  out.push([rr(B*K)+'%',out.length?'Everything else':'On every spend']);return out}
 function lgavInit(){const l=document.querySelector('.lgav');if(!l||l.dataset.on)return;l.dataset.on='1';
   const sel=l.querySelector('[aria-checked="true"],.on');if(sel)l.scrollLeft=Math.max(0,sel.offsetLeft-l.clientWidth/2+sel.offsetWidth/2);
   l.addEventListener('wheel',e=>{if(l.scrollWidth<=l.clientWidth)return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){l.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
@@ -4101,7 +4103,7 @@ function wheelInit(){const w=$('whl');if(!w){if(WHL){cancelAnimationFrame(WHL.ra
   const draw=()=>{let fk=0,fb=-2;
     slots.forEach((c,k)=>{const u=k*step+st.rot,t=Math.floor((u+180)/360),a=u-t*360,idx=md(k-t*WSL,N),kc=Math.cos(a*Math.PI/180),L=Math.round((1-kc)/2*5),back=Math.abs(a)>90;
       if(idx!==cur[k]){cur[k]=idx;c.firstElementChild.innerHTML=FACE_[idx];c.classList.toggle('v',V[idx]);c.style.setProperty('--glow',glowOf(cs[idx]))}
-      if(L!==lv[k]){lv[k]=L;c.style.filter=L?`blur(${(L*1.2).toFixed(1)}px) brightness(${(1-L*.07).toFixed(2)})`:'';c.style.opacity=(1-L*.08).toFixed(2)}
+      if(L!==lv[k]){lv[k]=L;c.style.setProperty('--dim',Math.min(.7,L*.17).toFixed(2))} /* no CSS filter/opacity here: iPhone Safari flattens and smears 3D cards that have them */
       if(back!==fl[k]){fl[k]=back;c.firstElementChild.style.transform=back?'rotateY(180deg)':''}
       if(kc>fb){fb=kc;fk=k}});
     const fi=cur[fk];if(fi!==st.front){st.front=fi;if(cap){{const t=c3top(cs[fi])[0];cap.innerHTML=`<span class="wct"><b>${esc(cname(cs[fi]))}</b><small>${t?esc(t[0])+' · '+esc(t[1]):'Tap for details'}</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i>`}cap.dataset.id=cs[fi].id;cap.setAttribute('aria-label','Open details for '+cname(cs[fi]))}slots.forEach((c,k)=>c.classList.toggle('front',k===fk))}
