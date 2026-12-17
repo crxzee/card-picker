@@ -3689,7 +3689,7 @@ function gvCalc(cid,b,a){const c=cardById(cid),R=GVR[cid];if(!c||!R||!(a>0))retu
   const per=+c.per||150,pts=+c.pts||5,base=Math.floor((a+gvFee(b,a))/per)*pts,raw=base*(R.m-1),usedV=mon.reduce((t,e)=>t+(e.gv.xp||0),0),usedD=today.reduce((t,e)=>t+(e.gv.xp||0),0);
   let left=R.vc-usedV;if(R.dc)left=Math.min(left,R.dc-usedD);left=Math.max(0,left);const xp=Math.min(raw,left),tot=base+xp,pv=Math.round((pvU(c)||0)*1e4)/1e4;
   return gvNet(Object.assign(o,{base,xp,raw,tot,usedV,usedD,vLeft:Math.max(0,R.vc-usedV),dLeft:R.dc?Math.max(0,R.dc-usedD):null,v:Math.round(tot*pv*100)/100,pv,pct:pv?tot*pv/a*100:0,capped:xp<raw,fill:raw>0?Math.ceil((R.vc-usedV)/(pts*(R.m-1)))*per:0}),b)}
-const gvNet=(o,b)=>{o.fp=gvFp(b);o.fee=gvFee(b,o.a);o.net=Math.round((o.v-o.fee)*100)/100;o.npct=o.net/o.a*100;return o};
+const gvNet=(o,b)=>{o.fp=gvFp(b);o.fee=gvFee(b,o.a);o.pct=o.v/(o.a+o.fee)*100;o.net=Math.round((o.v-o.fee)*100)/100;o.npct=o.net/o.a*100;return o};
 const gvBar=(used,cap)=>`<span class="gvbar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,cap?(cap-used)/cap*100:0)).toFixed(1)}%"></i></span>`; /* bar shows what's LEFT */
 const gvList=()=>{const g=S.gv||{};return gvCards().map(c=>gvCalc(c.id,g.b||'',+g.amt||0)).filter(Boolean).sort((a,b)=>b.net-a.net||b.v-a.v)};
 function gvDetail(x){const g=S.gv,n=v=>Math.round(v).toLocaleString('en-IN');let h='<div class="gvdet">';
@@ -3716,7 +3716,7 @@ function gvResults(){const g=S.gv,L=gvList(),n=v=>Math.round(v).toLocaleString('
       <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.capped?'<span class="tag" style="background:none;border:1px solid #ff8a80;color:#ff8a80">Cap reached</span>':''}${x.over>0?'<span class="tag" style="background:none;border:1px solid #ff8a80;color:#ff8a80">Over brand limit</span>':''}</div>
       <div class="row pkrow"><div class="pp3d tvcard${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}<span class="adshine"></span></div></div>
       <div class="pktx"><b>${esc(cname(c))}</b><div class="mu">${x.cash?rr(x.R.cb)+'% SmartBuy cashback':n(x.base)+' base + '+n(x.xp)+' SmartBuy bonus ('+x.R.m+'X)'}</div></div>
-      <div class="rwd"><div class="rate">${rr(x.pct)}%</div><div class="gain">${inr2(Math.round(x.v))}</div>${x.fee?`<div class="gvnr${x.net<0?' gvneg':''}">${(Math.round(x.npct*10)/10).toLocaleString('en-IN')}% net</div>`:''}<div class="mu">on ${inr2(x.a)}</div></div></div>
+      <div class="rwd"><div class="rate">${(Math.round(x.pct*10)/10).toLocaleString('en-IN')}%</div><div class="gain">${inr2(Math.round(x.v))}</div>${x.fee?`<div class="gvnr${x.net<0?' gvneg':''}">${(Math.round(x.npct*10)/10).toLocaleString('en-IN')}% net</div>`:''}<div class="mu">on ${x.fee?'₹'+Math.round(x.a+x.fee).toLocaleString('en-IN'):inr2(x.a)}</div></div></div>
       ${on?gvDetail(x):''}</div></div>${on?GVSW():''}`}).reduce((A,h1,i)=>A+h1+(i===0&&L.length>1?'<h2 class="pkrh">Other cards</h2>':''),'')}
 function gvGo(){const g=S.gv,b=String(g.b||'').trim(),a=+g.amt||0;
   if(!b){err('Type the gift card brand, like Amazon Pay.','gverr');const i=$('gvb');if(i)i.focus();return}
