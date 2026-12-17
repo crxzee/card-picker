@@ -1934,6 +1934,22 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .ppbanks span svg{color:#1fb866}.ppbanks span.me{border-color:var(--ac);color:var(--ac)}
 .itc.on .ppbanks span{animation:iaupi .55s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(.2s + var(--i) * .12s)}
 @media (prefers-reduced-motion:reduce){#ppiov *{animation:none!important}.pptype{max-width:100%}.pplv.b,.ppltag,.ppstamp,.ppnot{opacity:1}.pplv.a{opacity:0}.pplbar i{width:75%;background:#f5c542}}
+
+/* Pre-pay deck: one idea per card, big picture, short line, centred */
+#ppiov .itw{justify-content:center;gap:0}
+#ppiov .ittop{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:16px;right:16px;margin:0;width:auto;max-width:428px;margin-inline:auto}
+#ppiov .itwel span{font-size:14px}#ppiov .itwel b{font-size:22px}
+#ppiov .itst{flex:none!important;height:min(520px,62svh)!important;margin:40px 0 0!important}
+#ppiov .itc{justify-content:center;gap:0;padding:26px 22px!important;overflow:hidden!important}
+#ppiov .itart2{transform:none!important;margin:0 0 26px!important;max-width:310px}
+#ppiov .ia{height:190px}
+#ppiov .itc h2{font-size:26px;margin:0 0 10px}
+#ppiov .itc p{font-size:16.5px;max-width:300px}
+#ppiov .itdots{margin:22px 0 18px!important}
+#ppiov .itbtns{margin-top:0}
+#ppiov #itbk[style*="hidden"]{display:none}
+#ppiov .itc{width:100%!important;height:100%!important}
+#ppiov .itw{max-width:440px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3665,21 +3681,21 @@ function ppDeck(c){const b=c&&PPB[c.bank]?c.bank:'Axis Bank',f=PPB[b],bk=bshort(
   NO='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   fc=`<span class="ifc">${c?faceSVG(c):''}</span>`,nm=c?esc(cname(c)):'Your card';
   return [
- {t:'Pay your card before the bill',d:'Pre-pay lets you put money into your credit card <b>any time</b>, even when no bill has been made yet.',s:['Pick the card and enter an amount','PiKa opens your UPI app with everything filled in','The money goes straight to your card'],
+ {t:'Pay your card before the bill',d:'Put money into your card <b>any time</b>, even before a bill is made.',
   h:()=>`<div class="ia ia-pp1"><div class="iachip"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>No bill yet · <b>₹0 due</b></div><div class="iar">${fc}<span><b>${nm}</b><small>Pre-pay any amount</small></span><em class="w">₹20,000</em><i class="iapay">Pay</i></div><div class="iaupi">${[['G','GPay'],['P','PhonePe'],['Y','Paytm'],['S','slice']].map(([k,n],i)=>`<span style="--i:${i}"><img src="${UPIIC[k]}" alt="">${n}</span>`).join('')}</div></div>`},
- {t:'Unlock your limit early',d:'Used most of your limit and the bill isn’t out yet? Pre-pay what you’ve spent and that limit opens up again right away.',s:['Great before a big purchase or a trip','No need to wait for the statement date','You can pre-pay as many times as you like'],
+ {t:'Unlock your limit early',d:'Pre-pay what you’ve spent and your limit opens up again <b>right away</b>.',
   h:()=>`<div class="ia ia-lim"><div class="pplbox"><div class="pplhd"><span>Available limit</span><b><i class="pplv a">₹15,000</i><i class="pplv b">₹75,000</i></b></div><span class="pplbar"><i></i></span><div class="pplft"><span>₹1,00,000 limit</span><span class="ppltag">Pre-paid ₹60,000 ${CK}</span></div></div></div>`},
- {t:'Every card has its own UPI ID',d:`Your bank gives every credit card a <b>bill-pay UPI ID</b>. Money sent to it lands on that card. PiKa just builds it for you from your mobile number and card digits.`,s:[`For ${esc(bk)}: ${esc(f.h)}`,'You set it up once per card','Change it any time in the card’s settings'],
+ {t:'Every card has its own UPI ID',d:'Your bank gives each card a <b>bill-pay UPI ID</b>. PiKa builds it for you.',
   h:()=>`<div class="ia ia-upi"><div class="ppuid"><small>${esc(bk)} bill-pay UPI ID</small><b class="ppmono"><span class="pptype">${esc(ex)}</span><i class="ppcar"></i></b></div><div class="ppflow"><span>Your UPI app</span><i class="ppdot"></i><span>${esc(bk)}</span><i class="ppdot d2"></i><span class="ppcard">${fc}</span></div></div>`},
- {t:'No money goes through PiKa',d:'You pay with your own UPI app, straight to your bank. PiKa never sees or holds your money, it only fills in the details. This is how your bank accepts card payments any time.',s:['PiKa fills in the UPI ID and amount','Your UPI app sends the money to your bank','Your bank adds it to your card'],n:'Your bank usually updates the available limit within a few hours.',
+ {t:'Your money never touches PiKa',d:'You pay from your own UPI app, <b>straight to your bank</b>.',
   h:()=>`<div class="ia ia-safe"><div class="ppsafe"><span class="ppnode">You</span><span class="pparrow"><i></i></span><span class="ppnode bk">${esc(bk)}</span></div><div class="ppnot"><span class="ppnode pk">PiKa</span><span class="ppx">${NO}never touches your money</span></div></div>`},
- {t:'Why not a bill-pay app?',d:'Most bill-pay apps only let you pay once a bill is made and an amount is due. Pre-pay sends money straight to your card’s UPI ID, so it works <b>even with no bill</b>.',s:['Pay any amount, any day','No waiting for the statement','Clear spends as soon as you make them'],
+ {t:'Works even with no bill',d:'Most bill-pay apps need a bill first. <b>Pre-pay doesn’t.</b>',
   h:()=>`<div class="ia ia-cmp"><div class="ppcmp"><div class="ppcol bad"><b>Bill-pay apps</b><span>${NO}Needs a bill</span><span>${NO}Due amount only</span><em class="ppstamp">Can’t pay</em></div><div class="ppcol good"><b>Pre-pay</b><span>${CK}Any time</span><span>${CK}Any amount</span><em class="ppstamp ok">Paid</em></div></div></div>`},
- {t:'Only on select banks',d:'Pre-pay works on cards from banks that give each card its own bill-pay UPI ID. You’ll see <b>Pre-pay card</b> only on those cards.',s:['More banks will be added as they support it'],
+ {t:'Only on select banks',d:'You’ll see <b>Pre-pay card</b> on cards from these banks.',
   h:()=>`<div class="ia ia-banks"><div class="ppbanks">${Object.keys(PPB).map((x,i)=>`<span style="--i:${i}" class="${x===b?'me':''}">${CK}${esc(bshort(x))}</span>`).join('')}</div></div>`}]}
 function ppIntro(id){const c=cardById(id);IDK=ppDeck(c);IDLAST='Pre-pay now';ITI=0;IDONE=()=>ppIntroDone(id);
   let d=$('ppiov');if(d)d.remove();d=document.createElement('div');d.id='ppiov';
-  const cards=IDK.map((x,k)=>`<article class="itc" data-k="${k}"><div class="itart2" aria-hidden="true">${x.h()}</div><h2>${x.t}</h2><p>${x.d}</p><ol class="itsteps">${x.s.map(y=>`<li><span>${y}</span></li>`).join('')}</ol>${x.n?`<p class="itnote">${x.n}</p>`:''}</article>`).join('');
+  const cards=IDK.map((x,k)=>`<article class="itc" data-k="${k}"><div class="itart2" aria-hidden="true">${x.h()}</div><h2>${x.t}</h2><p>${x.d}</p></article>`).join('');
   d.innerHTML=`<section class="itw" aria-roledescription="carousel" aria-label="How Pre-pay works"><div class="ittop ppitop"><div class="itwel"><span>How it works</span><b>Pre-pay card</b></div><button type="button" class="popx" aria-label="Close" onclick="ppIntroDone(null)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="itst" id="itst">${cards}</div><div class="itdots" id="itdots" aria-hidden="true"></div><div class="itbtns"><button type="button" class="btn ghost" id="itbk" onclick="introGo(-1)">Back</button><button type="button" class="btn" id="itnx" onclick="introNext()">Next</button></div><p class="sr" id="itsr" aria-live="polite"></p></section>`;
   document.body.appendChild(d);document.documentElement.classList.add('ppimode');introInit()}
 function ppIntroDone(id){const m=me();if(m){m.ppSeen=1;save()}const d=$('ppiov');if(d)d.remove();document.documentElement.classList.remove('ppimode');IDK=null;IDONE=null;ITI=0;document.onkeydown=null;if(id)ppOpen(id)}
