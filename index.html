@@ -1987,7 +1987,8 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .gvtagd{background:none!important;border:1px solid #5ee38a;color:#5ee38a!important}
 .gvlist2{margin-top:16px}.gvr{transition:border-color .3s ease,box-shadow .3s ease,background-color .3s ease}.gvr .pp3d.tvcard{transition:width .32s cubic-bezier(.22,.8,.24,1),margin .32s cubic-bezier(.22,.8,.24,1)}.gvr .rate{transition:color .3s ease}
 .gvep{margin-top:6px}.gvep b s{color:var(--mu);font-weight:500;font-size:13px;margin-right:6px}.gvep b{font-size:16px}
-#ulk{--r:0px;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);animation:ulkin .22s ease-out both;
+#ulk{--r:0px;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;animation:ulkin .22s ease-out both}
+.ulkbg{position:absolute;inset:0;background:var(--bg);pointer-events:auto;
   -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px))}
 @keyframes ulkin{from{opacity:0}}
 .ulkc{position:relative;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;color:#1a1300;background:var(--gold);box-shadow:0 0 0 1.5px rgba(255,255,255,.5) inset,0 18px 50px rgba(245,197,66,.35);animation:ulkpop .45s cubic-bezier(.3,1.6,.5,1) both}
@@ -1999,7 +2000,6 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .ulkg{position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--ac);opacity:0}
 #ulk.open .ulkg{animation:ulkring .6s ease-out both}
 @keyframes ulkring{from{transform:scale(.8);opacity:.9}to{transform:scale(1.9);opacity:0}}
-#ulk.iris .ulkc{transition:transform .45s cubic-bezier(.5,0,.2,1),opacity .35s ease;transform:scale(.6);opacity:0}
 .ulkr{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);border-radius:50%;box-shadow:0 0 0 2px var(--ac),0 0 26px 4px rgba(245,197,66,.45);pointer-events:none;opacity:0}
 #ulk.iris .ulkr{opacity:1}
 .gvmc{padding:16px 16px 8px}.gvmh{display:flex;align-items:center;gap:14px}.gvmh .ifc{flex:none;width:72px}.gvmh b{display:block;font-size:17px}.gvmh .mu{font-size:13.5px}
@@ -2956,11 +2956,11 @@ function lgForgot(){let d=$('fgov');if(d)d.remove();d=document.createElement('di
   d.innerHTML=`<div class="popbox paybox" role="dialog" aria-modal="true" aria-labelledby="fgt"><div class="poph"><b id="fgt">Forgot your password?</b>${popX("$('fgov').remove()")}</div><p>PiKa keeps your password only on this device, so nobody can see it or reset it, not even us.</p><p class="mu">You can start a new account here. If you saved a backup from <b>Menu → App data and backup</b>, restore it after you log in to get your cards and history back.</p><button type="button" class="btn" onclick="$('fgov').remove();S.mode='signup';S.msg='';render()">Create a new account</button><button type="button" class="btn ghost" onclick="$('fgov').remove()">I’ll try again</button></div>`;document.body.appendChild(d)}
 /* unlock: the lock pops open, a gold ring bursts, and the app opens through a widening circle */
 function unlockFx(go){if(calm())return go();let d=$('ulk');if(d)d.remove();d=document.createElement('div');d.id='ulk';d.setAttribute('aria-hidden','true');
-  d.innerHTML=`<div class="ulkc"><i class="ulkg"></i><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path class="ulks" d="M21 29v-8a11 11 0 0 1 22 0v8"/><rect x="14" y="29" width="36" height="25" rx="7"/><circle cx="32" cy="41.5" r="3.2" fill="currentColor" stroke="none"/></svg></div><i class="ulkr"></i>`;
+  d.innerHTML=`<i class="ulkbg"></i><div class="ulkc"><i class="ulkg"></i><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path class="ulks" d="M21 29v-8a11 11 0 0 1 22 0v8"/><rect x="14" y="29" width="36" height="25" rx="7"/><circle cx="32" cy="41.5" r="3.2" fill="currentColor" stroke="none"/></svg></div><i class="ulkr"></i>`;
   document.body.appendChild(d);
   setTimeout(()=>{d.classList.add('open');hap()},300);
-  setTimeout(()=>{go();d.classList.add('iris');ulkDock();const a=$('app');if(a)[...a.children].forEach(el=>{const ps=getComputedStyle(el).position;if(ps==='fixed'||ps==='sticky'||el.matches('.gnav,.airfab,.lens,.glens'))return;el.animate([{transform:'scale(.94)',opacity:.4,filter:'blur(6px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:700,easing:'cubic-bezier(.22,.8,.24,1)'})});
-    const t0=performance.now(),D=680,M=Math.hypot(innerWidth,innerHeight)*0.62;const f=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3),r=e*M;d.style.setProperty('--r',r.toFixed(1)+'px');if(k<1)requestAnimationFrame(f);else d.remove()};requestAnimationFrame(f)},720)}
+  setTimeout(()=>{const lc=d.querySelector('.ulkc');if(lc){lc.getAnimations().forEach(x=>x.cancel());lc.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.45)',opacity:.7,offset:.4},{transform:'scale(1.9)',opacity:0}],{duration:380,easing:'cubic-bezier(.22,.8,.24,1)',fill:'forwards'})}go();d.classList.add('iris');ulkDock();const a=$('app');if(a)[...a.children].forEach(el=>{const ps=getComputedStyle(el).position;if(ps==='fixed'||ps==='sticky'||el.matches('.gnav,.airfab,.lens,.glens'))return;el.animate([{transform:'scale(.965)',opacity:.7},{transform:'none',opacity:1}],{duration:650,easing:'cubic-bezier(.22,.8,.24,1)'})});
+    const t0=performance.now(),D=640,R0=50,M=Math.hypot(innerWidth,innerHeight)*0.55;const f=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3),r=R0+e*(M-R0);d.style.setProperty('--r',r.toFixed(1)+'px');if(k<1)requestAnimationFrame(f);else d.remove()};requestAnimationFrame(f)},720)}
 /* bottom bar and Air button rise in with the unlock */
 function ulkDock(){const sp='cubic-bezier(.3,1.35,.45,1)';
   document.querySelectorAll('.gnav').forEach(n=>{n.animate([{translate:'0 130px',opacity:0},{translate:'0 0',opacity:1}],{duration:720,delay:260,easing:sp,fill:'backwards'});
