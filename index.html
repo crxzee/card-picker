@@ -1957,6 +1957,10 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .pkseg button.on{background:var(--gold,var(--ac));color:#1a1400;border-color:rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 14px -4px color-mix(in srgb,var(--ac) 55%,transparent)}
 .pkseg button:not(.on):hover{color:var(--tx)}
 :root:not([data-theme=dark]) .pkseg button.on{border-color:rgba(255,255,255,.95)}
+
+.pkseg{position:relative}.pkseg>button{position:relative;z-index:1}
+.pkseg>button.on{background:none!important;border-color:transparent!important;box-shadow:none!important}
+.pksl{position:absolute;top:5px;bottom:5px;z-index:0;border-radius:15px;background:var(--gold,var(--ac));border:1.5px solid rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 14px -4px color-mix(in srgb,var(--ac) 55%,transparent);pointer-events:none}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2372,6 +2376,12 @@ function itemSug(){const q=String(S.iq||'').trim();if(S.form.i&&ITEMS[S.form.i]&
   const r=itemFind(q).slice(0,8);if(!r.length)return'';
   return `<div class="sugl" role="listbox" aria-label="Matching items">${r.map(k=>`<button type="button" role="option" class="sgr" onclick="itemPick('${k}')">${esc(ITEMS[k].t)} <span class="mu">${esc(ITEMS[k].s||ITEMS[k].c)}</span></button>`).join('')}</div>`}
 const $=id=>document.getElementById(id);
+/* Picker / Travel switches: one gold pill slides between the options with a small stretch, like the bottom bar */
+const SEGP={};function segSync(){document.querySelectorAll('.pkseg').forEach((g,i)=>{const on=g.querySelector(':scope>button.on');if(!on)return;let sl=g.querySelector(':scope>.pksl');if(!sl){sl=document.createElement('i');sl.className='pksl';sl.setAttribute('aria-hidden','true');g.prepend(sl)}
+  const x=on.offsetLeft,w=on.offsetWidth,k=S.tab+'#'+i,p=SEGP[k];SEGP[k]={x,w};sl.style.left=x+'px';sl.style.width=w+'px';
+  if(p&&Math.abs(p.x-x)>2&&!calm()){const d=x-p.x,mid=Math.min(p.x,x),span=Math.abs(d)+w;
+    sl.animate([{left:p.x+'px',width:p.w+'px'},{left:(d>0?p.x:mid+Math.abs(d)*.35)+'px',width:(w+Math.abs(d)*.65)+'px',offset:.42},{left:(x+d*.03)+'px',width:w+'px',offset:.78},{left:x+'px',width:w+'px'}],{duration:480,easing:'cubic-bezier(.4,0,.2,1)'});
+    on.animate([{color:'var(--mu)'},{color:'#1a1400'}],{duration:260,easing:'ease-out'})}})}
 /* Liquid Glass lens for the bottom bar (Apple Music style). Press and drag on the bar: a clear droplet follows on a spring,
    magnifies the tab under it, rubber-bands outward past either end, and on release springs onto the nearest tab and melts into the bar's highlight. */
 (()=>{let L=null,sup=0;
@@ -3015,7 +3025,7 @@ function render(){
   if(S.tab==='ms')h+=msTab();
   if(S.tab==='travel')h+=travelTab();
   if(S.tab==='scan')h+=scanTab();
-  h+=navHTML();a.innerHTML=h;
+  h+=navHTML();a.innerHTML=h;segSync();
   const mq=$('mq');if(mq)mq.oninput=()=>{S.q=mq.value;S.useOther=false;err('','qerr');upd()};
   const cc=$('c');if(cc)cc.onchange=()=>S.form.c=cc.value;
   swInit();S.fresh=false;renderSide();scrubInit();wheelInit();adFit();requestAnimationFrame(adFit);
