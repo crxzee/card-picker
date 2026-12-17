@@ -1890,6 +1890,24 @@ html body .dcard.c3row .dlr .dlb .cdb.cdgold,.cdb.cdgold{background:var(--gold,l
 .mdbar{width:72%;max-width:160px;height:6px}
 .mdcv b{font-size:21px;letter-spacing:-.01em}
 @media (max-width:380px){.mdcard .pp3d.mdc3{width:82px!important}.mdct b{font-size:16.5px}.mdcv b{font-size:19px}}
+
+/* Pre-pay explainer */
+.ppibox{padding:18px 0 18px;overflow:hidden}.ppibox .ppix{position:absolute!important;right:12px!important;left:auto!important;top:12px!important;z-index:2}.ppibox{padding-top:56px!important}
+.ppitrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ppitrack::-webkit-scrollbar{display:none}
+.ppis{flex:0 0 100%;scroll-snap-align:start;padding:8px 20px 4px;box-sizing:border-box}
+.ppis h3{margin:16px 0 6px;font-size:22px}.ppis p{margin:0;color:var(--mu);line-height:1.5;font-size:15px}.ppis p b{color:var(--tx)}
+.ppiv{height:190px;border-radius:16px;background:var(--bg);border:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px;box-sizing:border-box}
+.ppicard{width:150px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));transform:rotate(-5deg)}.ppicard svg{display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.ppiflow{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}.ppiflow span{padding:6px 10px;border-radius:999px;border:1px solid var(--ln2)}.ppiflow i{font-style:normal;color:var(--ac)}
+.ppilim{width:100%;display:flex;flex-direction:column;gap:12px}.ppilr{display:grid;grid-template-columns:1fr;gap:5px;font-size:13px}.ppilr b{font-size:14px}
+.ppibar{display:block;height:9px;border-radius:9px;background:color-mix(in srgb,var(--tx) 10%,transparent);overflow:hidden}.ppibar i{display:block;height:100%;border-radius:9px;background:#e5383b}.ppibar.ok i{background:var(--ac)}
+.ppicmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.ppicol{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--ln);font-size:13px}
+.ppicol b{font-size:14px}.ppicol span{display:flex;gap:6px;align-items:flex-start;line-height:1.3}.ppicol.bad span svg{color:#ff6b6b;flex:none}.ppicol.good{border-color:var(--ac)}.ppicol.good span svg{color:var(--ac);flex:none}
+.ppisteps{margin:0;padding:0;list-style:none;width:100%;display:flex;flex-direction:column;gap:10px;counter-reset:pp}
+.ppisteps li{counter-increment:pp;display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:center;font-size:13px}.ppisteps li::before{content:counter(pp);grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold,var(--ac));color:#1a1300;font-weight:800}
+.ppisteps li b{font-size:14px}.ppisteps li span{color:var(--mu)}
+.ppidots{display:flex;justify-content:center;gap:6px;margin:14px 0 2px}.ppidots i{width:7px;height:7px;border-radius:7px;background:var(--ln2);transition:width .25s,background .25s}.ppidots i.on{width:20px;background:var(--ac)}
+.ppibox>.btn{margin:12px 20px 0;width:calc(100% - 40px)}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3614,7 +3632,28 @@ const PPB={'IDFC FIRST Bank':{t:'{num}.cc@idfcbank',need:['num'],h:'Your 16-digi
 const ppOk=c=>!!(c&&PPB[c.bank]);
 const ppUpi=cid=>((me()&&me().ppupi)||{})[cid]||'';
 let PP=null;
-function ppOpen(id){const c=cardById(id);if(!ppOk(c))return;const v=(me().vault||{})[id];PP={id,amt:'',ed:!ppUpi(id),op:false,stage:'pay',step:'amt',anim:false,mob:(me().ppmob||''),l4:v?v.l4:'',num:'',u:ppUpi(id)};if(S.pop)popClose();ppRender()}
+function ppOpen(id){const c=cardById(id);if(!ppOk(c))return;if(!me().ppSeen){ppIntro(id);return}const v=(me().vault||{})[id];PP={id,amt:'',ed:!ppUpi(id),op:false,stage:'pay',step:'amt',anim:false,mob:(me().ppmob||''),l4:v?v.l4:'',num:'',u:ppUpi(id)};if(S.pop)popClose();ppRender()}
+/* ---------- Pre-pay explainer: swipeable cards shown the first time someone taps Pre-pay card ---------- */
+function ppIntro(id){let d=$('ppiov');if(d)d.remove();const c=cardById(id);d=document.createElement('div');d.id='ppiov';d.className='popbg';
+  const CK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+        NO='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const S1=`<div class="ppiv"><div class="ppicard">${c?faceSVG(c):''}</div><div class="ppiflow"><span>Your bank account</span><i aria-hidden="true">→</i><span>Your card</span></div></div>
+    <h3>What is Pre-pay?</h3><p>Pay money into your credit card <b>before</b> the bill arrives. PiKa opens your UPI app with the card’s own bill-pay UPI ID and the amount filled in, and the money goes straight to the card.</p>`;
+  const S2=`<div class="ppiv"><div class="ppilim"><div class="ppilr"><span>Before</span><span class="ppibar"><i style="width:85%"></i></span><b>₹15,000 left</b></div><div class="ppilr"><span>After paying ₹60,000</span><span class="ppibar ok"><i style="width:25%"></i></span><b>₹75,000 left</b></div><small class="mu">Example: ₹1,00,000 limit, ₹85,000 used</small></div></div>
+    <h3>Unlock your limit early</h3><p>Used most of your limit and the bill isn’t out yet? Pre-pay what you’ve spent and that limit opens up again, so you can keep using the card for big purchases or travel without waiting for the statement.</p>`;
+  const S3=`<div class="ppiv"><div class="ppicmp"><div class="ppicol bad"><b>Most bill-pay apps</b><span>${NO}Bill must be generated</span><span>${NO}Only pay the due amount</span></div><div class="ppicol good"><b>PiKa Pre-pay</b><span>${CK}Pay any time</span><span>${CK}Pay any amount</span></div></div></div>
+    <h3>Why not a bill-pay app?</h3><p>Most third-party apps only let you pay when there’s an active bill or an amount due on the card. Pre-pay sends money straight to the card’s own UPI ID, so it works even with no bill generated.</p>`;
+  const S4=`<div class="ppiv"><ol class="ppisteps"><li><b>Set up once</b><span>PiKa builds your card’s bill-pay UPI ID for you</span></li><li><b>Enter the amount</b><span>Any amount, even before the bill</span></li><li><b>Pick your UPI app</b><span>Pay as usual, then tap Mark as paid</span></li></ol></div>
+    <h3>How it works</h3><p>Your bank usually updates the available limit within a few hours. Everything stays on your phone, PiKa never sees your bank account.</p>`;
+  const SL=[S1,S2,S3,S4];
+  d.innerHTML=`<div class="popbox ppibox" role="dialog" aria-modal="true" aria-label="How Pre-pay works"><button type="button" class="popx ppix" aria-label="Close" onclick="ppIntroDone(null)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="ppitrack" id="ppitr">${SL.map((h,i)=>`<section class="ppis" aria-label="${i+1} of ${SL.length}">${h}</section>`).join('')}</div>
+    <div class="ppidots" aria-hidden="true">${SL.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+    <button type="button" class="btn" id="ppinext" onclick="ppIntroNext('${esc(id)}')">Next</button></div>`;
+  d.onclick=e=>{if(e.target===d)ppIntroDone(null)};document.body.appendChild(d);
+  const tr=$('ppitr');tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);d.querySelectorAll('.ppidots i').forEach((x,k)=>x.classList.toggle('on',k===i));const b=$('ppinext');if(b)b.textContent=i>=SL.length-1?'Pre-pay now':'Next'},{passive:true})}
+function ppIntroNext(id){const tr=$('ppitr');if(!tr)return;const i=Math.round(tr.scrollLeft/tr.clientWidth),n=tr.children.length;if(i>=n-1){ppIntroDone(id);return}tr.scrollTo({left:(i+1)*tr.clientWidth,behavior:calm()?'auto':'smooth'})}
+function ppIntroDone(id){const m=me();if(m){m.ppSeen=1;save()}const d=$('ppiov');if(d)d.remove();if(id)ppOpen(id)}
 function ppClose(){PP=null;const d=$('ppov');if(d)d.remove()}
 const ppAmt=()=>+String(PP&&PP.amt||'').replace(/[^0-9.]/g,'')||0;
 function ppBuild(){const c=cardById(PP.id),f=PPB[c.bank];if(!f)return'';const num=String(PP.num||'').replace(/\D/g,''),mob=String(PP.mob||'').replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,''),l4=String(PP.l4||'').replace(/\D/g,'').slice(-4);
