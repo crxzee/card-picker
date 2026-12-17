@@ -1899,7 +1899,7 @@ const ITEM_ROWS=[
 ['sch','School or college fees','Education','8211','school college university tuition fees'],['course','Online courses','Education','8299','course class coaching online learning'],
 ['rentp','House rent','Rent','6513','rent house rent landlord'],
 ['tax','Taxes','Government & Tax','9311','tax income tax gst property tax'],['gov','Government fees or challan','Government & Tax','9399','government fee challan passport license fine'],['toll','Toll or FASTag','Tolls','4784','toll fastag'],
-['cloth','Clothes or shoes','Shopping','5651','clothes clothing shoes footwear fashion apparel'],['furn','Furniture or home decor','Shopping','5712','furniture sofa bed decor'],['book','Books or stationery','Shopping','5942','book books stationery'],['beauty','Beauty or cosmetics','Shopping','5977','beauty cosmetics makeup skincare'],['toy','Toys or baby products','Shopping','5945','toy toys baby kids'],['sport','Sports or fitness gear','Shopping','5941','sports fitness gym gear'],['home','Hardware or home improvement','Shopping','5200','hardware tools paint home improvement'],['pet','Pet supplies','Shopping','5995','pet dog cat food supplies'],['gifts','Gifts or flowers','Shopping','5947','gift flowers bouquet'],
+['cloth','Clothes or shoes','Shopping','5651','clothes clothing shoes footwear fashion apparel sneakers trainers sandals slippers heels boots shirt tshirt t-shirt jeans trousers kurta saree dress jacket hoodie'],['furn','Furniture or home decor','Shopping','5712','furniture sofa bed decor'],['book','Books or stationery','Shopping','5942','book books stationery'],['beauty','Beauty or cosmetics','Shopping','5977','beauty cosmetics makeup skincare'],['toy','Toys or baby products','Shopping','5945','toy toys baby kids'],['sport','Sports or fitness gear','Shopping','5941','sports fitness gym gear'],['home','Hardware or home improvement','Shopping','5200','hardware tools paint home improvement'],['pet','Pet supplies','Shopping','5995','pet dog cat food supplies'],['gifts','Gifts or flowers','Shopping','5947','gift flowers bouquet'],
 ['n_perf','Perfumes or fragrances','Shopping','5977','perfume fragrance deodorant attar cologne'],
 ['n_bag','Bags or luggage','Shopping','5948','bag bags luggage suitcase backpack trolley wallet'],
 ['n_acc','Mobile accessories or cases','Electronics','5732','mobile accessories case cover charger cable power bank'],
@@ -1956,7 +1956,7 @@ const ITEM_ROWS=[
 ['n_forex','Forex or currency exchange','Other','6051','forex currency exchange foreign cash travel card'],
 ['n_wed','Wedding or event services','Other','7299','wedding event planner caterer decorator photographer']];
 const ITEMS={};ITEM_ROWS.forEach(r=>ITEMS[r[0]]={t:r[1],c:r[2],mcc:r[3],kw:r[1].toLowerCase()+' '+r[4]});
-const itemFind=q=>{q=String(q||'').toLowerCase().trim();if(!q)return[];const w=q.split(/\s+/);const sc=k=>{const it=ITEMS[k],t=it.t.toLowerCase();return t===q?0:t.startsWith(q)?1:t.includes(q)?2:w.every(x=>it.kw.includes(x))?3:99};return Object.keys(ITEMS).map(k=>[k,sc(k)]).filter(x=>x[1]<99).sort((a,b)=>a[1]-b[1]).map(x=>x[0])};
+const itemFind=q=>{q=String(q||'').toLowerCase().trim();if(!q)return[];const w=q.split(/\s+/);const sc=k=>{const it=ITEMS[k],t=it.t.toLowerCase();if(t===q)return 0;if(t.startsWith(q))return 1;if(t.includes(q))return 2;if(w.every(x=>it.kw.includes(x)))return 3;const z=fz(q,it.t+' '+[].concat(it.kw||[]).join(' '));return z<0?99:z+1};const a=Object.keys(ITEMS).map(k=>[k,sc(k)]).filter(x=>x[1]<99).sort((a,b)=>a[1]-b[1]);const b0=a.length?a[0][1]:0;return a.filter(x=>b0<4||x[1]<=b0+1).filter(x=>b0>=4||x[1]<=4).map(x=>x[0])};
 const IM={},IBASE={};Object.keys(ITEMS).forEach(k=>{IBASE[k]={c:ITEMS[k].c,mcc:ITEMS[k].mcc,s:ITEMS[k].c};ITEMS[k].s=ITEMS[k].c});
 const applyIM=o=>{Object.keys(ITEMS).forEach(k=>{ITEMS[k].c=IBASE[k].c;ITEMS[k].mcc=IBASE[k].mcc;ITEMS[k].s=IBASE[k].s});Object.keys(IM).forEach(k=>delete IM[k]);Object.entries(o||{}).forEach(([k,v])=>{if(ITEMS[k]&&v&&v.c){IM[k]={c:v.c,mcc:v.mcc||'',s:v.s||v.c};ITEMS[k].c=v.c;ITEMS[k].mcc=v.mcc||'';ITEMS[k].s=v.s||v.c}})};
 /* MCC code -> [sub category name, reward category]; used when the AI helper is not available */
@@ -2370,7 +2370,7 @@ const recommend=()=>{const m=me(),pr=m.prio!==false,ids=m.cards.filter(id=>!(m.o
 const BL={'HDFC Bank':['HDFC BANK','#004c8f'],'Axis Bank':['AXIS BANK','#97144d'],'ICICI Bank':['ICICI BANK','#b02a30'],'SBI Card':['SBI CARD','#1d6fd8'],'RBL Bank':['RBL BANK','#e4572e'],'Kotak Bank':['KOTAK BANK','#d8232a'],'Federal Bank':['FEDERAL BANK','#3a86ff'],Other:['OTHER','#7a8a87']};
 const fg=h=>{const n=parseInt(String(h).slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(.299*r+.587*g+.114*b)>150?'#111':'#fff'};
 const logo=b=>{const[t,c0]=BL[b]||[String(b).toUpperCase(),'#5b6b69'],c=BCOL[b]||c0;return `<span class="logo" style="background:${c};color:${fg(c)}">${esc(t)}</span>`};
-function cardPicker(sel,ed,q,noOther){q=(q||'').trim().toLowerCase();const mt=c=>!q||(c.name+' '+c.bank+' '+c.bank+' '+c.name).toLowerCase().includes(q);
+function cardPicker(sel,ed,q,noOther){q=(q||'').trim().toLowerCase();const mt=c=>!q||fz(q,c.bank+' '+c.name)>=0||fz(q,c.name+' '+c.bank)>=0;
   const ok=c=>vis(c)&&mt(c)&&!(noOther&&c.id==='any');const out=[...new Set(CARDS.filter(ok).map(c=>c.bank))].map(b=>{const cs=CARDS.filter(c=>ok(c)&&c.bank===b),n=cs.filter(c=>sel.includes(c.id)).length,op=!!(S.open[b]||q);
   const[t0,c0]=BL[b]||[String(b),'#5b6b69'],bc=BCOL[b]||c0,ini=String(t0).replace(/\b(BANK|CARD|CARDS|SMALL FINANCE|FINANCE)\b/gi,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()||String(b)[0];
   return `<details class="bank bk2"${op?' open':''} ontoggle="if(!this.dataset.q)S.open[this.dataset.b]=this.open;if(this.open&&!this.dataset.l)psList()" data-q="${q?1:''}" data-b="${esc(b)}"${op?' data-l="1"':''}><summary aria-label="${esc(b)}, ${cs.length} card${cs.length>1?'s':''}${n?', '+n+' selected':''}"><span class="bkav" style="background:${bc};color:${fg(bc)}" aria-hidden="true">${esc(ini)}</span><span class="bkt"><b>${esc(b)}</b><small>${cs.length} card${cs.length>1?'s':''}</small></span>${n?`<span class="bksel">${n} selected</span>`:''}<span class="bkchev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="bkcl">${cs.map(c=>{const ee=EXCL[c.id]||{z:[],o:{}},z=ee.z.filter(k=>!(+(ee.o||{})[k]>0)),rd=ee.z.filter(k=>+(ee.o||{})[k]>0),fv=FACEIMG[c.id]&&FACEIMG[c.id].v;
@@ -2901,7 +2901,7 @@ function localGuess(n,h){const t=(n+' '+h).toLowerCase(),hit=CATS.find(x=>h&&(x.
   for(const[re,c]of R)if(re.test(t)&&CATS.includes(c))return c;return'Other'}
 async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';
   if(S.useOther){q=S.other.n.trim();hint=S.other.c.trim();if(!q)return err('Enter the custom merchant name.','qerr')}
-  else{if(!q)return err('Type a merchant name first.','qerr');const k=MERCH.find(x=>x!=='Other'&&x.toLowerCase()===q.toLowerCase());if(!k)return err('Pick a merchant from the list, or choose Other.','qerr');q=k}
+  else{if(!q)return err('Type a merchant name first.','qerr');let k=MERCH.find(x=>x!=='Other'&&x.toLowerCase()===q.toLowerCase());if(!k){k=fzRank(MERCH.filter(x=>x!=='Other'),q)[0];if(k){S.q=k;const mi=$('mq');if(mi)mi.value=k;const sg=$('sug');if(sg)sg.innerHTML=''}}if(!k)return err('Pick a merchant from the list, or choose Other.','qerr');q=k}
   if(S.tryIt===1)S.tryIt=2;me().tried=1;S.pkEd=0;S.loading=true;S.res=null;S.resAll=0;S.pur=null;S.saved=false;S.note='';S.sel=0;S.amtUsed=Math.max(0,parseFloat(S.amt)||0);{const b=document.querySelector('.pkgo');if(b){b.disabled=true;b.classList.add('busy');b.innerHTML='<span class="spin sm" aria-hidden="true"></span>Checking your cards…'}else render()}
   const wait=new Promise(r=>setTimeout(r,280));
   const[r]=await Promise.all([guessCat(q,hint),wait]);S.form.m=r.m||'Other';S.eff=r.m||q;S.form.c=r.c;let NM='';if(!S.form.i&&String(S.iq||'').trim()){const f=itemFind(S.iq)[0];if(f)S.form.i=f;else NM=`No item matched "${S.iq.trim()}", so this was treated as a regular purchase. `}let IT=ITEMS[S.form.i],IT0=IT,AL=null,PU=null;const nt=x=>String(x||'').toLowerCase().trim();if(r.m&&MM[r.m]){const x=MM[r.m].find((e,k)=>k&&((e.i&&e.i===S.form.i)||(nt(e.t)&&(nt(e.t)===nt(IT&&IT.t)||nt(e.t)===nt(S.iq)))));if(x){AL=x;PU=x;if(!IT0)NM=''}if(AL&&AL.c===r.c){AL=null;IT=null}}
@@ -3294,13 +3294,31 @@ async function saveLists(){if(ADMN){NOTES=ADMN.filter(x=>String(x.t||'').trim())
   rows.forEach(r=>{MCAT[r.n]=r.e[0].c;if(r.e.length>1||r.e[0].m)MM[r.n]=r.e});
   const im={};Object.keys(ADMI).forEach(k=>{const v=ADMI[k],cc=c.includes(v.c)?v.c:IBASE[k].c;if(cc!==IBASE[k].c||v.mcc!==(IBASE[k].mcc||'')||v.s!==IBASE[k].s)im[k]={c:cc,mcc:v.mcc,s:v.s}});applyIM(im);
   CATS.splice(0,CATS.length,...c);ADM=null;ADMC=null;ADMI=null;S.admDirty=false;S.abk=0;saveDB();S.res=null;render();return await pushShared()}
+/* ---------- forgiving search: typo-tolerant matching used by every search box ----------
+   fz(q,text) -> score (lower is better) or -1 for no match. Exact/prefix/contains score best;
+   otherwise each word typed must be close to a word in the text (1 typo for 4-6 letters, 2 for 7+),
+   with swapped letters counting as one typo. "sneekers", "snekers", "amazn", "swigy" all match. */
+const fzN=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9₹ ]+/g,' ').replace(/\s+/g,' ').trim();
+function fzD(a,b,max){const m=a.length,n=b.length;if(Math.abs(m-n)>max)return max+1;let p2=null,p=[...Array(n+1).keys()];
+  for(let i=1;i<=m;i++){const c=[i];let lo=i;for(let j=1;j<=n;j++){let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);c[j]=v;if(v<lo)lo=v}
+    if(lo>max)return max+1;p2=p;p=c}return p[n]}
+const fzT=w=>w.length<=2?0:w.length<=6?1:2;
+function fzW(w,tw,last){if(tw.startsWith(w)||(w.length>2&&tw.includes(w)))return 0;const t=fzT(w);if(!t)return -1;if(w.length<=5&&w[0]!==tw[0])return -1;
+  let d=fzD(w,tw,t);if(last)for(let k=Math.max(1,w.length-1);k<=w.length+1&&k<tw.length;k++)d=Math.min(d,fzD(w,tw.slice(0,k),t));return d<=t?d:-1}
+function fz(q,text){q=fzN(q);if(!q)return 0;const t=fzN(text);if(!t)return -1;if(t===q)return 0;if(t.startsWith(q))return 1;if(t.includes(q))return 2;
+  const qc=q.replace(/ /g,''),tc=t.replace(/ /g,'');if(tc.includes(qc))return 2.5;
+  const qw=q.split(' '),tw=t.split(' ').concat(tc);let sum=0;
+  for(let i=0;i<qw.length;i++){let best=-1;for(const x of tw){const d=fzW(qw[i],x,i===qw.length-1);if(d>=0&&(best<0||d<best))best=d;if(best===0)break}if(best<0){const d=qw.length>1?fzW(qc,tc,true):-1;return d<0?-1:3+d}sum+=best}
+  return 3+sum}
+const fzCut=a=>{const b=a.length?a[0][1]:0;return b>=3?a.filter(x=>x[1]<=b+1):a.filter(x=>x[1]<3||x[1]<=3.5)};
+const fzRank=(list,q,f=x=>x)=>fzCut(list.map(x=>[x,fz(q,f(x)),String(f(x)).length]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]||a[2]-b[2])).map(x=>x[0]);
 /* ---------- merchant typeahead ---------- */
 const isCustom=()=>!!S.useOther;
 function sugHTML(){if(S.useOther)return'';const q=S.q.trim().toLowerCase(),L=MERCH.filter(x=>x!=='Other');
   const oth=`<button type="button" class="sg" onclick="pickOther()">Other (custom merchant)</button>`,othr=`<button type="button" role="option" class="sgr" onclick="pickOther()"><b>Other</b> <span class="mu">custom merchant</span></button>`;
   if(!q)return'';
   if(L.some(x=>x.toLowerCase()===q))return'';
-  const m=[...L.filter(x=>x.toLowerCase().startsWith(q)),...L.filter(x=>!x.toLowerCase().startsWith(q)&&x.toLowerCase().includes(q))].slice(0,6);
+  const m=fzRank(L,q).slice(0,6);
   return `<div class="sugl" role="listbox">${m.map(x=>`<button type="button" role="option" class="sgr" onclick="pickM(this.dataset.m)" data-m="${esc(x)}">${esc(x)}</button>`).join('')}${othr}${m.length?'':`<button type="button" role="option" class="sgr" onclick="rmOpen()"><b>Suggest it</b> <span class="mu">help us add this merchant</span></button>`}</div>`}
 function othHTML(){return S.useOther?`<div class="rr" style="margin-top:12px"><label style="margin:0 0 5px" for="on">Custom merchant name</label><input type="text" id="on" value="${esc(S.other.n)}" placeholder="e.g. Paws Pet Store" oninput="S.other.n=this.value;err('','qerr')"><p class="mu" style="margin:8px 0 0">Tell us what you are buying below and we will use its category.</p></div>`:''}
 function upd(){const s=$('sug');if(s)s.innerHTML=sugHTML();const c=isCustom();if(c!==S.oshow){S.oshow=c;const o=$('oth');if(o)o.innerHTML=othHTML()}}
@@ -3656,7 +3674,7 @@ function histBody(){const m=me(),mine=S.hist.filter(x=>x.who===m.name);
 /* ---------- card details tab ---------- */
 function myCards(){return me().cards.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean)}
 function dRows(){let cs=myCards();const q=(S.dq||'').trim().toLowerCase(),bk=S.dbank||'',so=S.dsort||'';
-  if(bk)cs=cs.filter(c=>c.bank===bk);if(q)cs=cs.filter(c=>(c.bank+' '+c.name).toLowerCase().includes(q));
+  if(bk)cs=cs.filter(c=>c.bank===bk);if(q)cs=cs.filter(c=>fz(q,c.bank+' '+c.name)>=0||fz(q,c.name+' '+c.bank)>=0);
   const la=c=>{const l=lim(c.id);return l?+l.a:null};
   if(so==='hi'||so==='lo')cs=[...cs].sort((a,b)=>{const x=la(a),y=la(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return so==='hi'?y-x:x-y});
   else if(so==='bank')cs=[...cs].sort((a,b)=>a.bank.localeCompare(b.bank)||a.name.localeCompare(b.name));
@@ -4006,7 +4024,7 @@ function car3Init(){lgavInit();const el=$('car3');if(!el||el.dataset.on)return;e
   setTimeout(deal,2000)}
 /* bank picker in the card editor (custom dropdown; browser datalists often show nothing on phones) */
 function bkList(inp,all){const l=$('bkl');if(!l)return;const q=all?'':String(inp.value||'').trim().toLowerCase(),bs=[...new Set(CARDS.map(c=>c.bank).filter(b=>b&&b!=='Other'))].sort((a,b)=>a.localeCompare(b));
-  const m=bs.filter(b=>!q||b.toLowerCase().includes(q));const exact=bs.some(b=>b.toLowerCase()===q);
+  const m=q?fzRank(bs,q):bs;const exact=bs.some(b=>b.toLowerCase()===q);
   l.innerHTML=(m.length?m.map(b=>`<button type="button" class="sgr" onmousedown="event.preventDefault()" onclick="bkPick(this.dataset.b)" data-b="${esc(b)}">${esc(b)}</button>`).join(''):'')+(q&&!m.length?`<div class="sgr acn">New bank: “${esc(inp.value.trim())}” will be added</div>`:'');l.hidden=!l.innerHTML}
 function bkPick(b){if(ED&&ED.card)ED.card.bank=b;const i=$('ebank');if(i)i.value=b;bkHide()}
 function bkHide(){const l=$('bkl');if(l)l.hidden=true}
@@ -4245,7 +4263,7 @@ const hpR=()=>{if(S.tab==='help'||S.tab==='contact')render();else renderSide()};
 const pgBack=()=>{const t=S.hpPrev&&!['help','contact'].includes(S.hpPrev)?S.hpPrev:'home';tab(t)};
 function contactPage(){return `<div class="pgh"><button type="button" class="ed" onclick="pgBack()">← Back</button><h2>Contact us</h2></div>${fbBox()}<p class="mu small" style="margin-top:14px">Looking for a quick answer? <button type="button" class="lnkb inl" onclick="tab('help')">See the FAQs</button></p>`}
 function helpPage(){return `<div class="pgh"><button type="button" class="ed" onclick="pgBack()">← Back</button><h2>Help</h2></div>`+helpSec()}
-function helpSec(){const q=(S.fq||'').trim().toLowerCase(),hit=x=>!q||(x[0]+' '+x[1]).toLowerCase().includes(q);let n=0;
+function helpSec(){const q=(S.fq||'').trim().toLowerCase(),hit=x=>!q||fz(q,x[0])>=0||(x[0]+' '+x[1]).toLowerCase().includes(q);let n=0;
   const body=FAQ.map(([t,L])=>{const f=L.filter(hit);n+=f.length;return f.length?`<h3 class="faqh">${esc(t)}</h3>${f.map(([qq,a])=>`<details class="faq"${q?' open':''}><summary>${esc(qq)}</summary><p>${esc(a)}</p></details>`).join('')}`:''}).join('');
   return `<input type="search" id="fq" class="faqs" placeholder="Search questions" aria-label="Search questions" value="${esc(S.fq||'')}" oninput="S.fq=this.value;const p=this.selectionStart;hpR();const e=$('fq');if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}">
   ${body||`<p class="mu">No questions match “${esc(S.fq)}”.</p>`}<div class="box hpc"><b>Still need help?</b><p class="mu" style="margin:4px 0 10px">Send us a message and we’ll get back to you.</p><button type="button" class="btn" style="margin:0" onclick="tab('contact')">Contact us</button></div>`}
@@ -4847,7 +4865,7 @@ const SPI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><d
 const BELLI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
 const NTACT={sparks:'Open Slice Sparks',travel:'Open Travel',pick:'Open Pick a card',cards:'Open My Cards',url:'Open a link'};
 /* What's new: bump UPD.v and UPD.ts with each release. Every profile made before UPD.ts gets one "updated" notification. */
-const UPD={v:'2026-12-17',ts:Date.parse('2026-12-17T02:30:00+05:30'),t:'PiKa Miles has been updated',b:'Here’s what’s new in this version:',li:['Pick a card folds into a neat summary after you search, with Edit and Reset side by side','Smoother, steadier screens with no jumping or blinking','A cleaner Travel tab with ixigo and airline sites to compare fares','Suggest a missing merchant, with an optional photo as proof','Guides with a progress counter, under Guides at the top']};
+const UPD={v:'2026-12-17b',ts:Date.parse('2026-12-17T02:30:00+05:30'),t:'PiKa Miles has been updated',b:'Here’s what’s new in this version:',li:['Search now forgives typos, so “amazn” finds Amazon and “sneekers” finds shoes','Set what 1 point is worth for each card, under Points in your card settings','Pick a card folds into a neat summary after you search, with Edit and Reset side by side','Smoother, steadier screens with no jumping or blinking','A cleaner Travel tab with ixigo and airline sites to compare fares','Suggest a missing merchant, with an optional photo as proof','Guides with a progress counter, under Guides at the top']};
 function ntAuto(){const out=[],m=me();if(!m)return out;
   {const born=+String(m.id||'').slice(1)||0;if(born&&born<UPD.ts&&Date.now()-UPD.ts<30*864e5)out.push({id:'upd-'+UPD.v,auto:1,ic:'upd',t:UPD.t,b:UPD.b,li:UPD.li,ts:UPD.ts})}const sl=myCards().find(isSlice),live=SPARKS.filter(x=>!spExp(x));
   if(sl&&live.length){const wk=spThu(),start=spReset()-7*864e5;out.push({id:'spk-'+wk,auto:1,ic:'spark',t:'Slice Sparks have updated',b:`${live.length} new spark${live.length>1?'s are':' is'} live till Thursday${live.length?': '+[...new Set(live.map(x=>x.m))].slice(0,3).join(', ')+(live.length>3?' and more':''):''}. Check them out and plan your spends around them.`,act:'sparks',btn:'See this week’s Sparks',ts:Math.max(start,Math.max(0,...live.map(x=>+x.ts||0)))})}
