@@ -4098,12 +4098,12 @@ let WHL=null,WHC=[];
 function wheelInit(){const w=$('whl');if(!w){if(WHL){cancelAnimationFrame(WHL.raf);WHL=null}return}if(WHL&&WHL.el===w)return;if(WHL)cancelAnimationFrame(WHL.raf);
   const cs=WHC.slice(),N=cs.length,step=360/WSL,cap=$('whlcap'),slots=[...w.querySelectorAll('.whl-c')],FACE_=cs.map(c=>faceSVG(c)),V=cs.map(c=>!!(FACEIMG[c.id]&&FACEIMG[c.id].v)),cur=slots.map(()=>-1),lv=slots.map(()=>-1),fl=slots.map(()=>null);
   const SPD=-.05,md=(x,n)=>((x%n)+n)%n;
-  const fit=()=>{const cw=w.clientWidth||w.parentElement.clientWidth||340,big=cw>520,W=big?Math.round(Math.min(290,cw*.4)):150,R=Math.round((W+26)/(2*Math.sin(Math.PI/WSL))); /* ring wide enough that neighbouring cards never overlap */w.style.setProperty('--cw',W+'px');w.style.setProperty('--r',R+'px')};fit();requestAnimationFrame(fit);addEventListener('resize',fit);
+  const fit=()=>{const cw=w.clientWidth||w.parentElement.clientWidth||340,big=cw>520,W=big?Math.round(Math.min(290,cw*.4)):150,R=big?Math.round((cw/2-W*.2)/.707):Math.max(150,Math.min(250,Math.round(cw*.5)));w.style.setProperty('--cw',W+'px');w.style.setProperty('--r',R+'px')};fit();requestAnimationFrame(fit);addEventListener('resize',fit);
   const st=WHL={el:w,rot:0,v:calm()?0:SPD,drag:false,last:0,lx:0,idle:0,raf:0,front:-1};
   const draw=()=>{let fk=0,fb=-2;
     slots.forEach((c,k)=>{const u=k*step+st.rot,t=Math.floor((u+180)/360),a=u-t*360,idx=md(k-t*WSL,N),kc=Math.cos(a*Math.PI/180),L=Math.round((1-kc)/2*5),back=Math.abs(a)>90;
       if(idx!==cur[k]){cur[k]=idx;c.firstElementChild.innerHTML=FACE_[idx];c.classList.toggle('v',V[idx]);c.style.setProperty('--glow',glowOf(cs[idx]))}
-      if(L!==lv[k]){lv[k]=L;c.style.setProperty('--dim',Math.min(.7,L*.17).toFixed(2))}{const hd=Math.abs(a)>80;if(c._hd!==hd){c._hd=hd;c.style.visibility=hd?'hidden':''}} /* cards turned away are hidden so they don't show through the gaps */ /* no CSS filter/opacity here: iPhone Safari flattens and smears 3D cards that have them */
+      if(L!==lv[k]){lv[k]=L;c.style.setProperty('--dim',Math.min(.7,L*.17).toFixed(2))} /* no CSS filter/opacity here: iPhone Safari flattens and smears 3D cards that have them */
       if(back!==fl[k]){fl[k]=back;c.firstElementChild.style.transform=back?'rotateY(180deg)':''}
       if(kc>fb){fb=kc;fk=k}});
     const fi=cur[fk];if(fi!==st.front){st.front=fi;if(cap){{const t=c3top(cs[fi])[0];cap.innerHTML=`<span class="wct"><b>${esc(cname(cs[fi]))}</b><small>${t?esc(t[0])+' · '+esc(t[1]):'Tap for details'}</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i>`}cap.dataset.id=cs[fi].id;cap.setAttribute('aria-label','Open details for '+cname(cs[fi]))}slots.forEach((c,k)=>c.classList.toggle('front',k===fk))}
