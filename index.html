@@ -1987,6 +1987,21 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .gvtagd{background:none!important;border:1px solid #5ee38a;color:#5ee38a!important}
 .gvlist2{margin-top:16px}.gvr{transition:border-color .3s ease,box-shadow .3s ease,background-color .3s ease}.gvr .pp3d.tvcard{transition:width .32s cubic-bezier(.22,.8,.24,1),margin .32s cubic-bezier(.22,.8,.24,1)}.gvr .rate{transition:color .3s ease}
 .gvep{margin-top:6px}.gvep b s{color:var(--mu);font-weight:500;font-size:13px;margin-right:6px}.gvep b{font-size:16px}
+#ulk{--r:0px;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);animation:ulkin .22s ease-out both;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px))}
+@keyframes ulkin{from{opacity:0}}
+.ulkc{position:relative;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;color:#1a1300;background:var(--gold);box-shadow:0 0 0 1.5px rgba(255,255,255,.5) inset,0 18px 50px rgba(245,197,66,.35);animation:ulkpop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes ulkpop{from{transform:scale(.4);opacity:0}}
+.ulks{transform-origin:43px 29px;transition:transform .32s cubic-bezier(.3,1.7,.5,1)}
+#ulk.open .ulks{transform:translateY(-5px) rotate(28deg)}
+#ulk.open .ulkc{animation:ulkthump .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes ulkthump{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
+.ulkg{position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--ac);opacity:0}
+#ulk.open .ulkg{animation:ulkring .6s ease-out both}
+@keyframes ulkring{from{transform:scale(.8);opacity:.9}to{transform:scale(1.9);opacity:0}}
+#ulk.iris .ulkc{transition:transform .45s cubic-bezier(.5,0,.2,1),opacity .35s ease;transform:scale(.6);opacity:0}
+.ulkr{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);border-radius:50%;box-shadow:0 0 0 2px var(--ac),0 0 26px 4px rgba(245,197,66,.45);pointer-events:none;opacity:0}
+#ulk.iris .ulkr{opacity:1}
 .gvsub{display:block;font-size:12.5px;font-weight:500;color:var(--mu);margin-top:2px}
 .gvdo{display:block;width:100%;text-align:left;padding:12px 12px;border:0;border-radius:13px;background:none;color:var(--tx);font:inherit;cursor:pointer}.gvdo+.gvdo{margin-top:2px}.gvdo:hover,.gvdo:focus-visible,.gvdo.on{background:color-mix(in srgb,var(--tx) 7%,transparent)}
 .gvdt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gvdt b{font-size:15.5px;font-weight:700}.gvdt span{font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}
@@ -2925,11 +2940,18 @@ function lgPick(i){S.active=i;S.msg='';render();setTimeout(()=>{const l=$('lp');
 function lgShake(){const f=$('pwf');if(!f)return;f.classList.remove('bad');void f.offsetWidth;f.classList.add('bad');const l=$('lp');if(l){l.select();l.focus()}}
 function lgForgot(){let d=$('fgov');if(d)d.remove();d=document.createElement('div');d.id='fgov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
   d.innerHTML=`<div class="popbox paybox" role="dialog" aria-modal="true" aria-labelledby="fgt"><div class="poph"><b id="fgt">Forgot your password?</b>${popX("$('fgov').remove()")}</div><p>PiKa keeps your password only on this device, so nobody can see it or reset it, not even us.</p><p class="mu">You can start a new account here. If you saved a backup from <b>Menu → App data and backup</b>, restore it after you log in to get your cards and history back.</p><button type="button" class="btn" onclick="$('fgov').remove();S.mode='signup';S.msg='';render()">Create a new account</button><button type="button" class="btn ghost" onclick="$('fgov').remove()">I’ll try again</button></div>`;document.body.appendChild(d)}
+/* unlock: the lock pops open, a gold ring bursts, and the app opens through a widening circle */
+function unlockFx(go){if(calm())return go();let d=$('ulk');if(d)d.remove();d=document.createElement('div');d.id='ulk';d.setAttribute('aria-hidden','true');
+  d.innerHTML=`<div class="ulkc"><i class="ulkg"></i><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path class="ulks" d="M21 29v-8a11 11 0 0 1 22 0v8"/><rect x="14" y="29" width="36" height="25" rx="7"/><circle cx="32" cy="41.5" r="3.2" fill="currentColor" stroke="none"/></svg></div><i class="ulkr"></i>`;
+  document.body.appendChild(d);
+  setTimeout(()=>{d.classList.add('open');hap()},300);
+  setTimeout(()=>{go();d.classList.add('iris');const a=$('app');if(a)a.animate([{transform:'scale(.94)',opacity:.4,filter:'blur(6px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:700,easing:'cubic-bezier(.22,.8,.24,1)'});
+    const t0=performance.now(),D=680,M=Math.hypot(innerWidth,innerHeight)*0.62;const f=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3),r=e*M;d.style.setProperty('--r',r.toFixed(1)+'px');if(k<1)requestAnimationFrame(f);else d.remove()};requestAnimationFrame(f)},720)}
 async function doLogin(){const i=+$('lu').value,m=S.members[i],pw=$('lp').value;
   if(!pw){lgShake();return err('Enter your password.')}
   if(!m.h){m.s=Math.random().toString(36).slice(2);m.h=await hp(pw,m.s)}
   else if(await hp(pw,m.s)!==m.h){lgShake();return err('Wrong password. Try again.')}
-  authReset();PW=pw;S.active=i;S.auth=true;S.tab='home';S.msg='';save();render();
+  authReset();PW=pw;S.active=i;S.auth=true;S.tab='home';S.msg='';save();unlockFx(render);
   if(bioOK&&!m.bio&&!m.bioNo&&(S.bioNext||!m.bioAsk)){S.bioNext=0;S.bioPend=1}}
 /* after a password login on a device with Face ID or a fingerprint, offer to turn it on (once, or when asked from the login screen) */
 /* ask about Face ID / fingerprint only once the person is fully set up: cards picked, tours and intro animations done, nothing else open */
@@ -2968,7 +2990,7 @@ async function bioTog(cb){if(cb.checked)await bioOn();else bioOff()}
 function bioOff(){const m=me();delete m.bio;save();renderSide();toast(bioLabel()+' is off.')}
 async function bioLogin(){const i=+$('lu').value,m=S.members[i];if(!m)return;if(!m.bio){S.bioNext=1;err(`Enter your password once to turn on ${BIOK.l}.`);const l=$('lp');if(l)l.focus();return}try{
   const a=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:ub(m.bio),transports:['internal']}],userVerification:'required',timeout:60000}});
-  if(!a)throw 0;authReset();PW=null;S.active=i;S.auth=true;S.tab='home';S.msg='';save();render()}catch(e){err(bioMsg(e))}}
+  if(!a)throw 0;authReset();PW=null;S.active=i;S.auth=true;S.tab='home';S.msg='';save();unlockFx(render)}catch(e){err(bioMsg(e))}}
 /* after a fingerprint login the password is not in memory, so saved card numbers ask for it once */
 function askPw(){return new Promise(res=>{if(PW)return res(true);
   const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px';
@@ -3769,6 +3791,8 @@ function gvGo(){const g=S.gv,b=String(g.b||'').trim(),a=+g.amt||0;
   if(!b){err('Type the gift card brand, like Amazon Pay.','gverr');const i=$('gvb');if(i)i.focus();return}
   if(!(a>0)){err('Enter the gift card amount.','gverr');const i=$('gva');if(i)i.focus();return}
   const k=GVB.find(x=>x[0].toLowerCase()===b.toLowerCase())||fzRank(GVB,b,x=>x[0])[0];if(k&&fz(b,k[0])>=0&&fz(b,k[0])<5)g.b=k[0];
+  if(gvLim(g.b)){const left=gvBLeft(g.b);if(left<=0){err(`You’ve used this month’s ${g.b} limit on all your SmartBuy cards. It resets on the 1st.`,'gverr');return}
+    if(a>left){g.amt=String(left);const i=$('gva');if(i)i.value=fmtRaw(g.amt);toast(`SmartBuy allows ${inr2(left)} more of ${g.b} this month, so we used that.`)}}
   const done=()=>{g.run=true;g.ed=false;g.sel=0;g.md=null;save();render();gvStag('.gv .pksum,.gv .gvmdw,.gv .gvr,.gv .swp,.gv .gvth',70);const t=document.querySelector('.gv .gvmdw')||document.querySelector('.gv .gvlist2');if(t)t.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})};
   if(calm())return done();gvAnim(g.b,done)}
 /* the gift card animation: a gift box bounces in, the lid pops off, and a gold gift card rises out with a shine and sparkles */
