@@ -1970,8 +1970,14 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .gvnet{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:-2px 0 2px}.gvneg{color:#ff8a80!important}
 .gvfee{padding:12px 0;border-bottom:1px solid var(--ln)}.gvfee>div{display:flex;justify-content:space-between;gap:10px;font-size:15px}.gvfee>div span{font-weight:700;color:#ff8a80}.gvfee p{margin:4px 0 0;font-size:13px;color:var(--mu);line-height:1.45}
 .gvnr{font-size:13.5px;font-weight:700;color:#5ee38a;margin-top:2px}
-.gvcalc{padding:6px 0 10px;border-bottom:1px solid var(--ln)}.gvl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;font-size:15px}.gvl span{color:var(--tx);font-weight:600}.gvl small{color:var(--mu);font-weight:500;font-size:12.5px}.gvl b{font-weight:700;color:var(--tx);white-space:nowrap}
-.gvl.g b{color:#5ee38a}.gvl.r b{color:#ff8a80}.gvl.t{margin-top:4px;padding-top:11px;border-top:1px dashed var(--ln2)}.gvl.t span{font-weight:800}.gvl.t b{font-size:17px}.gvcn{margin:0;font-size:12.5px;color:var(--mu);text-align:right}
+.gvcalc{display:grid;gap:10px;padding:4px 0 14px;border-bottom:1px solid var(--ln)}
+.gvgrp{border-radius:16px;background:color-mix(in srgb,var(--tx) 4%,transparent);border:1px solid color-mix(in srgb,var(--tx) 8%,transparent);padding:12px 14px 10px}
+.gvgh{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);margin-bottom:4px}
+.gvl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;font-size:15px}.gvl span{color:var(--tx);font-weight:600;display:flex;flex-direction:column}.gvl small{color:var(--mu);font-weight:500;font-size:12px;margin-top:1px}.gvl b{font-weight:700;color:var(--tx);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gvl.g b{color:#5ee38a}.gvl.r b{color:#ff8a80}.gvl.t{margin-top:4px;padding-top:11px;border-top:1px dashed var(--ln2)}.gvl.t span{font-weight:800}.gvl.t b{font-size:17px}
+.gvnetb{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px -6px 2px;padding:12px 12px;border-radius:12px;background:rgba(94,227,138,.1);border:1px solid rgba(94,227,138,.28)}
+.gvnetb span{display:block;font-weight:800;font-size:15px}.gvnetb small{display:block;color:var(--mu);font-size:12px;margin-top:2px}.gvnv{text-align:right;white-space:nowrap}.gvnv b{display:block;font-size:19px;color:#5ee38a;font-variant-numeric:tabular-nums}.gvnv em{font-style:normal;font-weight:700;font-size:13px;color:#5ee38a}
+.gvnetb.neg{background:rgba(255,138,128,.1);border-color:rgba(255,138,128,.3)}.gvnetb.neg b,.gvnetb.neg em{color:#ff8a80}
 .gvsub{display:block;font-size:12.5px;font-weight:500;color:var(--mu);margin-top:2px}
 .gvdo{display:block;width:100%;text-align:left;padding:12px 12px;border:0;border-radius:13px;background:none;color:var(--tx);font:inherit;cursor:pointer}.gvdo+.gvdo{margin-top:2px}.gvdo:hover,.gvdo:focus-visible,.gvdo.on{background:color-mix(in srgb,var(--tx) 7%,transparent)}
 .gvdt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gvdt b{font-size:15.5px;font-weight:700}.gvdt span{font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}
@@ -3679,8 +3685,8 @@ const gvCards=()=>myCards().filter(c=>GVR[c.id]);
 const gvMine=(cid,day)=>{const now=new Date(),mk=mKey(now.getTime()),dk=now.toDateString();return S.hist.filter(e=>e.gv&&e.cid===cid&&mKey(e.ts)===mk&&(!day||new Date(e.ts).toDateString()===dk))};
 function gvCalc(cid,b,a){const c=cardById(cid),R=GVR[cid];if(!c||!R||!(a>0))return null;const mon=gvMine(cid),today=gvMine(cid,1),bLim=gvLim(b),bUsed=mon.filter(e=>e.gv.b.toLowerCase()===String(b).trim().toLowerCase()).reduce((t,e)=>t+e.amt,0);
   const o={c,R,a,bLim,bUsed,bLeft:bLim?Math.max(0,bLim-bUsed):null,over:bLim?Math.max(0,a-(bLim-bUsed)):0};
-  if(R.cb){const used=mon.reduce((t,e)=>t+(e.gv.cb||0),0),left=Math.max(0,R.cc-used),raw=a*R.cb/100,cb=Math.min(raw,left);return gvNet(Object.assign(o,{cash:1,cb,used,left,cap:R.cc,v:cb,pct:cb/a*100,capped:cb<raw}),b)}
-  const per=+c.per||150,pts=+c.pts||5,base=Math.floor(a/per)*pts,raw=base*(R.m-1),usedV=mon.reduce((t,e)=>t+(e.gv.xp||0),0),usedD=today.reduce((t,e)=>t+(e.gv.xp||0),0);
+  if(R.cb){const used=mon.reduce((t,e)=>t+(e.gv.cb||0),0),left=Math.max(0,R.cc-used),raw=(a+gvFee(b,a))*R.cb/100,cb=Math.min(raw,left);return gvNet(Object.assign(o,{cash:1,cb,used,left,cap:R.cc,v:cb,pct:cb/a*100,capped:cb<raw}),b)}
+  const per=+c.per||150,pts=+c.pts||5,base=Math.floor((a+gvFee(b,a))/per)*pts,raw=base*(R.m-1),usedV=mon.reduce((t,e)=>t+(e.gv.xp||0),0),usedD=today.reduce((t,e)=>t+(e.gv.xp||0),0);
   let left=R.vc-usedV;if(R.dc)left=Math.min(left,R.dc-usedD);left=Math.max(0,left);const xp=Math.min(raw,left),tot=base+xp,pv=Math.round((pvU(c)||0)*1e4)/1e4;
   return gvNet(Object.assign(o,{base,xp,raw,tot,usedV,usedD,vLeft:Math.max(0,R.vc-usedV),dLeft:R.dc?Math.max(0,R.dc-usedD):null,v:Math.round(tot*pv*100)/100,pv,pct:pv?tot*pv/a*100:0,capped:xp<raw,fill:raw>0?Math.ceil((R.vc-usedV)/(pts*(R.m-1)))*per:0}),b)}
 const gvNet=(o,b)=>{o.fp=gvFp(b);o.fee=gvFee(b,o.a);o.net=Math.round((o.v-o.fee)*100)/100;o.npct=o.net/o.a*100;return o};
@@ -3689,13 +3695,15 @@ const gvList=()=>{const g=S.gv||{};return gvCards().map(c=>gvCalc(c.id,g.b||'',+
 function gvDetail(x){const g=S.gv,n=v=>Math.round(v).toLocaleString('en-IN');let h='<div class="gvdet">';
   if(x.capped)h+=`<p class="gvwarn">${x.cash?`Only ${inr2(x.left)} SmartBuy cashback left this month on this card.`:`Only ${n(x.xp)} bonus points left${x.dLeft!=null&&x.dLeft<x.vLeft?' today':' this month'}, so ${n(x.raw-x.xp)} bonus points won’t come through.`}</p>`;
   if(x.over>0)h+=`<p class="gvwarn">SmartBuy only lets you buy ${inr2(x.bLeft)} more of ${esc(g.b)} this month on this card.</p>`;
-  {const G='gvg',pv=x.pv||0,nv=v=>(Math.round(v*100)/100).toLocaleString('en-IN');
-  h+=`<div class="gvcalc"><div class="gvl"><span>Gift card amount</span><b>${inr2(x.a)}</b></div>`
-   +(x.fee?`<div class="gvl r"><span>Convenience fee <small>(${rr(x.fp)}% + GST)</small></span><b>−₹${nv(x.fee)}</b></div>`:'')
-   +(x.cash?`<div class="gvl g"><span>SmartBuy cashback <small>(${rr(x.R.cb)}%)</small></span><b>+${inr2(x.cb)}</b></div>`
-     :`<div class="gvl g"><span>Base reward points</span><b>+${n(x.base)}</b></div><div class="gvl g"><span>Bonus reward points <small>(${x.R.m}X)</small></span><b>+${n(x.xp)}</b></div>`)
-   +`<div class="gvl t${x.net<0?' r':' g'}"><span>Net gain${x.fee?' <small>after fee</small>':''}</span><b>${x.net<0?'−':''}₹${nv(Math.abs(x.net))} · ${(Math.round(x.npct*10)/10).toLocaleString('en-IN')}%</b></div>`
-   +(x.cash?'':`<p class="gvcn">${n(x.tot)} points worth ₹${nv(x.tot*pv)}${x.fee?` minus the ₹${nv(x.fee)} fee`:''}</p>`)+`</div>`}
+  {const pv=x.pv||0,nv=v=>(Math.round(v*100)/100).toLocaleString('en-IN'),ch=Math.round((x.a+x.fee)*100)/100,np=(Math.round(x.npct*10)/10).toLocaleString('en-IN');
+  h+=`<div class="gvcalc"><div class="gvgrp"><div class="gvgh">You pay</div>
+    <div class="gvl"><span>Gift card amount</span><b>${inr2(x.a)}</b></div>
+    ${x.fee?`<div class="gvl r"><span>Convenience fee<small>${rr(x.fp)}% + GST</small></span><b>+₹${nv(x.fee)}</b></div>`:`<div class="gvl"><span>Convenience fee<small>None on ${esc(g.b)}</small></span><b>₹0</b></div>`}
+    <div class="gvl t"><span>Total spent</span><b>₹${nv(ch)}</b></div></div>
+   <div class="gvgrp"><div class="gvgh">You get</div>
+    ${x.cash?`<div class="gvl g"><span>SmartBuy cashback<small>${rr(x.R.cb)}% of ₹${nv(ch)}</small></span><b>+₹${nv(x.cb)}</b></div>`
+     :`<div class="gvl g"><span>Base reward points<small>on ₹${nv(ch)}</small></span><b>+${n(x.base)}</b></div><div class="gvl g"><span>Bonus reward points<small>SmartBuy ${x.R.m}X</small></span><b>+${n(x.xp)}</b></div>`}
+    <div class="gvnetb${x.net<0?' neg':''}"><div><span>Net gain${x.fee?' after fee':''}</span>${x.cash?'':`<small>${n(x.tot)} points worth ₹${nv(x.tot*pv)}${x.fee?` − ₹${nv(x.fee)} fee`:''}</small>`}</div><div class="gvnv"><b>${x.net<0?'−':''}₹${nv(Math.abs(x.net))}</b><em>${np}%</em></div></div></div></div>`}
   h+=`<div class="gvrow"><div><b>${x.cash?'SmartBuy cashback left':'Voucher bonus points left'}</b><span>${x.cash?inr2(x.left)+' of '+inr2(x.cap):n(x.vLeft)+' of '+n(x.R.vc)}</span></div>${gvBar(x.cash?x.used:x.usedV,x.cash?x.cap:x.R.vc)}</div>`;
   if(!x.cash&&x.dLeft!=null)h+=`<div class="gvrow"><div><b>Bonus points left today</b><span>${n(x.dLeft)} of ${n(x.R.dc)}</span></div>${gvBar(x.usedD,x.R.dc)}</div>`;
   h+=`<div class="gvrow"><div><b>${esc(g.b)} limit left</b><span>${x.bLim?inr2(x.bLeft)+' of '+inr2(x.bLim):'Not known for this brand'}</span></div>${x.bLim?gvBar(x.bUsed,x.bLim):''}</div>`;
