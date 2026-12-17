@@ -2979,7 +2979,7 @@ function delAcct(){const b=$('delgo');if(!b||b.disabled)return;clearInterval(DEL
 
 /* ---------- main page ---------- */
 function render(){
-  const a=$('app');
+  const a=$('app');if(a&&a.classList.contains('tabin')){a.classList.remove('tabin');clearTimeout(a._ti)} /* only a tab change plays the page-in animation; tab() adds it back right after */
   setTimeout(()=>{const m=S.auth&&me();if(m&&m.pkHint&&!m.det&&!m.setup&&!m.intro&&S.tab==='home'&&!$('pkh')&&!$('dwov'))pkHint()},600);
   if(a2hMust()){a.innerHTML='';a2hGate();return}
   if(!S.auth||!me()){a.classList.remove('adm-on');a.innerHTML=authView();renderSide();car3Init();return}
