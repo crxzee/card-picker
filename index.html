@@ -1864,6 +1864,21 @@ body.staged .gnav,body.staged .airfab{opacity:.25}
 .gnav .gpill.lgx-on>.lens{opacity:0!important;transition:opacity .12s!important}
 .glens-in{background:#262523!important}:root:not([data-theme=dark]) .glens-in{background:#f3f2ef!important}
 .gnav .gpill.lgx-on>.gb.on,.gnav .gpill.lgx-on>.gb.on svg{color:var(--tx)!important}.gnav .gpill.lgx-on>.lens{transition:none!important}
+
+/* Vault rows: bigger card, bigger text set further in, gold limit button */
+.dcard.c3row .selrow{padding:16px 14px 16px 18px}
+.dcard.c3row .selmain.c3m{gap:20px}
+.dcard.c3row .pp3d.c3p{width:104px}
+.dcard.c3row .pp3d.c3p.v{width:54px;margin:0 25px 0 27px}
+.dcard.c3row .c3t{gap:3px}
+.dcard.c3row .c3t b{font-size:18px;line-height:1.25}
+.dcard.c3row .c3b{font-size:12.5px}
+.dcard.c3row .c3t small.mu{font-size:14px}
+.dcard.c3row .dlr{padding:10px 14px 10px 18px;font-size:15px}
+html body .dcard.c3row .dlr .dlb .cdb.cdgold,.cdb.cdgold{background:var(--gold,linear-gradient(135deg,#fff0a8 0%,#f7c92b 38%,#d99a00 70%,#f9d95a 100%))!important;color:#1a1300!important;border:0!important;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 8px rgba(0,0,0,.3)}
+.cdb.cdgold:hover{filter:brightness(1.05)}
+@media (max-width:380px){.dcard.c3row .pp3d.c3p{width:88px}.dcard.c3row .selmain.c3m{gap:16px}.dcard.c3row .c3t b{font-size:17px}}
+.dcard.c3row>.selrow>.dtb{display:none}.dcard.c3row .c3t{flex:1 1 auto}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3766,7 +3781,7 @@ const l4tag=id=>{const v=((me()||{}).vault||{})[id];return v&&v.l4?` <span class
 function dRowHTML(c){const v=(me().vault||{})[c.id],l=lim(c.id),ed=S.dlim===c.id;
   return `<div class="dcard c3row" style="--cc:${liftCol(glowOf(c))}"><div class="selrow"><div class="selmain c3m">${c3d(c)}<div class="c3t"><small class="c3b">${esc(c.bank)}</small><b>${esc(c.name)}</b><small class="mu" style="display:block">${v?'•••• '+esc(v.l4):'No details saved'}</small></div></div><div class="dtb" data-id="${c.id}">${cdBtn(c.id)}</div></div>
   ${ed?`<div class="dlr"><div class="rup" style="flex:1"><span aria-hidden="true">₹</span><input type="text" id="dl-${c.id}" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(l?l.a:''))}" placeholder="Credit limit" aria-label="Credit limit for ${esc(c.name)}" oninput="nf(this)" onkeydown="if(event.key==='Enter')dSave('${c.id}')"></div><button type="button" class="cdb" onclick="dSave('${c.id}')">Save</button><button type="button" class="cdb" onclick="dLim(null)">Cancel</button></div>`
-  :`<div class="dlr"><span class="mu dlim">${l&&+l.a>0&&+l.u>0?(pc=>ringMini(pc,limTone(pc),pc+'% of the limit used'))(Math.min(100,Math.round(+l.u/+l.a*100))):''}<span>Credit limit ${l?'<b style="color:var(--tx)">'+inr(l.a)+'</b>':'not set'}</span></span><span class="dlb">${ppOk(c)?`<button type="button" class="cdb" onclick="ppOpen('${c.id}')">Pre-pay card</button>`:''}<button type="button" class="cdb" onclick="dLim('${c.id}')">${l?'Update limit':'Add limit'}</button></span></div>`}
+  :`<div class="dlr"><span class="mu dlim">${l&&+l.a>0&&+l.u>0?(pc=>ringMini(pc,limTone(pc),pc+'% of the limit used'))(Math.min(100,Math.round(+l.u/+l.a*100))):''}<span>Credit limit ${l?'<b style="color:var(--tx)">'+inr(l.a)+'</b>':'not set'}</span></span><span class="dlb">${ppOk(c)?`<button type="button" class="cdb" onclick="ppOpen('${c.id}')">Pre-pay card</button>`:''}<button type="button" class="cdb cdgold" onclick="dLim('${c.id}')">${l?'Update limit':'Add limit'}</button></span></div>`}
   </div><div class="dtd cddrop" data-id="${c.id}">${cdDrop(c.id)}</div>`}
 function dListHTML(){const all=myCards().length,cs=dRows();
   return `${covHTML(cs)}<p class="mu" style="margin:10px 0 8px">${cs.length===all?all+(all===1?' card':' cards'):cs.length+' of '+all+' cards'}</p>${cs.length?cs.map(dRowHTML).join(''):'<p>No cards match. Clear the search or choose All banks.</p>'}`}
