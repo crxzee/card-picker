@@ -2312,9 +2312,9 @@ const $=id=>document.getElementById(id);
   const lim=o=>{const r=o.r,half=(o.vert?o.h:o.w)/2-2;return o.vert?[r.top+half,r.bottom-half]:[r.left+half,r.right-half]};
   /* draw: shell gets the stretch, the magnified content never does */
   const draw=o=>{const r=o.r,[a0,a1]=lim(o);let c=Math.max(a0,Math.min(a1,o.x));
-    const ov=o.drag?(o.pt<a0?o.pt-a0:o.pt>a1?o.pt-a1:0):0,maxE=(o.vert?o.h:o.w)*.1,ext=Math.sign(ov)*maxE*(1-Math.exp(-Math.abs(ov)/40));
+    const ov=o.drag?(o.pt<a0?o.pt-a0:o.pt>a1?o.pt-a1:0):0,maxE=(o.vert?o.h:o.w)*.2,ext=Math.sign(ov)*maxE*(1-Math.exp(-Math.abs(ov)/40));
     const vs=Math.min((o.vert?o.h:o.w)*.05,Math.abs(o.v)*.006);
-    let along=(o.vert?o.h:o.w)+Math.abs(ext)+vs,across=(o.vert?o.w:o.h);c+=ext/2;
+    let along=(o.vert?o.h:o.w)+Math.abs(ext)+vs,across=(o.vert?o.w:o.h)*(1-.2*Math.abs(ext)/maxE); /* pulled past the end: longer and thinner, like a stretched droplet */c+=ext/2;
     along*=o.g;across*=.94+.06*o.g;
     if(o.m>0){const t=o.m,e=t*t*(3-2*t),b=o.tr,bc=o.vert?b.top+b.height/2:b.left+b.width/2;c=c+(bc-c)*e;along=along+((o.vert?b.height:b.width)-along)*e;across=across+((o.vert?b.width:b.height)-across)*e}
     const W=o.vert?across:along,H=o.vert?along:across,cx=o.vert?r.left+r.width/2:c,cy=o.vert?c:r.top+r.height/2;
