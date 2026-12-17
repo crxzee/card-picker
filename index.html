@@ -1986,6 +1986,7 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .gvmdo{margin:0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 9%,transparent);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);color:var(--tx)}.gvmdo b{display:block;color:var(--ac);font-size:14px;margin-bottom:2px}
 .gvtagd{background:none!important;border:1px solid #5ee38a;color:#5ee38a!important}
 .gvlist2{margin-top:16px}.gvr{transition:border-color .3s ease,box-shadow .3s ease,background-color .3s ease}.gvr .pp3d.tvcard{transition:width .32s cubic-bezier(.22,.8,.24,1),margin .32s cubic-bezier(.22,.8,.24,1)}.gvr .rate{transition:color .3s ease}
+.gvep{margin-top:6px}.gvep b s{color:var(--mu);font-weight:500;font-size:13px;margin-right:6px}.gvep b{font-size:16px}
 .gvsub{display:block;font-size:12.5px;font-weight:500;color:var(--mu);margin-top:2px}
 .gvdo{display:block;width:100%;text-align:left;padding:12px 12px;border:0;border-radius:13px;background:none;color:var(--tx);font:inherit;cursor:pointer}.gvdo+.gvdo{margin-top:2px}.gvdo:hover,.gvdo:focus-visible,.gvdo.on{background:color-mix(in srgb,var(--tx) 7%,transparent)}
 .gvdt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gvdt b{font-size:15.5px;font-weight:700}.gvdt span{font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}
@@ -3682,7 +3683,7 @@ function swipeHTML(){const x=S.res[S.sel];return `<div class="swp" id="swp"><spa
    Rules checked Dec 2026 (HDFC SmartBuy & GyFTR terms, reported by LiveFromALounge, CardAdvisor, Gizbot):
    m = reward multiplier on vouchers, vc = monthly bonus-point cap for vouchers (since 1 Jul 2026), oc = overall SmartBuy monthly bonus cap, dc = daily bonus cap.
    Cashback cards: cb % back on SmartBuy, cc = ₹ cap a month. Brand limits are per card + mobile number, per calendar month. */
-const GVR={infinia:{m:5,vc:3000,oc:15000,dc:2500},dinersblack:{m:3,vc:3000,oc:10000},regalia:{m:5,vc:3000,oc:4000,dc:2000},dinersprivilege:{m:5,vc:3000,oc:4000,dc:2000},millennia:{cb:5,cc:1000},moneybackplus:{cb:5,cc:1000}};
+const GVR={infinia:{m:5,vc:3000,oc:15000,dc:2500},dinersblack:{m:3,vc:3000,oc:10000},regalia:{m:5,vc:3000,oc:4000,dc:2000},dinersprivilege:{m:5,vc:3000,oc:4000,dc:2000,per:150,pts:4},millennia:{cb:5,cc:1000},moneybackplus:{cb:5,cc:1000}};
 const GVB=[['Amazon Pay',10000],['Amazon Shopping',10000],['Flipkart',10000],['Myntra',10000],['Swiggy Money',10000],['Zepto',10000],['Croma',75000],['Vijay Sales',75000],['V-Mart',15000],['Amazon Fresh',2000],['BigBasket',2000],['Blinkit',2000],['Zomato',2000]];
 /* SmartBuy (GyFTR) options per brand, checked Dec 2026.
    x: Accelerated Rewards (5X/3X points or 5% cashback) still offered. d: Insta Deal instant discount % (paid with 1X base rewards instead).
@@ -3701,7 +3702,7 @@ function gvCalc(cid,b,a,md){const c=cardById(cid),R=GVR[cid];if(!c||!R||!(a>0))r
   if(R.cb){const used=mon.reduce((t,e)=>t+(e.gv.cb||0),0),left=Math.max(0,R.cc-used);
     if(md==='d'){const br=+c.base||1,bc=Math.round(paid*br)/100;return gvNet(Object.assign(o,{cash:1,cb:0,bc,br,used,left,cap:R.cc,v:bc,capped:false}),b)}
     const raw=a*R.cb/100,cb=Math.min(raw,left);return gvNet(Object.assign(o,{cash:1,cb,bc:0,used,left,cap:R.cc,v:cb,capped:cb<raw}),b)}
-  const per=+c.per||150,pts=+c.pts||5,base=Math.floor(paid/per)*pts,usedV=mon.reduce((t,e)=>t+(e.gv.xp||0),0),usedD=today.reduce((t,e)=>t+(e.gv.xp||0),0),raw=md==='d'?0:base*(R.m-1);
+  const per=R.per||+c.per||150,pts=R.pts||+c.pts||5,base=Math.floor(paid/per)*pts,usedV=mon.reduce((t,e)=>t+(e.gv.xp||0),0),usedD=today.reduce((t,e)=>t+(e.gv.xp||0),0),raw=md==='d'?0:base*(R.m-1);
   let left=R.vc-usedV;if(R.dc)left=Math.min(left,R.dc-usedD);left=Math.max(0,left);const xp=Math.min(raw,left),tot=base+xp,pv=Math.round((pvU(c)||0)*1e4)/1e4;
   return gvNet(Object.assign(o,{base,xp,raw,tot,usedV,usedD,vLeft:Math.max(0,R.vc-usedV),dLeft:R.dc?Math.max(0,R.dc-usedD):null,v:Math.round(tot*pv*100)/100,pv,capped:xp<raw}),b)}
 const gvNet=(o,b)=>{o.fp=gvFp(b);o.fee=gvFee(b,o.a);o.gross=Math.round((o.v+o.disc)*100)/100;o.pct=o.gross/o.a*100;o.net=Math.round((o.gross-o.fee)*100)/100;o.npct=o.net/o.a*100;return o};
@@ -3711,7 +3712,7 @@ function gvMode(){const g=S.gv||{},M=gvModes(g.b);if(!M.length)return 'x';if(g.m
   const top=md=>{const L=gvListM(md);return L.length?L[0].net:-1e9};return top('d')>top('x')?'d':'x'}
 const gvList=()=>gvListM(gvMode());
 function gvSetMd(md){const g=S.gv;if(gvMode()===md)return;g.md=md;g.sel=0;render();gvStag('.gv .gvr,.gv .swp',40)}
-function gvDetail(x){const g=S.gv,n=v=>Math.round(v).toLocaleString('en-IN');let h='<div class="gvdet">';
+function gvDetail(x){const g=S.gv,n=v=>Math.round(v).toLocaleString('en-IN');let h='<div class="gvdet" onclick="event.stopPropagation()">';
   if(x.capped)h+=`<p class="gvwarn">${x.cash?`Only ${inr2(x.left)} SmartBuy cashback left this month on this card.`:`Only ${n(x.xp)} bonus points left${x.dLeft!=null&&x.dLeft<x.vLeft?' today':' this month'}, so ${n(x.raw-x.xp)} bonus points won’t come through.`}</p>`;
   if(x.over>0)h+=`<p class="gvwarn">SmartBuy only lets you buy ${inr2(x.bLeft)} more of ${esc(g.b)} this month on this card.</p>`;
   {const pv=x.pv||0,nv=v=>(Math.round(v*100)/100).toLocaleString('en-IN'),ch=Math.round((x.paid+x.fee)*100)/100,np=(Math.round(x.npct*10)/10).toLocaleString('en-IN'),D=x.md==='d';
@@ -3724,7 +3725,8 @@ function gvDetail(x){const g=S.gv,n=v=>Math.round(v).toLocaleString('en-IN');let
    <div class="gvgrp"><div class="gvgh">You get</div>
     ${x.cash?(D?`<div class="gvl g"><span>Base cashback<small>${rr(x.br)}% of ₹${nv(x.paid)}</small></span><b>+₹${nv(x.bc)}</b></div>`:`<div class="gvl g"><span>SmartBuy cashback<small>${rr(x.R.cb)}% of ${inr2(x.a)}</small></span><b>+₹${nv(x.cb)}</b></div>`)
      :`<div class="gvl g"><span>Base reward points<small>1X on ₹${nv(x.paid)}</small></span><b>+${n(x.base)}</b></div>${D?'':`<div class="gvl g"><span>Bonus reward points<small>SmartBuy ${x.R.m}X</small></span><b>+${n(x.xp)}</b></div>`}`}
-    <div class="gvnetb${x.net<0?' neg':''}"><div><span>Net gain${x.fee?' after fee':''}</span><small>${parts.join(' + ')}${x.fee?` − ₹${nv(x.fee)} fee`:''}</small></div><div class="gvnv"><b>${x.net<0?'−':''}₹${nv(Math.abs(x.net))}</b><em>${np}%</em></div></div></div></div>`}
+    <div class="gvnetb${x.net<0?' neg':''}"><div><span>Net gain${x.fee?' after fee':''}</span><small>${parts.join(' + ')}${x.fee?` − ₹${nv(x.fee)} fee`:''}</small></div><div class="gvnv"><b>${x.net<0?'−':''}₹${nv(Math.abs(x.net))}</b><em>${np}%</em></div></div>
+    <div class="gvl gvep"><span>Effective price<small>What the ${inr2(x.a)} gift card really costs you</small></span><b><s>${inr2(x.a)}</s> ₹${nv(Math.max(0,x.a-x.net))}</b></div></div></div>`}
   {const LR=(t,sub,l,c,fmt)=>{const f=c?Math.max(0,Math.min(1,l/c)):0;return `<div class="gvlr"><div class="gvlh"><span>${t}${sub?`<small>${sub}</small>`:''}</span><b>${fmt(l)}<i> / ${fmt(c)}</i></b></div><span class="gvlb" aria-hidden="true"><i style="width:${Math.max(f?3:0,f*100).toFixed(1)}%;background:hsl(${Math.round(f*130)} 72% 48%)"></i></span></div>`},P=v=>n(v),M=v=>inr2(v);
   h+=`<div class="gvgrp gvlims"><div class="gvgh">Limits left</div>`
    +(x.cash?LR('SmartBuy cashback','This month',x.left,x.cap,M):LR('Voucher bonus points','This month',x.vLeft,x.R.vc,P))
@@ -3733,10 +3735,12 @@ function gvDetail(x){const g=S.gv,n=v=>Math.round(v).toLocaleString('en-IN');let
    +(!x.cash&&x.R.oc?LR('SmartBuy monthly','Shared with flights and hotels',Math.max(0,x.R.oc-x.usedV),x.R.oc,P):'')
    +`</div>`}
   return h+'</div>'}
-const GVSW=()=>`<div class="swp" id="swp" data-act="gv"><span class="swl" id="swl">Swipe after you buy it</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you bought this gift card. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>`;
+const GVSW=()=>`<div class="gvsww"><div class="swp" id="swp" data-act="gv"><span class="swl" id="swl">Swipe after you buy it</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you bought this gift card. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div></div>`;
 const EZ='cubic-bezier(.22,.8,.24,1)';
 function gvStag(q,step){if(calm())return;document.querySelectorAll(q).forEach((el,k)=>el.animate([{opacity:0,transform:'translateY(16px) scale(.985)'},{opacity:1,transform:'none'}],{duration:460,delay:k*(step||60),easing:EZ,fill:'backwards'}))}
-function gvShut(el,ms){if(!el)return;const h=el.offsetHeight,cs=getComputedStyle(el);el.style.overflow='hidden';el.animate([{height:h+'px',opacity:1,marginTop:cs.marginTop,marginBottom:cs.marginBottom},{height:'0px',opacity:0,marginTop:'0px',marginBottom:'0px'}],{duration:ms,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'})}
+function gvShut(el,ms){if(!el)return;const cs=getComputedStyle(el),h=el.getBoundingClientRect().height;el.style.overflow='hidden';el.style.boxSizing='border-box';
+  const k=['marginTop','marginBottom','paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'],a={height:h+'px',minHeight:'0px',opacity:1},z={height:'0px',minHeight:'0px',opacity:0};k.forEach(p=>{a[p]=cs[p];z[p]='0px'});
+  el.animate([a,z],{duration:ms,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'})}
 function gvOpen(){const el=document.querySelector('.gvr.sel .gvdet');if(!el)return;const h=el.offsetHeight;el.style.overflow='hidden';
   el.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:420,easing:EZ}).onfinish=()=>{el.style.overflow=''};
   el.querySelectorAll('.gvwarn,.gvgrp').forEach((g,k)=>g.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,delay:80+k*70,easing:EZ,fill:'backwards'}));
@@ -3747,8 +3751,8 @@ function gvSel(i){const g=S.gv;if(gvBusy)return;const L=gvList(),C=[...document.
   const open=()=>{g.sel=next;save();gvBusy=0;if(next<0)return;const c=C[next],x=L[next];if(!c||!x)return;c.classList.add('sel');c.setAttribute('aria-pressed','true');
     c.querySelector('.in').insertAdjacentHTML('beforeend',gvDetail(x));c.insertAdjacentHTML('afterend',GVSW());swInit();if(!calm())gvOpen()};
   const c0=C[prev];if(!c0){open();return}
-  const d=c0.querySelector('.gvdet'),sw=$('swp');const end=()=>{if(d)d.remove();if(sw)sw.remove();open()};c0.classList.remove('sel');c0.setAttribute('aria-pressed','false');
-  if(calm()||!d){end();return}gvShut(d,260);if(sw)gvShut(sw,240);setTimeout(end,270)}
+  const d=c0.querySelector('.gvdet'),sw=document.querySelector('.gv .gvsww');const end=()=>{if(d)d.remove();if(sw)sw.remove();open()};c0.classList.remove('sel');c0.setAttribute('aria-pressed','false');
+  if(calm()||!d){end();return}if(next>=0&&C[next]){const tg=C[next],y0=tg.getBoundingClientRect().top,t0=performance.now();const keep=()=>{const dy=tg.getBoundingClientRect().top-y0;if(Math.abs(dy)>.5)window.scrollBy({top:dy,behavior:'instant'});if(performance.now()-t0<300)requestAnimationFrame(keep)};requestAnimationFrame(keep)}gvShut(d,260);if(sw)gvShut(sw,240);setTimeout(end,270)}
 function gvResults(){const g=S.gv,L=gvList(),n=v=>Math.round(v).toLocaleString('en-IN');if(!L.length)return'';if(g.sel>=L.length)g.sel=0;
   const M=gvModes(g.b),md=gvMode(),O=gvO(g.b);
   let top='';
