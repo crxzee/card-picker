@@ -1863,6 +1863,7 @@ body.staged .gnav,body.staged .airfab{opacity:.25}
 .glens-in .gb svg{animation:none!important}
 .gnav .gpill.lgx-on>.lens{opacity:0!important;transition:opacity .12s!important}
 .glens-in{background:#262523!important}:root:not([data-theme=dark]) .glens-in{background:#f3f2ef!important}
+.gnav .gpill.lgx-on>.gb.on,.gnav .gpill.lgx-on>.gb.on svg{color:var(--tx)!important}.gnav .gpill.lgx-on>.lens{transition:none!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2284,7 +2285,7 @@ const $=id=>document.getElementById(id);
   const tabsOf=p=>[...p.querySelectorAll(':scope>.gb')];
   const rectOf=el=>el.getBoundingClientRect();
   const make=(p)=>{const r=rectOf(p),vert=r.height>r.width,bs=tabsOf(p),b0=rectOf(bs[0]);
-    const w=vert?r.width+8:b0.width+18,h=vert?b0.height+16:r.height+8;
+    const w=vert?r.width+6:b0.width+12,h=vert?b0.height+12:r.height+6;
     const el=document.createElement('div');el.className='glens';el.setAttribute('aria-hidden','true');
     const inn=document.createElement('div');inn.className='glens-in gnav';const cl=p.cloneNode(true);cl.classList.remove('lg-on','lgx-on');cl.removeAttribute('style');
     cl.querySelectorAll('.lens').forEach(x=>x.remove());cl.querySelectorAll('[onclick]').forEach(x=>x.removeAttribute('onclick'));cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
@@ -2293,7 +2294,7 @@ const $=id=>document.getElementById(id);
     return {p,r,vert,bs,el,inn,cl,w,h};};
   const centre=(o,i)=>{const q=rectOf(o.bs[i]);return o.vert?q.top+q.height/2:q.left+q.width/2};
   const nearest=(o,a)=>{let best=0,bd=1e9;o.bs.forEach((b,i)=>{const d=Math.abs(centre(o,i)-a);if(d<bd){bd=d;best=i}});return best};
-  const lim=o=>{const r=o.r,half=(o.vert?o.h:o.w)/2-4;return o.vert?[r.top+half,r.bottom-half]:[r.left+half,r.right-half]};
+  const lim=o=>{const r=o.r,half=(o.vert?o.h:o.w)/2-2;return o.vert?[r.top+half,r.bottom-half]:[r.left+half,r.right-half]};
   /* draw: shell gets the stretch, the magnified content never does */
   const draw=o=>{const r=o.r,[a0,a1]=lim(o);let c=Math.max(a0,Math.min(a1,o.x));
     const ov=o.drag?(o.pt<a0?o.pt-a0:o.pt>a1?o.pt-a1:0):0,maxE=(o.vert?o.h:o.w)*.12,ext=Math.sign(ov)*maxE*(1-Math.exp(-Math.abs(ov)/45));
@@ -2312,9 +2313,10 @@ const $=id=>document.getElementById(id);
     o.g+=((o.drag||!o.melting?1:1)-o.g)*Math.min(1,dt*18);
     if(!o.drag&&!o.melting&&Math.abs(o.T-o.x)<.6&&Math.abs(o.v)<14){o.melting=true;o.m=0;o.x=o.T;o.v=0;
       const np=document.querySelector('.gnav .gpill'),on=np&&np.querySelector(':scope>.gb.on');o.tr=on?rectOf(on):rectOf(o.bs[o.idx]);o.rad=on?parseFloat(getComputedStyle(on).borderTopLeftRadius)||22:22;o.np=np}
-    if(o.melting){o.m=Math.min(1,o.m+dt/.2);o.op=o.m<.55?1:Math.max(0,1-(o.m-.55)/.45);
-      if(o.m>=.55&&o.np&&!o.shown){o.shown=true;o.np.classList.remove('lgx-on');window.__lgxSnap=false}
-      if(o.m>=1){o.el.remove();if(o.p.isConnected)o.p.classList.remove('lgx-on');L=null;return}}
+    if(o.melting){o.m=Math.min(1,o.m+dt/.18);
+      if(o.m>=1&&!o.shown){o.shown=true;o.ft=0;const lp=o.np&&o.np.querySelector(':scope>.lens');if(lp){lp.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{lp.style.transition=''}))}
+        document.querySelectorAll('.lgx-on').forEach(x=>x.classList.remove('lgx-on'));window.__lgxSnap=false}
+      if(o.shown){o.ft+=dt;o.op=Math.max(0,1-o.ft/.12);if(o.op<=0){o.el.remove();L=null;return}}}
     draw(o);o.raf=requestAnimationFrame(tick)};
   const kill=()=>{if(!L)return;cancelAnimationFrame(L.raf);L.el.remove();document.querySelectorAll('.lgx-on').forEach(x=>x.classList.remove('lgx-on'));window.__lgxSnap=false;L=null};
   /* the droplet only appears when someone holds the bar (about a fifth of a second) or slides along it; a quick tap keeps the bar's normal switch animation */
