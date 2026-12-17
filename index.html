@@ -2296,8 +2296,8 @@ const $=id=>document.getElementById(id);
   const lim=o=>{const r=o.r,half=(o.vert?o.h:o.w)/2-4;return o.vert?[r.top+half,r.bottom-half]:[r.left+half,r.right-half]};
   /* draw: shell gets the stretch, the magnified content never does */
   const draw=o=>{const r=o.r,[a0,a1]=lim(o);let c=Math.max(a0,Math.min(a1,o.x));
-    const ov=o.drag?(o.pt<a0?o.pt-a0:o.pt>a1?o.pt-a1:0):0,maxE=(o.vert?o.h:o.w)*.42,ext=Math.sign(ov)*maxE*(1-Math.exp(-Math.abs(ov)/70));
-    const vs=Math.min((o.vert?o.h:o.w)*.14,Math.abs(o.v)*.018);
+    const ov=o.drag?(o.pt<a0?o.pt-a0:o.pt>a1?o.pt-a1:0):0,maxE=(o.vert?o.h:o.w)*.12,ext=Math.sign(ov)*maxE*(1-Math.exp(-Math.abs(ov)/45));
+    const vs=Math.min((o.vert?o.h:o.w)*.06,Math.abs(o.v)*.008);
     let along=(o.vert?o.h:o.w)+Math.abs(ext)+vs,across=(o.vert?o.w:o.h)*(1-.1*Math.abs(ext)/maxE-.25*vs/((o.vert?o.h:o.w)));c+=ext/2;
     along*=o.g;across*=o.g;
     if(o.m>0){const t=o.m,e=t*t*(3-2*t),b=o.tr,bc=o.vert?b.top+b.height/2:b.left+b.width/2;c=c+(bc-c)*e;along=along+((o.vert?b.height:b.width)-along)*e;across=across+((o.vert?b.width:b.height)-across)*e}
@@ -2317,15 +2317,21 @@ const $=id=>document.getElementById(id);
       if(o.m>=1){o.el.remove();if(o.p.isConnected)o.p.classList.remove('lgx-on');L=null;return}}
     draw(o);o.raf=requestAnimationFrame(tick)};
   const kill=()=>{if(!L)return;cancelAnimationFrame(L.raf);L.el.remove();document.querySelectorAll('.lgx-on').forEach(x=>x.classList.remove('lgx-on'));window.__lgxSnap=false;L=null};
-  document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('.gnav .gpill');if(!p||calm()||e.button>0)return;kill();
-    const o=make(p),cur=o.bs.findIndex(b=>b.classList.contains('on')),a=o.vert?e.clientY:e.clientX;
-    Object.assign(o,{x:cur>=0?centre(o,cur):a,v:0,T:a,pt:a,g:.72,op:1,m:0,drag:true,id:e.pointerId,t:0});L=o;draw(o);o.raf=requestAnimationFrame(tick);
-    try{p.setPointerCapture(e.pointerId)}catch(x){}},{passive:true});
-  document.addEventListener('pointermove',e=>{const o=L;if(!o||!o.drag||e.pointerId!==o.id)return;const a=o.vert?e.clientY:e.clientX,[a0,a1]=lim(o);o.pt=a;o.T=Math.max(a0,Math.min(a1,a))},{passive:true});
+  /* the droplet only appears when someone holds the bar (about a fifth of a second) or slides along it; a quick tap keeps the bar's normal switch animation */
+  let H=null;
+  const start=(p,e0,a)=>{kill();const o=make(p),cur=o.bs.findIndex(b=>b.classList.contains('on'));
+    Object.assign(o,{x:cur>=0?centre(o,cur):a,v:0,T:a,pt:a,g:.72,op:1,m:0,drag:true,id:e0.pointerId,t:0});{const [a0,a1]=lim(o);o.T=Math.max(a0,Math.min(a1,a))}L=o;draw(o);o.raf=requestAnimationFrame(tick);
+    try{p.setPointerCapture(e0.pointerId)}catch(x){}};
+  document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('.gnav .gpill');if(!p||calm()||e.button>0)return;
+    const vert=p.getBoundingClientRect().height>p.getBoundingClientRect().width;H={p,id:e.pointerId,sx:e.clientX,sy:e.clientY,a:vert?e.clientY:e.clientX,vert,e};
+    H.t=setTimeout(()=>{if(H&&H.p.isConnected){start(H.p,H.e,H.a);H=null}},200)},{passive:true});
+  const endHold=()=>{if(H){clearTimeout(H.t);H=null}};
+  document.addEventListener('pointermove',e=>{if(H&&e.pointerId===H.id){H.a=H.vert?e.clientY:e.clientX;if(Math.hypot(e.clientX-H.sx,e.clientY-H.sy)>8){clearTimeout(H.t);const h=H;H=null;start(h.p,h.e,h.a)}}
+    const o=L;if(!o||!o.drag||e.pointerId!==o.id)return;const a=o.vert?e.clientY:e.clientX,[a0,a1]=lim(o);o.pt=a;o.T=Math.max(a0,Math.min(a1,a))},{passive:true});
   const release=(o,i)=>{o.drag=false;o.idx=i;sup=Date.now()+450;const k=(o.bs[i].getAttribute('onclick')||'').match(/tab\('(\w+)'\)/);
     o.T=centre(o,i);if(k&&S.tab!==k[1]){window.__lgxSnap=true;tab(k[1]);const np=document.querySelector('.gnav .gpill');if(np)np.classList.add('lgx-on')}};
-  document.addEventListener('pointerup',e=>{const o=L;if(!o||!o.drag||e.pointerId!==o.id)return;release(o,nearest(o,o.vert?e.clientY:e.clientX))});
-  document.addEventListener('pointercancel',e=>{const o=L;if(!o||!o.drag)return;const cur=o.bs.findIndex(b=>b.classList.contains('on'));release(o,cur<0?0:cur)});
+  document.addEventListener('pointerup',e=>{endHold();const o=L;if(!o||!o.drag||e.pointerId!==o.id)return;release(o,nearest(o,o.vert?e.clientY:e.clientX))});
+  document.addEventListener('pointercancel',e=>{endHold();const o=L;if(!o||!o.drag)return;const cur=o.bs.findIndex(b=>b.classList.contains('on'));release(o,cur<0?0:cur)});
   /* the lens already switched the tab, so swallow the click that follows */
   document.addEventListener('click',e=>{if(Date.now()<sup&&e.target.closest&&e.target.closest('.gnav .gpill')){e.stopPropagation();e.preventDefault();sup=0}},true);
 })();
