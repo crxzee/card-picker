@@ -1980,6 +1980,32 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .gvlist{margin-top:6px;border-top:1px solid var(--ln)}.gvit{display:flex;align-items:center;gap:10px;padding:9px 0}.gvit>div{flex:1;min-width:0;display:flex;flex-direction:column}.gvit .mu{font-size:12.5px}.gvp{font-weight:800;color:var(--ac)}
 .gvx{width:30px;height:30px;border-radius:50%;border:1px solid var(--ln2);background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer}
 .gvsrc{color:var(--mu);font-size:12px;margin:14px 0 0;line-height:1.4}
+
+/* gift card search animation */
+#gvan{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;animation:fadein .25s ease}
+#gvan.out{opacity:0;transition:opacity .3s ease}
+.gvstage{position:relative;width:220px;height:230px}
+.gvbox{position:absolute;left:50%;bottom:0;width:150px;margin-left:-75px;animation:gvdrop .55s cubic-bezier(.3,1.5,.5,1) both}
+.gvbase{position:relative;height:96px;border-radius:0 0 14px 14px;background:linear-gradient(160deg,#2b2b2b,#141414);border:1.5px solid #3a3a3a;overflow:hidden}
+.gvrib{position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:linear-gradient(90deg,#d99a00,#ffe27a,#d99a00)}
+.gvlid{position:absolute;left:-8px;right:-8px;bottom:94px;height:30px;border-radius:8px;background:linear-gradient(160deg,#333,#1b1b1b);border:1.5px solid #444;z-index:2;animation:gvlid .6s cubic-bezier(.4,0,.2,1) .55s both}
+.gvlid::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:linear-gradient(90deg,#d99a00,#ffe27a,#d99a00)}
+.gvbow{position:absolute;bottom:26px;width:34px;height:24px;border:6px solid #f5c542;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}.gvbow.l{left:50%;margin-left:-36px;transform:rotate(-20deg)}.gvbow.r{left:50%;margin-left:2px;transform:rotate(20deg)}
+.gvgc{position:absolute;left:50%;bottom:40px;width:170px;height:106px;margin-left:-85px;z-index:1;perspective:600px;animation:gvrise .8s cubic-bezier(.2,1.2,.3,1) .85s both}
+.gvcf{position:relative;width:100%;height:100%;border-radius:12px;background:linear-gradient(135deg,#fff0a8 0%,#f7c92b 38%,#d99a00 70%,#f9d95a 100%);box-shadow:0 18px 40px -10px rgba(217,154,0,.6);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;box-sizing:border-box;color:#1a1300;animation:gvtilt 1s ease-in-out 1.5s both}
+.gvcb{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gvct{font-size:10.5px;font-weight:800;letter-spacing:.18em;opacity:.75}
+.gvshine{position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-15deg);animation:gvshine .9s ease 1.4s both}
+.gvsp{position:absolute;left:50%;top:42%;width:7px;height:7px;margin:-3.5px;border-radius:2px;background:#f5c542;opacity:0;animation:gvsp .8s cubic-bezier(.2,.8,.3,1) calc(1.05s + var(--d)) both}.gvsp:nth-child(3n){background:#fff}.gvsp:nth-child(4n){background:#ffb347;border-radius:50%}
+.gvtxt{margin:0;font-weight:800;font-size:16px;color:var(--tx);animation:fadein .4s ease .3s both}
+@keyframes gvdrop{from{transform:translateY(-120px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes gvlid{0%{transform:none}40%{transform:translateY(-14px) rotate(-4deg)}100%{transform:translate(70px,-120px) rotate(38deg);opacity:0}}
+@keyframes gvrise{from{transform:translateY(60px) scale(.7);opacity:0}to{transform:translateY(-70px) scale(1);opacity:1}}
+@keyframes gvtilt{0%,100%{transform:none}50%{transform:rotateY(-14deg) rotateX(6deg)}}
+@keyframes gvshine{to{left:130%}}
+@keyframes gvsp{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(-1 * var(--r))) scale(1)}}
+.gv .pksum{margin-bottom:6px}
+.gvdet{margin-top:12px}
+.gvr .pktx .mu{font-size:13px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3644,34 +3670,53 @@ function gvCalc(cid,b,a){const c=cardById(cid),R=GVR[cid];if(!c||!R||!(a>0))retu
   let left=R.vc-usedV;if(R.dc)left=Math.min(left,R.dc-usedD);left=Math.max(0,left);const xp=Math.min(raw,left),tot=base+xp,pv=Math.round((pvU(c)||0)*1e4)/1e4;
   return Object.assign(o,{base,xp,raw,tot,usedV,usedD,vLeft:Math.max(0,R.vc-usedV),dLeft:R.dc?Math.max(0,R.dc-usedD):null,v:Math.round(tot*pv*100)/100,pv,pct:pv?tot*pv/a*100:0,capped:xp<raw,fill:raw>0?Math.ceil((R.vc-usedV)/(pts*(R.m-1)))*per:0})}
 const gvBar=(used,cap)=>`<span class="gvbar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,cap?(cap-used)/cap*100:0)).toFixed(1)}%"></i></span>`; /* bar shows what's LEFT */
-function gvResHTML(){const g=S.gv||{},x=gvCalc(g.c,g.b||'',+g.amt||0);
-  if(!x)return `<p class="gvhint">Pick a card, a brand and an amount to see what you’ll earn.</p>`;
-  const n=v=>Math.round(v).toLocaleString('en-IN'),c=x.c;
-  let h=`<div class="gvres"><div class="gvbig"><b>${x.cash?inr2(x.v):'+'+n(x.tot)+' pts'}</b><span>${rr(x.pct)}% back${x.cash?'':' · worth '+inr2(Math.round(x.v))}</span></div>`;
-  if(!x.cash)h+=`<div class="gvsplit"><span>${n(x.base)} base</span><span>+</span><span class="${x.capped?'cut':''}">${n(x.xp)} SmartBuy bonus</span></div>`;
+const gvList=()=>{const g=S.gv||{};return gvCards().map(c=>gvCalc(c.id,g.b||'',+g.amt||0)).filter(Boolean).sort((a,b)=>b.v-a.v||b.pct-a.pct)};
+function gvDetail(x){const g=S.gv,n=v=>Math.round(v).toLocaleString('en-IN');let h='<div class="gvdet">';
   if(x.capped)h+=`<p class="gvwarn">${x.cash?`Only ${inr2(x.left)} SmartBuy cashback left this month on this card.`:`Only ${n(x.xp)} bonus points left${x.dLeft!=null&&x.dLeft<x.vLeft?' today':' this month'}, so ${n(x.raw-x.xp)} bonus points won’t come through.`}</p>`;
   if(x.over>0)h+=`<p class="gvwarn">SmartBuy only lets you buy ${inr2(x.bLeft)} more of ${esc(g.b)} this month on this card.</p>`;
-  h+=`<div class="gvrow"><div><b>${x.cash?'SmartBuy cashback left':'Voucher bonus points left'}</b><span>${x.cash?inr2(x.left)+' of '+inr2(x.cap):n(x.vLeft)+' of '+n(x.R.vc)} this month</span></div>${gvBar(x.cash?x.used:x.usedV,x.cash?x.cap:x.R.vc)}</div>`;
+  h+=`<div class="gvrow"><div><b>${x.cash?'SmartBuy cashback left':'Voucher bonus points left'}</b><span>${x.cash?inr2(x.left)+' of '+inr2(x.cap):n(x.vLeft)+' of '+n(x.R.vc)}</span></div>${gvBar(x.cash?x.used:x.usedV,x.cash?x.cap:x.R.vc)}</div>`;
   if(!x.cash&&x.dLeft!=null)h+=`<div class="gvrow"><div><b>Bonus points left today</b><span>${n(x.dLeft)} of ${n(x.R.dc)}</span></div>${gvBar(x.usedD,x.R.dc)}</div>`;
-  h+=`<div class="gvrow"><div><b>${esc(g.b||'This brand')} limit left</b><span>${x.bLim?inr2(x.bLeft)+' of '+inr2(x.bLim)+' this month on this card':'No SmartBuy limit known for this brand'}</span></div>${x.bLim?gvBar(x.bUsed,x.bLim):''}</div>`;
-  if(!x.cash)h+=`<p class="gvnote">Vouchers also count towards ${esc(cname(c))}’s ${n(x.R.oc)}-point SmartBuy limit for the month, shared with flights and hotels.</p>`;
-  return h+`</div><div class="swp" id="swp" data-act="gv"><span class="swl" id="swl">Swipe after you buy it</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you bought this gift card. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>`}
-function gvUpd(){const d=$('gvres');if(d){d.innerHTML=gvResHTML();swInit()}}
-function gvConfirm(){const g=S.gv||{},x=gvCalc(g.c,g.b||'',+g.amt||0);if(!x)return;const m=me();
-  const e={id:uid(),ts:Date.now(),cid:g.c,who:m.name,m:(g.b||'Gift card')+' gift card',c:'Shopping',ch:'online',card:x.c.name,amt:x.a,rw:x.v,d:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),hasT:true,pay:'due',gv:{b:String(g.b||'Gift card').trim(),bp:x.base||0,xp:x.xp||0,cb:x.cb||0}};
-  S.hist.push(e);S.gv.amt='';save();render();toast(x.cash?`Saved. ${inr2(x.v)} cashback tracked.`:`Saved. +${Math.round(x.tot).toLocaleString('en-IN')} points tracked.`)}
+  h+=`<div class="gvrow"><div><b>${esc(g.b)} limit left</b><span>${x.bLim?inr2(x.bLeft)+' of '+inr2(x.bLim):'Not known for this brand'}</span></div>${x.bLim?gvBar(x.bUsed,x.bLim):''}</div>`;
+  if(!x.cash)h+=`<p class="gvnote">Also counts towards this card’s ${n(x.R.oc)}-point SmartBuy limit for the month, shared with flights and hotels.</p>`;
+  return h+'</div>'}
+const GVSW=()=>`<div class="swp" id="swp" data-act="gv"><span class="swl" id="swl">Swipe after you buy it</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you bought this gift card. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>`;
+function gvResults(){const g=S.gv,L=gvList(),n=v=>Math.round(v).toLocaleString('en-IN');if(!L.length)return'';if(g.sel>=L.length)g.sel=0;
+  return '<h2 class="pkrh">Best card for this gift card</h2>'+L.map((x,i)=>{const on=i===g.sel,c=x.c;
+    return `<div class="res gvr${on?' sel':''}" role="button" tabindex="0" aria-pressed="${on}" onclick="S.gv.sel=${i};render()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();S.gv.sel=${i};render()}"><div class="band" style="background:${c.col}"></div><div class="in">
+      <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.capped?'<span class="tag" style="background:none;border:1px solid #ff8a80;color:#ff8a80">Cap reached</span>':''}${x.over>0?'<span class="tag" style="background:none;border:1px solid #ff8a80;color:#ff8a80">Over brand limit</span>':''}</div>
+      <div class="row pkrow"><div class="pp3d tvcard${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}<span class="adshine"></span></div></div>
+      <div class="pktx"><b>${esc(cname(c))}</b><div class="mu">${x.cash?rr(x.R.cb)+'% SmartBuy cashback':n(x.base)+' base + '+n(x.xp)+' SmartBuy bonus ('+x.R.m+'X)'}</div></div>
+      <div class="rwd"><div class="rate">${rr(x.pct)}%</div><div class="gain">${inr2(Math.round(x.v))}</div>${x.cash?'':`<div class="mu">${n(x.tot)} points</div>`}<div class="mu">on ${inr2(x.a)}</div></div></div>
+      ${on?gvDetail(x):''}</div></div>${on?GVSW():''}`}).reduce((A,h1,i)=>A+h1+(i===0&&L.length>1?'<h2 class="pkrh">Other cards</h2>':''),'')}
+function gvGo(){const g=S.gv,b=String(g.b||'').trim(),a=+g.amt||0;
+  if(!b){err('Type the gift card brand, like Amazon Pay.','gverr');const i=$('gvb');if(i)i.focus();return}
+  if(!(a>0)){err('Enter the gift card amount.','gverr');const i=$('gva');if(i)i.focus();return}
+  const k=GVB.find(x=>x[0].toLowerCase()===b.toLowerCase())||fzRank(GVB,b,x=>x[0])[0];if(k&&fz(b,k[0])>=0&&fz(b,k[0])<5)g.b=k[0];
+  const done=()=>{g.run=true;g.ed=false;g.sel=0;save();render();const t=document.querySelector('.gv .pkrh');if(t)t.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})};
+  if(calm())return done();gvAnim(g.b,done)}
+/* the gift card animation: a gift box bounces in, the lid pops off, and a gold gift card rises out with a shine and sparkles */
+function gvAnim(b,cb){let d=$('gvan');if(d)d.remove();d=document.createElement('div');d.id='gvan';d.setAttribute('aria-hidden','true');
+  d.innerHTML=`<div class="gvstage"><div class="gvbox"><div class="gvlid"><i class="gvbow l"></i><i class="gvbow r"></i></div><div class="gvbase"><i class="gvrib"></i></div></div><div class="gvgc"><div class="gvcf"><span class="gvcb">${esc(b)}</span><span class="gvct">GIFT CARD</span><i class="gvshine"></i></div></div>${Array.from({length:14},(_,k)=>`<i class="gvsp" style="--a:${k*26}deg;--d:${(k%4)*40}ms;--r:${90+(k%3)*28}px"></i>`).join('')}</div><p class="gvtxt">Checking SmartBuy rewards…</p>`;
+  document.body.appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>{d.remove();cb()},320)},1750)}
+function gvUpd(){}
+function gvConfirm(){const g=S.gv,L=gvList(),x=L[g.sel||0];if(!x)return;const m=me();
+  const e={id:uid(),ts:Date.now(),cid:x.c.id,who:m.name,m:g.b+' gift card',c:'Shopping',ch:'online',card:x.c.name,amt:x.a,rw:x.v,d:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),hasT:true,pay:'due',gv:{b:String(g.b).trim(),bp:x.base||0,xp:x.xp||0,cb:x.cb||0}};
+  S.hist.push(e);g.run=false;g.amt='';save();render();window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});toast(x.cash?`Saved. ${inr2(x.v)} cashback tracked.`:`Saved. +${Math.round(x.tot).toLocaleString('en-IN')} points tracked.`)}
 function gvDel(id){const i=S.hist.findIndex(e=>e.id===id);if(i<0)return;S.hist.splice(i,1);save();render();toast('Removed.')}
-function gvTab(){const cs=gvCards();if(!S.gv)S.gv={c:'',b:'',amt:''};const g=S.gv;if(!cs.find(c=>c.id===g.c))g.c=cs[0]?cs[0].id:'';
-  let h=`<section class="pk2 gv"><header class="pkhd"><div><h1>Gift cards</h1><p>Earn extra points buying brand gift cards on HDFC SmartBuy.</p></div></header>`;
+function gvReset(){S.gv={b:'',amt:'',run:false,sel:0,ed:false};render()}
+function gvTab(){const cs=gvCards();if(!S.gv)S.gv={b:'',amt:'',run:false,sel:0};const g=S.gv;
+  let h=`<section class="pk2 gv"><header class="pkhd"><div><h1>Gift cards</h1><p>Earn extra points on HDFC SmartBuy gift cards.</p></div></header>`;
   if(!cs.length)return h+`<div class="box"><p style="margin-top:0"><b>No SmartBuy card yet</b></p><p class="mu">Add an HDFC Infinia, Diners Club Black, Regalia Gold, Diners Club Privilege, Millennia or MoneyBack+ card to Vault to use this.</p><button class="btn" onclick="tab('details')">Open Vault</button></div></section>`;
-  h+=`<div class="pkl"><label id="gvcl">Card</label></div><div class="gvcards" role="radiogroup" aria-labelledby="gvcl">${cs.map(c=>`<button type="button" role="radio" aria-checked="${c.id===g.c}" class="gvc${c.id===g.c?' on':''}" onclick="S.gv.c='${c.id}';render()"><span class="ifc">${faceSVG(c)}</span><span>${esc(c.name)}</span></button>`).join('')}</div>
-  <div class="pkl"><label for="gvb">Gift card brand</label></div>
-  <div class="pkin"><span class="pkic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/></svg></span><input type="text" id="gvb" value="${esc(g.b)}" placeholder="e.g. Amazon Pay" autocomplete="off" oninput="S.gv.b=this.value;gvChips();gvUpd()"></div>
+  const ok=g.run&&gvList().length;
+  if(ok&&!g.ed)h+=`<div class="pksum"><span class="pksic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/></svg></span><div><b>${esc(g.b)} gift card</b><span>${esc(inr2(+g.amt))} · HDFC SmartBuy</span></div><button type="button" class="btn ghost pkedit" onclick="S.gv.ed=1;render()">Edit</button><button type="button" class="btn ghost pkrsi" aria-label="Reset" title="Reset" onclick="gvReset()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>`;
+  else h+=`<div class="pkl"><label for="gvb">Gift card brand</label></div>
+  <div class="pkin pkm"><span class="pkic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/></svg></span><input type="text" id="gvb" value="${esc(g.b)}" placeholder="Search a brand, e.g. Amazon Pay" autocomplete="off" oninput="S.gv.b=this.value;gvChips();err('','gverr')" onkeydown="if(event.key==='Enter')gvGo()"></div>
   <div class="gvchips" id="gvchips">${gvChipsHTML()}</div>
   <div class="pkl"><label for="gva">Amount</label></div>
-  <div class="pkin pkamt"><span class="pkrs" aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" id="gva" value="${esc(fmtRaw(g.amt))}" placeholder="0" oninput="S.gv.amt=nf(this);gvUpd()" aria-label="Amount in rupees"></div>
-  <div id="gvres">${gvResHTML()}</div>`;
-  /* this month's tracker */
+  <div class="pkin pkamt"><span class="pkrs" aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" id="gva" value="${esc(fmtRaw(g.amt))}" placeholder="0" oninput="S.gv.amt=nf(this);err('','gverr')" onkeydown="if(event.key==='Enter')gvGo()" aria-label="Amount in rupees"></div>
+  <p class="err" id="gverr" role="alert"></p>
+  <button type="button" class="btn pkgo" onclick="gvGo()">Check gift card rewards</button>${g.run?`<button type="button" class="btn ghost pkreset" onclick="gvReset()">Reset</button>`:''}`;
+  if(ok)h+=gvResults();
   const n=v=>Math.round(v).toLocaleString('en-IN');
   h+=`<h2 class="hs gvth">This month</h2>`+cs.map(c=>{const R=GVR[c.id],mon=gvMine(c.id);const brands={};mon.forEach(e=>{const k=e.gv.b;brands[k]=(brands[k]||0)+e.amt});
     const used=R.cb?mon.reduce((t,e)=>t+(e.gv.cb||0),0):mon.reduce((t,e)=>t+(e.gv.xp||0),0),pts=mon.reduce((t,e)=>t+(e.gv.bp||0)+(e.gv.xp||0),0),spent=mon.reduce((t,e)=>t+e.amt,0),val=mon.reduce((t,e)=>t+(+e.rw||0),0);
@@ -3680,7 +3725,7 @@ function gvTab(){const cs=gvCards();if(!S.gv)S.gv={c:'',b:'',amt:''};const g=S.g
       ${Object.keys(brands).map(b=>{const L=gvLim(b);return `<div class="gvrow"><div><b>${esc(b)}</b><span>${L?inr2(Math.max(0,L-brands[b]))+' left of '+inr2(L):inr2(brands[b])+' bought'}</span></div>${L?gvBar(brands[b],L):''}</div>`}).join('')}
       ${mon.length?`<div class="gvlist">${mon.slice().reverse().map(e=>`<div class="gvit"><div><b>${esc(e.gv.b)}</b><span class="mu">${esc(entDT(e))} · ${inr2(e.amt)}</span></div><span class="gvp">${R.cb?inr2(e.gv.cb):'+'+n(e.gv.bp+e.gv.xp)}</span><button type="button" class="gvx" aria-label="Remove ${esc(e.gv.b)} gift card" onclick="gvDel('${e.id}')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}</div>`:''}</div>`}).join('');
   return h+`<p class="gvsrc">Limits come from HDFC SmartBuy and GyFTR terms, checked Dec 2026. They change often, so SmartBuy’s own page has the final word.</p></section>`}
-function gvChipsHTML(){const q=String((S.gv||{}).b||'').trim().toLowerCase();const L=q?fzRank(GVB,q,x=>x[0]).slice(0,6):GVB.slice(0,8);return L.map(([b,l])=>`<button type="button" class="gvchip${b.toLowerCase()===q?' on':''}" onclick="S.gv.b=${jsq(b)};const i=$('gvb');if(i)i.value=${jsq(b)};gvChips();gvUpd()">${esc(b)}<small>${inr2(l)}/mo</small></button>`).join('')}
+function gvChipsHTML(){const q=String((S.gv||{}).b||'').trim().toLowerCase();const L=q?fzRank(GVB,q,x=>x[0]).slice(0,6):GVB.slice(0,8);return L.map(([b,l])=>`<button type="button" class="gvchip${b.toLowerCase()===q?' on':''}" onclick="S.gv.b=${jsq(b)};const i=$('gvb');if(i)i.value=${jsq(b)};gvChips();const a=$('gva');if(a&&!a.value)a.focus()">${esc(b)}<small>${inr2(l)}/mo</small></button>`).join('')}
 function gvChips(){const d=$('gvchips');if(d)d.innerHTML=gvChipsHTML()}
 function swInit(){const t=$('swt'),p=$('swp');if(!t||!p)return;let sx=0,dx=0,max=0,on=false;
   let lx=0,lt=0,st=1;const set=v=>{dx=v;t.style.transform='translateX('+v+'px)'+(on&&st!==1?' scale('+st.toFixed(3)+','+(2-st).toFixed(3)+')':'');const f=max?v/max:0;p.style.setProperty('--f',f.toFixed(3));p.style.setProperty('--x',v+'px');t.setAttribute('aria-valuenow',Math.round(f*100))};
