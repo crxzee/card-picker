@@ -2959,7 +2959,7 @@ function unlockFx(go){if(calm())return go();let d=$('ulk');if(d)d.remove();d=doc
   d.innerHTML=`<div class="ulkc"><i class="ulkg"></i><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path class="ulks" d="M21 29v-8a11 11 0 0 1 22 0v8"/><rect x="14" y="29" width="36" height="25" rx="7"/><circle cx="32" cy="41.5" r="3.2" fill="currentColor" stroke="none"/></svg></div><i class="ulkr"></i>`;
   document.body.appendChild(d);
   setTimeout(()=>{d.classList.add('open');hap()},300);
-  setTimeout(()=>{go();d.classList.add('iris');ulkDock();const a=$('app');if(a)a.animate([{transform:'scale(.94)',opacity:.4,filter:'blur(6px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:700,easing:'cubic-bezier(.22,.8,.24,1)'});
+  setTimeout(()=>{go();d.classList.add('iris');ulkDock();const a=$('app');if(a)[...a.children].forEach(el=>{const ps=getComputedStyle(el).position;if(ps==='fixed'||ps==='sticky'||el.matches('.gnav,.airfab,.lens,.glens'))return;el.animate([{transform:'scale(.94)',opacity:.4,filter:'blur(6px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:700,easing:'cubic-bezier(.22,.8,.24,1)'})});
     const t0=performance.now(),D=680,M=Math.hypot(innerWidth,innerHeight)*0.62;const f=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3),r=e*M;d.style.setProperty('--r',r.toFixed(1)+'px');if(k<1)requestAnimationFrame(f);else d.remove()};requestAnimationFrame(f)},720)}
 /* bottom bar and Air button rise in with the unlock */
 function ulkDock(){const sp='cubic-bezier(.3,1.35,.45,1)';
