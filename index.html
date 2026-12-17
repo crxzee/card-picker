@@ -1950,6 +1950,13 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 #ppiov #itbk[style*="hidden"]{display:none}
 #ppiov .itc{width:100%!important;height:100%!important}
 #ppiov .itw{max-width:440px}
+
+/* Picker / Travel switches: the selected side is an inset pill with a light border, smaller than its half */
+.pkseg{padding:5px;gap:5px;border-radius:20px;border:1px solid var(--ln)!important;background:var(--sf)}
+.pkseg button{border-radius:15px;min-height:50px;border:1.5px solid transparent;color:var(--mu);transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+.pkseg button.on{background:var(--gold,var(--ac));color:#1a1400;border-color:rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 14px -4px color-mix(in srgb,var(--ac) 55%,transparent)}
+.pkseg button:not(.on):hover{color:var(--tx)}
+:root:not([data-theme=dark]) .pkseg button.on{border-color:rgba(255,255,255,.95)}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
