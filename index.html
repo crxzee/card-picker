@@ -1985,6 +1985,7 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .gvmdw{margin:22px 0 4px}.gvmd{margin:0}.gvmdn{margin:9px 2px 0;font-size:13px;line-height:1.45;color:var(--mu)}
 .gvmdo{margin:0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 9%,transparent);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);color:var(--tx)}.gvmdo b{display:block;color:var(--ac);font-size:14px;margin-bottom:2px}
 .gvtagd{background:none!important;border:1px solid #5ee38a;color:#5ee38a!important}
+.gvlist2{margin-top:16px}.gvr{transition:border-color .3s ease,box-shadow .3s ease,background-color .3s ease}.gvr .pp3d.tvcard{transition:width .32s cubic-bezier(.22,.8,.24,1),margin .32s cubic-bezier(.22,.8,.24,1)}.gvr .rate{transition:color .3s ease}
 .gvsub{display:block;font-size:12.5px;font-weight:500;color:var(--mu);margin-top:2px}
 .gvdo{display:block;width:100%;text-align:left;padding:12px 12px;border:0;border-radius:13px;background:none;color:var(--tx);font:inherit;cursor:pointer}.gvdo+.gvdo{margin-top:2px}.gvdo:hover,.gvdo:focus-visible,.gvdo.on{background:color-mix(in srgb,var(--tx) 7%,transparent)}
 .gvdt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gvdt b{font-size:15.5px;font-weight:700}.gvdt span{font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}
@@ -3709,7 +3710,7 @@ const gvListM=md=>{const g=S.gv||{};return gvCards().map(c=>gvCalc(c.id,g.b||'',
 function gvMode(){const g=S.gv||{},M=gvModes(g.b);if(!M.length)return 'x';if(g.md&&M.includes(g.md))return g.md;if(M.length===1)return M[0];
   const top=md=>{const L=gvListM(md);return L.length?L[0].net:-1e9};return top('d')>top('x')?'d':'x'}
 const gvList=()=>gvListM(gvMode());
-function gvSetMd(md){const g=S.gv;if(gvMode()===md)return;g.md=md;g.sel=0;render();gvStag('.gv .gvr,.gv .pkrh,.gv .swp',40)}
+function gvSetMd(md){const g=S.gv;if(gvMode()===md)return;g.md=md;g.sel=0;render();gvStag('.gv .gvr,.gv .swp',40)}
 function gvDetail(x){const g=S.gv,n=v=>Math.round(v).toLocaleString('en-IN');let h='<div class="gvdet">';
   if(x.capped)h+=`<p class="gvwarn">${x.cash?`Only ${inr2(x.left)} SmartBuy cashback left this month on this card.`:`Only ${n(x.xp)} bonus points left${x.dLeft!=null&&x.dLeft<x.vLeft?' today':' this month'}, so ${n(x.raw-x.xp)} bonus points won’t come through.`}</p>`;
   if(x.over>0)h+=`<p class="gvwarn">SmartBuy only lets you buy ${inr2(x.bLeft)} more of ${esc(g.b)} this month on this card.</p>`;
@@ -3741,26 +3742,30 @@ function gvOpen(){const el=document.querySelector('.gvr.sel .gvdet');if(!el)retu
   el.querySelectorAll('.gvwarn,.gvgrp').forEach((g,k)=>g.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,delay:80+k*70,easing:EZ,fill:'backwards'}));
   const sw=$('swp');if(sw)sw.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:360,delay:200,easing:EZ,fill:'backwards'})}
 let gvBusy=0;
-function gvSel(i){const g=S.gv;if(gvBusy)return;const next=g.sel===i?-1:i;const fin=()=>{gvBusy=0;g.sel=next;render();if(next>=0&&!calm())gvOpen()};
-  if(calm())return fin();const old=document.querySelector('.gvr.sel .gvdet');if(!old)return fin();gvBusy=1;
-  gvShut(old,260);gvShut($('swp'),220);setTimeout(fin,next>=0?230:270)}
+function gvSel(i){const g=S.gv;if(gvBusy)return;const L=gvList(),C=[...document.querySelectorAll('.gv .gvr')],prev=g.sel,next=prev===i?-1:i;
+  if(!C.length||!C[i]){g.sel=next;render();return}gvBusy=1;
+  const open=()=>{g.sel=next;save();gvBusy=0;if(next<0)return;const c=C[next],x=L[next];if(!c||!x)return;c.classList.add('sel');c.setAttribute('aria-pressed','true');
+    c.querySelector('.in').insertAdjacentHTML('beforeend',gvDetail(x));c.insertAdjacentHTML('afterend',GVSW());swInit();if(!calm())gvOpen()};
+  const c0=C[prev];if(!c0){open();return}
+  const d=c0.querySelector('.gvdet'),sw=$('swp');const end=()=>{if(d)d.remove();if(sw)sw.remove();open()};c0.classList.remove('sel');c0.setAttribute('aria-pressed','false');
+  if(calm()||!d){end();return}gvShut(d,260);if(sw)gvShut(sw,240);setTimeout(end,270)}
 function gvResults(){const g=S.gv,L=gvList(),n=v=>Math.round(v).toLocaleString('en-IN');if(!L.length)return'';if(g.sel>=L.length)g.sel=0;
   const M=gvModes(g.b),md=gvMode(),O=gvO(g.b);
   let top='';
   if(M.length>1)top=`<div class="gvmdw"><div class="pkseg gvmd" role="group" aria-label="SmartBuy option"><button type="button" class="${md==='x'?'on':''}" aria-pressed="${md==='x'}" onclick="gvSetMd('x')">Extra rewards</button><button type="button" class="${md==='d'?'on':''}" aria-pressed="${md==='d'}" onclick="gvSetMd('d')">Insta Deal · ${rr(O.d)}% off</button></div><p class="gvmdn">${md==='d'?`${rr(O.d)}% off the price, plus 1X base rewards.`:'Up to 5X points or 5% cashback, within SmartBuy’s monthly caps.'} SmartBuy lets you pick one per order.</p></div>`;
   else if(M[0]==='d')top=`<div class="gvmdw"><p class="gvmdn gvmdo"><b>Insta Deal only</b>SmartBuy no longer gives extra rewards on ${esc(g.b)}. You get ${rr(O.d)}% off plus 1X base rewards.</p></div>`;
-  return top+'<h2 class="pkrh">Best card for this gift card</h2>'+L.map((x,i)=>{const on=i===g.sel,c=x.c;
+  return top+'<div class="gvlist2">'+L.map((x,i)=>{const on=i===g.sel,c=x.c;
     return `<div class="res gvr${on?' sel':''}" role="button" tabindex="0" aria-pressed="${on}" onclick="gvSel(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();gvSel(${i})}"><div class="band" style="background:${c.col}"></div><div class="in">
       <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.md==='d'?'<span class="tag gvtagd">Insta Deal</span>':''}${x.capped?'<span class="tag" style="background:none;border:1px solid #ff8a80;color:#ff8a80">Cap reached</span>':''}${x.over>0?'<span class="tag" style="background:none;border:1px solid #ff8a80;color:#ff8a80">Over brand limit</span>':''}</div>
       <div class="row pkrow"><div class="pp3d tvcard${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}<span class="adshine"></span></div></div>
       <div class="pktx"><b>${esc(cname(c))}</b><div class="mu">${x.md==='d'?rr(x.d)+'% off + '+(x.cash?rr(x.br)+'% base cashback':n(x.base)+' base points (1X)'):x.cash?rr(x.R.cb)+'% SmartBuy cashback':n(x.base)+' base + '+n(x.xp)+' SmartBuy bonus ('+x.R.m+'X)'}</div></div>
       <div class="rwd"><div class="rate">${(Math.round(x.pct*10)/10).toLocaleString('en-IN')}%</div><div class="gain">${inr2(Math.round(x.gross))}</div>${x.fee?`<div class="gvnr${x.net<0?' gvneg':''}">${(Math.round(x.npct*10)/10).toLocaleString('en-IN')}% net</div>`:''}<div class="mu">on ${inr2(x.a)}</div></div></div>
-      ${on?gvDetail(x):''}</div></div>${on?GVSW():''}`}).reduce((A,h1,i)=>A+h1+(i===0&&L.length>1?'<h2 class="pkrh">Other cards</h2>':''),'')}
+      ${on?gvDetail(x):''}</div></div>${on?GVSW():''}`}).join('')+'</div>'}
 function gvGo(){const g=S.gv,b=String(g.b||'').trim(),a=+g.amt||0;
   if(!b){err('Type the gift card brand, like Amazon Pay.','gverr');const i=$('gvb');if(i)i.focus();return}
   if(!(a>0)){err('Enter the gift card amount.','gverr');const i=$('gva');if(i)i.focus();return}
   const k=GVB.find(x=>x[0].toLowerCase()===b.toLowerCase())||fzRank(GVB,b,x=>x[0])[0];if(k&&fz(b,k[0])>=0&&fz(b,k[0])<5)g.b=k[0];
-  const done=()=>{g.run=true;g.ed=false;g.sel=0;g.md=null;save();render();gvStag('.gv .pksum,.gv .gvmdw,.gv .pkrh,.gv .gvr,.gv .swp,.gv .gvth',70);const t=document.querySelector('.gv .pkrh');if(t)t.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})};
+  const done=()=>{g.run=true;g.ed=false;g.sel=0;g.md=null;save();render();gvStag('.gv .pksum,.gv .gvmdw,.gv .gvr,.gv .swp,.gv .gvth',70);const t=document.querySelector('.gv .gvmdw')||document.querySelector('.gv .gvlist2');if(t)t.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})};
   if(calm())return done();gvAnim(g.b,done)}
 /* the gift card animation: a gift box bounces in, the lid pops off, and a gold gift card rises out with a shine and sparkles */
 function gvAnim(b,cb){let d=$('gvan');if(d)d.remove();d=document.createElement('div');d.id='gvan';d.setAttribute('aria-hidden','true');
