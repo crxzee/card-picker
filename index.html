@@ -2016,6 +2016,12 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .gvamt{text-align:right;white-space:nowrap}.gvamt b{display:block;font-size:15.5px;font-variant-numeric:tabular-nums}.gvamt span{display:block;font-size:13px;font-weight:800;color:#5ee38a;margin-top:1px}
 .gvsm .gvx{width:28px;height:28px;opacity:.7}.gvsm .gvitx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gvdh{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:14px 0 2px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--tx) 8%,transparent)}
+.gvmhd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.gvmhd span{font-size:12.5px;color:var(--mu);font-weight:600}
+.gvmsub{margin:-4px 0 10px;font-size:13px;color:var(--mu)}.gvm2{padding:4px 16px}.gvm2r{padding:16px 0 14px}.gvm2r+.gvm2r{border-top:1px solid color-mix(in srgb,var(--tx) 8%,transparent)}
+.gvm2t{display:flex;align-items:center;gap:14px}.gvm2 .pp3d.tvcard{width:78px;flex:none}.gvm2 .pp3d.tvcard.v{width:42px;margin:0 18px}
+.gvm2n{flex:1;min-width:0}.gvm2n b{display:block;font-size:15.5px;line-height:1.25}.gvm2n span{display:block;font-size:12.5px;color:var(--mu);margin-top:3px}.gvm2n em{font-style:normal;color:#5ee38a;font-weight:700}
+.gvm2v{text-align:right;flex:none}.gvm2v b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.gvm2v span{display:block;font-size:11.5px;color:var(--mu);font-weight:600;margin-top:1px}
+.gvm2 .gvlb{margin-top:12px}
 .gvsub{display:block;font-size:12.5px;font-weight:500;color:var(--mu);margin-top:2px}
 .gvdo{display:block;width:100%;text-align:left;padding:12px 12px;border:0;border-radius:13px;background:none;color:var(--tx);font:inherit;cursor:pointer}.gvdo+.gvdo{margin-top:2px}.gvdo:hover,.gvdo:focus-visible,.gvdo.on{background:color-mix(in srgb,var(--tx) 7%,transparent)}
 .gvdt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gvdt b{font-size:15.5px;font-weight:700}.gvdt span{font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}
@@ -3851,14 +3857,13 @@ function gvTab(){const cs=gvCards();if(!S.gv)S.gv={b:'',amt:'',run:false,sel:0};
   <button type="button" class="btn pkgo" onclick="gvGo()">Check gift card rewards</button>${g.run?`<button type="button" class="btn ghost pkreset" onclick="gvReset()">Reset</button>`:''}`;
   if(ok)h+=gvResults();
   const n=v=>Math.round(v).toLocaleString('en-IN');
-  h+=`<h2 class="hs gvth">This month</h2>`+cs.map(c=>{const R=GVR[c.id],mon=gvMine(c.id),brands={};mon.forEach(e=>{const k=e.gv.b;brands[k]=(brands[k]||0)+e.amt});
+  h+=`<div class="gvmhd"><h2 class="hs gvth">This month</h2></div><p class="gvmsub">Voucher bonus points left on each card. Resets on the 1st.</p><div class="box gvm2">`+cs.map(c=>{const R=GVR[c.id],mon=gvMine(c.id);
     const used=R.cb?mon.reduce((t,e)=>t+(e.gv.cb||0),0):mon.reduce((t,e)=>t+(e.gv.xp||0),0),pts=mon.reduce((t,e)=>t+(e.gv.bp||0)+(e.gv.xp||0),0),spent=mon.reduce((t,e)=>t+e.amt,0),val=mon.reduce((t,e)=>t+(+e.rw||0),0),fees=mon.reduce((t,e)=>t+(e.gv.fee||0),0),cash=mon.reduce((t,e)=>t+(e.gv.cb||0)+(e.gv.bc||0),0);
-    const bl=Object.keys(brands);
-    return `<div class="box gvmc"><div class="gvmh"><span class="ifc">${faceSVG(c)}</span><div><b>${esc(cname(c))}</b>${spent?'':'<span class="mu">Nothing bought this month</span>'}</div></div>
-      ${spent?`<div class="gvst"><div><b>${inr2(spent)}</b><span>Gift cards</span></div><div><b class="gvgn">${R.cb?inr2(Math.round(cash)):n(pts)}</b><span>${R.cb?'Cashback':'Points earned'}</span></div><div><b class="gvgn">${gvP(spent?(val-fees)/spent*100:0)}%</b><span>${fees?'Net back':'Back'}</span></div></div>`:''}
-      <div class="gvsec">${R.cb?gvLR('SmartBuy cashback left','Resets on the 1st',Math.max(0,R.cc-used),R.cc,v=>inr2(v)):gvLR('Voucher bonus points left','Resets on the 1st',Math.max(0,R.vc-used),R.vc,v=>n(v))}</div>
-      ${bl.length?`<div class="gvsec"><div class="gvgh">Gift card limits left</div>${bl.map(b=>{const L=gvLim(b);return L?gvLR(esc(b),'This month on this card',Math.max(0,L-brands[b]),L,v=>inr2(v)):`<div class="gvlr"><div class="gvlh"><span>${esc(b)}<small>No limit listed</small></span><b>${inr2(brands[b])}<i> bought</i></b></div></div>`}).join('')}</div>`:''}
-      </div>`}).join('')+gvStmt();
+    const cap=R.cb?R.cc:R.vc,left=Math.max(0,cap-used),f=cap?left/cap:0,fm=v=>R.cb?inr2(v):n(v);
+    return `<div class="gvm2r"><div class="gvm2t"><div class="pp3d tvcard${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}<span class="adshine"></span></div></div>
+      <div class="gvm2n"><b>${esc(cname(c).replace(/^HDFC Bank /,''))}</b><span>${spent?`${inr2(spent)} bought · <em>${R.cb?inr2(Math.round(cash)):n(pts)+' pts'}</em> · <em>${gvP(spent?(val-fees)/spent*100:0)}%</em>`:'Nothing bought yet'}</span></div>
+      <div class="gvm2v"><b>${fm(left)}</b><span>/ ${fm(cap)}${R.cb?' cashback':''}</span></div></div>
+      <span class="gvlb" aria-hidden="true"><i style="width:${Math.max(f?3:0,f*100).toFixed(1)}%;background:hsl(${Math.round(f*130)} 72% 48%)"></i></span></div>`}).join('')+`</div>`+gvStmt();
   return h+`<p class="gvsrc">Limits come from HDFC SmartBuy and GyFTR terms, checked Dec 2026. They change often, so SmartBuy’s own page has the final word.</p></section>`}
 const gvBLeft=b=>{const L=gvLim(b),k=b.toLowerCase();let best=0;gvCards().forEach(c=>{const u=gvMine(c.id).filter(e=>e.gv.b.toLowerCase()===k).reduce((t,e)=>t+e.amt,0);best=Math.max(best,L-u)});return Math.max(0,best)};
 function gvChipsHTML(){const q=String((S.gv||{}).b||'').trim().toLowerCase();const L=q?fzRank(GVB,q,x=>x[0]):GVB;
