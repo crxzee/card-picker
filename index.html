@@ -2146,6 +2146,10 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .gvmxb{margin-top:6px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--tx) 8%,transparent)}
 .gvm2v{position:relative}
 .gvm2r .gvm2t+.gvlb{transition:opacity .2s}
+.pkid{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--ac) 8%,var(--sf));border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}.pkid span{display:block;font-size:12px;font-weight:700;color:var(--mu)}.pkid b{display:block;font-size:19px;margin-top:2px}.pkid b i{font-style:normal;color:var(--ac)}.pkid small{display:block;font-size:12px;color:var(--mu);margin-top:3px}
+.sbw .sbgoog{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff!important;color:#1f1f1f!important;border:0!important;font-weight:700}
+.sbw .sbsw{margin-top:10px}.sbload{min-height:70vh;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--mu)}
+.sbspin{width:40px;height:40px;border-radius:50%;border:3px solid color-mix(in srgb,var(--ac) 25%,transparent);border-top-color:var(--ac);animation:sbspin .9s linear infinite}@keyframes sbspin{to{transform:rotate(360deg)}}
 .gvsub{display:block;font-size:12.5px;font-weight:500;color:var(--mu);margin-top:2px}
 .gvdo{display:block;width:100%;text-align:left;padding:12px 12px;border:0;border-radius:13px;background:none;color:var(--tx);font:inherit;cursor:pointer}.gvdo+.gvdo{margin-top:2px}.gvdo:hover,.gvdo:focus-visible,.gvdo.on{background:color-mix(in srgb,var(--tx) 7%,transparent)}
 .gvdt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gvdt b{font-size:15.5px;font-weight:700}.gvdt span{font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}
@@ -2702,8 +2706,73 @@ try{const x=localStorage.getItem('cardpicker');if(x)Object.assign(S,JSON.parse(x
 S.tab='home';
 S.form=Object.assign({},S.form);delete S.form.i;S.iq='';
 S.members.forEach((m,i)=>{m.id=m.id||'u'+i});
-const save=()=>{try{localStorage.setItem('cardpicker',JSON.stringify({members:S.members,active:S.active,auth:S.auth,hist:S.hist,tab:S.tab==='admin'?(S.prevTab||'pick'):S.tab,form:{...S.form,i:undefined}}))}catch(e){}};
+const save=()=>{if(window.PIKA_SUPA&&PIKA_SUPA.url){try{sbSave()}catch(e){}return}try{localStorage.setItem('cardpicker',JSON.stringify({members:S.members,active:S.active,auth:S.auth,hist:S.hist,tab:S.tab==='admin'?(S.prevTab||'pick'):S.tab,form:{...S.form,i:undefined}}))}catch(e){}};
 const me=()=>S.members[S.active];
+/* ---------- Online accounts (Supabase). On only when the Netlify build sets window.PIKA_SUPA = {url, key}. ---------- */
+const ON=!!(window.PIKA_SUPA&&PIKA_SUPA.url&&PIKA_SUPA.key);let SB=null,SBU=null,SBP=null,SBT=null,SBBUSY=0,SBERR='';
+const sbLib=()=>new Promise((ok,no)=>{if(window.supabase&&supabase.createClient)return ok();const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';t.onload=()=>ok();t.onerror=()=>no(new Error('lib'));document.head.appendChild(t)});
+async function sbBoot(){S.sbst='load';try{await sbLib();SB=supabase.createClient(PIKA_SUPA.url,PIKA_SUPA.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    SB.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY'){sbNewPw();return}if(ev==='SIGNED_OUT'){sbClear();return}if(ses&&ses.user&&(!SBU||SBU.id!==ses.user.id))sbLoad(ses.user)});
+    const {data}=await SB.auth.getSession();if(data&&data.session)await sbLoad(data.session.user);else{S.sbst='';render()}}
+  catch(e){S.sbst='';SBERR='Can’t reach PiKa’s servers. Check your internet and try again.';render()}}
+const vKey=()=>'pika_vault_'+(SBU&&SBU.id);
+const vLoad=()=>{try{return JSON.parse(localStorage.getItem(vKey())||'{}')}catch(e){return{}}};
+async function sbLoad(u){if(SBBUSY)return;SBBUSY=1;S.sbst='load';render();try{SBU=u;
+    let {data:pf}=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle();
+    for(let i=0;!pf&&i<4;i++){await new Promise(r=>setTimeout(r,600));({data:pf}=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle())}
+    SBP=pf||{display_name:(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'',username:'',tag:''};
+    const {data:st,error}=await SB.from('user_state').select('data').eq('user_id',u.id).maybeSingle();if(error)throw error;
+    const d=(st&&st.data)||{},lv=vLoad();
+    let m=d.member||{id:u.id,name:(SBP.display_name||'').split(' ').slice(0,2).join(' ')||'You',cards:[],setup:true,intro:1};
+    Object.assign(m,{id:u.id,uname:SBP.username,utag:SBP.tag,email:u.email,vault:lv.vault||{},s:lv.s,h:lv.h});
+    S.members=[m];S.active=0;S.hist=Array.isArray(d.hist)?d.hist:[];S.auth=true;S.sbst='';S.msg='';SBERR='';PW=null;S.tab=m.setup?'pick':'home';authReset();
+    if(!d.member)sbSave(1);unlockFx(render)}
+  catch(e){SBU=null;S.sbst='';SBERR='Couldn’t load your account. Try again in a moment.';render()}finally{SBBUSY=0}}
+function sbSave(now){const m=me();if(!SB||!SBU||!m||!S.auth)return;
+  try{localStorage.setItem(vKey(),JSON.stringify({vault:m.vault||{},s:m.s,h:m.h}))}catch(e){}
+  clearTimeout(SBT);SBT=setTimeout(sbPush,now?0:900)}
+async function sbPush(){const m=me();if(!SB||!SBU||!m)return;const mm={...m};['vault','s','h','bio','uname','utag','email'].forEach(k=>delete mm[k]);
+  const {error}=await SB.from('user_state').upsert({user_id:SBU.id,data:{member:mm,hist:S.hist||[],v:1},updated_at:new Date().toISOString()});
+  if(error){S.sbOff=1;clearTimeout(SBT);SBT=setTimeout(sbPush,8000)}else S.sbOff=0}
+function pkidCopy(){const m=me();const t=m.uname+'#'+m.utag;try{navigator.clipboard.writeText(t);toast('Copied '+t)}catch(e){toast(t)}}
+async function sbResetMe(){const m=me();if(!SB||!m.email)return;const {error}=await SB.auth.resetPasswordForEmail(m.email,{redirectTo:location.origin+location.pathname});toast(error?'Couldn’t send it. Try again.':'Reset link sent to '+m.email)}
+function sbClear(){SBU=null;SBP=null;PW=null;S.sbmd='in';SBERR='';S.msg='';S.members=[];S.hist=[];S.auth=false;S.side=false;S.res=null;S.editId=null;S.sbst='';authReset();render()}
+async function sbOut(){authReset();clearCd();stopCam();clearTimeout(SBT);try{await sbPush()}catch(e){}try{await SB.auth.signOut()}catch(e){}sbClear()}
+const GOOGI='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+function sbView(){const md=S.sbmd||'in',bz=S.sbst==='load';
+  if(bz)return `<div class="lgw sbw"><div class="sbload"><span class="sbspin" aria-hidden="true"></span><p>Opening your account…</p></div></div>`;
+  const pw=(id,ph,ac,ent)=>`<div class="pwf"><svg class="pwlk" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><input type="password" id="${id}" placeholder="${ph}" autocomplete="${ac}" ${ent?`onkeydown="if(event.key==='Enter')${ent}"`:''}><button type="button" class="pweye" aria-label="Show password" aria-pressed="false" onclick="pwEye(this)">${EYEI}</button></div>`;
+  const em=`<label for="se" class="vh">Email</label><div class="pwf"><svg class="pwlk" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><input type="email" id="se" placeholder="Email" autocomplete="email" inputmode="email" value="${esc(S.sbem||'')}"></div>`;
+  return `<div class="lgw sgw sbw"><p class="lgeb">Welcome to PiKa Miles</p><h1 class="lgh">${md==='up'?'Start saving on every card spend.':'Always pay with the right card.'}</h1><div class="car3" id="car3" aria-hidden="true"><div class="f3w"><div class="f3in"><div class="f3f"></div><div class="f3b"></div></div><div class="f3sh"></div></div><div class="f3dock"></div></div>
+  <div class="lgf sgf"><button type="button" class="btn sbgoog" onclick="sbGoogle()">${GOOGI}<span>Continue with Google</span></button>
+  <div class="lgor"><span>or use email</span></div>
+  ${md==='up'?`<label for="sn" class="vh">Your name</label><div class="pwf"><svg class="pwlk" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input type="text" id="sn" maxlength="30" autocomplete="name" placeholder="Your name"></div>`:''}
+  ${em}<label for="sp" class="vh">Password</label>${pw('sp',md==='up'?'Create a password':'Password',md==='up'?'new-password':'current-password',md==='up'?'':'sbEmail()')}
+  <p class="err" id="amsg" role="alert">${esc(SBERR||S.msg||'')}</p>
+  <button type="button" class="btn lgbtn" id="sbgo" onclick="sbEmail()">${md==='up'?'Create account':'Log in'}</button>
+  ${md==='in'?`<button type="button" class="payundo lgfg" onclick="sbForgot()">Forgot password?</button>`:''}
+  <button type="button" class="btn ghost sbsw" onclick="S.sbmd='${md==='up'?'in':'up'}';SBERR='';S.msg='';render()">${md==='up'?'I already have an account':'Create a new account'}</button>
+  <p class="lgsafe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>Your cards sync to your account. Card numbers stay locked on this phone.</p></div></div>`}
+async function sbGoogle(){if(!SB)return;SBERR='';const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error){SBERR='Google sign-in didn’t start. Try again.';render()}}
+async function sbEmail(){if(!SB)return;const md=S.sbmd||'in',e=($('se').value||'').trim(),p=$('sp').value,b=$('sbgo');S.sbem=e;
+  if(!/^\S+@\S+\.\S+$/.test(e))return err('Enter a valid email.');if(p.length<(md==='up'?8:1))return err(md==='up'?'Use at least 8 characters for your password.':'Enter your password.');
+  if(b){b.disabled=true;b.textContent=md==='up'?'Creating…':'Logging in…'}
+  if(md==='up'){const n=($('sn').value||'').trim();if(!n){if(b){b.disabled=false;b.textContent='Create account'}return err('Add your name.')}
+    const {data,error}=await SB.auth.signUp({email:e,password:p,options:{data:{full_name:n},emailRedirectTo:location.origin+location.pathname}});
+    if(error){SBERR=/registered|exists/i.test(error.message)?'That email already has an account. Log in instead.':error.message;render();return}
+    if(!data.session){S.sbmd='in';SBERR='';S.msg='Check your email and tap the link to confirm, then log in.';render()}}
+  else{const {error}=await SB.auth.signInWithPassword({email:e,password:p});if(error){SBERR=/confirm/i.test(error.message)?'Confirm your email first. Check your inbox.':'Wrong email or password.';render()}}}
+async function sbForgot(){const e=($('se')&&$('se').value||'').trim();if(!/^\S+@\S+\.\S+$/.test(e))return err('Type your email above first, then tap Forgot password.');
+  const {error}=await SB.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});S.sbem=e;SBERR='';S.msg=error?'Couldn’t send the email. Try again.':'We sent a reset link to '+e+'.';render()}
+function sbNewPw(){let d=$('npov');if(d)d.remove();d=document.createElement('div');d.id='npov';d.className='popbg';
+  d.innerHTML=`<div class="popbox" role="dialog" aria-modal="true" aria-labelledby="npt"><div class="poph"><b id="npt">Set a new password</b></div><div class="pwf"><input type="password" id="nnp" placeholder="New password (8+ characters)" autocomplete="new-password"></div><p class="err" id="npm" role="alert"></p><button type="button" class="btn" onclick="sbNewPwGo()">Save password</button></div>`;document.body.appendChild(d)}
+async function sbNewPwGo(){const p=$('nnp').value;if(p.length<8)return err('Use at least 8 characters.','npm');const {error}=await SB.auth.updateUser({password:p});if(error)return err('Couldn’t save. Try again.','npm');const d=$('npov');if(d)fxClose(d);toast('Password updated.')}
+/* vault passcode: card numbers stay encrypted on this phone only */
+function vpSet(){return new Promise(res=>{const d=document.createElement('div');d.className='popbg';d.id='vpov';
+  d.innerHTML=`<div class="popbox" role="dialog" aria-modal="true" aria-labelledby="vpt"><div class="poph"><b id="vpt">Create a vault passcode</b></div><p class="mu">Card numbers are locked on this phone and never leave it. Pick a passcode to lock them.</p><div class="pwf"><input type="password" id="vp1" placeholder="Passcode (4+ characters)" autocomplete="new-password"></div><div class="pwf" style="margin-top:8px"><input type="password" id="vp2" placeholder="Type it again" autocomplete="new-password"></div><p class="err" id="vpm" role="alert"></p><button type="button" class="btn" id="vpo">Save passcode</button><button type="button" class="btn ghost" id="vpc">Cancel</button></div>`;
+  document.body.appendChild(d);const done=v=>{fxClose(d);res(v)};
+  $('vpo').onclick=async()=>{const a=$('vp1').value;if(a.length<4)return err('Use at least 4 characters.','vpm');if(a!==$('vp2').value)return err('They don’t match.','vpm');const m=me();m.s=Math.random().toString(36).slice(2);m.h=await hp(a,m.s);PW=a;save();done(true)};
+  $('vpc').onclick=()=>done(false);setTimeout(()=>{const i=$('vp1');if(i)i.focus()},300)})}
 const vis=c=>!c.own||(S.auth&&me()&&c.own===me().id);
 const err=(t,id='amsg')=>{const e=$(id);if(e)e.textContent=t};
 
@@ -3064,7 +3133,7 @@ const TRYD=()=>`<div class="tryit done" role="note"><span class="tryic" aria-hid
 const picked=()=>[...document.querySelectorAll('.chk input:checked')].map(i=>i.value);
 
 /* ---------- login ---------- */
-function authView(){
+function authView(){if(ON)return sbView();
   const mode=S.members.length?S.mode:'signup';
   if(mode==='login'){const one=S.members.length===1,m0=S.members[S.active]||S.members[0];
   return `<div class="lgw"><p class="lgeb">Welcome back${one?', '+esc(m0.name):''}</p><h1 class="lgh">Always pay with the right card.</h1><div class="car3" id="car3" aria-hidden="true"><div class="f3w"><div class="f3in"><div class="f3f"></div><div class="f3b"></div></div><div class="f3sh"></div></div><div class="f3dock"></div></div><p class="c3cap" id="c3cap" aria-hidden="true"></p>
@@ -3148,14 +3217,14 @@ async function bioLogin(){const i=+$('lu').value,m=S.members[i];if(!m)return;if(
   const a=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:ub(m.bio),transports:['internal']}],userVerification:'required',timeout:60000}});
   if(!a)throw 0;authReset();PW=null;S.active=i;S.auth=true;S.tab='home';S.msg='';save();unlockFx(render)}catch(e){err(bioMsg(e))}}
 /* after a fingerprint login the password is not in memory, so saved card numbers ask for it once */
-function askPw(){return new Promise(res=>{if(PW)return res(true);
+function askPw(){if(ON&&me()&&!me().h)return vpSet();return new Promise(res=>{if(PW)return res(true);
   const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px';
-  d.innerHTML='<div class="box" role="dialog" aria-label="Enter password" style="max-width:360px;width:100%;margin:0"><b>Enter your password</b><p class="mu">Saved card numbers are locked with your password.</p><input type="password" id="ap" autocomplete="current-password" aria-label="Password"><p class="err" id="apm"></p><button class="btn" id="apo">Unlock</button><button class="btn ghost" id="apc">Cancel</button></div>';
+  d.innerHTML='<div class="box" role="dialog" aria-label="Enter password" style="max-width:360px;width:100%;margin:0"><b>'+(ON?'Enter your vault passcode':'Enter your password')+'</b><p class="mu">'+(ON?'Saved card numbers are locked on this phone with your vault passcode.':'Saved card numbers are locked with your password.')+'</p><input type="password" id="ap" autocomplete="current-password" aria-label="'+(ON?'Vault passcode':'Password')+'"><p class="err" id="apm"></p><button class="btn" id="apo">Unlock</button><button class="btn ghost" id="apc">Cancel</button></div>';
   document.body.appendChild(d);const done=v=>{d.remove();res(v)};$('ap').focus();
   const go=async()=>{const p=$('ap').value;if(await okPw(p)){PW=p;done(true)}else $('apm').textContent='Wrong password.'};
   $('apo').onclick=go;$('ap').onkeydown=e=>{if(e.key==='Enter')go()};$('apc').onclick=()=>done(false)})}
 function authReset(){S.prof=false;S.pop=null;S.popEd=false;S.side=false;S.editId=null;S.coS=0;['prof','pop','airov','ntov','bioov'].forEach(k=>{const d=$(k);if(d)d.remove()});document.querySelectorAll('.popbg').forEach(d=>d.remove())}
-function logout(){authReset();clearCd();stopCam();PW=null;S.auth=false;S.side=false;S.res=null;S.editId=null;S.mode='login';save();render()}
+function logout(){if(ON)return sbOut();authReset();clearCd();stopCam();PW=null;S.auth=false;S.side=false;S.res=null;S.editId=null;S.mode='login';save();render()}
 async function chgPw(){const cp=$('cp').value,p=$('np').value;if(!(await okPw(cp)))return err('Current password is wrong.','pm');
   if(p.length<4)return err('Use a password of at least 4 characters.','pm');
   const m=me(),nv={};try{for(const id of Object.keys(m.vault||{})){const o=await vopen(cp,m.vault[id]),v=await vlock(p,o);v.l4=m.vault[id].l4;nv[id]=v}}catch(e){return err('Could not re-lock your saved card details, so the password was not changed.','pm')}
@@ -3368,9 +3437,10 @@ async function picSet(file){if(!/^image\//.test(file.type||''))return toast('Cho
 function picDel(){delete me().pic;save();renderSide();render();toast('Profile picture removed.')}
 function profBody(m){return `<div class="pf"><button type="button" class="av avb" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${avIn(m)}<i aria-hidden="true">${CAMI}</i></button><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} card${m.cards.length===1?'':'s'} in your wallet</div><div class="avact"><button type="button" class="ed" onclick="picPick()">${m.pic?'Change photo':'Add photo'}</button>${m.pic?'<button type="button" class="ed" onclick="picDel()">Remove</button>':''}</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
+  ${ON&&m.uname?`<div class="pkid"><div><span>Your PiKa ID</span><b>${esc(m.uname)}<i>#${esc(m.utag)}</i></b><small>Family heads use this to invite you.</small></div><button type="button" class="cdb" onclick="pkidCopy()">Copy</button></div>`:''}
   <button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 189</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
-  <h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>
+  ${ON?`<h2 class="hi" style="margin-top:24px">${SI('key')}Account</h2><p class="mu" style="margin:0 0 10px">Signed in as <b>${esc(m.email||'')}</b></p><button class="btn ghost" style="margin-top:4px" onclick="sbResetMe()">Email me a password reset link</button>`:`<h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>`}
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
   ${`<h2 class="hi" style="margin-top:24px">${SI('finger')}${esc(bioLabel())}</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="bsw" style="margin:0">Log in with ${esc(BIOK.l)}</label><input type="checkbox" role="switch" id="bsw" class="sw" ${m.bio?'checked':''} onchange="bioTog(this)"></div><p class="mu" style="margin-top:6px">Off by default. Works on this device only. Saved card numbers still ask for your password.${bioOK?'':' This browser did not confirm support, but you can still try.'}</p>`}
   ${!SH.on||SH.admin?`<h2 class="hi" style="margin-top:24px">${SI('db')}App data and backup</h2><button class="btn ghost" style="margin-top:0" onclick="S.editId='__data';S.dm=null;renderSide()">Export or import app data</button>`:''}
@@ -3378,7 +3448,7 @@ function profBody(m){return `<div class="pf"><button type="button" class="av avb
 function saveName(){const m=me(),v=$('pn').value.trim().replace(/\s+/g,' ');if(!v)return err('Enter a name.','pnm');
   if(S.members.some(x=>x!==m&&x.name.toLowerCase()===v.toLowerCase()))return err('Someone else already uses that name.','pnm');
   if(v===m.name)return err('That is already your name.','pnm');
-  const o=m.name;S.hist.forEach(h=>{if(h.who===o)h.who=v});m.name=v;save();try{saveDB()}catch(e){}render();toast('Name updated.')}
+  const o=m.name;S.hist.forEach(h=>{if(h.who===o)h.who=v});m.name=v;save();if(ON&&SB&&SBU)SB.from('profiles').update({display_name:v}).eq('id',SBU.id).then(()=>{});try{saveDB()}catch(e){}render();toast('Name updated.')}
 function closeProfTour(){profClose();S.side=false;renderSide();tourMain()}
 function openProf(){S.side=false;S.prof=true;S.editId=null;renderSide();render()}
 function profClose(){S.prof=false;const d=$('prof');if(d)d.remove();render()}
@@ -5263,7 +5333,7 @@ async function camToggle(){if(CAMS){stopCam();return}
   /* pinch to zoom on the camera view */
   let pd=0,pz=1;v.ontouchstart=e=>{if(e.touches.length===2){pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pz=CZ.z}};
   v.ontouchmove=e=>{if(e.touches.length===2&&pd){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoomSet(pz*d/pd)}};v.ontouchend=()=>{pd=0}}
-bankNorm();render();
+bankNorm();if(ON){S.auth=false;S.members=[];S.hist=[];sbBoot()}render();
 initShared();
 </script><script>(function(){const vv=window.visualViewport;function fix(){const n=document.querySelector('.gnav');if(!n)return;let off=0;if(vv){off=window.innerHeight-vv.height-vv.offsetTop;if(off<0||off>window.innerHeight*.6)off=0}n.style.transform=off?`translateY(${-off}px)`:'';const mx=document.documentElement.scrollHeight-window.innerHeight;if(window.scrollY>mx+2)window.scrollTo(0,Math.max(0,mx))}let t=0;function q(){cancelAnimationFrame(t);t=requestAnimationFrame(fix)}if(vv){vv.addEventListener('resize',q);vv.addEventListener('scroll',q)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('focusout',()=>setTimeout(()=>{fix();window.scrollBy(0,0)},120));new MutationObserver(q).observe(document.body,{childList:true,subtree:false})})()
 /* Liquid glass pull: hold a button and drag; it follows a little way through a rubber band, stretches along the pull and springs back. */
