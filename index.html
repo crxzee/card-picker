@@ -2719,7 +2719,7 @@ async function sbBoot(){S.sbst='load';try{await sbLib();SB=supabase.createClient
 const vKey=()=>'pika_vault_'+(SBU&&SBU.id);
 const vLoad=()=>{try{return JSON.parse(localStorage.getItem(vKey())||'{}')}catch(e){return{}}};
 async function sbLoad(u){if(SBBUSY)return;SBBUSY=1;S.sbst='load';render();try{SBU=u;
-    let {data:pf}=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle();
+    let {data:pf,error:pe}=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle();if(pe)throw pe;
     for(let i=0;!pf&&i<4;i++){await new Promise(r=>setTimeout(r,600));({data:pf}=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle())}
     SBP=pf||{display_name:(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'',username:'',tag:''};
     const {data:st,error}=await SB.from('user_state').select('data').eq('user_id',u.id).maybeSingle();if(error)throw error;
@@ -2728,7 +2728,7 @@ async function sbLoad(u){if(SBBUSY)return;SBBUSY=1;S.sbst='load';render();try{SB
     Object.assign(m,{id:u.id,uname:SBP.username,utag:SBP.tag,email:u.email,vault:lv.vault||{},s:lv.s,h:lv.h});
     S.members=[m];S.active=0;S.hist=Array.isArray(d.hist)?d.hist:[];S.auth=true;S.sbst='';S.msg='';SBERR='';PW=null;S.tab=m.setup?'pick':'home';authReset();
     if(!d.member)sbSave(1);unlockFx(render)}
-  catch(e){SBU=null;S.sbst='';SBERR='Couldn’t load your account. Try again in a moment.';render()}finally{SBBUSY=0}}
+  catch(e){SBU=null;S.sbst='';SBERR='Couldn’t load your account. Try again in a moment.'+(e&&(e.message||e.code)?' ('+String(e.code?e.code+': ':'')+String(e.message||'').slice(0,120)+')':'');try{console.error('sbLoad',e)}catch(x){}render()}finally{SBBUSY=0}}
 function sbSave(now){const m=me();if(!SB||!SBU||!m||!S.auth)return;
   try{localStorage.setItem(vKey(),JSON.stringify({vault:m.vault||{},s:m.s,h:m.h}))}catch(e){}
   clearTimeout(SBT);SBT=setTimeout(sbPush,now?0:900)}
