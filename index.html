@@ -5334,7 +5334,7 @@ async function camToggle(){if(CAMS){stopCam();return}
   /* pinch to zoom on the camera view */
   let pd=0,pz=1;v.ontouchstart=e=>{if(e.touches.length===2){pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pz=CZ.z}};
   v.ontouchmove=e=>{if(e.touches.length===2&&pd){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoomSet(pz*d/pd)}};v.ontouchend=()=>{pd=0}}
-bankNorm();if(ON){S.auth=false;S.members=[];S.hist=[];sbBoot()}render();
+bankNorm();if(ON){S.auth=false;S.members=[];S.hist=[];S.sbst='load';if(document.readyState==='complete')setTimeout(sbBoot,0);else addEventListener('load',()=>sbBoot())}render();
 initShared();
 </script><script>(function(){const vv=window.visualViewport;function fix(){const n=document.querySelector('.gnav');if(!n)return;let off=0;if(vv){off=window.innerHeight-vv.height-vv.offsetTop;if(off<0||off>window.innerHeight*.6)off=0}n.style.transform=off?`translateY(${-off}px)`:'';const mx=document.documentElement.scrollHeight-window.innerHeight;if(window.scrollY>mx+2)window.scrollTo(0,Math.max(0,mx))}let t=0;function q(){cancelAnimationFrame(t);t=requestAnimationFrame(fix)}if(vv){vv.addEventListener('resize',q);vv.addEventListener('scroll',q)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('focusout',()=>setTimeout(()=>{fix();window.scrollBy(0,0)},120));new MutationObserver(q).observe(document.body,{childList:true,subtree:false})})()
 /* Liquid glass pull: hold a button and drag; it follows a little way through a rubber band, stretches along the pull and springs back. */
