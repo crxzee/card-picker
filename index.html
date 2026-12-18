@@ -2160,6 +2160,41 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .ownbtn{display:inline-block;margin:6px 0 0 6px;padding:3px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:none;color:var(--ac);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
 :root .btn.famgo{width:auto;margin:0;min-height:48px;padding:0 20px;flex:none}
 .famjp{text-align:center}.famjp h3{margin:12px 0 6px}.famjp .btn{margin-top:8px}
+.famask{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 0}.famask svg{width:18px;height:18px}
+.famreqb{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 4px}
+.frn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--gold);color:#1a1300;font-size:12px;font-weight:800;vertical-align:2px}
+.frbox{padding:6px 16px}
+.frq{padding:14px 0;border-bottom:1px solid var(--bd);animation:frin .4s cubic-bezier(.2,.8,.2,1) both}.frq:last-of-type{border-bottom:0}
+.frqh{display:flex;gap:14px;align-items:flex-start}.frq .pp3d.tvcard{width:64px;flex:none;margin-top:4px}.frq .pp3d.tvcard.v{width:38px;margin:4px 13px 0}.frq.done{opacity:.72}
+.frqb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.frtop{font-size:12.5px;color:var(--mu);font-weight:600}.framt{font-size:19px;font-weight:800;letter-spacing:-.01em}.framt i{font-style:normal;font-weight:600;font-size:15px;color:var(--mu)}
+.frsub{font-size:13px;color:var(--mu)}.frrepl{font-size:13.5px;font-style:italic}
+.frchip{align-self:flex-start;margin-top:4px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--tx) 8%,transparent);color:var(--mu)}
+.st-approved .frchip,.st-confirmed .frchip{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.st-declined .frchip{background:rgba(255,92,97,.14);color:#ff7a7e}
+.st-paid .frchip,.st-open .frchip{background:color-mix(in srgb,#f5b942 16%,transparent);color:#f5b942}
+.frq .fambt{margin-top:10px;justify-content:flex-end}.frq .fambt>*{flex:1}
+.frrep{margin-top:10px}
+.frupi{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--tx) 6%,transparent)}.frupi span{font-size:12px;color:var(--mu)}.frupi b{flex:1;font-family:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:14px}.frupi .cdb{min-height:34px;padding:0 12px}
+.frq .upia{margin-top:10px}
+.frq.flash{animation:frflash 1.6s ease}
+.frempty p{margin:0}
+.frpush{display:flex;align-items:center;gap:12px}.frpush>div{flex:1;min-width:0}.frpush b{font-size:15px}.frpush p{margin:2px 0 0;font-size:12.5px}
+.frpic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--tx) 8%,transparent)}.frpic svg{width:20px;height:20px}
+.frpush.on .frpic{background:var(--gold);color:#1a1300}
+.frpush .btn.famgo{min-height:40px}.frpush .cdb{flex:none}
+.fspop{max-height:86vh;overflow:auto}.fsin .fstot,.fsin .fslist{animation:frin .4s cubic-bezier(.2,.8,.2,1) both}
+.fsload{display:grid;place-items:center;padding:40px 0}
+.fstot{margin:12px 0 6px}
+.fsrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);animation:frin .35s calc(var(--i)*30ms) cubic-bezier(.2,.8,.2,1) both}.fsrow:last-child{border-bottom:0}
+.fsrow>div:first-child{min-width:0;display:flex;flex-direction:column;gap:2px}.fsrow>div:first-child span{font-size:12.5px;color:var(--mu)}
+.fsamt{text-align:right;display:flex;flex-direction:column;gap:2px}.fsamt span{font-size:12.5px;color:var(--good);font-weight:700}
+.fsnone{text-align:center;padding:20px 0}
+.fpsug{min-height:0}.fpchip{margin-top:8px;padding:7px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:none;color:var(--ac);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;animation:frin .3s both;transition:background .2s}.fpchip.on{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.fphelp{font-size:12px;margin:6px 0 0}
+@keyframes frin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes frflash{0%,100%{background:transparent}30%{background:color-mix(in srgb,#f5b942 14%,transparent)}}
+@media (prefers-reduced-motion:reduce){.frq,.fsrow,.fpchip,.fsin .fstot,.fsin .fslist{animation:none}}
 .pkid{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--ac) 8%,var(--sf));border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}.pkid span{display:block;font-size:12px;font-weight:700;color:var(--mu)}.pkid b{display:block;font-size:19px;margin-top:2px}.pkid b i{font-style:normal;color:var(--ac)}.pkid small{display:block;font-size:12px;color:var(--mu);margin-top:3px}
 .sbw .sbgoog{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff!important;color:#1f1f1f!important;border:0!important;font-weight:700}
 .sbw .sbsw{margin-top:10px}.sbload{min-height:70vh;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--mu)}
@@ -2740,13 +2775,13 @@ async function sbLoad(u){if(SBBUSY)return;SBBUSY=1;S.sbst='load';render();try{SB
     let m=d.member||{id:u.id,name:(SBP.display_name||'').split(' ').slice(0,2).join(' ')||'You',cards:[],setup:true,intro:1};
     Object.assign(m,{id:u.id,uname:SBP.username,utag:SBP.tag,email:u.email,vault:lv.vault||{},s:lv.s,h:lv.h});
     S.members=[m];S.active=0;S.hist=Array.isArray(d.hist)?d.hist:[];await famLoad(m);S.auth=true;S.sbst='';S.msg='';SBERR='';PW=null;S.tab=m.setup&&!famRO()?'pick':'home';if(famRO())delete m.setup;authReset();
-    if(!d.member)sbSave(1);unlockFx(()=>{render();famJoinCheck()})}
+    if(!d.member)sbSave(1);unlockFx(()=>{render();famJoinCheck();reqDeep();pushCheck()})}
   catch(e){SBU=null;S.sbst='';SBERR='Couldn’t load your account. Try again in a moment.'+(e&&(e.message||e.code)?' ('+String(e.code?e.code+': ':'')+String(e.message||'').slice(0,120)+')':'');try{console.error('sbLoad',e)}catch(x){}render()}finally{SBBUSY=0}}
 function sbSave(now){const m=me();if(!SB||!SBU||!m||!S.auth)return;
   try{localStorage.setItem(vKey(),JSON.stringify({vault:m.vault||{},s:m.s,h:m.h}))}catch(e){}
   clearTimeout(SBT);SBT=setTimeout(sbPush,now?0:900)}
 async function sbPush(){const m=me();if(!SB||!SBU||!m)return;const mm={...m};['vault','s','h','bio','uname','utag','email'].forEach(k=>delete mm[k]);
-  if(inFam()){FKEYS.forEach(k=>delete mm[k]);if(isHead()){const fd={};FKEYS.forEach(k=>{if(m[k]!==undefined)fd[k]=m[k]});FST=fd;SB.from('family_state').upsert({family_id:FAM.family.id,data:fd,updated_at:new Date().toISOString(),updated_by:SBU.id}).then(({error})=>{if(error)S.sbOff=1})}}
+  if(inFam()){txSync().catch(()=>{});FKEYS.forEach(k=>delete mm[k]);if(isHead()){const fd={};FKEYS.forEach(k=>{if(m[k]!==undefined)fd[k]=m[k]});FST=fd;SB.from('family_state').upsert({family_id:FAM.family.id,data:fd,updated_at:new Date().toISOString(),updated_by:SBU.id}).then(({error})=>{if(error)S.sbOff=1})}}
   const {error}=await SB.from('user_state').upsert({user_id:SBU.id,data:{member:mm,hist:S.hist||[],v:1},updated_at:new Date().toISOString()});
   if(error){S.sbOff=1;clearTimeout(SBT);SBT=setTimeout(sbPush,8000)}else S.sbOff=0}
 /* ---------- Families (Stage 2) ---------- */
@@ -2762,10 +2797,10 @@ function famGuard(){if(!famRO())return false;toast('Only '+(String(famHead().nam
 async function famLoad(m){if(!SB||!SBU)return;try{const {data,error}=await SB.rpc('family_overview');if(error)throw error;FAM=data||null;
     if(inFam()){const {data:st}=await SB.from('family_state').select('data').eq('family_id',FAM.family.id).maybeSingle();FST=(st&&st.data)||{};
       if(isHead()){FKEYS.forEach(k=>{if(FST[k]!==undefined&&m[k]===undefined)m[k]=FST[k]})}
-      else{FKEYS.forEach(k=>{if(FST[k]!==undefined)m[k]=JSON.parse(JSON.stringify(FST[k]));else delete m[k]});if(!Array.isArray(m.cards))m.cards=[]}}}
+      else{FKEYS.forEach(k=>{if(FST[k]!==undefined)m[k]=JSON.parse(JSON.stringify(FST[k]));else delete m[k]});if(!Array.isArray(m.cards))m.cards=[]}}await reqLoad()}
   catch(e){FAM=FAM||null}}
-async function famRefresh(){const m=me();if(!ON||!SB||!SBU||!m)return;const was=JSON.stringify([FAM,FST]);await famLoad(m);
-  if(JSON.stringify([FAM,FST])!==was&&!document.querySelector('.popbg')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
+async function famRefresh(){const m=me();if(!ON||!SB||!SBU||!m)return;const was=JSON.stringify([FAM,FST,FREQ]);await famLoad(m);
+  if(JSON.stringify([FAM,FST,FREQ])!==was&&!document.querySelector('.popbg')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ON&&S.auth)famRefresh()});
 setInterval(()=>{if(ON&&S.auth&&!document.hidden)famRefresh()},60000);
 const FERR={no_such_user:'No one has that PiKa ID. Check the name and the 4 digits.',already_in_family:'They’re already in a family.',is_you:'That’s your own PiKa ID.',not_head:'Only the family head can do that.',bad_code:'That invite link has expired or is wrong.',head_has_members:'Remove the other members first, then you can delete the family.',no_invite:'That invite is no longer open.'};
@@ -2784,8 +2819,8 @@ async function famAccept(id){const r=await famCall('family_join_invite',{p_invit
 async function famDecline(id){const r=await famCall('family_decline',{p_invite:id},'Invite removed.');if(r){await famLoad(me());render()}}
 async function famRemove(id){const x=famMem(id);if(!confirm('Remove '+(x?x.name:'this person')+' from the family?'))return;const r=await famCall('family_remove',{p_user:id},'Removed from the family.');if(r){await famLoad(me());render()}}
 async function famLeave(){const h=isHead();if(!confirm(h?'Delete this family? The cards stay with you.':'Leave this family? You’ll lose access to the family’s cards.'))return;
-  const r=await famCall('family_leave',{},h?'Family deleted.':'You left the family.');if(r){const m=me();if(!h){FKEYS.forEach(k=>delete m[k]);m.cards=[];m.setup=true}FAM=null;FST=null;await famLoad(m);save();render()}}
-async function famJoined(){const m=me();await famLoad(m);delete m.setup;delete m.intro;save();S.tab='home';render();confetti();toast('You joined '+(FAM&&FAM.family?FAM.family.name:'the family')+'.')}
+  const r=await famCall('family_leave',{},h?'Family deleted.':'You left the family.');if(r){const m=me();if(!h){FKEYS.forEach(k=>delete m[k]);m.cards=[];m.setup=true}FAM=null;FST=null;TXS=null;FREQ=[];await famLoad(m);save();render()}}
+async function famJoined(){TXS=null;const m=me();await famLoad(m);delete m.setup;delete m.intro;save();S.tab='home';render();confetti();toast('You joined '+(FAM&&FAM.family?FAM.family.name:'the family')+'.')}
 async function famJoinCode(code){code=String(code||'').trim().replace(/.*join=/,'');if(!code)return;const r=await famCall('family_join_code',{p_code:code});if(r)await famJoined()}
 function famJoinCheck(){let c='';try{c=sessionStorage.getItem('pika_join')||''}catch(e){}
   if(!c&&SB&&!inFam()&&FAM&&(FAM.received||[]).length&&!S.famAsked){S.famAsked=1;const i=FAM.received[0];const d=document.createElement('div');d.className='popbg';d.id='fiov';
@@ -2810,9 +2845,10 @@ function famTab(){let h=`<header class="pkhd"><div><h1>Family</h1><p>Share cards
     return h}
   const hd=isHead(),fam=F.family;
   h+=`<div class="box famtop"><span class="famic">${FAMI}</span><div><h2>${esc(fam.name)}</h2><p class="mu">${hd?'You’re the family head. You manage the cards.':'Managed by '+esc(famHead().name||'the family head')+'.'}</p></div></div>`;
+  h+=famReqHTML()+pushBox();
   if(hd)h+=`<h2 class="hs">Invite someone</h2><div class="box"><label for="fmi" style="margin-top:0">Their PiKa ID</label><div style="display:flex;gap:8px"><input type="text" id="fmi" placeholder="name#1234" autocomplete="off" autocapitalize="off" style="flex:1" onkeydown="if(event.key==='Enter')famInvite()"><button type="button" class="btn famgo" onclick="famInvite()">Invite</button></div><p class="err" id="fmie" role="alert"></p>
     <div class="famor"><span>or</span></div><button type="button" class="btn ghost famsh" onclick="famShare()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5h14v-5"/></svg>Share invite link</button><button type="button" class="payundo famnl" onclick="famNewLink()">Make a new link</button></div>`;
-  h+=`<h2 class="hs">Members</h2><div class="box">${(F.members||[]).map(x=>`<div class="famrow">${avi(x)}<div class="famrt"><b>${esc(x.name||x.username)}${x.user_id===me1?' <i>(you)</i>':''}</b><span>${esc(x.username)}#${esc(x.tag)}</span></div>${x.role==='head'?'<span class="famhd">Head</span>':hd?`<button type="button" class="cdb" onclick="famRemove('${x.user_id}')">Remove</button>`:''}</div>`).join('')}
+  h+=`<h2 class="hs">Members</h2><div class="box">${(F.members||[]).map(x=>`<div class="famrow">${avi(x)}<div class="famrt"><b>${esc(x.name||x.username)}${x.user_id===me1?' <i>(you)</i>':''}</b><span>${esc(x.username)}#${esc(x.tag)}</span></div>${x.role==='head'?'<span class="famhd">Head</span>':hd?`<div class="fambt"><button type="button" class="cdb" onclick="famSpends('${x.user_id}')">Spends</button><button type="button" class="cdb" aria-label="Remove ${esc(x.name||x.username)}" onclick="famRemove('${x.user_id}')">Remove</button></div>`:''}</div>`).join('')}
     ${hd&&(F.sent||[]).length?F.sent.map(i=>`<div class="famrow famp"><span class="favi" aria-hidden="true">…</span><div class="famrt"><b>${esc(i.name||i.username)}</b><span>${esc(i.username)}#${esc(i.tag)} · invite sent</span></div><button type="button" class="cdb" onclick="famDecline('${i.id}')">Cancel</button></div>`).join(''):''}</div>`;
   h+=`<div class="box famleave"><button type="button" class="btn ghost" onclick="famLeave()">${hd?'Delete family':'Leave family'}</button>${hd&&(F.members||[]).length>1?'<p class="mu famnote">To delete the family, remove the other members first.</p>':''}</div>`;
   return h}
@@ -2826,9 +2862,125 @@ function famOwnEd(cid){if(famGuard())return;const c=cardById(cid),m=me(),o=(m.ow
     <p class="mu" style="margin:8px 0 12px">Everyone in the family sees this in Picker, so they know whose card it is.</p><button type="button" class="btn" onclick="famOwnSave('${cid}')">Save</button></div>`;document.body.appendChild(d)}
 function famOwnSave(cid){const m=me();m.own=m.own||{};const u=$('fou').value,n=($('fon').value||'').trim();if(!u&&!n)delete m.own[cid];else m.own[cid]={u,n};save();const d=$('foov');if(d)fxClose(d);render();toast('Owner saved.')}
 
+/* ---------- Families Stage 3: spends, ask the head, repayment requests, phone alerts ---------- */
+let FREQ=[],TXS=null,FTXC={},PUSHST='';
+const rsF=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
+const frMine=r=>SBU&&r.from_id===SBU.id;
+const frOther=r=>famMem(frMine(r)?r.to_id:r.from_id)||{name:'Someone'};
+Object.assign(FERR,{not_in_family:'Join a family first.',is_head:'You’re the family head, so you don’t need to ask.',not_member:'They’re not in your family anymore.',bad_amount:'Enter an amount.',not_allowed:'This request was already answered.',no_request:'This request no longer exists.'});
+async function reqLoad(){if(!SB||!SBU||!inFam()){FREQ=[];return}
+  try{const {data,error}=await SB.from('family_req').select('*').or(`from_id.eq.${SBU.id},to_id.eq.${SBU.id}`).order('updated_at',{ascending:false}).limit(60);if(!error)FREQ=data||[]}catch(e){}}
+/* what needs me right now */
+function reqTodo(){if(!SBU)return [];return FREQ.filter(r=>(r.kind==='review'&&r.status==='open'&&r.to_id===SBU.id)||(r.kind==='pay'&&r.status==='open'&&r.to_id===SBU.id)||(r.kind==='pay'&&r.status==='paid'&&r.from_id===SBU.id))}
+function reqNotes(){if(!inFam()||!SBU)return [];const out=[];FREQ.forEach(r=>{const o=fnm(frOther(r)),d=r.data||{},at=d.m?' at '+d.m:'',ts=Date.parse(r.updated_at)||Date.now(),id='fr-'+r.id+'-'+r.status;
+    if(Date.now()-ts>14*864e5)return;
+    if(r.kind==='review'&&r.to_id===SBU.id&&r.status==='open')out.push({id,auto:1,t:o+' is asking before a spend',b:`${rsF(d.amt)}${at} on ${d.card||'a card'}.${d.note?' “'+d.note+'”':''}`,act:'fam',btn:'Review',ts});
+    else if(r.kind==='review'&&r.from_id===SBU.id&&(r.status==='approved'||r.status==='declined'))out.push({id,auto:1,t:o+(r.status==='approved'?' approved your spend':' declined your spend'),b:`${rsF(d.amt)}${at} on ${d.card||'the card'}.${r.reply?' “'+r.reply+'”':''}`,act:'fam',btn:'See it',ts});
+    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='open')out.push({id,auto:1,t:o+' requested '+rsF(d.amt),b:`Pay it to ${d.card||'the card'}.${d.note?' “'+d.note+'”':''}`,act:'fam',btn:'Pay now',ts});
+    else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='paid')out.push({id,auto:1,t:o+' paid '+rsF(d.amt),b:`Check it reached ${d.card||'the card'}, then confirm.`,act:'fam',btn:'Confirm',ts})});return out}
+function reqPush(id){if(!SB||!id)return;try{SB.functions.invoke('push',{body:{op:'send',id}}).catch(()=>{})}catch(e){}}
+async function reqDo(id,st,okMsg){const rr=$('rr-'+id),reply=rr?(rr.value||'').trim():'';const r=await famCall('req_update',{p_id:id,p_status:st,p_reply:reply||null},okMsg);if(r){reqPush(id);await reqLoad();render()}}
+/* spends: every member's history goes to family_tx so the head can see it */
+async function txSync(){if(!SB||!SBU||!inFam())return;const uid=SBU.id,fid=FAM.family.id;
+  if(!TXS){const {data,error}=await SB.from('family_tx').select('id').eq('user_id',uid);if(error)return;TXS={};(data||[]).forEach(r=>TXS[r.id]='?')}
+  const L=(S.hist||[]).filter(e=>e&&e.id&&e.id!=='__gvtmp').slice(-500),ids=new Set(),up=[];
+  L.forEach(e=>{const j=JSON.stringify(e);ids.add(e.id);if(TXS[e.id]!==j)up.push({user_id:uid,id:e.id,family_id:fid,ts:new Date(e.ts||entTs(e)).toISOString(),data:e})});
+  const del=Object.keys(TXS).filter(k=>!ids.has(k));
+  if(up.length){const {error}=await SB.from('family_tx').upsert(up);if(!error)up.forEach(r=>TXS[r.id]=JSON.stringify(r.data))}
+  if(del.length){const {error}=await SB.from('family_tx').delete().eq('user_id',uid).in('id',del);if(!error)del.forEach(k=>delete TXS[k])}}
+async function txOf(uid){const {data,error}=await SB.from('family_tx').select('id,ts,data').eq('user_id',uid).order('ts',{ascending:false}).limit(400);if(error)throw error;FTXC[uid]=(data||[]).map(r=>Object.assign({},r.data,{ts:Date.parse(r.ts)||r.data.ts}));return FTXC[uid]}
+let FSP=null;
+async function famSpends(uid){const x=famMem(uid);if(!x)return;FSP={uid,mon:mKey(Date.now()),L:FTXC[uid]||null};let d=$('fsov');if(d)d.remove();d=document.createElement('div');d.className='popbg';d.id='fsov';d.onclick=e=>{if(e.target===d)fxClose(d)};document.body.appendChild(d);fspRender();
+  try{FSP.L=await txOf(uid)}catch(e){FSP.err=1}if(FSP&&FSP.uid===uid)fspRender(true)}
+function fspRender(anim){const d=$('fsov');if(!d||!FSP)return;const x=famMem(FSP.uid)||{},L=FSP.L,cur=mKey(Date.now());
+  let body;if(!L)body=FSP.err?`<p class="mu">Couldn’t load the spends. Check your internet and try again.</p>`:`<div class="fsload"><span class="sbspin" aria-hidden="true"></span></div>`;
+  else{const ms=[...new Set([cur,...L.map(e=>mKey(e.ts))])].sort().reverse(),sel=ms.includes(FSP.mon)?FSP.mon:cur,M=L.filter(e=>mKey(e.ts)===sel),tot=M.reduce((t,e)=>t+(+e.amt||0),0),rw=M.reduce((t,e)=>t+(+e.rw||0),0);
+    const ml=k=>{const [y,m]=k.split('-');return new Date(+y,+m-1,1).toLocaleDateString('en-IN',{month:'short',year:'numeric'})};
+    body=`<div class="gvmos" role="group" aria-label="Month">${ms.slice(0,12).map(k=>`<button type="button" class="gvmo${k===sel?' on':''}" aria-pressed="${k===sel}" onclick="FSP.mon='${k}';fspRender()">${ml(k)}</button>`).join('')}</div>
+      <div class="gvst fstot"><div><b>${rsF(tot)}</b><span>Spent</span></div><div><b class="gvgn">${rsF(rw)}</b><span>Rewards</span></div><div><b>${M.length}</b><span>Spend${M.length===1?'':'s'}</span></div></div>
+      ${M.length?`<div class="fslist">${M.sort((a,b)=>b.ts-a.ts).map((e,i)=>`<div class="fsrow" style="--i:${Math.min(i,10)}"><div><b>${esc(e.m||'Spend')}</b><span>${esc(e.card||'')} · ${esc(e.d||new Date(e.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'}))}</span></div><div class="fsamt"><b>${e.amt?rsF(e.amt):'—'}</b>${e.rw?`<span>+${rsF(e.rw)}</span>`:''}</div></div>`).join('')}</div>`:`<p class="mu fsnone">No spends in ${ml(sel)}.</p>`}`}
+  d.innerHTML=`<div class="popbox fspop${anim?' fsin':''}" role="dialog" aria-modal="true" aria-labelledby="fst"><div class="poph"><span></span><b id="fst">${esc(fnm(x))}’s spends</b>${popX("fxClose($('fsov'))")}</div>${body}
+    ${isHead()&&x.role!=='head'?`<button type="button" class="btn" style="margin-top:14px" onclick="fxClose($('fsov'));famPayReq('${x.user_id}')">Request money from ${esc(fnm(x))}</button>`:''}</div>`}
+/* member: ask the head before paying (optional) */
+function famAskBtn(){if(!famRO())return'';return `<button type="button" class="btn ghost famask" onclick="famAsk()">${FAMI}<span>Ask ${esc(fnm(famHead()))} first</span></button>`}
+function famAsk(){const x=S.res&&S.res[S.sel];if(!x)return;const h=famHead(),m=S.eff||S.form.m,a=S.amtUsed>0?S.amtUsed:'';const d=document.createElement('div');d.className='popbg';d.id='faov';d.onclick=e=>{if(e.target===d)fxClose(d)};
+  d.innerHTML=`<div class="popbox" role="dialog" aria-modal="true" aria-labelledby="fat"><div class="gvcaph">${gv3d(x.c)}<div><h3 id="fat">Ask ${esc(fnm(h))} first</h3><span>${esc(m)} · ${esc(cname(x.c))}</span></div></div>
+    <label for="faa">Amount</label><input type="text" id="faa" inputmode="decimal" placeholder="₹" value="${a}" autocomplete="off">
+    <label for="fan">Note (optional)</label><input type="text" id="fan" maxlength="120" placeholder="e.g. Dinner with friends" autocomplete="off">
+    <p class="err" id="fae" role="alert"></p><p class="mu" style="margin:4px 0 12px">${esc(fnm(h))} gets a notification and can approve or decline.</p>
+    <button type="button" class="btn" id="fago" onclick="famAskGo()">Send to ${esc(fnm(h))}</button></div>`;document.body.appendChild(d);setTimeout(()=>{const i=$(a?'fan':'faa');if(i)i.focus()},300)}
+async function famAskGo(){const x=S.res&&S.res[S.sel];if(!x)return;const a=parseFloat(String($('faa').value).replace(/[₹,\s]/g,''));if(!(a>0))return err('Enter the amount.','fae');
+  const b=$('fago');b.disabled=true;b.textContent='Sending…';
+  const amt=Math.round(a*100)/100,rw=x.v!=null&&S.amtUsed===amt?x.v:earn(x.c,x.r,amt).v;
+  const id=await famCall('req_review',{p_data:{m:S.eff||S.form.m,c:S.form.c,cid:x.c.id,card:cname(x.c),amt,rw:Math.round(rw*100)/100,note:($('fan').value||'').trim().slice(0,120)}});
+  if(!id){b.disabled=false;b.textContent='Try again';return}reqPush(id);fxClose($('faov'));await reqLoad();render();toast('Sent to '+fnm(famHead())+'.')}
+/* head: ask a member to repay, to a card's UPI ID */
+function famPayReq(uid){if(!isHead())return;const ms=(FAM.members||[]).filter(x=>x.role!=='head');if(!ms.length){toast('Invite someone to the family first.');return}
+  const cs=myCards(),c0=cs[0];const d=document.createElement('div');d.className='popbg';d.id='fpov';d.onclick=e=>{if(e.target===d)fxClose(d)};
+  d.innerHTML=`<div class="popbox" role="dialog" aria-modal="true" aria-labelledby="fpt"><div class="poph"><span></span><b id="fpt">Request money</b>${popX("fxClose($('fpov'))")}</div>
+    <label for="fpu">From</label><select id="fpu" onchange="fpHint()">${ms.map(x=>`<option value="${x.user_id}"${x.user_id===uid?' selected':''}>${esc(x.name||x.username)}</option>`).join('')}</select>
+    <label for="fpc">Pay to card</label><select id="fpc" onchange="fpCard()">${cs.map(c=>`<option value="${c.id}">${esc(cname(c))}</option>`).join('')}</select>
+    <label for="fpi">Card’s UPI ID</label><input type="text" id="fpi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. ccpay.98xxxxxx12@icici" oninput="this.dataset.ed=1">
+    <p class="mu fphelp" id="fph2">The UPI ID that pays this card’s bill. It fills in from the card’s pre-pay settings.</p>
+    <label for="fpa">Amount</label><input type="text" id="fpa" inputmode="decimal" placeholder="₹" autocomplete="off"><div id="fpsug" class="fpsug" aria-live="polite"></div>
+    <label for="fpn">Note (optional)</label><input type="text" id="fpn" maxlength="80" placeholder="e.g. December spends" autocomplete="off">
+    <p class="err" id="fpe" role="alert"></p><button type="button" class="btn" id="fpgo" style="margin-top:10px" onclick="famPayGo()">Send request</button></div>`;
+  document.body.appendChild(d);fpCard()}
+function fpCard(){const cid=$('fpc').value,i=$('fpi');if(i&&!i.dataset.ed)i.value=((me().ppupi||{})[cid])||'';fpHint()}
+async function fpHint(){const u=$('fpu'),c=$('fpc'),s=$('fpsug');if(!u||!c||!s)return;const uid=u.value,cid=c.value,x=famMem(uid);s.innerHTML='';
+  let L=FTXC[uid];if(!L){try{L=await txOf(uid)}catch(e){return}}if(!$('fpsug')||$('fpu').value!==uid||$('fpc').value!==cid)return;
+  const cur=mKey(Date.now()),t=Math.round(L.filter(e=>e.cid===cid&&mKey(e.ts)===cur).reduce((a,e)=>a+(+e.amt||0),0));
+  s.innerHTML=t>0?`<button type="button" class="fpchip" onclick="$('fpa').value='${t}';this.classList.add('on')">Use ${rsF(t)} · ${esc(fnm(x))}’s spends on this card this month</button>`:''}
+async function famPayGo(){const uid=$('fpu').value,cid=$('fpc').value,c=cardById(cid),upi=($('fpi').value||'').trim(),a=parseFloat(String($('fpa').value).replace(/[₹,\s]/g,''));
+  if(!/^[\w.\-]{2,}@[a-z][a-z0-9]{1,}$/i.test(upi))return err('Enter the card’s UPI ID, like name@bank.','fpe');if(!(a>0))return err('Enter the amount.','fpe');
+  const b=$('fpgo');b.disabled=true;b.textContent='Sending…';
+  const id=await famCall('req_pay',{p_user:uid,p_data:{amt:Math.round(a*100)/100,cid,card:c?cname(c):'',upi,note:($('fpn').value||'').trim().slice(0,80)}});
+  if(!id){b.disabled=false;b.textContent='Try again';return}const m=me();if(!(m.ppupi||{})[cid]){m.ppupi=m.ppupi||{};m.ppupi[cid]=upi;save()}
+  reqPush(id);fxClose($('fpov'));await reqLoad();render();toast('Request sent to '+fnm(famMem(uid))+'.')}
+/* the requests section on the Family page */
+const RQST={review:{open:'Waiting',approved:'Approved',declined:'Declined',cancelled:'Cancelled'},pay:{open:'To pay',paid:'Paid · to confirm',confirmed:'Settled',cancelled:'Cancelled'}};
+function reqCard(r){const d=r.data||{},o=frOther(r),mine=frMine(r),hd=isHead(),st=r.status,open=st==='open';
+  const c=cardById(d.cid);let top,acts='';
+  if(r.kind==='review'){top=mine?`You asked ${esc(fnm(o))}`:`${esc(fnm(o))} is asking`;
+    if(!mine&&open)acts=`<input type="text" class="frrep" id="rr-${r.id}" maxlength="200" placeholder="Reply (optional)" autocomplete="off"><div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','declined','Declined.')">Decline</button><button type="button" class="btn famgo" onclick="reqDo('${r.id}','approved','Approved.')">Approve</button></div>`;
+    else if(mine&&open)acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','cancelled','Request cancelled.')">Cancel</button></div>`}
+  else{top=mine?`You asked ${esc(fnm(o))} for`:`${esc(fnm(o))} requested`;
+    if(!mine&&open){const q='pa='+encodeURIComponent(d.upi||'')+'&pn='+encodeURIComponent(d.card||'Card')+'&am='+Number(d.amt).toFixed(2)+'&cu=INR'+(d.note?'&tn='+encodeURIComponent(String(d.note).slice(0,40)):'');
+      acts=`<div class="frupi"><span>UPI ID</span><b>${esc(d.upi||'')}</b><button type="button" class="cdb" onclick="try{navigator.clipboard.writeText('${esc(d.upi||'')}');toast('UPI ID copied.')}catch(e){}">Copy</button></div>${upiApps(q)}<button type="button" class="btn" style="margin-top:10px" onclick="reqDo('${r.id}','paid','Marked as paid. ${esc(fnm(o))} will confirm.')">I’ve paid ${rsF(d.amt)}</button>`}
+    else if(mine&&st==='paid')acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','open','Sent back. They’ll check the payment.')">Not received</button><button type="button" class="btn famgo" onclick="reqDo('${r.id}','confirmed','Confirmed.')">Confirm</button></div>`;
+    else if(mine&&open)acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','cancelled','Request cancelled.')">Cancel</button></div>`}
+  const done=!acts&&!(r.kind==='pay'&&st==='paid'&&!mine);
+  return `<div class="frq st-${st}${done?' done':''}" data-rq="${r.id}"><div class="frqh">${c?gv3d(c):''}<div class="frqb"><span class="frtop">${top}</span><b class="framt">${rsF(d.amt)}${d.m?` <i>at ${esc(d.m)}</i>`:''}</b><span class="frsub">${esc(d.card||'')}${d.note?' · “'+esc(d.note)+'”':''}</span>${r.reply?`<span class="frrepl">“${esc(r.reply)}”</span>`:''}<span class="frchip">${(RQST[r.kind]||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div></div>${acts}</div>`}
+function famReqHTML(){const todo=reqTodo(),ids=new Set(todo.map(r=>r.id)),rest=FREQ.filter(r=>!ids.has(r.id)),live=rest.filter(r=>r.status==='open'||r.status==='paid'),old=rest.filter(r=>!(r.status==='open'||r.status==='paid')).slice(0,S.frAll?30:4);
+  let h='';if(isHead())h+=`<button type="button" class="btn famreqb" onclick="famPayReq()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Request money</button>`;
+  if(todo.length)h+=`<h2 class="hs">Needs you <span class="frn">${todo.length}</span></h2><div class="box frbox">${todo.map(reqCard).join('')}</div>`;
+  if(live.length)h+=`<h2 class="hs">Waiting on others</h2><div class="box frbox">${live.map(reqCard).join('')}</div>`;
+  if(old.length)h+=`<h2 class="hs">Earlier requests</h2><div class="box frbox">${old.map(reqCard).join('')}${!S.frAll&&rest.length-live.length>4?`<button type="button" class="payundo famnl" onclick="S.frAll=1;render()">Show more</button>`:''}</div>`;
+  if(!isHead()&&!FREQ.length)h+=`<div class="box frempty"><p class="mu">Want ${esc(fnm(famHead()))}’s OK before a spend? Pick a card in Picker and tap <b>Ask ${esc(fnm(famHead()))} first</b>.</p></div>`;
+  return h}
+/* phone alerts (Web Push through the Supabase "push" function) */
+const iosNoPwa=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)&&!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const b64u=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const swReady=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(()=>j(0),6000))]);
+async function pushCheck(){if(!pushOK()||!SB||!SBU)return;try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();
+  if(sub&&Notification.permission==='granted'){PUSHST='on';const j=sub.toJSON();SB.from('push_subs').upsert({endpoint:j.endpoint,user_id:SBU.id,sub:j}).then(()=>{})}else PUSHST=''}catch(e){}}
+async function pushOn(){if(iosNoPwa()){toast('On iPhone, add PiKa Miles to your Home Screen first, then open it from there.');return}
+  if(!pushOK()){toast('This browser can’t show notifications.');return}PUSHST='busy';render();
+  try{const p=await Notification.requestPermission();if(p!=='granted'){PUSHST='';render();toast('Notifications are blocked. Allow them for PiKa Miles in your phone’s settings.');return}
+    const reg=await swReady();const {data,error}=await SB.functions.invoke('push',{body:{op:'key'}});if(error||!data||!data.key)throw 0;
+    let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(data.key)});
+    const j=sub.toJSON();const {error:e2}=await SB.from('push_subs').upsert({endpoint:j.endpoint,user_id:SBU.id,sub:j});if(e2)throw 0;PUSHST='on';render();toast('Phone alerts turned on.')}
+  catch(e){PUSHST='';render();toast('Couldn’t turn on alerts. Try again in a moment.')}}
+async function pushOff(){try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();if(sub){await SB.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}PUSHST='';render();toast('Phone alerts turned off.')}
+function pushBox(){const on=PUSHST==='on',bz=PUSHST==='busy';return `<div class="box frpush${on?' on':''}"><span class="frpic" aria-hidden="true">${BELLI}</span><div><b>Phone alerts</b><p class="mu">${on?'On. You’ll get a notification when someone asks or pays.':'Get a notification when someone asks you, pays you, or answers.'}</p></div><button type="button" class="${on?'cdb':'btn famgo'}" ${bz?'disabled':''} onclick="${on?'pushOff()':'pushOn()'}">${bz?'…':on?'Turn off':'Turn on'}</button></div>`}
+try{const q=new URLSearchParams(location.search).get('req');if(q){sessionStorage.setItem('pika_req',q);history.replaceState(null,'',location.pathname)}}catch(e){}
+function reqDeep(){let q='';try{q=sessionStorage.getItem('pika_req')||'';sessionStorage.removeItem('pika_req')}catch(e){}if(q&&inFam()){S.tab='fam';render();setTimeout(()=>{const e=document.querySelector(`[data-rq="${q}"]`);if(e){e.scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'});e.classList.add('flash')}},350)}}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='req'&&ON&&S.auth){try{sessionStorage.setItem('pika_req',e.data.id||'')}catch(x){}famRefresh().then(reqDeep)}});
+
 function pkidCopy(){const m=me();const t=m.uname+'#'+m.utag;try{navigator.clipboard.writeText(t);toast('Copied '+t)}catch(e){toast(t)}}
 async function sbResetMe(){const m=me();if(!SB||!m.email)return;const {error}=await SB.auth.resetPasswordForEmail(m.email,{redirectTo:location.origin+location.pathname});toast(error?'Couldn’t send it. Try again.':'Reset link sent to '+m.email)}
-function sbClear(){SBU=null;SBP=null;PW=null;FAM=null;FST=null;S.sbmd='in';SBERR='';S.msg='';S.members=[];S.hist=[];S.auth=false;S.side=false;S.res=null;S.editId=null;S.sbst='';authReset();render()}
+function sbClear(){SBU=null;SBP=null;PW=null;FAM=null;FST=null;FREQ=[];TXS=null;FTXC={};PUSHST='';S.sbmd='in';SBERR='';S.msg='';S.members=[];S.hist=[];S.auth=false;S.side=false;S.res=null;S.editId=null;S.sbst='';authReset();render()}
 async function sbOut(){authReset();clearCd();stopCam();clearTimeout(SBT);try{await sbPush()}catch(e){}try{await SB.auth.signOut()}catch(e){}sbClear()}
 const GOOGI='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 function sbView(){const md=S.sbmd||'in',bz=S.sbst==='load';
@@ -3420,7 +3572,7 @@ function render(){
     else if(S.res&&!S.res.length)h+=me().cards.length?'<p>All your cards are turned off for results. Open the menu and switch at least one on.</p>':'<p>No cards in your wallet yet. Open the menu to add some.</p>';
     else if(S.res){
       if(S.pur){const P=S.pur,pt=[`<b>${esc(P.t)}</b>`,esc(P.c)];{const lc=String(P.c).toLowerCase(),tm=(MCCT[P.m]||[''])[0],sb=P.s&&P.s.toLowerCase()!==lc?P.s:(tm&&tm.toLowerCase()!==lc?tm:'');if(sb)pt.push(esc(sb))}if(P.m)pt.push('MCC '+esc(P.m));h+=`<p class="pur${S.fresh?' rin':''}" aria-label="Purchase: ${esc(pt.join(', ').replace(/<[^>]+>/g,''))}">${pt.join('<i class="dot" aria-hidden="true">·</i>')}<button type="button" class="infr" aria-label="Accuracy disclaimer" onclick="discOpen()">i</button></p>`}
-      const le=S.saved&&S.hist.find(q=>q.id===S.lastId),SWX=S.saved?`<p class="mu">Marked as used. ${le&&le.amt?`<button type="button" class="lnkb inl" onclick="payOpen('${le.id}','pay')">Pay now</button> or `:''}<button type="button" class="lnkb inl" onclick="tab('history')">see History</button>.</p>`:swipeHTML();
+      const le=S.saved&&S.hist.find(q=>q.id===S.lastId),SWX=S.saved?`<p class="mu">Marked as used. ${le&&le.amt?`<button type="button" class="lnkb inl" onclick="payOpen('${le.id}','pay')">Pay now</button> or `:''}<button type="button" class="lnkb inl" onclick="tab('history')">see History</button>.</p>`:swipeHTML()+famAskBtn();
       if(S.tryIt===2)h+=TRYD();h+='<h2 class="pkrh">Best match</h2>';
       h+=S.res.slice(0,resLim()).map((x,i)=>`<div class="res${i===S.sel?' sel':''}${S.fresh?' rin':''}" data-ri="${i}" style="--i:${i+1}" role="button" tabindex="0" aria-pressed="${i===S.sel}" onclick="selCard(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selCard(${i})}"><div class="band" style="background:${x.c.col}"></div><div class="in">
       <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.hp?'<span class="tag" style="background:none;border:1px solid var(--ac);color:var(--ac)">Higher priority</span>':''}${typeBadge(x.c)}${msTag(x)}${x.sp?'<span class="tag sptag">⚡ Spark applied</span>':''}</div>${msPopHTML(x)}<div class="row pkrow"><div class="pp3d tvcard${FACEIMG[x.c.id]&&FACEIMG[x.c.id].v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(x.c)}<span class="adshine"></span></div></div><div class="pktx"><b>${esc(cname(x.c))}</b>${l4tag(x.c.id)}${ownTag(x.c.id)}<div class="mu">${x.x?'<b>Excluded.</b> ':''}${esc(x.n)}</div>${x.sp?'':aboutHTML(x.c)+limHTML(x.c.id)+`<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div>`}</div><div class="rwd"><div class="rate">${rr(x.r)}%</div>${S.amtUsed>0?(()=>{const e={v:x.v!=null?x.v:earn(x.c,x.r,S.amtUsed).v},e0={pt:x.v!=null?x.pt:earn(x.c,x.r,S.amtUsed).pt};return `<div class="gain">${inr2(e.v)}</div>${e0.pt!=null?`<div class="mu">${fpt(e0.pt)} ${ptu(x.c)}</div>`:''}<div class="mu">on ${inr2(S.amtUsed)}</div>`})():''}</div></div>${x.sp?spBox(x)+aboutHTML(x.c)+limHTML(x.c.id)+SLBTN()+`<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div>`:''}</div></div><div class="cddrop" id="cdd${i}">${i===S.sel?cdDrop(x.c.id):''}</div>${i===S.sel?SWX:''}`).reduce((A,h1,i)=>A+h1+(i===0&&S.ad?adHTML():'')+(i===0&&S.res.length>1?'<h2 class="pkrh">Other cards</h2>':''),'')+(resLim()<S.res.length?`<button type="button" class="btn ghost resmore" onclick="S.resAll=1;render()">Show ${S.res.length-resLim()} more card${S.res.length-resLim()>1?'s':''}</button>`:'');
@@ -5745,6 +5897,7 @@ const UPD={off:true,v:'2026-12-17d',ts:Date.parse('2026-12-17T02:30:00+05:30'),t
 function ntAuto(){const out=[],m=me();if(!m)return out;
   {const born=+String(m.id||'').slice(1)||0;if(!UPD.off&&born&&born<UPD.ts&&Date.now()-UPD.ts<30*864e5)out.push({id:'upd-'+UPD.v,auto:1,ic:'upd',t:UPD.t,b:UPD.b,li:UPD.li,ts:UPD.ts})}const sl=myCards().find(isSlice),live=SPARKS.filter(x=>!spExp(x));
   if(sl&&live.length){const wk=spThu(),start=spReset()-7*864e5;out.push({id:'spk-'+wk,auto:1,ic:'spark',t:'Slice Sparks have updated',b:`${live.length} new spark${live.length>1?'s are':' is'} live till Thursday${live.length?': '+[...new Set(live.map(x=>x.m))].slice(0,3).join(', ')+(live.length>3?' and more':''):''}. Check them out and plan your spends around them.`,act:'sparks',btn:'See this week’s Sparks',ts:Math.max(start,Math.max(0,...live.map(x=>+x.ts||0)))})}
+  out.push(...reqNotes());
   return out}
 function ntAud(x){const a=x.aud||'all';if(a==='all')return true;if(a==='slice')return !!myCards().find(isSlice);if(a.startsWith('card:'))return myCards().some(c=>c.id===a.slice(5));return false}
 function myNotes(){return [...ntAuto(),...NOTES.filter(x=>(!x.exp||x.exp>Date.now())&&ntAud(x))].sort((a,b)=>(b.ts||0)-(a.ts||0))}
@@ -5762,7 +5915,7 @@ function ntBell(){const n=ntUnread(),rg=n&&!S.belled&&!calm();if(rg)S.belled=1;r
 function ntDismiss(id){ntSet(id,'d');const el=document.querySelector(`.ntbox .ntc[data-id="${CSS.escape(id)}"]`);if(el&&!calm()){el.classList.add('out');setTimeout(render,260)}else render();toast('Moved to your notifications. Tap the bell to see it again.')}
 function ntGo(id){const x=myNotes().find(y=>y.id===id);if(!x)return;ntSet(id,'r');ntClose();
   if(x.act==='sparks'){const c=myCards().find(isSlice);if(!c){tab('details');return}openPop(c.id);setTimeout(()=>{const e=$('psp');if(e)e.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})},120);return}
-  if(x.act==='travel')tab('travel');else if(x.act==='pick')tab('pick');else if(x.act==='cards')tab('details');else render()}
+  if(x.act==='fam'){tab('fam');return}if(x.act==='travel')tab('travel');else if(x.act==='pick')tab('pick');else if(x.act==='cards')tab('details');else render()}
 function ntOpen(){const L=myNotes();L.forEach(x=>{if(!ntSt(x.id).r)ntSet(x.id,'r')});let d=$('ntov');if(d)d.remove();d=document.createElement('div');d.id='ntov';d.className='popbg';d.onclick=e=>{if(e.target===d)ntClose()};
   d.innerHTML=`<div class="popbox ntpanel" role="dialog" aria-modal="true" aria-labelledby="ntt"><div class="poph"><span></span><b id="ntt">Notifications</b>${popX('ntClose()')}</div>${L.length?L.map(x=>ntCard(x,true)).join(''):`<div class="ntempty">${BELLI}<p><b>You’re all caught up.</b><br><span class="mu">New alerts, like when Slice Sparks update, show up here.</span></p></div>`}</div>`;
   document.body.appendChild(d);document.addEventListener('keydown',ntEsc);const b=document.querySelector('.ntbell .ntdot');if(b)b.remove()}
