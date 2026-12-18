@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><script>var _t=null;try{_t=localStorage.getItem("cardpicker_theme")}catch(e){}if(_t!=="light")document.documentElement.setAttribute("data-theme","dark")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PiKa Miles</title>
+<script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2710,7 +2711,7 @@ const save=()=>{if(window.PIKA_SUPA&&PIKA_SUPA.url){try{sbSave()}catch(e){}retur
 const me=()=>S.members[S.active];
 /* ---------- Online accounts (Supabase). On only when the Netlify build sets window.PIKA_SUPA = {url, key}. ---------- */
 const ON=!!(window.PIKA_SUPA&&PIKA_SUPA.url&&PIKA_SUPA.key);let SB=null,SBU=null,SBP=null,SBT=null,SBBUSY=0,SBERR='';
-const sbLib=()=>new Promise((ok,no)=>{if(window.supabase&&supabase.createClient)return ok();const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';t.onload=()=>ok();t.onerror=()=>no(new Error('lib'));document.head.appendChild(t)});
+const sbLib=()=>new Promise((ok,no)=>{if(window.supabase&&supabase.createClient)return ok();const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';t.onload=()=>ok();t.onerror=()=>no(new Error('lib'));document.head.appendChild(t)});
 async function sbBoot(){S.sbst='load';try{await sbLib();SB=supabase.createClient(PIKA_SUPA.url,PIKA_SUPA.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     SB.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY'){sbNewPw();return}if(ev==='SIGNED_OUT'){sbClear();return}if(ses&&ses.user&&(!SBU||SBU.id!==ses.user.id))sbLoad(ses.user)});
     const {data}=await SB.auth.getSession();if(data&&data.session)await sbLoad(data.session.user);else{S.sbst='';render()}}
