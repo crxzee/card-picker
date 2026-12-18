@@ -2116,6 +2116,28 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 .hq .htile{animation:hqin .5s cubic-bezier(.22,.8,.24,1) backwards}.hq .htile:nth-child(2){animation-delay:.05s}.hq .htile:nth-child(3){animation-delay:.1s}.hq .htile:nth-child(4){animation-delay:.15s}.hq .htile:nth-child(5){animation-delay:.2s}.hq .htile:nth-child(6){animation-delay:.25s}
 @keyframes hqin{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){.hq .htile,.hq .tvtile .lic svg{animation:none}}
+.ia-pp1{gap:10px!important}#ppiov .ia-pp1{height:auto!important;min-height:190px}
+.pp1c{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:12px 14px}.pp1t{display:flex;align-items:center;gap:12px}.pp1t .ifc{width:62px!important;flex:none}.pp1t span{min-width:0;text-align:left}.pp1t b{display:block;font-size:15px;line-height:1.25}.pp1t small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
+.pp1b{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--ln)}.pp1b em{font-style:normal;font-weight:800;font-size:20px;color:var(--tx)}.pp1b .iapay{font-size:13px;padding:7px 16px}
+.ia-pp1 .iaupi span{padding:7px 2px;font-size:10.5px}.ia-pp1 .iaupi img{width:26px;height:26px}
+.ia-what{align-items:center;justify-content:center;gap:12px!important}
+.iwc{position:relative;width:220px;height:118px}
+.iwk{position:absolute;top:16px;left:50%;width:120px;height:76px;margin-left:-60px;border-radius:12px;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px 10px;box-sizing:border-box;font-weight:900;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.iwk i{font-style:normal}
+.iwk.k1{background:linear-gradient(135deg,#3b3b3b,#222);color:#bbb;animation:iwk1 4.2s cubic-bezier(.5,0,.2,1) infinite}
+.iwk.k2{background:linear-gradient(135deg,#29466e,#142640);color:#bcd3f5;animation:iwk2 4.2s cubic-bezier(.5,0,.2,1) infinite}
+.iwk.k3{background:var(--gold);color:#1a1300;z-index:2;animation:iwk3 4.2s cubic-bezier(.3,1.3,.5,1) infinite}
+.iwk::before{content:'';position:absolute;left:10px;top:12px;width:18px;height:13px;border-radius:3px;background:rgba(255,255,255,.55)}
+@keyframes iwk1{0%,15%{transform:none}35%,85%{transform:translateX(-64px) rotate(-12deg) scale(.9);opacity:.75}100%{transform:none}}
+@keyframes iwk2{0%,15%{transform:none}35%,85%{transform:translateX(64px) rotate(12deg) scale(.9);opacity:.75}100%{transform:none}}
+@keyframes iwk3{0%,22%{transform:none;box-shadow:0 10px 24px rgba(0,0,0,.45)}40%,85%{transform:translateY(-12px) scale(1.12);box-shadow:0 14px 34px color-mix(in srgb,var(--ac) 45%,transparent)}100%{transform:none}}
+.iwcoins{position:absolute;left:50%;top:26px;width:0;height:0}
+.iwcoins b{position:absolute;left:-11px;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--gold);color:#1a1300;opacity:0;animation:iwcoin 4.2s ease-out infinite;animation-delay:calc(1.6s + var(--i)*.12s)}
+.iwcoins b:nth-child(1){--x:-70px}.iwcoins b:nth-child(2){--x:-34px}.iwcoins b:nth-child(3){--x:0px}.iwcoins b:nth-child(4){--x:36px}.iwcoins b:nth-child(5){--x:72px}
+@keyframes iwcoin{0%{opacity:0;transform:translate(0,30px) scale(.4)}12%{opacity:1}35%{opacity:0;transform:translate(var(--x),-36px) scale(1)}100%{opacity:0}}
+.iwtag{font-size:12.5px;font-weight:800;color:var(--ac);padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--ac) 12%,transparent);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);animation:iwtag 4.2s ease infinite}
+@keyframes iwtag{0%,30%{opacity:.35}42%,85%{opacity:1}100%{opacity:.35}}
+.ia-what{position:relative}
 .gvsub{display:block;font-size:12.5px;font-weight:500;color:var(--mu);margin-top:2px}
 .gvdo{display:block;width:100%;text-align:left;padding:12px 12px;border:0;border-radius:13px;background:none;color:var(--tx);font:inherit;cursor:pointer}.gvdo+.gvdo{margin-top:2px}.gvdo:hover,.gvdo:focus-visible,.gvdo.on{background:color-mix(in srgb,var(--tx) 7%,transparent)}
 .gvdt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gvdt b{font-size:15.5px;font-weight:700}.gvdt span{font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}
@@ -2959,6 +2981,8 @@ function burst(el){if(calm()||!el)return;const r=el.getBoundingClientRect(),b=do
 /* ---------- onboarding: intro cards, simple setup, first try ---------- */
 const POPC=['infinia','atlas','amzicici','sbicb','millennia','swiggy','flipaxis','ace','neu','regalia','scapia','slice'];
 const INTRO=[
+ {t:'What is PiKa Miles?',d:'Every credit card gives different <b>rewards and cashback</b> on different spends. PiKa looks at the cards you already have and tells you <b>which one pays you back the most</b>, every time you spend.',
+  h:()=>`<div class="ia ia-what"><div class="iwc"><span class="iwk k1"><i>1%</i></span><span class="iwk k2"><i>2%</i></span><span class="iwk k3"><i>5%</i></span></div><div class="iwcoins">${[0,1,2,3,4].map(i=>`<b style="--i:${i}">₹</b>`).join('')}</div><div class="iwtag">Your best card, picked for you</div></div>`},
  {t:'Know which card to use',d:'Each card gives different rewards at different shops. PiKa tells you which of <b>your</b> cards earns the most, before you pay.',s:['Type the shop, like <b>Swiggy</b>, and the amount','We compare every card in your wallet','Pay with the card at the top'],
   a:'<g transform="translate(60 40) rotate(-10)"><rect width="110" height="70" rx="10" fill="#2a2a2a"/></g><g transform="translate(78 32) rotate(-3)"><rect width="110" height="70" rx="10" fill="#3a3a3a"/></g><g class="itl"><rect x="90" y="24" width="116" height="72" rx="11" fill="url(#ig)"/><rect x="104" y="40" width="20" height="15" rx="3" fill="#fff3c4"/><text x="196" y="86" text-anchor="end" font-size="13" font-weight="800" fill="#1a1400">5% back</text></g><g class="itk"><circle cx="206" cy="26" r="14" fill="#1fb866"/><path d="M199 26.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>'},
 {t:'What you buy matters',d:'Many cards give <b>no rewards</b> on things like <b>fuel, rent or gold</b>. PiKa knows these rules, so you don’t get caught out.',s:['At a petrol pump? Type the pump’s name, like <b>IndianOil</b>','Cards that earn nothing on fuel drop down','Fuel cards that give extra move to the top'],
@@ -2982,7 +3006,7 @@ const INTRO=[
   h:()=>`<div class="ia ia-air"><div class="iaq">Which card for Amazon?</div><div class="iadots"><i></i><i></i><i></i></div><div class="iaa"><div class="iar best">${ifc('amzicici')}<span><b>Amazon Pay ICICI</b><small>Best card for Amazon</small></span><em>5%</em></div><span class="iago">Open in Picker →</span></div></div>`}];
 const ifc=id=>{const c=cardById(id);return `<span class="ifc">${c?faceSVG(c):''}</span>`};
 let ITI=0,IDK=null,IDONE=null,IDLAST='Proceed';const IDECK=()=>IDK||INTRO;
-function introView(){const n=INTRO.length,m=me()||{},c=INTRO.map((x,k)=>`<article class="itc" data-k="${k}">${x.h?`<div class="itart2" aria-hidden="true">${x.h()}</div>`:`<svg class="itart" viewBox="0 0 280 150" aria-hidden="true">${k?'':'<defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#d9a21b"/></linearGradient></defs>'}${x.a}</svg>`}<h2>${x.t}</h2><p>${x.d}</p><ol class="itsteps">${x.s.map(y=>`<li><span>${y}</span></li>`).join('')}</ol>${x.n?`<p class="itnote">${x.n}</p>`:''}</article>`).join('');
+function introView(){const n=INTRO.length,m=me()||{},c=INTRO.map((x,k)=>`<article class="itc" data-k="${k}">${x.h?`<div class="itart2" aria-hidden="true">${x.h()}</div>`:`<svg class="itart" viewBox="0 0 280 150" aria-hidden="true">${k>1?'':'<defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#d9a21b"/></linearGradient></defs>'}${x.a}</svg>`}<h2>${x.t}</h2><p>${x.d}</p>${(x.s||[]).length?`<ol class="itsteps">${x.s.map(y=>`<li><span>${y}</span></li>`).join('')}</ol>`:''}${x.n?`<p class="itnote">${x.n}</p>`:''}</article>`).join('');
   return `<section class="itw" aria-roledescription="carousel" aria-label="How PiKa works"><div class="ittop"><div class="itwel"><span>Welcome to PiKa Miles,</span><b>${esc(m.name||'')}</b></div></div><div class="itst" id="itst">${c}</div><div class="itdots" id="itdots" aria-hidden="true"></div><div class="itbtns"><button type="button" class="btn ghost" id="itbk" onclick="introGo(-1)">Back</button><button type="button" class="btn" id="itnx" onclick="introNext()">Next</button></div><p class="sr" id="itsr" aria-live="polite"></p></section>`}
 function introLay(){const st=$('itst');if(!st)return;const D=IDECK(),n=D.length;st.querySelectorAll('.itc').forEach(e=>{const d=+e.dataset.k-ITI;e.style.transform='';e.style.removeProperty('--tx2');e.style.setProperty('--d',Math.max(0,Math.min(d,3)));e.style.setProperty('--r',d<=0?0:[0,-5,6,-3][Math.min(d,3)]);e.classList.toggle('gone',d<0);e.classList.toggle('on',d===0);e.classList.toggle('far',d>2);e.setAttribute('aria-hidden',d!==0)});
   const dt=$('itdots');if(dt)dt.innerHTML=D.map((x,k)=>`<span class="${k===ITI?'on':''}">${k===ITI?(k+1)+'/'+n:''}</span>`).join('');
@@ -4149,7 +4173,7 @@ function ppDeck(c){const b=c&&PPB[c.bank]?c.bank:'Axis Bank',f=PPB[b],bk=bshort(
   fc=`<span class="ifc">${c?faceSVG(c):''}</span>`,nm=c?esc(cname(c)):'Your card';
   return [
  {t:'Pay your card before the bill',d:'Put money into your card <b>any time</b>, even before a bill is made.',
-  h:()=>`<div class="ia ia-pp1"><div class="iachip"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>No bill yet · <b>₹0 due</b></div><div class="iar">${fc}<span><b>${nm}</b><small>Pre-pay any amount</small></span><em class="w">₹20,000</em><i class="iapay">Pay</i></div><div class="iaupi">${[['G','GPay'],['P','PhonePe'],['Y','Paytm'],['S','slice']].map(([k,n],i)=>`<span style="--i:${i}"><img src="${UPIIC[k]}" alt="">${n}</span>`).join('')}</div></div>`},
+  h:()=>`<div class="ia ia-pp1"><div class="iachip"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>No bill yet · <b>₹0 due</b></div><div class="pp1c"><div class="pp1t">${fc}<span><b>${nm}</b><small>Pre-pay any amount</small></span></div><div class="pp1b"><em>₹20,000</em><i class="iapay">Pay</i></div></div><div class="iaupi">${[['G','GPay'],['P','PhonePe'],['Y','Paytm'],['S','slice']].map(([k,n],i)=>`<span style="--i:${i}"><img src="${UPIIC[k]}" alt="">${n}</span>`).join('')}</div></div>`},
  {t:'Unlock your limit early',d:'Pre-pay what you’ve spent and your limit opens up again <b>right away</b>.',
   h:()=>`<div class="ia ia-lim"><div class="pplbox"><div class="pplhd"><span>Available limit</span><b><i class="pplv a">₹15,000</i><i class="pplv b">₹75,000</i></b></div><span class="pplbar"><i></i></span><div class="pplft"><span>₹1,00,000 limit</span><span class="ppltag">Pre-paid ₹60,000 ${CK}</span></div></div></div>`},
  {t:'Every card has its own UPI ID',d:'Your bank gives each card a <b>bill-pay UPI ID</b>. PiKa builds it for you.',
@@ -5261,13 +5285,14 @@ initShared();
     document.documentElement.classList.add('swlean');
     const ease=t=>1-Math.pow(1-t,3);
     const frame=n=>{const t=n-t0;g.clearRect(0,0,W,H);
-      if(t<LEAN){const k=t/LEAN;const v=g.createRadialGradient(x,y,Math.max(W,H)*.15,x,y,Math.max(W,H)*.95);v.addColorStop(0,hx(C[1],0));v.addColorStop(1,hx(C[1],.5*k));g.fillStyle=v;g.fillRect(0,0,W,H);
-        g.beginPath();g.arc(x,y,6+34*ease(k),0,7);g.fillStyle=hx(C[3],.55*k);g.fill()}
+      if(t<LEAN){const k=t/LEAN,e0=ease(k),rg=30+110*e0,v=g.createRadialGradient(x,y,0,x,y,rg);v.addColorStop(0,hx(C[3],.75*k));v.addColorStop(.45,hx(C[2],.45*k));v.addColorStop(1,hx(C[1],0));g.fillStyle=v;g.beginPath();g.arc(x,y,rg,0,7);g.fill();
+        g.beginPath();g.arc(x,y,6+30*e0,0,7);g.fillStyle=hx(C[3],.6*k);g.fill()}
       else{if(!fired){fired=true;document.documentElement.classList.remove('swlean');go()}
         const k=Math.min(1,(t-LEAN)/RUN),e=ease(k),r=R*e,band=Math.max(60,Math.min(W,H)*.42);
         const inner=Math.max(0,r-band*1.6),grd=g.createRadialGradient(x,y,inner,x,y,r+band*.25);
         grd.addColorStop(0,hx(C[0],0));grd.addColorStop(.35,hx(C[0],.55*(1-k*.6)));grd.addColorStop(.62,hx(C[1],.85*(1-k*.4)));grd.addColorStop(.82,hx(C[2],.9*(1-k*.3)));grd.addColorStop(.93,hx(C[3],.85*(1-k*.3)));grd.addColorStop(1,hx(C[3],0));
         g.fillStyle=grd;g.beginPath();g.arc(x,y,r+band*.25,0,7);g.fill();
+        if(k<.55){const kk=k/.55,cr=140+r*.5,core=g.createRadialGradient(x,y,0,x,y,cr);core.addColorStop(0,hx(C[3],.7*(1-kk)));core.addColorStop(.5,hx(C[2],.4*(1-kk)));core.addColorStop(1,hx(C[1],0));g.fillStyle=core;g.beginPath();g.arc(x,y,cr,0,7);g.fill()}
         const edge=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.42,W/2,H/2,Math.max(W,H)*.75);edge.addColorStop(0,hx(C[1],0));edge.addColorStop(1,hx(C[1],.32*Math.sin(Math.PI*Math.min(1,k*1.3))));g.fillStyle=edge;g.fillRect(0,0,W,H);
         for(let i=0;i<18;i++){const a=i*2.39996+k*2,rr=r+band*.15+((i*37)%50);g.beginPath();g.arc(x+Math.cos(a)*rr,y+Math.sin(a)*rr,1.2+(i%3),0,7);g.fillStyle=hx(C[3],.8*(1-k));g.fill()}
         if(k>=1){c.remove();busy=false;return}}
