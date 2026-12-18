@@ -2101,6 +2101,7 @@ html.ppimode,html.ppimode body{overflow:hidden;overscroll-behavior:none}
 @keyframes hlpfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes hlptw{0%,100%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1)}70%{opacity:0;transform:scale(.4)}}
 .hlpbox .gdprog{margin:16px 0 4px}.hlpbox .gdprog span{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--mu);text-align:center}.hlpbox .gdbar i{transition:width .9s cubic-bezier(.22,.8,.24,1)}
 .hlpi{transition:transform .2s ease,border-color .2s ease}.hlpi:active{transform:scale(.98)}
+.gvdt{flex-direction:column!important;align-items:flex-start!important;gap:3px!important}.gvdt span{white-space:normal!important;font-size:12.5px!important}.gvdo{padding:11px 12px!important}
 .gvsub{display:block;font-size:12.5px;font-weight:500;color:var(--mu);margin-top:2px}
 .gvdo{display:block;width:100%;text-align:left;padding:12px 12px;border:0;border-radius:13px;background:none;color:var(--tx);font:inherit;cursor:pointer}.gvdo+.gvdo{margin-top:2px}.gvdo:hover,.gvdo:focus-visible,.gvdo.on{background:color-mix(in srgb,var(--tx) 7%,transparent)}
 .gvdt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gvdt b{font-size:15.5px;font-weight:700}.gvdt span{font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}
@@ -4039,7 +4040,7 @@ const gvBLeft=b=>{const L=gvLim(b),k=b.toLowerCase();let best=0;gvCards().forEac
 function gvChipsHTML(){const q=String((S.gv||{}).b||'').trim().toLowerCase();const L=q?fzRank(GVB,q,x=>x[0]):GVB;
   if(!L.length)return `<div class="gvdnone">No SmartBuy brand matches that</div>`;
   return L.map(([b,l])=>{const left=gvBLeft(b),f=l?left/l:0,hue=Math.round(f*130);
-    return `<button type="button" role="option" class="gvdo${b.toLowerCase()===q?' on':''}" onpointerdown="event.preventDefault()" onclick="gvPick(${jsq(b)})"><span class="gvdt"><b>${esc(b)}</b><span>${left>=l?inr2(l)+' a month':inr2(left)+' left of '+inr2(l)}${gvFp(b)?' · '+rr(gvFp(b)*1.18)+'% fee':''}${gvO(b).x?'':' · Insta Deal only'}</span></span><span class="gvdbar" aria-hidden="true"><i style="width:${Math.max(3,f*100).toFixed(1)}%;background:hsl(${hue} 72% 48%)"></i></span></button>`}).join('')}
+    return `<button type="button" role="option" class="gvdo${b.toLowerCase()===q?' on':''}" onpointerdown="event.preventDefault()" onclick="gvPick(${jsq(b)})"><span class="gvdt"><b>${esc(b)}</b><span>${l?inr2(l)+' a month per card':'No monthly limit'}${gvFp(b)?' · '+rr(gvFp(b)*1.18)+'% fee':''}${gvO(b).x?'':' · Insta Deal only'}</span></span></button>`}).join('')}
 function gvChips(){const d=$('gvchips');if(d)d.innerHTML=gvChipsHTML()}
 function gvDD(o){const d=$('gvchips'),i=$('gvb');if(!d)return;if(o)gvChips();d.hidden=!o;if(i)i.setAttribute('aria-expanded',o?'true':'false')}
 function gvPick(b){S.gv.b=b;setTimeout(gvAddVis,0);const i=$('gvb');if(i)i.value=b;gvDD(0);err('','gverr');const a=$('gva');if(a&&!a.value)a.focus();else if(i)i.blur()}
