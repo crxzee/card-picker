@@ -2380,6 +2380,12 @@ html.rail .gmp{right:96px;bottom:auto;top:50%;transform-origin:right center}html
 .whl-c:has(.pixel-square){width:calc(var(--cw,150px)*.63);margin-left:calc(var(--cw,150px)*-.315)}
 .cart:has(.pixel-square) .cart-in{width:72%;aspect-ratio:1;margin:auto}
 .ckart:has(.pixel-square),.paymini:has(.pixel-square),.pp3d:has(.pixel-square),.adimg:has(.pixel-square){aspect-ratio:1;background:transparent}
+/* pop-ups taller than the screen: start at the top so you can always scroll back to their buttons */
+.popbg{align-items:flex-start!important;padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.popbg>.popbox{margin-top:auto;margin-bottom:0}
+@media(min-width:560px){.popbg>.popbox{margin-bottom:auto}}
+@media (vertical-viewport-segments:2){.popbg>.popbox{margin-top:0}}
+.popbg.a2g>.popbox{margin-top:0}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2910,6 +2916,9 @@ async function sbLoad(u){if(SBBUSY)return;SBBUSY=1;S.sbst='load';render();try{SB
     const {data:st,error}=await SB.from('user_state').select('data').eq('user_id',u.id).maybeSingle();if(error)throw error;
     const d=(st&&st.data)||{},lv=vLoad();
     let m=d.member||{id:u.id,name:(SBP.display_name||'').split(' ').slice(0,2).join(' ')||'You',cards:[],setup:true,intro:1};
+    {const gp=(u.user_metadata&&(u.user_metadata.avatar_url||u.user_metadata.picture))||'';
+     if(SBP.avatar_url==null&&(m.pic||gp)){const v=m.pic||gp;SBP.avatar_url=v;SB.from('profiles').update({avatar_url:v}).eq('id',u.id).then(()=>{},()=>{})}
+     if(SBP.avatar_url!=null){if(picOk(SBP.avatar_url))m.pic=SBP.avatar_url;else delete m.pic}}
     Object.assign(m,{id:u.id,uname:SBP.username,utag:SBP.tag,email:u.email,vault:lv.vault||{},s:lv.s,h:lv.h});
     S.members=[m];S.active=0;S.hist=Array.isArray(d.hist)?d.hist:[];await famLoad(m);S.auth=true;S.sbst='';S.msg='';SBERR='';PW=null;S.tab=m.setup&&!famRO()?'pick':'home';if(famRO())delete m.setup;authReset();
     if(!d.member)sbSave(1);unlockFx(()=>{render();famJoinCheck();reqDeep();pushCheck()})}
@@ -2970,7 +2979,7 @@ function famJoinCheck(){let c='';try{c=sessionStorage.getItem('pika_join')||''}c
     document.body.appendChild(d);const x=()=>fxClose(d);$('fjn').onclick=x;$('fjy').onclick=async()=>{x();await famJoinCode(c)}})}
 try{const q=new URLSearchParams(location.search).get('join');if(q){sessionStorage.setItem('pika_join',q);history.replaceState(null,'',location.pathname)}}catch(e){}
 const FAMI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3.1"/></svg>';
-const avi=x=>`<span class="favi" aria-hidden="true">${x&&x.avatar?`<img src="${esc(x.avatar)}" alt="" referrerpolicy="no-referrer">`:esc(String((x&&x.name)||'?').trim().charAt(0).toUpperCase())}</span>`;
+const avi=x=>`<span class="favi" aria-hidden="true">${x&&picOk(x.avatar)?`<img src="${esc(x.avatar)}" alt="" referrerpolicy="no-referrer">`:esc(String((x&&x.name)||'?').trim().charAt(0).toUpperCase())}</span>`;
 function famTab(){let h=`<header class="pkhd"><div><h1>Family</h1><p>Share cards and keep spends in one place.</p></div></header>`;
   if(!ON)return h+`<div class="box famhero"><span class="famic">${FAMI}</span><h2>Share cards with your family</h2><p class="mu">The family head manages the cards and limits, members ask before a spend, and everyone’s spends add up in one place. Families need everyone to sign in, so they work in the online PiKa Miles app.</p></div>`;
   const F=FAM||{},me1=SBU&&SBU.id;
@@ -4005,14 +4014,18 @@ const sec=k=>{S.sec=k;S.cdel=false;renderSide()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.side)closeSide()});
 /* ---------- profile pop-up (opens from the name at the top) ---------- */
 const CAMI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-const avIn=m=>m.pic&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.pic)?`<img src="${m.pic}" alt="">`:esc(m.name.slice(0,1).toUpperCase());
+const picOk=u=>!!u&&(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u)||/^https:\/\/[^\s"'<>]+$/.test(u));
+const avIn=m=>picOk(m.pic)?`<img src="${esc(m.pic)}" alt="" referrerpolicy="no-referrer">`:esc(m.name.slice(0,1).toUpperCase());
 function picPick(){let f=$('avf');if(!f){f=document.createElement('input');f.type='file';f.id='avf';f.accept='image/*';f.hidden=true;f.onchange=()=>{const x=f.files&&f.files[0];f.value='';if(x)picSet(x)};document.body.appendChild(f)}f.click()}
 async function picSet(file){if(!/^image\//.test(file.type||''))return toast('Choose an image file.');if(file.size>20e6)return toast('That image is too large. Choose one under 20 MB.');
   try{const url=URL.createObjectURL(file),im=new Image();im.src=url;await im.decode();const k=Math.min(im.naturalWidth,im.naturalHeight),n=192,c=document.createElement('canvas');c.width=c.height=n;
     const g=c.getContext('2d');g.drawImage(im,(im.naturalWidth-k)/2,(im.naturalHeight-k)/2,k,k,0,0,n,n);URL.revokeObjectURL(url);
-    me().pic=c.toDataURL('image/jpeg',.82);save();renderSide();render();toast('Profile picture updated.')}
+    me().pic=c.toDataURL('image/jpeg',.82);save();renderSide();render();toast('Profile picture updated.');picSync(me().pic)}
   catch(e){toast('Could not read that image. Try a JPG or PNG.')}}
-function picDel(){delete me().pic;save();renderSide();render();toast('Profile picture removed.')}
+function picDel(){delete me().pic;save();renderSide();render();toast('Profile picture removed.');picSync('')}
+/* online: the photo lives on the account (profiles.avatar_url), so every family member sees the change */
+async function picSync(u){if(!ON||!SB||!SBU)return;try{const {error}=await SB.from('profiles').update({avatar_url:u}).eq('id',SBU.id);if(error)throw error;if(SBP)SBP.avatar_url=u;
+    const x=FAM&&(FAM.members||[]).find(y=>y.user_id===SBU.id);if(x)x.avatar=u;if(inFam()){await famLoad(me());render()}}catch(e){toast('Couldn’t save the photo online. Try again.')}}
 function profBody(m){return `<div class="pf"><button type="button" class="av avb" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${avIn(m)}<i aria-hidden="true">${CAMI}</i></button><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} card${m.cards.length===1?'':'s'} in your wallet</div><div class="avact"><button type="button" class="ed" onclick="picPick()">${m.pic?'Change photo':'Add photo'}</button>${m.pic?'<button type="button" class="ed" onclick="picDel()">Remove</button>':''}</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
   ${ON&&m.uname?`<div class="pkid"><div><span>Your PiKa ID</span><b>${esc(m.uname)}<i>#${esc(m.utag)}</i></b><small>Family heads use this to invite you.</small></div><button type="button" class="cdb" onclick="pkidCopy()">Copy</button></div>`:''}
