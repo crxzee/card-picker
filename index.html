@@ -2975,7 +2975,7 @@ let FREQ=[],TXS=null,FTXC={},PUSHST='';
 const rsF=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
 const frMine=r=>SBU&&r.from_id===SBU.id;
 const frOther=r=>famMem(frMine(r)?r.to_id:r.from_id)||{name:'Someone'};
-Object.assign(FERR,{not_in_family:'Join a family first.',is_head:'You’re the family head, so you don’t need to ask.',not_member:'They’re not in your family anymore.',bad_amount:'Enter an amount.',not_allowed:'This request was already answered.',no_request:'This request no longer exists.'});
+Object.assign(FERR,{signed_out:'You’ve been signed out. Sign in again.',not_in_family:'Join a family first.',is_head:'You’re the family head, so you don’t need to ask.',not_member:'They’re not in your family anymore.',bad_amount:'Enter an amount.',not_allowed:'This request was already answered.',no_request:'This request no longer exists.'});
 async function reqLoad(){if(!SB||!SBU||!inFam()){FREQ=[];return}
   try{const {data,error}=await SB.from('family_req').select('*').or(`from_id.eq.${SBU.id},to_id.eq.${SBU.id}`).order('updated_at',{ascending:false}).limit(60);if(!error){FREQ=data||[];appBadge()}}catch(e){}}
 function appBadge(){try{const n=reqTodo().length;if(navigator.setAppBadge)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
