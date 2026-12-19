@@ -2873,7 +2873,8 @@ const frMine=r=>SBU&&r.from_id===SBU.id;
 const frOther=r=>famMem(frMine(r)?r.to_id:r.from_id)||{name:'Someone'};
 Object.assign(FERR,{not_in_family:'Join a family first.',is_head:'You’re the family head, so you don’t need to ask.',not_member:'They’re not in your family anymore.',bad_amount:'Enter an amount.',not_allowed:'This request was already answered.',no_request:'This request no longer exists.'});
 async function reqLoad(){if(!SB||!SBU||!inFam()){FREQ=[];return}
-  try{const {data,error}=await SB.from('family_req').select('*').or(`from_id.eq.${SBU.id},to_id.eq.${SBU.id}`).order('updated_at',{ascending:false}).limit(60);if(!error)FREQ=data||[]}catch(e){}}
+  try{const {data,error}=await SB.from('family_req').select('*').or(`from_id.eq.${SBU.id},to_id.eq.${SBU.id}`).order('updated_at',{ascending:false}).limit(60);if(!error){FREQ=data||[];appBadge()}}catch(e){}}
+function appBadge(){try{const n=reqTodo().length;if(navigator.setAppBadge)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
 /* what needs me right now */
 function reqTodo(){if(!SBU)return [];return FREQ.filter(r=>(r.kind==='review'&&r.status==='open'&&r.to_id===SBU.id)||(r.kind==='pay'&&r.status==='open'&&r.to_id===SBU.id)||(r.kind==='pay'&&r.status==='paid'&&r.from_id===SBU.id))}
 function reqNotes(){if(!inFam()||!SBU)return [];const out=[];FREQ.forEach(r=>{const o=fnm(frOther(r)),d=r.data||{},at=d.m?' at '+d.m:'',ts=Date.parse(r.updated_at)||Date.now(),id='fr-'+r.id+'-'+r.status;
@@ -2984,7 +2985,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 
 function pkidCopy(){const m=me();const t=m.uname+'#'+m.utag;try{navigator.clipboard.writeText(t);toast('Copied '+t)}catch(e){toast(t)}}
 async function sbResetMe(){const m=me();if(!SB||!m.email)return;const {error}=await SB.auth.resetPasswordForEmail(m.email,{redirectTo:location.origin+location.pathname});toast(error?'Couldn’t send it. Try again.':'Reset link sent to '+m.email)}
-function sbClear(){SBU=null;SBP=null;PW=null;FAM=null;FST=null;FREQ=[];TXS=null;FTXC={};PUSHST='';S.sbmd='in';SBERR='';S.msg='';S.members=[];S.hist=[];S.auth=false;S.side=false;S.res=null;S.editId=null;S.sbst='';authReset();render()}
+function sbClear(){SBU=null;SBP=null;PW=null;FAM=null;FST=null;FREQ=[];TXS=null;FTXC={};PUSHST='';try{navigator.clearAppBadge&&navigator.clearAppBadge().catch(()=>{})}catch(e){}S.sbmd='in';SBERR='';S.msg='';S.members=[];S.hist=[];S.auth=false;S.side=false;S.res=null;S.editId=null;S.sbst='';authReset();render()}
 async function sbOut(){authReset();clearCd();stopCam();clearTimeout(SBT);try{await sbPush()}catch(e){}try{await SB.auth.signOut()}catch(e){}sbClear()}
 const GOOGI='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 function sbView(){const md=S.sbmd||'in',bz=S.sbst==='load';

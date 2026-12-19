@@ -1,4 +1,4 @@
-const V='pika-v286';const SHELL=['./','./index.html','./catalog.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const V='pika-v287';const SHELL=['./','./index.html','./catalog.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
@@ -7,6 +7,8 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   if(u.origin===location.origin||/(fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)$/.test(u.hostname)){
     e.respondWith(caches.match(r).then(m=>{const f=fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>m);return m||f}))}});
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){d={title:'PiKa Miles',body:e.data?e.data.text():''}}
-  e.waitUntil(self.registration.showNotification(d.title||'PiKa Miles',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||undefined,renotify:!!d.tag,data:{url:d.url||'./',id:d.tag||''}}))});
+  const jobs=[self.registration.showNotification(d.title||'PiKa Miles',{body:d.body||'',icon:'icon-192.png',tag:d.tag||undefined,data:{url:d.url||'./',id:d.tag||''}})];
+  if(d.n!=null&&self.navigator&&self.navigator.setAppBadge)jobs.push((d.n>0?self.navigator.setAppBadge(d.n):self.navigator.clearAppBadge()).catch(()=>{}));
+  e.waitUntil(Promise.all(jobs))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const dt=e.notification.data||{},u=new URL(dt.url||'./',self.registration.scope).href;
   e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c){c.postMessage({t:'req',id:dt.id});return c.focus()}}return clients.openWindow(u)}))});
