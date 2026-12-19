@@ -2319,8 +2319,8 @@ html.rail .gmp{right:96px;bottom:auto;top:50%;transform-origin:right center}html
 .ducard{position:relative;flex:none;width:64px;padding-top:2px}.ducard .pp3d.tvcard{width:64px}.ducard .pp3d.tvcard.v{width:40px;margin:0 12px}
 .ducin{position:relative}.duav{position:absolute;right:-8px;bottom:-10px}.duav .favi{width:28px;height:28px;font-size:12px;box-shadow:0 0 0 2.5px var(--bg2,#111)}
 .dutx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.dut{display:flex;align-items:baseline;gap:10px}.dut b:first-child{flex:1;min-width:0;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duamt{flex:none;font-size:16px;font-variant-numeric:tabular-nums}
-.dusub{font-size:12.5px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duwho{font-style:normal;font-weight:700;color:var(--tx)}
+.dut{display:flex;align-items:baseline;gap:10px}.dut b:first-child{flex:0 1 auto;min-width:0;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duamt{flex:none;margin-left:auto;font-size:16px;font-variant-numeric:tabular-nums}
+.dusub{font-size:12.5px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duwho{flex:none;align-self:center;display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 2px;border-radius:99px;background:color-mix(in srgb,var(--tx) 8%,transparent);font-size:12px;font-weight:700}.duwho .favi{width:20px;height:20px;font-size:10px}.duwho i{font-style:normal;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dulat{align-self:flex-start;margin-top:3px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,#f5b942 14%,transparent);color:#f5b942}
 .duec.late .dulat{background:rgba(255,92,97,.16);color:#ff7a7e}
 .duact{display:flex;gap:8px;margin-top:9px}
@@ -2388,6 +2388,14 @@ html.rail .gmp{right:96px;bottom:auto;top:50%;transform-origin:right center}html
 .popbg.a2g>.popbox{margin-top:0}
 @media (max-width:400px){.gnav{gap:6px;padding:0 8px}.gcirc{width:60px!important;padding:4px!important}.gpill{padding:4px}.gnav .gb{font-size:9.5px;letter-spacing:-.01em;padding-left:0!important;padding-right:0!important}.gnav .gb svg{width:24px;height:24px}}
 @media (max-width:350px){.gcirc{width:54px!important}.gnav .gb svg{width:22px;height:22px}}
+/* bottom bar: the tab pill gets the room, Scan QR and Menu are compact circles */
+.gnav{gap:7px!important}
+.gcirc{width:56px!important;padding:4px!important;border-radius:999px}
+.gcirc .gb{padding:6px 0 5px!important}.gcirc .gb svg{width:22px!important;height:22px!important}.gcirc .gb span{font-size:9.5px!important;letter-spacing:-.01em}
+.gpill{max-width:none!important;flex:1 1 auto!important}
+@media (max-width:400px){.gcirc{width:52px!important}.gcirc .gb svg{width:21px!important;height:21px!important}.gcirc .gb span{font-size:9px!important}}
+@media (max-width:350px){.gcirc{width:48px!important}}
+html.rail .gcirc{width:auto!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3315,9 +3323,9 @@ let FHRT=0;function fhLive(){clearTimeout(FHRT);FHRT=setTimeout(async()=>{await 
   if((S.tab==='history'||S.tab==='home')&&!document.querySelector('.popbg,.wscr')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()},400)}
 /* To pay: one tidy row per spend, with whose spend it is */
 function dueRow(e,cn){const c=entCard(e),o=famOf(e),u=e.__u&&!e.__mine?e.__u:'',lt=u?(me().later2||{})[u+'|'+e.id]:e.later,act=canAct(e);
-  return `<div class="duec${lt&&lt<=Date.now()?' late':''}"><div class="ducard"><div class="ducin">${c?gv3d(c):''}${o?`<span class="duav">${avi(o)}</span>`:''}</div></div>
-    <div class="dutx"><div class="dut"><b>${esc(e.m)}</b><b class="duamt">${inr2(e.amt)}</b></div>
-      <span class="dusub">${o?`<i class="duwho">${esc(e.__mine?'You':fnm(o))}</i> · `:''}${esc(shortCard(cn(e)))} · ${esc(entDT(e))}</span>
+  return `<div class="duec${lt&&lt<=Date.now()?' late':''}"><div class="ducard"><div class="ducin">${c?gv3d(c):''}</div></div>
+    <div class="dutx"><div class="dut"><b>${esc(e.m)}</b>${o?`<span class="duwho">${avi(o)}<i>${esc(e.__mine?'You':fnm(o))}</i></span>`:''}<b class="duamt">${inr2(e.amt)}</b></div>
+      <span class="dusub">${esc(shortCard(cn(e)))} · ${esc(entDT(e))}</span>
       ${lt?`<span class="dulat">⏰ ${lt<=Date.now()?'Due now':laterLbl(lt)}</span>`:''}
       ${act?`<div class="duact"><button type="button" class="btn dupay" onclick="${u?`famPayOpen('${u}','${e.id}')`:`payOpen('${e.id}','pay')`}">Pay ${inr2(e.amt)}</button><button type="button" class="cdb duok" aria-label="Mark as paid" onclick="${u?`famMark('${u}','${e.id}',true)`:`markPaid('${e.id}',true)`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Paid</button></div>`:''}</div></div>`}
 
