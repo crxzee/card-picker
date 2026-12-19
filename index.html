@@ -2396,6 +2396,7 @@ html.rail .gmp{right:96px;bottom:auto;top:50%;transform-origin:right center}html
 @media (max-width:400px){.gcirc{width:52px!important}.gcirc .gb svg{width:21px!important;height:21px!important}.gcirc .gb span{font-size:9px!important}}
 @media (max-width:350px){.gcirc{width:48px!important}}
 html.rail .gcirc{width:auto!important}
+.hgreet{margin:6px 2px 18px;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--mu)}.hgreet b{color:var(--tx);font-weight:800}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3935,6 +3936,7 @@ function render(){
   if(S.tab==='contact')h+=contactPage();
   if(S.tab==='details')h+=detailsTab();
   if(S.tab==='fam')h+=famTab();
+  if(S.tab==='stats')h+=statsTab();
   if(S.tab==='history')h+=historyTab();
   if(S.tab==='ms')h+=msTab();
   if(S.tab==='travel')h+=travelTab();
@@ -4081,7 +4083,7 @@ function renderSide0(){
     sd.innerHTML=`<div class="mtop">${popBk('closeSide()','Close menu')}<button type="button" class="mpill" onclick="S.side=false;tab('contact')">${sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/>')}Support</button></div>
     <div class="mprof"><span class="mavw"><button type="button" class="mav" onclick="openProf()" aria-label="Open your profile">${avIn(m)}</button><button type="button" class="mcam" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${CAMI}</button></span><div class="mpn"><b>${esc(m.name)}</b><span>${since?shd+'Member since '+since:m.cards.length+' card'+(m.cards.length===1?'':'s')+' in your wallet'}</span></div><button type="button" class="mpen" onclick="openProf()" aria-label="Edit profile"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg></button></div>
     <nav aria-label="Menu"><div class="mgrp">${li("sec('cards')",sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Cards',m.cards.length)}${li("S.side=false;tab('ms')",sv(NAVI.ms),'Milestones',null)}${ON?li("S.side=false;tab('fam')",sv('<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3.1"/>'),'Family',inFam()?(FAM.members||[]).length:null):''}</div>
-    <h3 class="mhd">Spending</h3>${gvCards().length?li("S.side=false;tab('gv')",sv('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/>'),'SmartBuy Tracker',null):''}${li("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI shops',null)}
+    <h3 class="mhd">Spending</h3>${li("S.side=false;tab('stats')",sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),'Stats',null)}${gvCards().length?li("S.side=false;tab('gv')",sv('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/>'),'SmartBuy Tracker',null):''}${li("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI shops',null)}
     <h3 class="mhd">Help &amp; support</h3>${li("S.side=false;tab('help')",sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),'Help',null)}${li("S.side=false;tab('contact')",sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),'Contact us',null)}
     <h3 class="mhd">Settings</h3>${li("sec('profile')",sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>'),'Profile &amp; settings',null)}${SH.admin&&SH.on?li("openAdmin()",sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),'Admin',null):''}</nav>`;return}
   sd.innerHTML=`<div class="sh shi">${popBk("sec('')",'Back to menu')}<h2>${ttl}</h2>${popX('closeSide()')}</div>`
@@ -5035,6 +5037,8 @@ function mdZ(d){S.dz=Math.max(0,(S.dz||0)+d);S.dp=0;mdRefresh()}
 function mdPan(d){const td=new Date().getDate(),w=MDZL.filter((v,i)=>i===0||v<td)[S.dz||0]||0;S.dp=Math.max(0,(S.dp||0)-d*Math.max(1,Math.round(w/2)));mdRefresh()}
 function mdRefresh(){const z=document.querySelector('.mdz');if(!z||!MDA){render();return}const MD=monthDaily(MDA.all,MDA.cn,MDA.col);z.innerHTML=MD.rd+MD.chart;scrubInit()}
 function chartCol(n,v){const m=me();if(n==null){delete m.ccol}else{m.ccol=Object.assign({},m.ccol||{},{[n]:v})}save();render()}
+function statsTab(){const m=me(),all=histAll(),due=all.filter(e=>e.pay==='due'&&e.amt>0),dueAmt=due.reduce((a,e)=>a+(+e.amt||0),0);
+  return `<header class="pkhd"><div><h1>Stats</h1><p>${ON&&inFam()?'Your family’s spending this month.':'How your cards are doing this month.'}</p></div></header>${homeHero(m,all,dueAmt,1)}`}
 function historyTab(){const all=histAll(),months=histMonths(),cur=months[months.length-1];if(!S.hm||!months.includes(S.hm))S.hm=cur;
   const ppl=(me().prepays||[]).map(p=>({...p,pp:true,m:'Pre-payment',hasT:true,d:p.d||new Date(p.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}));
   const cn=e=>{const c=entCard(e);return c?cname(c):(e.card||'Card')},PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],names=[...new Set(all.map(cn))].sort(),UC=me().ccol||{},colN=chartColFn(all,cn,names),ccol=e=>colN(cn(e));
@@ -5597,7 +5601,7 @@ function histHero(all,due,dueT,spent,rew,cur,cn){const paidT=all.filter(e=>e.pay
   return heroHTML({lab:'Rewards in '+mLab(cur),v:Math.round(rew),tone:'good',frac:1,sub:spent?`on ${inr2(spent)} spent`:'Nothing spent yet',coach:`Everything is paid off. Nice work.${rew>0?` You’ve earned <b>${inr2(rew)}</b> back this month.`:''}`,foot:''})}
 const TVI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5 3 11l1.5-1.5 8 1L17 6c.8-.8 2.2-.8 3 0s.8 2.2 0 3l-4.5 4.5 1 8L15 23l-2.5-7.5L9 19v2.5L7.5 23l-1-3.5L3 18.5 4.5 17H7l3.5-3.5z"/></svg>';
 const CHEVI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
-function homeHero(m,all,dueAmt){const now=new Date(),cur=mKey(now.getTime()),td=now.getDate(),th=all.filter(e=>mKey(e.ts)===cur&&e.amt>0),sp=th.reduce((a,e)=>a+(+e.amt||0),0),rw=Math.round(th.reduce((a,e)=>a+(+e.rw||0),0)),rate=sp?rw/sp:0;
+function homeHero(m,all,dueAmt,stats){const now=new Date(),cur=mKey(now.getTime()),td=now.getDate(),th=all.filter(e=>mKey(e.ts)===cur&&e.amt>0),sp=th.reduce((a,e)=>a+(+e.amt||0),0),rw=Math.round(th.reduce((a,e)=>a+(+e.rw||0),0)),rate=sp?rw/sp:0;
   const by={};th.forEach(e=>{const c=entCard(e),n=c?cname(c):e.card;by[n]=(by[n]||0)+(+e.rw||0)});const top=Object.keys(by).sort((a,b)=>by[b]-by[a])[0];
   /* same point last month */
   const pm=new Date(now.getFullYear(),now.getMonth()-1,1),pk=mKey(pm.getTime()),pd=Math.min(td,new Date(now.getFullYear(),now.getMonth(),0).getDate()),pAll=all.filter(e=>mKey(e.ts)===pk&&e.amt>0),pSp=pAll.filter(e=>new Date(e.ts).getDate()<=pd).reduce((a,e)=>a+(+e.amt),0),pmn=pm.toLocaleString('en-IN',{month:'short'});
@@ -5611,7 +5615,8 @@ function homeHero(m,all,dueAmt){const now=new Date(),cur=mKey(now.getTime()),td=
     :tone==='good'?`Strong month: <b>₹${per} back on every ₹100</b>${top&&by[top]>0?`, mostly from ${esc(top)}`:''}.`
     :tone==='warn'?`You’re getting ₹${per} back per ₹100. Check <b>Picker</b> before each spend to push this higher.`
     :`Most spends earned very little. Check <b>Picker</b> before you pay.`;
-  return `<div class="box glance"><div class="glh"><h2 class="glhi"><span id="hgreet">${greet()},</span><b>${esc(m.name)}.</b></h2><span class="glm">${now.toLocaleString('en-IN',{month:'long'})} so far</span></div>
+  if(!stats)return `<h1 class="hgreet"><span id="hgreet">${greet()},</span> <b>${esc(String(m.name||'').trim().split(/\s+/)[0]||'there')}.</b></h1>`;
+  return `<div class="box glance"><div class="glh"><h2 class="glhi"><b>${now.toLocaleString('en-IN',{month:'long'})} so far</b></h2></div>
    <div class="glg">
     ${tile('gt-rw t-'+tone,I('<path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>'),'Rewards earned',rw,sp?`${per}% back`:'Nothing yet',"tab('history')",`Rewards earned this month: ${inr2(rw)}`)}
     ${tile('gt-sp',I('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),'Spent',sp,cmp,"tab('history')",`Spent this month: ${inr2(sp)}`)}
