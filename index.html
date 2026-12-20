@@ -2692,6 +2692,17 @@ html.rail .gcirc{aspect-ratio:auto;align-self:center!important}
 .aoaddb{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
 /* ads: the colour strip stays inside the rounded box */
 .res.adres{overflow:hidden}
+/* bottom bar highlight: one white pill that slides between tabs and turns whatever it covers black, so no label ever disappears mid-switch */
+.gnav:not(.glens-in) .gpill{isolation:isolate;overflow:hidden}
+.gnav:not(.glens-in) .gpill.lg-on>.gb,.gnav:not(.glens-in) .gpill.lg-on>.gb.on{color:#fff!important;background:transparent!important;box-shadow:none!important}
+.gnav:not(.glens-in) .gpill.lg-on>.gb:not(.on){opacity:.74!important}
+.gnav .gpill>.lens,.gnav .gpill>.lens.mv{z-index:2!important;background:#fff!important;border-color:transparent!important;box-shadow:none!important;mix-blend-mode:difference;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  transition:transform .42s cubic-bezier(.22,.8,.24,1),width .42s cubic-bezier(.22,.8,.24,1),height .42s cubic-bezier(.22,.8,.24,1),opacity .2s!important}
+.gnav .gpill>.lens.nt{transition:none!important}
+.gnav .gb:active{transform:none}
+.gnav .gpill.lgx-on>.gb.on{opacity:.74!important}
+.gnav:not(.glens-in) .gpill>.gb,.gnav:not(.glens-in) .gpill>.gb.on{background:transparent!important;box-shadow:none!important;color:#fff!important;transition:opacity .25s!important}
+.gnav:not(.glens-in) .gpill>.gb:not(.on){opacity:.74!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3119,7 +3130,7 @@ const SEGP={};function segSync(){document.querySelectorAll('.pkseg').forEach((g,
   const tabsOf=p=>[...p.querySelectorAll(':scope>.gb')];
   const rectOf=el=>el.getBoundingClientRect();
   const make=(p)=>{const r=rectOf(p),vert=r.height>r.width,bs=tabsOf(p),b0=rectOf(bs[0]);
-    const w=vert?r.width+6:b0.width+12,h=vert?b0.height+12:r.height+6;
+    const w=vert?b0.width:b0.width+6,h=vert?b0.height+6:b0.height; /* the droplet stays inside the bar */
     const el=document.createElement('div');el.className='glens';el.setAttribute('aria-hidden','true');
     const inn=document.createElement('div');inn.className='glens-in gnav';const cl=p.cloneNode(true);cl.classList.remove('lg-on','lgx-on');cl.removeAttribute('style');
     cl.querySelectorAll('.lens').forEach(x=>x.remove());cl.querySelectorAll('[onclick]').forEach(x=>x.removeAttribute('onclick'));cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
@@ -3140,7 +3151,7 @@ const SEGP={};function segSync(){document.querySelectorAll('.pkseg').forEach((g,
     const s=o.el.style;s.width=W+'px';s.height=H+'px';s.left=(cx-W/2)+'px';s.top=(cy-H/2)+'px';s.opacity=String(o.op);
     if(o.m>0)s.borderRadius=(Math.min(W,H)/2*(1-o.m)+o.rad*o.m)+'px';
     const is=o.inn.style;is.left=(-(cx-W/2-r.left))+'px';is.top=(-(cy-H/2-r.top))+'px';is.width=r.width+'px';is.height=r.height+'px';
-    const mag=1.2-.2*(o.m||0);o.cl.style.transformOrigin=(cx-r.left)+'px '+(cy-r.top)+'px';o.cl.style.transform='scale('+mag.toFixed(3)+')'};
+    const mag=1.08-.08*(o.m||0);o.cl.style.transformOrigin=(cx-r.left)+'px '+(cy-r.top)+'px';o.cl.style.transform='scale('+mag.toFixed(3)+')'};
   const tick=now=>{const o=L;if(!o)return;const dt=Math.min(.032,(now-(o.t||now))/1000)||.016;o.t=now;
     /* spring toward the target: a little overshoot, settles fast */
     const k=o.drag?900:620,cdamp=o.drag?52:30,acc=k*(o.T-o.x)-cdamp*o.v;o.v+=acc*dt;o.x+=o.v*dt;
