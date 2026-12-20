@@ -4521,12 +4521,10 @@ function confHTML(){const f=S.conf;if(!f||!f.l)return'';return `<div class="cfro
 const CFUNK=['pick','ai','guess','item','none'];
 function confOpen(){const f=S.conf;if(!f)return;let d=$('cfov');if(d)d.remove();d=document.createElement('div');d.id='cfov';d.className='popbg';d.onclick=e=>{if(e.target===d)confClose()};
   const unk=CFUNK.includes(f.k),top=f.l>=5;
-  const tip=top?'It’s still worth a look at your statement.':(f.k==='typed'||unk)?'Paying at a shop? Scanning its QR code can help.':'Seen the code on your statement? Send it to us.';
   const acts=top?'':((f.k==='typed'||unk)?`<button type="button" class="btn ghost" onclick="confClose();tab('scan')">Scan QR</button>`:'')+(f.k==='typed'?'':`<button type="button" class="btn ghost" onclick="confReport()">${unk?'Help us improve':'Send us the code'}</button>`);
   d.innerHTML=`<div class="popbox cfbox" role="dialog" aria-modal="true" aria-labelledby="cfh"><div class="poph"><span></span><b>Confidence</b>${popX('confClose()')}</div>
     <div class="cfhero cl${f.l}">${cfDash(f.l,' big')}<h2 id="cfh">${CFL[f.l]}</h2></div>
-    <p class="cfwhy">${CFWHY[f.l]}</p><p class="mu cftip">${tip}</p>
-    <div class="cflg" role="list" aria-label="What each level means">${[5,4,3,2,1].map(l=>`<div class="cflr cl${l}${l===f.l?' on':''}" role="listitem"${l===f.l?' aria-current="true"':''}>${cfDash(l)}<b>${CFL[l]}</b><span>${CFLD[l]}</span></div>`).join('')}</div>
+    <p class="cfwhy">Every shop’s category code (MCC) is set by its payment gateway. This shows how sure we are that we’ve matched it: the more we know about the merchant and what you’re buying, the higher it goes.</p>
     <div class="cfact">${acts}<button type="button" class="btn" id="cfok" onclick="confClose()">Got it</button></div></div>`;
   document.body.appendChild(d);document.addEventListener('keydown',confEsc);setTimeout(()=>{const b=$('cfok');if(b)b.focus({preventScroll:true})},60)}
 function confEsc(e){if(e.key==='Escape')confClose()}
