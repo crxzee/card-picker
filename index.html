@@ -2703,6 +2703,20 @@ html.rail .gcirc{aspect-ratio:auto;align-self:center!important}
 .gnav .gpill.lgx-on>.gb.on{opacity:.74!important}
 .gnav:not(.glens-in) .gpill>.gb,.gnav:not(.glens-in) .gpill>.gb.on{background:transparent!important;box-shadow:none!important;color:#fff!important;transition:opacity .25s!important}
 .gnav:not(.glens-in) .gpill>.gb:not(.on){opacity:.74!important}
+/* app lock */
+#pinov{position:fixed;inset:0;z-index:10050;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));outline:none}
+.pinin{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pinlogo{width:64px;height:64px;border-radius:18px;margin-bottom:18px}
+#pinov h1{margin:0;font-size:24px;font-weight:800;color:#fff}.pinsub{margin:6px 0 0;color:rgba(255,255,255,.6)!important;font-size:15px;min-height:20px}
+.pindots{display:flex;gap:18px;margin:28px 0 8px}.pindots i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.55);transition:background .15s,transform .15s,border-color .15s}
+.pindots i.on{background:#fff;border-color:#fff;transform:scale(1.1)}
+.pinerr{min-height:20px;margin:4px 0 14px;font-size:14px;font-weight:700;color:#ff8a80}
+.pinpad{display:grid;grid-template-columns:repeat(3,76px);gap:14px 26px;justify-content:center}
+.pk{width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:30px;font-weight:600;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.pk:active{background:rgba(255,255,255,.28);transform:scale(.94)}.pk.pkx,.pk.pkb{background:none}.pk.pkb svg{width:32px;height:32px}
+.pinforgot{margin-top:22px;background:none;border:0;color:rgba(255,255,255,.7);font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;cursor:pointer}
+.pbic{width:64px;height:64px;margin:6px auto 0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--tx) 8%,transparent)}.pbic svg{width:32px;height:32px}
+@media (max-height:640px){.pinpad{grid-template-columns:repeat(3,64px);gap:10px 22px}.pk{width:64px;height:64px;font-size:26px}.pindots{margin:18px 0 6px}.pinlogo{width:48px;height:48px;margin-bottom:10px}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3238,7 +3252,7 @@ async function sbLoad(u){if(SBBUSY)return;SBBUSY=1;S.sbst='load';render();try{SB
      if(SBP.avatar_url!=null){if(picOk(SBP.avatar_url))m.pic=SBP.avatar_url;else delete m.pic}}
     Object.assign(m,{id:u.id,uname:SBP.username,utag:SBP.tag,email:u.email,vault:lv.vault||{},s:lv.s,h:lv.h});
     S.members=[m];S.active=0;S.hist=Array.isArray(d.hist)?d.hist:[];await famLoad(m);S.auth=true;S.sbst='';S.msg='';SBERR='';PW=null;S.tab=m.setup&&!famRO()?'pick':'home';if(famRO())delete m.setup;authReset();
-    if(!d.member)sbSave(1);unlockFx(()=>{render();famJoinCheck();reqDeep();pushCheck()})}
+    if(!d.member)sbSave(1);pinGate(()=>unlockFx(()=>{render();famJoinCheck();reqDeep();pushCheck()}))}
   catch(e){SBU=null;S.sbst='';SBERR='Couldn’t load your account. Try again in a moment.'+(e&&(e.message||e.code)?' ('+String(e.code?e.code+': ':'')+String(e.message||'').slice(0,120)+')':'');try{console.error('sbLoad',e)}catch(x){}render()}finally{SBBUSY=0}}
 function sbSave(now){const m=me();if(!SB||!SBU||!m||!S.auth)return;
   try{localStorage.setItem(vKey(),JSON.stringify({vault:m.vault||{},s:m.s,h:m.h}))}catch(e){}
@@ -3738,15 +3752,15 @@ function sbView(){const md=S.sbmd||'in',bz=S.sbst==='load';
   ${md==='in'?`<button type="button" class="payundo lgfg" onclick="sbForgot()">Forgot password?</button>`:''}
   <button type="button" class="btn ghost sbsw" onclick="S.sbmd='${md==='up'?'in':'up'}';SBERR='';S.msg='';render()">${md==='up'?'I already have an account':'Create a new account'}</button>
   <p class="lgsafe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>Your cards sync to your account. Card numbers stay locked on this phone.</p></div></div>`}
-async function sbGoogle(){if(!SB)return;SBERR='';const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error){SBERR='Google sign-in didn’t start. Try again.';render()}}
+async function sbGoogle(){if(!SB)return;SBERR='';pinFresh();const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error){SBERR='Google sign-in didn’t start. Try again.';render()}}
 async function sbEmail(){if(!SB)return;const md=S.sbmd||'in',e=($('se').value||'').trim(),p=$('sp').value,b=$('sbgo');S.sbem=e;
   if(!/^\S+@\S+\.\S+$/.test(e))return err('Enter a valid email.');if(p.length<(md==='up'?8:1))return err(md==='up'?'Use at least 8 characters for your password.':'Enter your password.');
   if(b){b.disabled=true;b.textContent=md==='up'?'Creating…':'Logging in…'}
   if(md==='up'){const n=($('sn').value||'').trim();if(!n){if(b){b.disabled=false;b.textContent='Create account'}return err('Add your name.')}
-    const {data,error}=await SB.auth.signUp({email:e,password:p,options:{data:{full_name:n},emailRedirectTo:location.origin+location.pathname}});
+    pinFresh();const {data,error}=await SB.auth.signUp({email:e,password:p,options:{data:{full_name:n},emailRedirectTo:location.origin+location.pathname}});
     if(error){SBERR=/registered|exists/i.test(error.message)?'That email already has an account. Log in instead.':error.message;render();return}
     if(!data.session){S.sbmd='in';SBERR='';S.msg='Check your email and tap the link to confirm, then log in.';render()}}
-  else{const {error}=await SB.auth.signInWithPassword({email:e,password:p});if(error){SBERR=/confirm/i.test(error.message)?'Confirm your email first. Check your inbox.':'Wrong email or password.';render()}}}
+  else{pinFresh();const {error}=await SB.auth.signInWithPassword({email:e,password:p});if(error){SBERR=/confirm/i.test(error.message)?'Confirm your email first. Check your inbox.':'Wrong email or password.';render()}}}
 async function sbForgot(){const e=($('se')&&$('se').value||'').trim();if(!/^\S+@\S+\.\S+$/.test(e))return err('Type your email above first, then tap Forgot password.');
   const {error}=await SB.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});S.sbem=e;SBERR='';S.msg=error?'Couldn’t send the email. Try again.':'We sent a reset link to '+e+'.';render()}
 function sbNewPw(){let d=$('npov');if(d)d.remove();d=document.createElement('div');d.id='npov';d.className='popbg';
@@ -4440,7 +4454,7 @@ function profBody(m){return `<div class="pf"><button type="button" class="av avb
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   ${ON?`<h2 class="hi" style="margin-top:24px">${SI('key')}Account</h2><p class="mu" style="margin:0 0 10px">Signed in as <b>${esc(m.email||'')}</b></p><button class="btn ghost" style="margin-top:4px" onclick="sbResetMe()">Email me a password reset link</button>`:`<h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>`}
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
-  ${`<h2 class="hi" style="margin-top:24px">${SI('finger')}${esc(bioLabel())}</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="bsw" style="margin:0">Log in with ${esc(BIOK.l)}</label><input type="checkbox" role="switch" id="bsw" class="sw" ${m.bio?'checked':''} onchange="bioTog(this)"></div><p class="mu" style="margin-top:6px">Off by default. Works on this device only. Saved card numbers still ask for your password.${bioOK?'':' This browser did not confirm support, but you can still try.'}</p>`}
+  ${ON?pinSecHTML():`<h2 class="hi" style="margin-top:24px">${SI('finger')}${esc(bioLabel())}</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="bsw" style="margin:0">Log in with ${esc(BIOK.l)}</label><input type="checkbox" role="switch" id="bsw" class="sw" ${m.bio?'checked':''} onchange="bioTog(this)"></div><p class="mu" style="margin-top:6px">Off by default. Works on this device only. Saved card numbers still ask for your password.${bioOK?'':' This browser did not confirm support, but you can still try.'}</p>`}
   ${!SH.on||SH.admin?`<h2 class="hi" style="margin-top:24px">${SI('db')}App data and backup</h2><button class="btn ghost" style="margin-top:0" onclick="S.editId='__data';S.dm=null;renderSide()">Export or import app data</button>`:''}
   <button class="btn ghost dngo" style="margin-top:28px" onclick="delOpen('me')">Delete my profile</button><button class="btn ghost dng" style="margin-top:12px" onclick="delOpen('all')">Delete everything on this phone</button><button class="btn ghost" style="margin-top:12px" onclick="closeProfTour()">Replay tour</button>`}
 function saveName(){const m=me(),v=$('pn').value.trim().replace(/\s+/g,' ');if(!v)return err('Enter a name.','pnm');
@@ -4862,6 +4876,67 @@ function saveSel(){if(!(S.pick||[]).length)return err('Pick at least one card.',
 
 /* ---------- card details vault (encrypted on this device) ---------- */
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+
+/* ---------- app lock: a 4-digit PIN (and Face ID / fingerprint) every time the app opens ----------
+   Kept on this phone only, per account. A fresh sign-in doesn't ask for it; reopening the app does, and so does
+   coming back after 5 minutes away. 5 wrong tries pause it for 30 seconds; 10 sign you out. */
+const PIN_URLFRESH=/(access_token|[?&]code)=/.test(location.href);
+const pinKey=()=>'pika_pin_'+(SBU&&SBU.id||'');
+function pinGet(){try{return JSON.parse(localStorage.getItem(pinKey())||'null')}catch(e){return null}}
+function pinPut(o){try{if(o)localStorage.setItem(pinKey(),JSON.stringify(o));else localStorage.removeItem(pinKey())}catch(e){}}
+async function pinHash(pin,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+  return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k,256))}
+let PINHID=0,PINUP=false;
+function pinGate(go){if(!ON||!SBU||window.__PIKA_NOPIN){go();return}const p=pinGet(),fresh=PIN_URLFRESH||(()=>{try{const f=sessionStorage.getItem('pika_fresh');sessionStorage.removeItem('pika_fresh');return !!f}catch(e){return false}})();
+  if(!p||!p.h){pinShow('new',go);return}if(fresh){go();return}pinShow('lock',go)}
+function pinFresh(){try{sessionStorage.setItem('pika_fresh','1')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){PINHID=Date.now();return}
+  if(PINHID&&ON&&S.auth&&SBU&&!PINUP&&Date.now()-PINHID>300000&&pinGet()){pinShow('lock',()=>{})}PINHID=0});
+const PIND=['1','2','3','4','5','6','7','8','9','b','0','x'];
+function pinShow(mode,go){const old=$('pinov');if(old)old.remove();PINUP=true;const d=document.createElement('div');d.id='pinov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','pint');
+  const st={mode,first:'',val:'',go,busy:false};d._st=st;const p=pinGet()||{},bio=mode==='lock'&&p.b;
+  d.innerHTML=`<div class="pinin"><img class="pinlogo" src="${LOGO}" alt=""><h1 id="pint"></h1><p class="pinsub mu" id="pins"></p><div class="pindots" id="pindots" aria-hidden="true">${'<i></i>'.repeat(4)}</div><p class="pinerr" id="pine" role="alert"></p>
+    <div class="pinpad">${PIND.map(k=>k==='b'?(bio?`<button type="button" class="pk pkb" aria-label="Unlock with ${esc(BIOK.l)}" onclick="pinBio()">${BIOI(BIOK.k)}</button>`:'<span></span>')
+      :k==='x'?`<button type="button" class="pk pkx" aria-label="Delete" onclick="pinKeyIn('x')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M17 9l-6 6M11 9l6 6"/></svg></button>`
+      :`<button type="button" class="pk" onclick="pinKeyIn('${k}')">${k}</button>`).join('')}</div>
+    ${mode==='lock'?`<button type="button" class="pinforgot" onclick="pinForgot()">Forgot PIN?</button>`:''}</div>`;
+  document.body.appendChild(d);pinTexts();if(!calm())d.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
+  d.addEventListener('keydown',e=>{if(/^\d$/.test(e.key))pinKeyIn(e.key);else if(e.key==='Backspace')pinKeyIn('x')});d.tabIndex=-1;d.focus();
+  if(bio)setTimeout(()=>pinBio(true),350)}
+function pinTexts(){const d=$('pinov');if(!d)return;const st=d._st,t=$('pint'),s=$('pins');
+  if(st.mode==='new'){t.textContent=st.first?'Enter it again':'Create a 4-digit PIN';s.textContent=st.first?'Just to be sure.':'You’ll use it to open PiKa on this phone.'}
+  else{t.textContent='Enter your PIN';s.textContent='Welcome back, '+String((me()||{}).name||'').split(' ')[0]}
+  pinDots()}
+function pinDots(){const d=$('pinov');if(!d)return;const n=d._st.val.length;d.querySelectorAll('#pindots i').forEach((x,i)=>x.classList.toggle('on',i<n))}
+function pinShake(msg){const d=$('pinov');if(!d)return;$('pine').textContent=msg||'';const dt=$('pindots');if(!calm())dt.animate([{transform:'translateX(0)'},{transform:'translateX(-12px)'},{transform:'translateX(10px)'},{transform:'translateX(-6px)'},{transform:'translateX(0)'}],{duration:380,easing:'ease-out'});hap&&hap();setTimeout(()=>{const x=$('pinov');if(x){x._st.val='';pinDots()}},300)}
+async function pinKeyIn(k){const d=$('pinov');if(!d)return;const st=d._st;if(st.busy)return;
+  const p=pinGet()||{};if(st.mode==='lock'&&p.u&&Date.now()<p.u){$('pine').textContent='Too many tries. Wait '+Math.ceil((p.u-Date.now())/1000)+' seconds.';return}
+  if(k==='x'){st.val=st.val.slice(0,-1);pinDots();return}if(st.val.length>=4)return;st.val+=k;pinDots();$('pine').textContent='';if(st.val.length<4)return;
+  st.busy=true;await new Promise(r=>setTimeout(r,120));
+  try{if(st.mode==='new'){if(!st.first){st.first=st.val;st.val='';pinTexts();return}
+      if(st.first!==st.val){st.first='';pinShake('Those didn’t match. Start again.');setTimeout(pinTexts,320);return}
+      const salt=crypto.getRandomValues(new Uint8Array(16));pinPut({s:b64(salt),h:await pinHash(st.val,salt),f:0});pinDone(true);return}
+    const ok=p.h&&await pinHash(st.val,ub(p.s))===p.h;
+    if(ok){p.f=0;delete p.u;pinPut(p);pinDone();return}
+    p.f=(p.f||0)+1;if(p.f>=10){pinPut(Object.assign(p,{f:0}));pinClose();toast('Too many wrong PINs. Sign in again.');pinPut(null);logout();return}
+    if(p.f%5===0)p.u=Date.now()+30000;pinPut(p);pinShake(p.u&&Date.now()<p.u?'Too many tries. Wait 30 seconds.':'Wrong PIN. '+(10-p.f)+' tries left.')}
+  finally{st.busy=false}}
+function pinClose(){const d=$('pinov');PINUP=false;if(!d)return;if(calm()){d.remove();return}d.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(1.04)'}],{duration:260,easing:'ease-in'}).onfinish=()=>d.remove()}
+function pinDone(isNew){const d=$('pinov'),go=d&&d._st.go;pinClose();if(isNew&&bioOK&&!(pinGet()||{}).b)setTimeout(pinBioAsk,350);else if(isNew)toast('PIN set.');go&&go()}
+async function pinBioReg(){const u=SBU||{},cr=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'PiKa Miles'},user:{id:new TextEncoder().encode(u.id||'pika'),name:u.email||'PiKa',displayName:(me()||{}).name||'PiKa'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
+  const p=pinGet()||{};p.b=b64(cr.rawId);pinPut(p)}
+function pinBioAsk(){const d=document.createElement('div');d.className='popbg';d.id='pbov';
+  d.innerHTML=`<div class="popbox" role="dialog" aria-modal="true" aria-labelledby="pbt" style="text-align:center"><div class="pbic">${BIOI(BIOK.k)}</div><b id="pbt" class="popt" style="display:block;font-size:20px;margin:8px 0 6px">Unlock with ${esc(BIOK.l)}?</b><p class="mu">Open PiKa with ${esc(BIOK.l)} instead of typing your PIN. Your PIN still works.</p><div class="two" style="display:flex;gap:10px;margin-top:16px"><button type="button" class="btn ghost" style="flex:1" onclick="fxClose($('pbov'));toast('PIN set.')">Not now</button><button type="button" class="btn" style="flex:1" onclick="pinBioOn(this)">Turn on</button></div></div>`;
+  document.body.appendChild(d);fxOpen&&fxOpen(d)}
+async function pinBioOn(b){try{await pinBioReg();const d=$('pbov');if(d)fxClose(d);toast(bioLabel()+' is on.');if(S.prof||$('prof'))try{profRender()}catch(e){}}catch(e){const d=$('pbov');if(d)fxClose(d);toast(bioMsg(e))}}
+function pinBioOff(){const p=pinGet();if(p){delete p.b;pinPut(p)}toast(bioLabel()+' is off.')}
+async function pinBio(auto){const p=pinGet();if(!p||!p.b)return;try{const a=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:ub(p.b),transports:['internal']}],userVerification:'required',timeout:60000}});
+  if(!a)throw 0;p.f=0;delete p.u;pinPut(p);pinDone()}catch(e){if(!auto)$('pine')&&($('pine').textContent='Couldn’t use '+BIOK.l+'. Enter your PIN.')}}
+function pinForgot(){const b=document.querySelector('.pinforgot');if(b&&!b._arm){b._arm=1;b.textContent='Sign out and make a new PIN';$('pine').textContent='You’ll sign in again with your email or Google.';setTimeout(()=>{if(b.isConnected){b._arm=0;b.textContent='Forgot PIN?'}},5000);return}pinPut(null);pinClose();logout()}
+function pinChange(){pinShow('new',()=>{})}
+function pinSecHTML(){if(!ON)return'';const p=pinGet()||{};
+  return `<h2 class="hi" style="margin-top:24px">${SI('key')}App lock</h2><p class="mu" style="margin:0 0 10px">PiKa asks for your 4-digit PIN when you open it on this phone.</p><button type="button" class="btn ghost" style="width:100%" onclick="pinChange()">Change PIN</button>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px"><label for="pbsw" style="margin:0">Unlock with ${esc(BIOK.l)}</label><input type="checkbox" role="switch" id="pbsw" class="sw" ${p.b?'checked':''} onchange="this.checked?pinBioOn():pinBioOff()"></div><p class="mu" style="margin-top:6px">Works on this phone only.${bioOK?'':' This browser didn’t confirm support, but you can still try.'}</p>`}
 async function vkey(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function vlock(pw,o){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await vkey(pw,salt),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o)));return{s:b64(salt),i:b64(iv),c:b64(ct)}}
 async function vopen(pw,v){const key=await vkey(pw,ub(v.s)),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(v.i)},key,ub(v.c));return JSON.parse(new TextDecoder().decode(pt))}
