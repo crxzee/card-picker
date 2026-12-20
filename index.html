@@ -667,7 +667,7 @@ details[open]>:not(summary){animation:expand .26s ease backwards}
 @media (prefers-reduced-motion:reduce){.scres{opacity:1}.scln{display:none}}
 @media (prefers-reduced-motion:no-preference){
 .scbr{animation:scbr 6s cubic-bezier(.3,.7,.3,1) infinite}@keyframes scbr{0%{transform:scale(1.12);opacity:.4}10%,46%{transform:scale(1);opacity:1}49%{transform:scale(.95)}52%,100%{transform:scale(1);opacity:1}}
-.scln{animation:scln 6s ease-in-out infinite}@keyframes scln{0%,8%{transform:translateY(0);opacity:0}11%{opacity:1}26%{transform:translateY(170px)}40%{transform:translateY(0)}48%{transform:translateY(170px);opacity:1}52%,100%{transform:translateY(170px);opacity:0}}
+.scln{animation:sclnv 6s ease-in-out infinite}@keyframes sclnv{0%,8%{transform:translateY(0);opacity:0}11%{opacity:1}26%{transform:translateY(170px)}40%{transform:translateY(0)}48%{transform:translateY(170px);opacity:1}52%,100%{transform:translateY(170px);opacity:0}}
 .scqr{animation:scqr 6s ease infinite}@keyframes scqr{0%,48%{opacity:1}54%,92%{opacity:.15}100%{opacity:1}}
 .scres{animation:scres 6s ease infinite}@keyframes scres{0%,50%{opacity:0}55%,92%{opacity:1}98%,100%{opacity:0}}
 .sctick{animation:sctick 6s cubic-bezier(.2,1.4,.4,1) infinite}@keyframes sctick{0%,52%{transform:scale(0)}60%,100%{transform:scale(1)}}
@@ -2661,6 +2661,22 @@ html:not([data-theme=dark]) .sdg>*{background:#fff!important;border:1px solid #e
 @media (max-width:400px){.gcirc{width:50px!important;height:50px!important}.gnav .gpill>.gb span{font-size:10.5px!important}.gnav .gpill>.gb svg{width:22px!important;height:22px!important}.gcirc .gb svg{width:19px!important;height:19px!important}.gcirc .gb span{font-size:8.5px!important}}
 @media (max-width:350px){.gcirc{width:46px!important;height:46px!important}.gnav .gpill>.gb span{font-size:9.5px!important}}
 html.rail .gcirc{width:auto!important;height:auto!important}
+/* hold-and-drag droplet: the same plain white bubble in light and dark */
+.glens-in{background:#fff!important}.glens-in .gb{color:#000!important}
+/* bar: pill and both circles share one height; circle icons and names match the tabs */
+.gnav{align-items:stretch!important;gap:5px!important;padding-left:max(8px,env(safe-area-inset-left,0px))!important;padding-right:max(8px,env(safe-area-inset-right,0px))!important}
+.gpill{padding:5px!important;height:auto!important}
+.gnav .gpill>.gb{padding:8px 0 7px!important;gap:4px!important}
+.gnav .gpill>.gb svg,.gnav .gcirc .gb svg{width:22px!important;height:22px!important}
+.gnav .gpill>.gb span,.gnav .gcirc .gb span{font-size:10.5px!important;letter-spacing:0!important}
+.gcirc{width:64px!important;height:auto!important;align-self:stretch!important;padding:5px!important;flex:none!important}@media (max-width:400px){.gcirc{width:62px!important}}@media (max-width:350px){.gcirc{width:54px!important}}
+.gcirc .gb{padding:0!important;gap:4px!important;height:100%;border-radius:50%!important}
+@media (max-width:400px){.gnav .gpill>.gb span,.gnav .gcirc .gb span{font-size:10px!important}}
+@media (max-width:350px){.gnav .gpill>.gb svg,.gnav .gcirc .gb svg{width:20px!important;height:20px!important}.gnav .gpill>.gb span,.gnav .gcirc .gb span{font-size:9px!important}}
+html.rail .gcirc{aspect-ratio:auto;align-self:center!important}
+/* page titles added to Vault, Milestones and Scan QR: proper spacing in dark mode, no repeated heading */
+.hzt{margin:6px 2px 18px}
+#app .hzdup{display:none!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
