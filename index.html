@@ -2692,6 +2692,13 @@ html.rail .gcirc{aspect-ratio:auto;align-self:center!important}
 .aoaddb{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
 /* ads: the colour strip stays inside the rounded box */
 .res.adres{overflow:hidden}
+
+/* profiles switcher (side menu) */
+.pfsw{display:flex;gap:8px;margin:12px 0 4px;overflow-x:auto;scrollbar-width:none}.pfsw::-webkit-scrollbar{display:none}
+.pfb{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 12px 9px 9px;border-radius:16px;border:1px solid var(--ln2);background:var(--bg);color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.pfb span:last-child{display:flex;flex-direction:column;min-width:0}.pfb b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfb small{font-size:12px;color:var(--mu)}
+.pfi{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--tx) 8%,transparent)}.pfi svg{width:18px;height:18px}.pfi img{width:100%;height:100%;object-fit:cover}
+.pfb.on{border-color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx)}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3222,35 +3229,70 @@ async function sbLoad(u){if(SBBUSY)return;SBBUSY=1;S.sbst='load';render();try{SB
     const {data:st,error}=await SB.from('user_state').select('data').eq('user_id',u.id).maybeSingle();if(error)throw error;
     const d=(st&&st.data)||{},lv=vLoad();
     let m=d.member||{id:u.id,name:(SBP.display_name||'').split(' ').slice(0,2).join(' ')||'You',cards:[],setup:true,intro:1};
+    let PL=Array.isArray(d.members)&&d.members.length?d.members:null;if(PL){m=PL.find(x=>!x.fam)||PL[0];HISTS=d.hists&&typeof d.hists==='object'?d.hists:{}}else{HISTS={};HISTS[u.id]=Array.isArray(d.hist)?d.hist:[];PLEGACY=1}
     {const gp=(u.user_metadata&&(u.user_metadata.avatar_url||u.user_metadata.picture))||'';
      if(SBP.avatar_url==null&&(m.pic||gp)){const v=m.pic||gp;SBP.avatar_url=v;SB.from('profiles').update({avatar_url:v}).eq('id',u.id).then(()=>{},()=>{})}
      if(SBP.avatar_url!=null){if(picOk(SBP.avatar_url))m.pic=SBP.avatar_url;else delete m.pic}}
-    Object.assign(m,{id:u.id,uname:SBP.username,utag:SBP.tag,email:u.email,vault:lv.vault||{},s:lv.s,h:lv.h});
-    S.members=[m];S.active=0;S.hist=Array.isArray(d.hist)?d.hist:[];await famLoad(m);S.auth=true;S.sbst='';S.msg='';SBERR='';PW=null;S.tab=m.setup&&!famRO()?'pick':'home';if(famRO())delete m.setup;authReset();
+    const vt=lv.vault||{};Object.assign(m,{id:u.id,uname:SBP.username,utag:SBP.tag,email:u.email,vault:vt,s:lv.s,h:lv.h});
+    if(PL)PL.forEach(x=>{if(!Array.isArray(x.cards))x.cards=[]});S.members=PL?PL.map(x=>x===m?m:Object.assign(x,{uname:SBP.username,utag:SBP.tag,email:u.email,vault:vt,s:lv.s,h:lv.h,pic:m.pic})):[m];if(!m.pic)S.members.forEach(x=>delete x.pic);
+    S.active=PL?Math.max(0,Math.min(S.members.length-1,+d.active||0)):0;S.hist=HISTS[me().id]||[];await famLoad(me());S.auth=true;S.sbst='';S.msg='';SBERR='';PW=null;if(me().fam)delete me().setup;S.tab=me().setup?'pick':'home';authReset();
     if(!d.member)sbSave(1);unlockFx(()=>{render();famJoinCheck();reqDeep();pushCheck()})}
   catch(e){SBU=null;S.sbst='';SBERR='Couldn’t load your account. Try again in a moment.'+(e&&(e.message||e.code)?' ('+String(e.code?e.code+': ':'')+String(e.message||'').slice(0,120)+')':'');try{console.error('sbLoad',e)}catch(x){}render()}finally{SBBUSY=0}}
 function sbSave(now){const m=me();if(!SB||!SBU||!m||!S.auth)return;
   try{localStorage.setItem(vKey(),JSON.stringify({vault:m.vault||{},s:m.s,h:m.h}))}catch(e){}
   clearTimeout(SBT);SBT=setTimeout(sbPush,now?0:900)}
-async function sbPush(){const m=me();if(!SB||!SBU||!m)return;const mm={...m};['vault','s','h','bio','uname','utag','email'].forEach(k=>delete mm[k]);
-  if(inFam()){txSync().catch(()=>{});FKEYS.forEach(k=>delete mm[k]);if(isHead()){const fd={};FKEYS.forEach(k=>{if(m[k]!==undefined)fd[k]=m[k]});FST=fd;SB.from('family_state').upsert({family_id:FAM.family.id,data:fd,updated_at:new Date().toISOString(),updated_by:SBU.id}).then(({error})=>{if(error)S.sbOff=1})}}
-  const {error}=await SB.from('user_state').upsert({user_id:SBU.id,data:{member:mm,hist:S.hist||[],v:1},updated_at:new Date().toISOString()});
+async function sbPush(){const m=me();if(!SB||!SBU||!m)return;HISTS[m.id]=S.hist||[];
+  const strip=p=>{const q={...p};['vault','s','h','bio','uname','utag','email'].forEach(k=>delete q[k]);return q};
+  if(inFam()){txSync().catch(()=>{});const fd={};FKEYS.forEach(k=>{if(m[k]!==undefined)fd[k]=m[k]});const js=JSON.stringify(fd);if(js!==FSTJ){FST=fd;FSTJ=js;FSTAT=Date.now();SB.from('family_state').upsert({family_id:FAM.family.id,data:fd,updated_at:new Date().toISOString(),updated_by:SBU.id}).then(({error})=>{if(error)S.sbOff=1})}}
+  const solo=S.members.find(p=>!p.fam)||m,L=S.members.map(strip);Object.keys(HISTS).forEach(k=>{if(!S.members.some(p=>p.id===k))delete HISTS[k]});
+  const {error}=await SB.from('user_state').upsert({user_id:SBU.id,data:{member:strip(solo),hist:HISTS[solo.id]||[],members:L,active:S.active,hists:HISTS,v:2},updated_at:new Date().toISOString()});
   if(error){S.sbOff=1;clearTimeout(SBT);SBT=setTimeout(sbPush,8000)}else S.sbOff=0}
 /* ---------- Families (Stage 2) ---------- */
 const FKEYS=['cards','limits','ms','msOn','off','pv','noRupay','rp','upi','upiR','ppupi','prepays','gvAdj','gvAdjLog','spUsed','own','addon'];
 let FAM=null,FST=null;
-const inFam=()=>!!(ON&&FAM&&FAM.family);
+const inFam=()=>!!(ON&&FAM&&FAM.family&&S.members&&me()&&me().fam===FAM.family.id);
+const famIn=()=>!!(ON&&FAM&&FAM.family); /* a member of a family, on any profile */
+const famMember=()=>inFam()&&!!(SBU&&FAM.family.head_id!==SBU.id);
 const isHead=()=>!inFam()||!!(SBU&&FAM.family.head_id===SBU.id);
 const famRO=()=>inFam()&&!isHead();
 const famHead=()=>inFam()?((FAM.members||[]).find(x=>x.role==='head')||{}):{};
 const famMem=id=>((FAM&&FAM.members)||[]).find(x=>x.user_id===id);
 const fnm=x=>x?(x.user_id===(SBU&&SBU.id)?'You':String(x.name||x.username||'Someone').split(' ')[0]):'';
-function famGuard(){if(!famRO())return false;toast('Only your family manager can edit this.');return true}
-async function famLoad(m){if(!SB||!SBU)return;try{const {data,error}=await SB.rpc('family_overview');if(error)throw error;FAM=data||null;
-    if(inFam()){const {data:st}=await SB.from('family_state').select('data').eq('family_id',FAM.family.id).maybeSingle();FST=(st&&st.data)||{};
-      if(isHead()){FKEYS.forEach(k=>{if(FST[k]!==undefined&&m[k]===undefined)m[k]=FST[k]})}
-      else{FKEYS.forEach(k=>{if(FST[k]!==undefined)m[k]=JSON.parse(JSON.stringify(FST[k]));else delete m[k]});if(!Array.isArray(m.cards))m.cards=[]}}await reqLoad();reqLive();await fhLoad();if(!TXPULL)await txPull();rtStart()}
+function famGuard(){return false}
+async function famLoad(){if(!SB||!SBU)return;try{const {data,error}=await SB.rpc('family_overview');if(error)throw error;FAM=data||null;profSync();
+    if(inFam()){const {data:st}=await SB.from('family_state').select('data').eq('family_id',FAM.family.id).maybeSingle();fsApply((st&&st.data)||{})}
+    else rtStop();await reqLoad();reqLive();await fhLoad();if(!TXPULL)await txPull();rtStart()}
   catch(e){FAM=FAM||null}}
+/* the family's shared cards arrive: copy them onto the family profile, unless this phone saved a change a moment ago */
+function fsApply(d){const m=me();if(!m||!inFam())return false;const has=FKEYS.some(k=>d[k]!==undefined);
+  if(!has){if(m.cards&&m.cards.length)sbSave(1);return false}
+  const js=JSON.stringify(Object.fromEntries(FKEYS.filter(k=>d[k]!==undefined).map(k=>[k,d[k]])));if(js===FSTJ||Date.now()-FSTAT<6000)return false;
+  FST=d;FSTJ=js;FKEYS.forEach(k=>{if(d[k]!==undefined)m[k]=JSON.parse(JSON.stringify(d[k]));else delete m[k]});if(!Array.isArray(m.cards))m.cards=[];delete m.setup;S.res=null;return true}
+async function fsLive(){if(!SB||!inFam())return;const {data:st}=await SB.from('family_state').select('data').eq('family_id',FAM.family.id).maybeSingle();
+  if(fsApply((st&&st.data)||{})&&!document.querySelector('.popbg')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
+/* ---------- profiles: a personal one, plus one for the family you're in ---------- */
+let HISTS={},PLEGACY=0,PLEAVE=0,FSTJ='',FSTAT=0;
+const profNm=p=>p&&p.fam?(FAM&&FAM.family&&FAM.family.id===p.fam?famNm(FAM.family.name):'Family'):'Personal';
+function profSync(){if(!ON||!S.members||!S.members.length)return;const fid=FAM&&FAM.family&&FAM.family.id,cur=me();
+  /* left or removed from a family: its profile goes */
+  const gone=S.members.filter(p=>p.fam&&p.fam!==fid);if(gone.length){S.members=S.members.filter(p=>!gone.includes(p));gone.forEach(p=>delete HISTS[p.id]);
+    if(gone.includes(cur)){S.active=Math.max(0,S.members.findIndex(p=>!p.fam));S.hist=HISTS[me().id]||[];TXS=null;TXPULL=0;if(!PLEAVE)setTimeout(()=>toast('You’re no longer in that family, so you’re back on your personal profile.'),400);PLEAVE=0}else S.active=Math.max(0,S.members.indexOf(cur));if(!S.members.some(p=>!p.fam)){S.members.unshift(profBlank());S.active++}}
+  if(!fid||S.members.some(p=>p.fam===fid))return;
+  const solo=S.members.find(p=>!p.fam)||cur;
+  if(PLEGACY){/* someone who joined before profiles: what they have now is the family's; their personal profile starts fresh (a manager's keeps a copy) */
+    const fp=solo;const np=JSON.parse(JSON.stringify(Object.assign({},solo,{vault:{}})));np.vault=solo.vault;np.s=solo.s;np.h=solo.h;
+    fp.fam=fid;fp.id='fam_'+fid;HISTS[fp.id]=HISTS[np.id]||[];
+    if(FAM.family.head_id!==SBU.id){FKEYS.forEach(k=>delete np[k]);np.cards=[];np.setup=true;HISTS[np.id]=[]}
+    S.members=[np,fp];S.active=1;S.hist=HISTS[fp.id];PLEGACY=0;sbSave(1);return}
+  const fp=JSON.parse(JSON.stringify(Object.assign({},solo,{vault:null})));FKEYS.forEach(k=>delete fp[k]);
+  Object.assign(fp,{id:'fam_'+fid,fam:fid,cards:[],vault:solo.vault,s:solo.s,h:solo.h});delete fp.setup;delete fp.intro;HISTS[fp.id]=HISTS[fp.id]||[];S.members.push(fp)}
+function profBlank(){const u=SBU||{};return{id:u.id,name:(SBP&&SBP.display_name||'You').split(' ').slice(0,2).join(' '),cards:[],setup:true,uname:SBP&&SBP.username,utag:SBP&&SBP.tag,email:u.email}}
+async function profGo(i,quiet){if(!S.members[i]||i===S.active)return;HISTS[me().id]=S.hist||[];rtStop();clearCd&&clearCd();stopCam&&stopCam();
+  S.active=i;S.hist=HISTS[me().id]||[];TXS=null;TXPULL=0;FREQ=[];FHIST=[];FST=null;FSTJ='';FSTAT=0;S.res=null;S.side=false;S.prof=false;S.pick=null;
+  const d=$('prof');if(d)d.remove();renderSide();await famLoad();if(me().fam)delete me().setup;save();S.tab=me().setup?'pick':'home';render();pageIn&&pageIn();
+  if(!quiet)toast('Switched to '+profNm(me())+'.')}
+function profSwitchHTML(){if(!ON||!S.members||S.members.length<2)return'';
+  return `<div class="pfsw" role="radiogroup" aria-label="Your profiles">${S.members.map((p,i)=>`<button type="button" role="radio" aria-checked="${i===S.active}" class="pfb${i===S.active?' on':''}" onclick="profGo(${i})"><span class="pfi" aria-hidden="true">${p.fam?FAMI:avIn(p)}</span><span><b>${esc(profNm(p))}</b><small>${(p.cards||[]).length} card${(p.cards||[]).length===1?'':'s'}</small></span></button>`).join('')}</div>`}
 async function famRefresh(){const m=me();if(!ON||!SB||!SBU||!m)return;const was=JSON.stringify([FAM,FST,FREQ]);await famLoad(m);
   if(JSON.stringify([FAM,FST,FREQ])!==was&&!document.querySelector('.popbg')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ON&&S.auth)famRefresh()});
@@ -3261,7 +3303,7 @@ async function famCall(fn,args,ok){if(!SB)return null;const {data,error}=await S
 const famNm=n=>{const b=String(n||'').trim().replace(/\s+family$/i,'').replace(/^the\s+/i,'').replace(/[’']s$/,'');return b?'The '+b+'’s':'your family'};
 const famLink=()=>FAM&&FAM.family&&FAM.family.code?location.origin+location.pathname+'?join='+FAM.family.code:'';
 async function famCreate(){const n=(($('fmn')||{}).value||'').trim()||((me().name||'').split(' ').slice(-1)[0]+' family');const b=$('fmcb');if(b){b.disabled=true;b.textContent='Creating…'}
-  await sbPush();const r=await famCall('family_create',{p_name:n});if(r){await famLoad(me());save();render();confetti();toast('Family created. Invite your family next.')}else if(b){b.disabled=false;b.textContent='Create family'}}
+  await sbPush();const r=await famCall('family_create',{p_name:n});if(r){await famLoad();const i=S.members.findIndex(p=>FAM&&FAM.family&&p.fam===FAM.family.id);if(i>=0){const src=me(),fp=S.members[i];FKEYS.forEach(k=>{if(src[k]!==undefined)fp[k]=JSON.parse(JSON.stringify(src[k]))});await profGo(i,true)}save();render();confetti();toast('Family created on its own profile. Your personal profile stays as it is.')}else if(b){b.disabled=false;b.textContent='Create family'}}
 async function famInvite(){const v=(($('fmi')||{}).value||'').trim().replace(/^@/,''),mm=v.match(/^(.+)#(\d{4})$/);if(!mm)return err('Type their PiKa ID, like name#1234.','fmie');
   const r=await famCall('family_invite',{p_username:mm[1],p_tag:mm[2]});if(r){toast('Invite sent to '+(r.name||mm[1])+'.');await famLoad(me());render()}}
 async function famShare(){const u=famLink();if(!u)return;const t='Join my family on PiKa Miles to see which card to use: '+u;
@@ -3270,7 +3312,7 @@ async function famShare(){const u=famLink();if(!u)return;const t='Join my family
 async function famNewLink(){const r=await famCall('family_new_code',{},'New invite link made. Old links stop working.');if(r){await famLoad(me());render()}}
 async function famAccept(id){const r=await famCall('family_join_invite',{p_invite:id});if(r)await famJoined()}
 async function famDecline(id){const r=await famCall('family_decline',{p_invite:id},'Invite removed.');if(r){await famLoad(me());render()}}
-async function famJoined(){TXS=null;rtStop();const m=me();await famLoad(m);delete m.setup;delete m.intro;save();S.tab='home';render();confetti();toast('You joined '+(FAM&&FAM.family?famNm(FAM.family.name):'the family')+'.')}
+async function famJoined(){TXS=null;rtStop();await famLoad();const i=S.members.findIndex(p=>FAM&&FAM.family&&p.fam===FAM.family.id);if(i>=0&&i!==S.active)await profGo(i,true);const m=me();delete m.setup;delete m.intro;save();S.tab='home';render();confetti();toast('You joined '+(FAM&&FAM.family?famNm(FAM.family.name):'the family')+'.')}
 async function famJoinCode(code){code=String(code||'').trim().replace(/.*join=/,'');if(!code)return;const r=await famCall('family_join_code',{p_code:code});if(r)await famJoined()}
 function famJoinCheck(){let c='';try{c=sessionStorage.getItem('pika_join')||''}catch(e){}
   if(!c&&SB&&!inFam()&&FAM&&(FAM.received||[]).length&&!S.famAsked){S.famAsked=1;const i=FAM.received[0];const d=document.createElement('div');d.className='popbg';d.id='fiov';
@@ -3287,14 +3329,15 @@ const avi=x=>`<span class="favi" aria-hidden="true">${x&&picOk(x.avatar)?`<img s
 function famTab(){let h=`<header class="pkhd"><div><h1>Family</h1><p>Share cards and keep spends in one place.</p></div></header>`;
   if(!ON)return h+`<div class="box famhero"><span class="famic">${FAMI}</span><h2>Share cards with your family</h2><p class="mu">The family manager manages the cards and limits, members ask before a spend, and everyone’s spends add up in one place. Families need everyone to sign in, so they work in the online PiKa Miles app.</p></div>`;
   const F=FAM||{},me1=SBU&&SBU.id;
+  if(famIn()&&!inFam()){const i=S.members.findIndex(p=>p.fam===F.family.id);return h+`<div class="box famhero"><span class="famic">${FAMI}</span><h2>${esc(famNm(F.family.name))}</h2><p class="mu">You’re on your personal profile. The family’s cards, requests and shared history are on your family profile.</p><button type="button" class="btn" onclick="profGo(${i})">Switch to the family profile</button></div>`}
   if(!inFam()){
-    h+=`<div class="box famhero"><span class="famic">${FAMI}</span><h2>Manage cards together</h2><p class="mu">Create a family to share cards with the people you live with. As the family manager you add the cards, set limits and UPI IDs, and see what everyone spends.</p>
+    h+=`<div class="box famhero"><span class="famic">${FAMI}</span><h2>Manage cards together</h2><p class="mu">Create a family to share cards with the people you live with. It gets its own profile, so your personal cards stay separate. Everyone in the family can add cards, set limits and UPI IDs, and see what everyone spends.</p>
       <label for="fmn">Family name</label><input type="text" id="fmn" maxlength="40" placeholder="e.g. Raswant family" autocomplete="off" onkeydown="if(event.key==='Enter')famCreate()"><button type="button" class="btn" id="fmcb" onclick="famCreate()">Create family</button></div>`;
-    if((F.received||[]).length)h+=`<h2 class="hs">Invites for you</h2><div class="box">${F.received.map(i=>`<div class="famrow"><span class="favi" aria-hidden="true">${FAMI}</span><div class="famrt"><b>${esc(famNm(i.family))}</b><span>${esc(i.head||'Someone')} invited you</span></div><div class="fambt"><button type="button" class="cdb" onclick="famDecline('${i.id}')">Decline</button><button type="button" class="btn famgo" onclick="famAccept('${i.id}')">Join</button></div></div>`).join('')}<p class="mu famnote">Joining replaces your cards with the family’s cards.</p></div>`;
+    if((F.received||[]).length)h+=`<h2 class="hs">Invites for you</h2><div class="box">${F.received.map(i=>`<div class="famrow"><span class="favi" aria-hidden="true">${FAMI}</span><div class="famrt"><b>${esc(famNm(i.family))}</b><span>${esc(i.head||'Someone')} invited you</span></div><div class="fambt"><button type="button" class="cdb" onclick="famDecline('${i.id}')">Decline</button><button type="button" class="btn famgo" onclick="famAccept('${i.id}')">Join</button></div></div>`).join('')}<p class="mu famnote">Joining adds a family profile with the family’s cards. Your own cards stay on your personal profile.</p></div>`;
     h+=`<h2 class="hs">Got an invite link?</h2><div class="box"><div style="display:flex;gap:8px"><input type="text" id="fmc" placeholder="Paste the link or code" autocomplete="off" style="flex:1" onkeydown="if(event.key==='Enter')famJoinCode(this.value)"><button type="button" class="btn famgo" onclick="famJoinCode($('fmc').value)">Join</button></div><p class="mu famnote">Your PiKa ID is <b>${esc((me().uname||'')+'#'+(me().utag||''))}</b>. Share it so a family manager can invite you.</p></div>`;
     return h}
   const hd=isHead(),fam=F.family;
-  h+=`<div class="box famtop"><span class="famic">${FAMI}</span><div><h2>${esc(famNm(fam.name))}</h2><p class="mu">${hd?'You’re the family manager. You manage the cards.':'Managed by '+esc(famHead().name||'the family manager')+'.'}</p></div></div>`;
+  h+=`<div class="box famtop"><span class="famic">${FAMI}</span><div><h2>${esc(famNm(fam.name))}</h2><p class="mu">${hd?'You’re the family manager. Everyone can edit the cards.':'Manager: '+esc(famHead().name||'the family manager')+'. Everyone can edit the cards.'}</p></div></div>`;
   h+=famReqHTML()+pushBox();
   if(hd)h+=`<h2 class="hs">Invite someone</h2><div class="box"><label for="fmi" style="margin-top:0">Their PiKa ID</label><div style="display:flex;gap:8px"><input type="text" id="fmi" placeholder="name#1234" autocomplete="off" autocapitalize="off" style="flex:1" onkeydown="if(event.key==='Enter')famInvite()"><button type="button" class="btn famgo" onclick="famInvite()">Invite</button></div><p class="err" id="fmie" role="alert"></p>
     <div class="famor"><span>or</span></div><button type="button" class="btn ghost famsh" onclick="famShare()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5h14v-5"/></svg>Share invite link</button><button type="button" class="payundo famnl" onclick="famNewLink()">Make a new link</button></div>`;
@@ -3357,7 +3400,7 @@ function fspRender(anim){const d=$('fsov');if(!d||!FSP)return;const x=famMem(FSP
   d.innerHTML=`<div class="popbox fspop${anim?' fsin':''}" role="dialog" aria-modal="true" aria-labelledby="fst"><div class="poph"><span></span><b id="fst">${esc(fnm(x))}’s spends</b>${popX("fxClose($('fsov'))")}</div>${body}
     ${isHead()&&x.role!=='head'?`<button type="button" class="btn" style="margin-top:14px" onclick="fxClose($('fsov'));famPayReq('${x.user_id}')">Request money from ${esc(fnm(x))}</button>`:''}</div>`}
 /* member: ask the head before paying (optional) */
-function famAskBtn(){if(!famRO())return'';const pr=pendReq();return pendSlot()+`<button type="button" class="btn ghost famask" onclick="famAsk()"${pr&&pr.status==='open'?' hidden':''}>${FAMI}<span>Ask ${esc(fnm(famHead()))} first</span></button>`}
+function famAskBtn(){if(!famMember())return'';const pr=pendReq();return pendSlot()+`<button type="button" class="btn ghost famask" onclick="famAsk()"${pr&&pr.status==='open'?' hidden':''}>${FAMI}<span>Ask ${esc(fnm(famHead()))} first</span></button>`}
 function famAsk(){const x=S.res&&S.res[S.sel];if(!x)return;const h=famHead(),m=S.eff||S.form.m,a=S.amtUsed>0?S.amtUsed:'';const d=document.createElement('div');d.className='popbg';d.id='faov';d.onclick=e=>{if(e.target===d)fxClose(d)};
   d.innerHTML=`<div class="popbox" role="dialog" aria-modal="true" aria-labelledby="fat"><div class="gvcaph">${gv3d(x.c)}<div><h3 id="fat">Ask ${esc(fnm(h))} first</h3><span>${esc(m)} · ${esc(cname(x.c))}</span></div></div>
     <label for="faa">Amount</label><input type="text" id="faa" inputmode="decimal" placeholder="₹" value="${a}" autocomplete="off">
@@ -3439,7 +3482,7 @@ const reqLeft=(r,ms)=>Math.max(0,(Date.parse(r.created_at)||Date.now())+(ms||WAI
 const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const shortCard=n=>String(n||'').replace(/\s*\([^)]*\)/g,'').replace(/\s+Bank\b/,'').trim();
 function rtStart(){if(!SB||!SBU||!inFam()||RTCH||!SB.channel)return;try{const f=()=>rtHit();
-  RTCH=SB.channel('fr-'+SBU.id).on('postgres_changes',{event:'*',schema:'public',table:'family_tx',filter:'family_id=eq.'+FAM.family.id},()=>fhLive()).on('postgres_changes',{event:'*',schema:'public',table:'family_req',filter:'to_id=eq.'+SBU.id},f).on('postgres_changes',{event:'*',schema:'public',table:'family_req',filter:'from_id=eq.'+SBU.id},f).subscribe()}catch(e){RTCH=null}}
+  RTCH=SB.channel('fr-'+SBU.id).on('postgres_changes',{event:'*',schema:'public',table:'family_state',filter:'family_id=eq.'+FAM.family.id},()=>fsLive()).on('postgres_changes',{event:'*',schema:'public',table:'family_tx',filter:'family_id=eq.'+FAM.family.id},()=>fhLive()).on('postgres_changes',{event:'*',schema:'public',table:'family_req',filter:'to_id=eq.'+SBU.id},f).on('postgres_changes',{event:'*',schema:'public',table:'family_req',filter:'from_id=eq.'+SBU.id},f).subscribe()}catch(e){RTCH=null}}
 function rtStop(){if(RTCH){try{SB.removeChannel(RTCH)}catch(e){}RTCH=null}SEEN=null}
 let RTB=0;async function rtHit(){if(RTB)return;RTB=1;setTimeout(async()=>{RTB=0;await reqLoad();reqLive();if(S.tab==='fam'&&!document.querySelector('.popbg,.wscr'))render()},120)}
 /* compare with what this device has already seen, and surface what's new */
@@ -3639,12 +3682,12 @@ function famSerious({title,lead,items,btn,go}){const d=document.createElement('d
 async function famLeave(){const h=isHead(),F=FAM&&FAM.family?famNm(FAM.family.name):'this family',others=(FAM&&FAM.members||[]).filter(x=>x.role!=='head').length;
   if(h&&others)return famSerious({title:'Remove everyone first',lead:`You manage ${esc(F)}. To delete it, remove the other ${others} member${others>1?'s':''} first from the Members list.`,items:[['inv','Each member you remove loses the family’s cards and history.'],['lock','Once you’re the only one left, you can delete the family.']]});
   famSerious(h?{title:`Delete ${esc(F)}?`,lead:'This can’t be undone.',btn:'Delete family',
-      items:[['x','The family is deleted for good.'],['hist','Its shared history, requests and invite links are deleted.'],['link','Invite links and pending invites stop working.'],['card','Your cards, limits and UPI IDs stay with you.',1]],
+      items:[['x','The family is deleted for good.'],['hist','Its shared history, requests and invite links are deleted.'],['link','Invite links and pending invites stop working.'],['card','Your family profile is removed. Your personal profile and its cards stay as they are.',1]],
       go:()=>famLeaveGo(h)}
     :{title:`Leave ${esc(F)}?`,lead:'Read this before you go. You can’t undo it yourself.',btn:'Leave family',
-      items:[['card','You lose the family’s cards, limits and UPI IDs. Your card list starts empty.'],['hist','Your spends are removed from the family’s history and charts.'],['req','Open requests to or from you are cancelled.'],['inv','To come back, your family manager has to invite you again.'],['lock','Card numbers saved on this phone stay on this phone.',1]],
+      items:[['card','Your family profile and the family’s cards on it are removed. Your personal profile stays as it is.'],['hist','Your spends are removed from the family’s history and charts.'],['req','Open requests to or from you are cancelled.'],['inv','To come back, your family manager has to invite you again.'],['lock','Card numbers saved on this phone stay on this phone.',1]],
       go:()=>famLeaveGo(h)})}
-async function famLeaveGo(h){const r=await famCall('family_leave',{},h?'Family deleted.':'You left the family.');if(!r)return false;const m=me();if(!h){FKEYS.forEach(k=>delete m[k]);m.cards=[];m.setup=true}rtStop();FAM=null;FST=null;TXS=null;FREQ=[];FHIST=[];await famLoad(m);save();render();return true}
+async function famLeaveGo(h){const r=await famCall('family_leave',{},h?'Family deleted.':'You left the family.');if(!r)return false;PLEAVE=1;rtStop();FAM=null;FST=null;TXS=null;FREQ=[];FHIST=[];await famLoad();save();S.tab='home';render();return true}
 async function famRemove(id){const x=famMem(id),nm=x?esc(fnm(x)):'this person';
   famSerious({title:`Remove ${nm}?`,lead:`${nm} will be taken out of the family straight away.`,btn:'Remove',
     items:[['card',`${nm} loses the family’s cards, limits and UPI IDs.`],['hist',`${nm}’s spends are removed from the family’s history and charts.`],['req','Open requests with them are cancelled.'],['inv','You can invite them again later.',1]],
@@ -4415,7 +4458,7 @@ async function picSet(file){if(!/^image\//.test(file.type||''))return toast('Cho
   catch(e){toast('Could not read that image. Try a JPG or PNG.')}}
 function picDel(){delete me().pic;save();renderSide();render();toast('Profile picture removed.');picSync('')}
 /* online: the photo lives on the account (profiles.avatar_url), so every family member sees the change */
-async function picSync(u){if(!ON||!SB||!SBU)return;try{const {error}=await SB.from('profiles').update({avatar_url:u}).eq('id',SBU.id);if(error)throw error;if(SBP)SBP.avatar_url=u;
+async function picSync(u){if(!ON||!SB||!SBU)return;S.members.forEach(x=>{if(u)x.pic=u;else delete x.pic});try{const {error}=await SB.from('profiles').update({avatar_url:u}).eq('id',SBU.id);if(error)throw error;if(SBP)SBP.avatar_url=u;
     const x=FAM&&(FAM.members||[]).find(y=>y.user_id===SBU.id);if(x)x.avatar=u;if(inFam()){await famLoad(me());render()}}catch(e){toast('Couldn’t save the photo online. Try again.')}}
 function profBody(m){return `<div class="pf"><button type="button" class="av avb" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${avIn(m)}<i aria-hidden="true">${CAMI}</i></button><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} card${m.cards.length===1?'':'s'} in your wallet</div><div class="avact"><button type="button" class="ed" onclick="picPick()">${m.pic?'Change photo':'Add photo'}</button>${m.pic?'<button type="button" class="ed" onclick="picDel()">Remove</button>':''}</div></div></div>
   <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
@@ -4430,7 +4473,7 @@ function profBody(m){return `<div class="pf"><button type="button" class="av avb
 function saveName(){const m=me(),v=$('pn').value.trim().replace(/\s+/g,' ');if(!v)return err('Enter a name.','pnm');
   if(S.members.some(x=>x!==m&&x.name.toLowerCase()===v.toLowerCase()))return err('Someone else already uses that name.','pnm');
   if(v===m.name)return err('That is already your name.','pnm');
-  const o=m.name;S.hist.forEach(h=>{if(h.who===o)h.who=v});m.name=v;save();if(ON&&SB&&SBU)SB.from('profiles').update({display_name:v}).eq('id',SBU.id).then(()=>{});try{saveDB()}catch(e){}render();toast('Name updated.')}
+  const o=m.name;S.hist.forEach(h=>{if(h.who===o)h.who=v});m.name=v;if(ON)S.members.forEach(x=>{x.name=v;(HISTS[x.id]||[]).forEach(h=>{if(h.who===o)h.who=v})});save();if(ON&&SB&&SBU)SB.from('profiles').update({display_name:v}).eq('id',SBU.id).then(()=>{});try{saveDB()}catch(e){}render();toast('Name updated.')}
 function closeProfTour(){profClose();S.side=false;renderSide();tourMain()}
 function openProf(){S.side=false;S.prof=true;S.editId=null;renderSide();render()}
 function profClose(){S.prof=false;const d=$('prof');if(d)d.remove();render()}
@@ -4460,7 +4503,7 @@ function renderSide0(){
     const promo=ppc?`<div class="mpromo"><span class="mpi">${cardArt(ppc)}</span><p>Pre-pay your ${esc(ppc.name)} on UPI</p><button type="button" onclick="closeSide();ppOpen('${ppc.id}')">Pay now</button></div>`
       :`<div class="mpromo"><span class="mpi mpi2">${sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>')}</span><p>Add every card you carry</p><button type="button" onclick="sec('cards')">Add cards</button></div>`;
     sd.innerHTML=`<div class="mtop">${popBk('closeSide()','Close menu')}<button type="button" class="mpill" onclick="S.side=false;tab('contact')">${sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/>')}Support</button></div>
-    <div class="mprof"><span class="mavw"><button type="button" class="mav" onclick="openProf()" aria-label="Open your profile">${avIn(m)}</button><button type="button" class="mcam" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${CAMI}</button></span><div class="mpn"><b>${esc(m.name)}</b><span>${since?shd+'Member since '+since:m.cards.length+' card'+(m.cards.length===1?'':'s')+' in your wallet'}</span></div><button type="button" class="mpen" onclick="openProf()" aria-label="Profile and settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+    <div class="mprof"><span class="mavw"><button type="button" class="mav" onclick="openProf()" aria-label="Open your profile">${avIn(m)}</button><button type="button" class="mcam" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${CAMI}</button></span><div class="mpn"><b>${esc(m.name)}</b><span>${since?shd+'Member since '+since:m.cards.length+' card'+(m.cards.length===1?'':'s')+' in your wallet'}</span></div><button type="button" class="mpen" onclick="openProf()" aria-label="Profile and settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>${profSwitchHTML()}
     <nav aria-label="Menu"><div class="mgrp">${li("sec('cards')",sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Cards',m.cards.length)}${li("S.side=false;tab('ms')",sv(NAVI.ms),'Milestones',null)}${ON?li("S.side=false;tab('fam')",sv('<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3.1"/>'),'Family',inFam()?(FAM.members||[]).length:null):''}</div>
     <h3 class="mhd">Spending</h3>${li("S.side=false;tab('stats')",sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),'Stats',null)}${gvCards().length?li("S.side=false;tab('gv')",sv('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/>'),'SmartBuy Tracker',null):''}${li("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI shops',null)}
     <h3 class="mhd">Help &amp; support</h3>${li("S.side=false;tab('help')",sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),'Help',null)}${li("S.side=false;tab('contact')",sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),'Contact us',null)}
@@ -5484,7 +5527,7 @@ function detailsTab(){const cs=myCards();
   if(!cs.length)return '<div class="box"><p style="margin:0">No cards selected yet. Open the menu and tap Select new cards.</p></div>';
   const banks=[...new Set(cs.map(c=>c.bank))].sort((a,b)=>a.localeCompare(b));if(S.dbank&&!banks.includes(S.dbank))S.dbank='';
   const so=S.dsort||'';
-  return `${famRO()?`<div class="famban"><span class="famic">${FAMI}</span><p>Cards in <b>${esc(famNm(FAM.family.name))}</b> are managed by ${esc(String(famHead().name||'your family manager').split(' ')[0])}. You can see them and save card numbers on this phone.</p></div>`:''}<div class="box"><h2 style="font-size:23px;line-height:1.2;margin-bottom:8px">${inFam()?'Family Vault.':'Your Vault.'}</h2><p class="mu" style="margin-top:0;font-size:16px;line-height:1.5">Your Vault stores all your card details securely and keeps your cards ready for your next payment.</p>
+  return `${inFam()?`<div class="famban"><span class="famic">${FAMI}</span><p>Cards in <b>${esc(famNm(FAM.family.name))}</b> are shared. Anyone in the family can add and edit them. Card numbers stay on each person’s phone.</p></div>`:''}<div class="box"><h2 style="font-size:23px;line-height:1.2;margin-bottom:8px">${inFam()?'Family Vault.':'Your Vault.'}</h2><p class="mu" style="margin-top:0;font-size:16px;line-height:1.5">Your Vault stores all your card details securely and keeps your cards ready for your next payment.</p>
   <label for="dq" style="margin-top:6px">Search cards</label><input type="text" id="dq" value="${esc(S.dq||'')}" placeholder="Search by bank or card, e.g. Atlas" autocomplete="off" oninput="S.dq=this.value;dRefresh()">
   <div class="g2"><div><label for="dbk">Bank</label><select id="dbk" onchange="S.dbank=this.value;dRefresh()"><option value="">All banks</option>${banks.map(b=>`<option value="${esc(b)}"${S.dbank===b?' selected':''}>${esc(b)}</option>`).join('')}</select></div>
   <div><label for="dso">Sort by</label><select id="dso" onchange="S.dsort=this.value;dRefresh()"><option value="">Wallet order</option><option value="hi"${so==='hi'?' selected':''}>Highest limit</option><option value="lo"${so==='lo'?' selected':''}>Lowest limit</option><option value="bank"${so==='bank'?' selected':''}>Bank A to Z</option></select></div></div>
