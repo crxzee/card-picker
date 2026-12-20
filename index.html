@@ -2748,6 +2748,48 @@ html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((1
 .ntsee svg{width:16px;height:16px}
 .ntsee:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .ntrq .ntemo{background:var(--bg);box-shadow:0 0 0 2px var(--bg)}
+
+/* Picker confidence meter */
+.cfrow{display:flex;justify-content:center;margin:10px 0 0}
+.cfm{--cf:var(--mu);display:inline-flex;align-items:center;gap:9px;flex:none;max-width:100%;min-height:36px;padding:0 10px 0 14px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);color:var(--tx);font:inherit;font-size:13px;line-height:1;cursor:pointer;transition:transform .15s ease,border-color .2s ease}
+.cfm:hover{border-color:var(--ln2)}
+.cfm:active{transform:scale(.96)}
+.cfm:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.cfd{display:inline-flex;gap:3px;flex:none}
+.cfd i{display:block;width:14px;height:6px;border-radius:3px;background:var(--ln2);opacity:.5;transform-origin:left center}
+.cfd i.on{background:var(--cf);opacity:1}
+.cfd.big{gap:6px}
+.cfd.big i{width:34px;height:9px;border-radius:5px}
+.cft{white-space:nowrap}
+.cft b{color:var(--cf);font-weight:700}
+.cfch{width:15px;height:15px;flex:none;fill:none;stroke:var(--mu);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cl1{--cf:var(--bad)}.cl2{--cf:#dd6a1b}.cl3{--cf:var(--warn)}.cl4{--cf:#4f9a2c}.cl5{--cf:var(--good)}
+:root[data-theme=dark] .cl2{--cf:#ff9447}:root[data-theme=dark] .cl4{--cf:#a7d95f}
+.cfm.rin{animation:pillpop .45s cubic-bezier(.2,1.2,.4,1) backwards}
+.cfm.rin .cfd i.on,.cfbox .cfhero .cfd i.on{animation:cfin .4s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--d) * 75ms + 120ms)}
+@keyframes cfin{from{transform:scaleX(.15);opacity:0}}
+.cfbox{max-width:440px}
+.cfhero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px;text-align:center}
+.cfhero h2{margin:0;font-size:24px;letter-spacing:-.01em;color:var(--cf)}
+.cfwhy{margin:12px 0 0;font-size:15px;line-height:1.5;text-align:center}
+.cfwhy b{font-weight:700}
+.cftip{margin:8px 0 0;font-size:13px;line-height:1.45;text-align:center}
+.cflg{display:flex;flex-direction:column;margin:16px 0 0;border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.cflr{display:grid;grid-template-columns:auto 68px 1fr;align-items:center;gap:4px 10px;padding:9px 12px;font-size:13px;line-height:1.35;color:var(--mu)}
+.cflr+.cflr{border-top:1px solid var(--ln)}
+.cflr b{color:var(--tx);font-weight:700;white-space:nowrap}
+.cflr.on{background:color-mix(in srgb,var(--cf) 12%,transparent)}
+.cflr.on b{color:var(--cf)}
+.cflr.on span{color:var(--tx)}
+.cfact{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cfact .btn{flex:1 1 120px;margin:0;white-space:nowrap}
+.cflr .cfd{gap:2px}.cflr .cfd i{width:10px;height:5px}
+@media (max-width:360px){.cflr{grid-template-columns:auto 1fr;gap:5px 8px}.cflr>span:last-child{grid-column:1/-1}.cfact .btn{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.cfm.rin,.cfm.rin .cfd i.on,.cfbox .cfhero .cfd i.on{animation:none}}
+/* admin: main MCC code row */
+.mmcr .mmc{flex:1;min-width:0;position:relative}
+.mmcr input{margin:0;width:100%}
+.mmcr .acl{left:auto;right:0}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3912,18 +3954,18 @@ function rmOpen(){RM={n:S.useOther?(S.other.n||''):(S.q&&S.q!=='Other'?S.q:''),m
 function rmClose(){const d=$('rmov');if(d)d.remove();RM=null}
 function rmRender(){if(!RM)return;let d=$('rmov');if(!d){d=document.createElement('div');d.id='rmov';d.className='popbg';d.onclick=e=>{if(e.target===d)rmClose()};document.body.appendChild(d)}
   const ok=RM.n.trim()&&/^\d{4}$/.test(RM.mc),mi=/^\d{4}$/.test(RM.mc)?mccInfo(RM.mc):null;
-  d.innerHTML=`<div class="popbox rmbox" role="dialog" aria-modal="true" aria-labelledby="rmt"><div class="rmhd"><button type="button" class="rmb" onclick="rmClose()" aria-label="Cancel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="rmt">Suggest a merchant</b><button type="button" class="rmb rmok${ok?' on':''}" onclick="rmSend()" aria-label="Send suggestion"${RM.busy?' disabled':''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
-   <p class="mu rmi">Tell us about a merchant PiKa doesn’t know yet. Once we check it, everyone can find it.</p>
+  d.innerHTML=`<div class="popbox rmbox" role="dialog" aria-modal="true" aria-labelledby="rmt"><div class="rmhd"><button type="button" class="rmb" onclick="rmClose()" aria-label="Cancel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="rmt">${RM.k==='code'?'Send us the code':'Suggest a merchant'}</b><button type="button" class="rmb rmok${ok?' on':''}" onclick="rmSend()" aria-label="Send suggestion"${RM.busy?' disabled':''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+   <p class="mu rmi">${RM.k==='code'?'Seen this purchase on your card statement or bank SMS? Send us its MCC code. Once we check it, everyone gets a surer answer.':'Tell us about a merchant PiKa doesn’t know yet. Once we check it, everyone can find it.'}</p>
    <h3 class="rmh">Merchant details</h3><input type="text" id="rmn" class="rmin" maxlength="80" placeholder="Merchant name (e.g. Starbucks)" value="${esc(RM.n)}" oninput="RM.n=this.value;rmOk()">
    <h3 class="rmh">MCC details <span class="rmreq">Required</span></h3><input type="text" id="rmmc" class="rmin" inputmode="numeric" maxlength="4" placeholder="4-digit MCC code (e.g. 5814)" value="${esc(RM.mc)}" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,4);RM.mc=this.value;rmOk()"><p class="mu rmhelp" id="rmmi">${mi&&mi.cat?`✓ ${esc(mi.cat)}${mi.name?' · '+esc(mi.name):''}`:'Find it on your card statement or bank SMS, or scan the shop’s QR in PiKa.'}</p>
    <h3 class="rmh">Photo proof <span class="rmopt">Optional</span></h3>
    ${RM.photo?`<div class="rmprev"><img src="${RM.photo}" alt="Your proof photo"><button type="button" class="rmrm" onclick="RM.photo='';rmRender()" aria-label="Remove photo"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`:`<label class="rmup"><input type="file" accept="image/*" onchange="rmPhoto(this)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Add a photo</b><small>A receipt, statement or the shop’s QR showing the MCC</small></label>`}
    <textarea class="rmin rmnote" maxlength="300" rows="2" placeholder="Anything else? (optional)" oninput="RM.note=this.value">${esc(RM.note)}</textarea>
-   <p class="err" id="rmerr"></p><button type="button" class="btn rmgo" onclick="rmSend()"${RM.busy?' disabled':''}>${RM.busy?'Sending…':'Send suggestion'}</button></div>`}
+   <p class="err" id="rmerr"></p><button type="button" class="btn rmgo" onclick="rmSend()"${RM.busy?' disabled':''}>${RM.busy?'Sending…':RM.k==='code'?'Send code':'Send suggestion'}</button></div>`}
 function rmOk(){const ok=RM&&RM.n.trim()&&/^\d{4}$/.test(RM.mc);const b=document.querySelector('.rmok');if(b)b.classList.toggle('on',!!ok);const mi=RM&&/^\d{4}$/.test(RM.mc)?mccInfo(RM.mc):null,e=$('rmmi');if(e)e.textContent=mi&&mi.cat?'✓ '+mi.cat+(mi.name?' · '+mi.name:''):(RM&&RM.mc.length===4?'We don’t know this MCC yet. That’s fine, send it anyway.':'Find it on your card statement or bank SMS, or scan the shop’s QR in PiKa.')}
 function rmPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;if(!/^image\//.test(f.type)){err('Please pick a photo.','rmerr');return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M=1024,sc=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.72,u=c.toDataURL('image/jpeg',q);while(u.length>140000&&q>.35){q-=.1;u=c.toDataURL('image/jpeg',q)}RM.photo=u;rmRender()};im.onerror=()=>err('Couldn’t read that photo. Try another one.','rmerr');im.src=rd.result};rd.readAsDataURL(f)}
 function rmSend(){if(!RM||RM.busy)return;const n=RM.n.trim();if(!n){err('Enter the merchant name.','rmerr');$('rmn').focus();return}if(!/^\d{4}$/.test(RM.mc)){err('Enter the 4-digit MCC code. It’s required.','rmerr');$('rmmc').focus();return}
-  rpReport({kind:'merchant',n:n.slice(0,80),mc:RM.mc,note:RM.note.trim().slice(0,300),photo:RM.photo||''},true);rmClose();toast('Suggestion sent. Thanks!')}
+  const code=RM.k==='code';rpReport({kind:'merchant',n:n.slice(0,80),mc:RM.mc,note:((code?'Code report. ':'')+RM.note.trim()).slice(0,300),photo:RM.photo||''},true);rmClose();toast(code?'Code sent. Thanks!':'Suggestion sent. Thanks!')}
 /* ---------- Add to Home Screen guide ---------- */
 let A2H=null,A2HP=null,A2HAUTO=0;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();A2HP=e;if(A2H)a2hRender()});
@@ -4365,7 +4407,7 @@ function render(){{const _a=document.getElementById('app');if(_a)_a.classList.re
     if(S.loading)h+='<div class="load" role="status"><span class="spin"></span><p>Checking your cards…</p></div>';
     else if(S.res&&!S.res.length)h+=me().cards.length?'<p>All your cards are turned off for results. Open the menu and switch at least one on.</p>':'<p>No cards in your wallet yet. Open the menu to add some.</p>';
     else if(S.res){
-      if(S.pur){const P=S.pur,pt=[`<b>${esc(P.t)}</b>`,esc(P.c)];{const lc=String(P.c).toLowerCase(),tm=(MCCT[P.m]||[''])[0],sb=P.s&&P.s.toLowerCase()!==lc?P.s:(tm&&tm.toLowerCase()!==lc?tm:'');if(sb)pt.push(esc(sb))}if(P.m)pt.push('MCC '+esc(P.m));h+=`<p class="pur${S.fresh?' rin':''}" aria-label="Purchase: ${esc(pt.join(', ').replace(/<[^>]+>/g,''))}">${pt.join('<i class="dot" aria-hidden="true">·</i>')}<button type="button" class="infr" aria-label="Accuracy disclaimer" onclick="discOpen()">i</button></p>`}
+      if(S.pur){const P=S.pur,pt=[`<b>${esc(P.t)}</b>`,esc(P.c)];{const lc=String(P.c).toLowerCase(),tm=(MCCT[P.m]||[''])[0],sb=P.s&&P.s.toLowerCase()!==lc?P.s:(tm&&tm.toLowerCase()!==lc?tm:'');if(sb)pt.push(esc(sb))}if(P.m)pt.push('MCC '+esc(P.m));h+=`<p class="pur${S.fresh?' rin':''}" aria-label="Purchase: ${esc(pt.join(', ').replace(/<[^>]+>/g,''))}">${pt.join('<i class="dot" aria-hidden="true">·</i>')}<button type="button" class="infr" aria-label="Accuracy disclaimer" onclick="discOpen()">i</button></p>`}h+=confHTML();
       const le=S.saved&&S.hist.find(q=>q.id===S.lastId),SWX=S.saved?`<p class="mu">Marked as used. ${le&&le.amt?`<button type="button" class="lnkb inl" onclick="payOpen('${le.id}','pay')">Pay now</button> or `:''}<button type="button" class="lnkb inl" onclick="tab('history')">see History</button>.</p>`:swipeHTML()+famAskBtn();
       if(S.tryIt===2)h+=TRYD();h+='<h2 class="pkrh">Best match</h2>';
       h+=S.res.slice(0,resLim()).map((x,i)=>`<div class="res${i===S.sel?' sel':''}${S.fresh?' rin':''}" data-ri="${i}" style="--i:${i+1}" role="button" tabindex="0" aria-pressed="${i===S.sel}" onclick="selCard(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selCard(${i})}"><div class="band" style="background:${x.c.col}"></div><div class="in">
@@ -4429,6 +4471,66 @@ document.addEventListener('animationend',e=>{if(e.animationName==='mrev')e.targe
 function tab(t){if((t==='help'||t==='contact')&&S.tab!=='help'&&S.tab!=='contact')S.hpPrev=S.tab;if(t==='scan'&&S.tab==='scan'&&!S.scan&&!document.getElementById('stut')){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});if(!CAMS)camToggle();return}if(t==='scan'&&S.tab==='scan'&&S.scan){scanReset();setTimeout(()=>{if(!CAMS)camToggle()},250);return}clearCd();stopCam();if(t!=='pick')S.tryIt=0;S.tab=t;save();render();pageIn();if(t==='scan'&&!me().scanTut)setTimeout(stutOpen,250)}
 function resetForm(){clearCd();S.ad=null;S.pur=null;S.q='';S.iq='';S.eff='';S.useOther=false;S.other={n:'',c:'',mcc:''};S.oerr='';S.amt='';S.amtUsed=0;S.res=null;S.note='';S.saved=false;S.sel=0;S.ipop=null;S.form={m:'Swiggy',ch:'online',c:'Food Delivery'};save();render();window.scrollTo({top:0});const q=$('mq');if(q)q.focus()}
 function setCh(v){clearCd();S.form.ch=v;S.res=null;save();render()}
+/* ---------- confidence: how sure Picker is about the code (MCC) the bank will see ----------
+   5 Very high: we saved the code for this merchant (and this thing), or it came from the shop's QR
+   4 High:      we know the merchant's usual category; what's bought fits it, or the merchant codes everything the same
+   3 Medium:    what's bought moves it away from the usual category, or the person picked the category
+   2 Low:       marketplaces and payment apps without a saved code, or a guess from the name
+   1 Very low:  we can't tell what kind of shop it is */
+const CFL=['','Very low','Low','Medium','High','Very high'];
+const CFLD=['','We can’t tell what kind of shop this is.','The code depends on the seller, or it’s a guess.','Likely right, but the code could be different.','We know how this merchant is usually coded.','We have the exact code.'];
+/* marketplaces and payment apps: the code can change with what's bought and who sells it. Admin → Merchants can switch any merchant on or off. */
+const MIX0=['Amazon','Flipkart','Meesho','Snapdeal','Tata CLiQ','Tata Neu','JioMart','PhonePe','Google Pay','Freecharge','District','Paytm'];
+const mKind=n=>{const e=(MM[n]||[])[0]||{};return e.g?'gen':e.k==='mix'?'mix':e.k==='one'?'one':MIX0.includes(n)?'mix':'one'};
+const lc1=t=>t&&/^[A-Z][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):(t||'');
+function confCalc(x){const r=x.r,m=r.m||'',unk=!m||m==='Local shop'||r.c==='Other',mm=mccs((MM[m]||[])[0])[0]||'',it=x.it0?x.it0.t:'';
+  const o={m:x.q,c:x.c,c0:r.c,it,iq:x.nm?String(S.iq||'').trim():''},R=(l,k,more)=>Object.assign(o,{l,k},more||{});
+  if(x.pu)return R(5,'entry',{it:x.pu.t||it,mcc:mccs(x.pu)[0]||''});
+  if(x.mcc&&/^\d{4}$/.test(x.mcc))return x.src==='typed'?R(4,'typed',{mcc:x.mcc}):R(5,'qr',{mcc:x.mcc});
+  if(unk){if(x.it0&&x.it)return R(2,'item');
+    let l=r.hint&&!r.m?3:r.ai?2:(!r.m&&r.c&&r.c!=='Other'?2:1);const k=r.hint&&!r.m?'pick':r.ai?'ai':l>1?'guess':'none';
+    if(x.it0&&l>1){l=Math.min(3,l+1);o.fit=1}return R(l,k)}
+  const kd=mKind(m);
+  if(kd==='mix'){if(x.it0||x.nm)return R(2,'mixit');return mm?R(3,'mixmcc',{mcc:mm}):R(2,'mix')}
+  if(kd==='gen')return mm?R(5,x.gn?'genmcc':'mcc',{mcc:mm}):R(4,x.gn?'gen':'main');
+  if(x.it)return R(3,'itemrule');
+  if(x.nm)return R(3,'nomatch');
+  if(x.it0)o.fit=1;
+  return mm?R(5,'mcc',{mcc:mm}):R(4,'main')}
+function confWhy(f){const ls=f.m==='Local shop',M=ls?'this shop':esc(f.m||'this merchant'),Mc=M[0].toUpperCase()+M.slice(1),Ms=/s$/i.test(M)?M+'’':M+'’s',C=`<b>${esc(f.c||'Other')}</b>`,C0=`<b>${esc(f.c0||'Other')}</b>`,It=esc(f.it||''),X=esc(f.mcc||''),D=f.mcc&&MCCDESC[f.mcc]?` (${esc(MCCDESC[f.mcc])})`:'',mx=X?` (MCC ${X})`:'',fit=f.fit&&It?`, which fits “${It}”`:'';
+  switch(f.k){
+    case 'entry':return `We’ve saved the code ${M} uses for “${It||'this'}”: ${C}${mx}.`;
+    case 'qr':return `This came straight from the shop’s QR code: <b>MCC ${X}</b>${D}.`;
+    case 'typed':return `You typed <b>MCC ${X}</b>${D}. Scanning the shop’s QR code would confirm it.`;
+    case 'mcc':return `We’ve saved ${Ms} code: ${C}${mx}${fit}.`;
+    case 'genmcc':return `${Mc} codes everything as ${C}${mx}, whatever you buy.`;
+    case 'gen':return `${Mc} codes everything as ${C}, whatever you buy. We haven’t saved its exact code yet.`;
+    case 'main':return `${Mc} is usually coded as ${C}${fit}. We haven’t saved its exact code yet.`;
+    case 'itemrule':return `${Mc} is usually coded as ${C0}. We used ${C} because of what you’re buying, but ${M} may still code it as ${esc(f.c0||'Other')}.`;
+    case 'nomatch':return `We couldn’t match “${esc(f.iq)}”, so this uses ${Ms} usual category, ${C}.`;
+    case 'mixmcc':return `${Mc} usually codes purchases as ${C}${mx}, but the code can change with what you buy and who sells it.`;
+    case 'mix':return `${Mc} can code purchases differently depending on what you buy and who sells it. We used ${C}, its most common category.`;
+    case 'mixit':return `${Mc} can code purchases differently depending on what you buy and who sells it, and we haven’t saved its code for “${It||esc(f.iq)||'this'}” yet.`;
+    case 'pick':return f.fit&&It?`${Mc} is new to PiKa. The category you picked, ${C}, fits “${It}”.`:`${Mc} is new to PiKa, so this uses the category you picked: ${C}.`;
+    case 'ai':case 'guess':return f.fit?`${Mc} is new to PiKa. Our guess from its name, ${C}, matches what you’re buying.`:`${Mc} is new to PiKa, so ${C} is our best guess from its name.`;
+    case 'item':return `We don’t know ${Ms} category yet, so we went by what you’re buying: ${C}.`;
+    default:return ls?`We don’t know what kind of shop this is, so this uses each card’s regular rate.`:`We don’t know what kind of shop ${M} is yet, so this uses each card’s regular rate.`}}
+const cfDash=(l,c)=>`<span class="cfd${c||''}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<=l?' class="on"':''} style="--d:${i}"></i>`).join('')}</span>`;
+function confHTML(){const f=S.conf;if(!f||!f.l)return'';return `<div class="cfrow"><button type="button" class="cfm cl${f.l}${!calm()&&Date.now()-(f.t||0)<1500?' rin':''}" onclick="confOpen()" aria-label="Confidence: ${CFL[f.l]}. Tap to see why.">${cfDash(f.l)}<span class="cft"><b>${CFL[f.l]}</b><span class="cfw"> confidence</span></span><svg class="cfch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>`}
+const CFUNK=['pick','ai','guess','item','none'];
+function confOpen(){const f=S.conf;if(!f)return;let d=$('cfov');if(d)d.remove();d=document.createElement('div');d.id='cfov';d.className='popbg';d.onclick=e=>{if(e.target===d)confClose()};
+  const unk=CFUNK.includes(f.k),top=f.l>=5;
+  const tip=top?'Banks can still code a purchase their own way, so check your statement.':f.k==='typed'?'Scan the shop’s QR code to read its code at the source.':unk?'Paying at a shop? Scan its QR code to see the exact code. You can also tell us about this merchant.':'Seen this on your card statement or bank SMS? Send us the code and we’ll save it for everyone.';
+  const acts=top?'':((f.k==='typed'||unk)?`<button type="button" class="btn ghost" onclick="confClose();tab('scan')">Scan QR</button>`:'')+(f.k==='typed'?'':`<button type="button" class="btn ghost" onclick="confReport()">${unk?'Suggest it':'Send us the code'}</button>`);
+  d.innerHTML=`<div class="popbox cfbox" role="dialog" aria-modal="true" aria-labelledby="cfh"><div class="poph"><span></span><b>Confidence</b>${popX('confClose()')}</div>
+    <div class="cfhero cl${f.l}">${cfDash(f.l,' big')}<h2 id="cfh">${CFL[f.l]}</h2></div>
+    <p class="cfwhy">${confWhy(f)}</p><p class="mu cftip">${tip}</p>
+    <div class="cflg" role="list" aria-label="What each level means">${[5,4,3,2,1].map(l=>`<div class="cflr cl${l}${l===f.l?' on':''}" role="listitem"${l===f.l?' aria-current="true"':''}>${cfDash(l)}<b>${CFL[l]}</b><span>${CFLD[l]}</span></div>`).join('')}</div>
+    <div class="cfact">${acts}<button type="button" class="btn" id="cfok" onclick="confClose()">Got it</button></div></div>`;
+  document.body.appendChild(d);document.addEventListener('keydown',confEsc);setTimeout(()=>{const b=$('cfok');if(b)b.focus({preventScroll:true})},60)}
+function confEsc(e){if(e.key==='Escape')confClose()}
+function confClose(){document.removeEventListener('keydown',confEsc);const d=$('cfov');if(d)fxClose(d)}
+function confReport(){const f=S.conf||{},code=!CFUNK.includes(f.k);confClose();setTimeout(()=>{rmOpen();if(RM&&code){RM.k='code';RM.note=f.it||f.iq?'Buying: '+(f.it||f.iq):'';rmRender();setTimeout(()=>{const i=$('rmmc');if(i)i.focus()},80)}},240)}
 async function guessCat(n,h){
   const known=MERCH.find(x=>x.toLowerCase()===n.toLowerCase());if(known&&known!=='Other')return{c:MCAT[known]||'Other',ai:false,m:known};
   const hc=h&&CATS.find(x=>x.toLowerCase()===h.toLowerCase());if(hc)return{c:hc,ai:false,hint:true};
@@ -4445,9 +4547,9 @@ async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';
   else{if(!q)return err('Type a merchant name first.','qerr');let k=MERCH.find(x=>x!=='Other'&&x.toLowerCase()===q.toLowerCase());if(!k){k=fzRank(MERCH.filter(x=>x!=='Other'),q)[0];if(k){S.q=k;const mi=$('mq');if(mi)mi.value=k;const sg=$('sug');if(sg)sg.innerHTML=''}}if(!k)return err('Pick a merchant from the list, or choose Other.','qerr');q=k}
   if(S.tryIt===1)S.tryIt=2;me().tried=1;S.pkEd=0;S.loading=true;S.res=null;S.resAll=0;S.pur=null;S.saved=false;S.note='';S.sel=0;S.amtUsed=Math.max(0,parseFloat(S.amt)||0);{const b=document.querySelector('.pkgo');if(b){b.disabled=true;b.classList.add('busy');b.innerHTML='<span class="spin sm" aria-hidden="true"></span>Checking your cards…'}else render()}
   const wait=new Promise(r=>setTimeout(r,280));
-  const[r]=await Promise.all([guessCat(q,hint),wait]);S.form.m=r.m||'Other';S.eff=r.m||q;S.form.c=r.c;let NM='';if(!S.form.i&&String(S.iq||'').trim()){const f=itemFind(S.iq)[0];if(f)S.form.i=f;else NM=`No item matched "${S.iq.trim()}", so this was treated as a regular purchase. `}let IT=ITEMS[S.form.i],IT0=IT,AL=null,PU=null;const nt=x=>String(x||'').toLowerCase().trim();if(r.m&&MM[r.m]){const x=MM[r.m].find((e,k)=>k&&((e.i&&e.i===S.form.i)||(nt(e.t)&&(nt(e.t)===nt(IT&&IT.t)||nt(e.t)===nt(S.iq)))));if(x){AL=x;PU=x;if(!IT0)NM=''}if(AL&&AL.c===r.c){AL=null;IT=null}}let GN=null;if(!AL&&IT0&&r.m&&MM[r.m]&&MM[r.m][0]&&MM[r.m][0].g){GN=IT0;IT=null}
+  const[r]=await Promise.all([guessCat(q,hint),wait]);if(S.useOther&&/^\d{4}$/.test(S.other.mcc||'')&&CATS.includes(hint))r.c=hint;S.form.m=r.m||'Other';S.eff=r.m||q;S.form.c=r.c;let NM='';if(!S.form.i&&String(S.iq||'').trim()){const f=itemFind(S.iq)[0];if(f)S.form.i=f;else NM=`No item matched "${S.iq.trim()}", so this was treated as a regular purchase. `}let IT=ITEMS[S.form.i],IT0=IT,AL=null,PU=null;const nt=x=>String(x||'').toLowerCase().trim();if(r.m&&MM[r.m]){const x=MM[r.m].find((e,k)=>k&&((e.i&&e.i===S.form.i)||(nt(e.t)&&(nt(e.t)===nt(IT&&IT.t)||nt(e.t)===nt(S.iq)))));if(x){AL=x;PU=x;if(!IT0)NM=''}if(AL&&AL.c===r.c){AL=null;IT=null}}let GN=null;if(!AL&&IT0&&r.m&&MM[r.m]&&MM[r.m][0]&&MM[r.m][0].g){GN=IT0;IT=null}
   if(IT&&!AL&&(IT.c===r.c||(IT.c==='Dining'&&r.c==='Food Delivery')))IT=null;S.form.ov=!!(IT||AL);S.form.ova=!!AL;S.form.itc=!!(IT&&!AL);if(AL)S.form.c=CATS.includes(AL.c)?AL.c:'Other';else if(IT)S.form.c=IT.c;const AT=AL&&AL.t||(IT0&&IT0.t);{let dm=(S.useOther&&S.other.mcc)||mccs((MM[r.m]||[])[0])[0]||'';if(GN&&!dm)dm=String((MCCL.find(x=>x[2]===r.c)||[''])[0]);const it=PU?{t:PU.t,s:PU.s||PU.c,m:mccs(PU)[0]}:IT0&&!GN?{t:IT0.t,s:IT0.s||IT0.c,m:IT0.mcc}:{t:S.eff||q,s:(MCCT[dm]||[''])[0],m:dm};S.pur={...it,c:S.form.c}}
-  S.note=NM+(AL?`${S.eff} codes ${AT.toLowerCase()} as ${S.form.c}${mccs(AL)[0]?' (MCC '+mccs(AL)[0]+')':''}, so ${S.eff} offers are not applied. This is how the merchant is set up in the app. Your bank may code it differently.`:IT?`${IT.c==='Gift Cards'?'Gift cards have their own category code, separate from wallet top-ups':IT.t+' usually counts as '+IT.c+(IT.mcc?' (MCC '+IT.mcc+')':'')+' whatever the store'}, so card offers for ${S.eff||q} still apply, except on cards that exclude ${IT.c}. This is a general rule. Your bank may code it differently.`:GN?'':r.m?'':(S.useOther&&S.other.mcc)?`${q} was treated as ${r.c} (MCC ${S.other.mcc} from the scanned QR code).`:r.hint?`${q} was treated as ${r.c}.`:`${q} was treated as ${r.c}${r.ai?' (AI guess)':' (best estimate)'}.`);S.other.mcc='';
+  S.note=NM+(AL?`${S.eff} codes ${AT.toLowerCase()} as ${S.form.c}${mccs(AL)[0]?' (MCC '+mccs(AL)[0]+')':''}, so ${S.eff} offers are not applied. This is how the merchant is set up in the app. Your bank may code it differently.`:IT?`${IT.c==='Gift Cards'?'Gift cards have their own category code, separate from wallet top-ups':IT.t+' usually counts as '+IT.c+(IT.mcc?' (MCC '+IT.mcc+')':'')+' whatever the store'}, so card offers for ${S.eff||q} still apply, except on cards that exclude ${IT.c}. This is a general rule. Your bank may code it differently.`:GN?'':r.m?'':(S.useOther&&S.other.mcc)?`${q} was treated as ${r.c} (MCC ${S.other.mcc} from the scanned QR code).`:r.hint?`${q} was treated as ${r.c}.`:`${q} was treated as ${r.c}${r.ai?' (AI guess)':' (best estimate)'}.`);S.conf=confCalc({r,q:S.eff||q,it0:IT0,it:IT,pu:PU,gn:GN,nm:!!NM,mcc:S.useOther?S.other.mcc:'',src:S.other.src,c:S.form.c});S.conf.t=Date.now();S.other.mcc='';S.other.src='';
   S.loading=false;if(S.auth&&me()){S.res=recommend();adPick()}const snap=pkSnap();S.fresh=!snap;save();render();pkMorph(snap)}
 const inr2=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const resLim=()=>S.res?S.res.length:0;
@@ -4709,7 +4811,7 @@ async function initShared(){
 /* ---------- admin (full screen) ---------- */
 let ADM=null,ADMC=null;
 let ADMI=null;
-function admInit(){if(!ADM)ADM=MERCH.map(n=>({n,e:(MM[n]&&MM[n].length?MM[n]:[{c:MCAT[n]||'Other',m:''}]).map((x,k)=>k?{t:x.t||(ITEMS[x.i]&&ITEMS[x.i].t)||'',i:x.i||'',m:x.m||'',s:x.s||'',c:x.c||'Other'}:{c:x.c,m:x.m||'',...(x.g?{g:1}:{})})}));if(ADMC==null)ADMC=CATS.join('\n');if(!ADMI){ADMI={};Object.keys(ITEMS).forEach(k=>ADMI[k]={c:ITEMS[k].c,mcc:ITEMS[k].mcc||'',s:ITEMS[k].s||ITEMS[k].c})}}
+function admInit(){if(!ADM)ADM=MERCH.map(n=>({n,e:(MM[n]&&MM[n].length?MM[n]:[{c:MCAT[n]||'Other',m:''}]).map((x,k)=>k?{t:x.t||(ITEMS[x.i]&&ITEMS[x.i].t)||'',i:x.i||'',m:x.m||'',s:x.s||'',c:x.c||'Other'}:{c:x.c,m:x.m||'',...(x.g?{g:1}:{}),...(x.k?{k:x.k}:{})})}));if(ADMC==null)ADMC=CATS.join('\n');if(!ADMI){ADMI={};Object.keys(ITEMS).forEach(k=>ADMI[k]={c:ITEMS[k].c,mcc:ITEMS[k].mcc||'',s:ITEMS[k].s||ITEMS[k].c})}}
 function openAdmin(){ADMS=null;ADMN=null;ADMX=null;ADMR=null;ADMREP=null;ADMA=null;clearCd();stopCam();if(S.tab!=='admin')S.prevTab=S.tab;S.tab='admin';S.side=false;S.editId=null;ED=null;S.at=S.at||'merch';ADM=null;ADMC=null;ADMI=null;S.admDirty=false;ADMP=null;S.admq='';S.admiq='';S.abk=0;renderSide();render();window.scrollTo(0,0);pageIn()}
 function admBack(){if(S.admDirty)toast('Unsaved changes were not published.');
   S.tab=S.prevTab&&S.prevTab!=='admin'?S.prevTab:'pick';ADM=null;ADMC=null;S.admDirty=false;S.abk=0;render();window.scrollTo(0,0)}
@@ -4773,14 +4875,19 @@ function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'
   <div class="admtabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${at===k}" class="${at===k?'on':''}" onclick="S.at='${k}';renderAdm()">${l}</button>`).join('')}</div>
   ${at==='merch'?admMerch():at==='items'?admItems():at==='mcc'?admMcc():at==='cards'?admCards():at==='rupay'?admRp():at==='ads'?admAds():at==='sparks'?admSparks():at==='notes'?admNotes()+admPush()+admLive():admCats()}
   ${at!=='merch'?`<div class="admsvbar"><button type="button" class="btn admsv${S.admDirty?' dirty':''}${admOkNow()?' done':''}" data-l="Save and publish" onclick="admSave(this)">${admOkNow()?'✓ Saved and published':'Save and publish'}</button></div>`:''}`}
-function admMerch(){return `<p class="mu">Each merchant has a main category. To code something differently at one merchant, add the thing they buy and its MCC code, then press Calculate sub category. The app works out the sub category for you. When someone buys that item at this merchant, this is used instead of the normal rules; anything not listed uses the normal rules.</p>
+function admMerch(){return `<p class="mu">Each merchant has a main category. To code something differently at one merchant, add the thing they buy and its MCC code, then press Calculate sub category. The app works out the sub category for you. When someone buys that item at this merchant, this is used instead of the normal rules; anything not listed uses the normal rules. Saved MCC codes make Picker’s confidence Very high.</p>
   <div class="admtool"><input type="search" id="admq" placeholder="Search merchants" aria-label="Search merchants" value="${esc(S.admq||'')}" oninput="admFilter(this.value)"><button type="button" class="btn sm" onclick="addM()">+ Add merchant</button><span class="mu" id="admc">${ADM.length} merchants</span></div>
   <div id="mlist">${ADM.map((r,i)=>mcard(r,i)).join('')}</div>`}
 function mcard(r,i){const q=(S.admq||'').toLowerCase();return `<div class="mcard" data-n="${esc(r.n.toLowerCase())}"${q&&!r.n.toLowerCase().includes(q)?' hidden':''}><div class="mname"><input type="text" value="${esc(r.n)}" placeholder="Merchant name" aria-label="Merchant name" oninput="ADM[${i}].n=this.value;this.closest('.mcard').dataset.n=this.value.toLowerCase();admTouch()"><button type="button" class="ed" onclick="ADM.splice(${i},1);admTouch();renderAdm()" aria-label="Remove merchant ${esc(r.n)}">Remove</button></div>
   <label class="mmain">Main category <select aria-label="Main category" onchange="ADM[${i}].e[0].c=this.value;admTouch()">${opts(CATS.includes(r.e[0].c)?CATS:[...CATS,r.e[0].c],r.e[0].c)}</select></label>
-  <div class="mgen"><label for="mg${i}"><b>Use generic category</b><small>Everything bought here counts as the main category, whatever the person says they’re buying. Things you add below with their own MCC code still win.</small></label><input type="checkbox" role="switch" class="sw" id="mg${i}" ${r.e[0].g?'checked':''} onchange="if(this.checked)ADM[${i}].e[0].g=1;else delete ADM[${i}].e[0].g;admTouch()"></div>
+  <div class="mmain mmcr"><span>Main MCC code</span><div class="ac mc mmc"><input type="text" inputmode="numeric" value="${esc(r.e[0].m||'')}" placeholder="Optional, e.g. 5814" aria-label="Main MCC code" autocomplete="off" role="combobox" aria-expanded="false" onfocus="mccSug(this)" oninput="ADM[${i}].e[0].m=this.value;admTouch();mccSug(this)" onblur="admSugHide(this)" onkeydown="if(event.key==='Escape')admSugHide(this,1)"><div class="sugl acl acm" role="listbox" hidden></div></div></div>
+  <div class="mgen"><label for="mg${i}"><b>Use generic category</b><small>Everything bought here counts as the main category, whatever the person says they’re buying. Things you add below with their own MCC code still win.</small></label><input type="checkbox" role="switch" class="sw" id="mg${i}" ${r.e[0].g?'checked':''} onchange="admGen(${i},this.checked)"></div>
+  <div class="mgen"><label for="mk${i}"><b>Sells many kinds of things</b><small>For marketplaces and payment apps, like Amazon or PhonePe. The code can change with what’s bought, so Picker shows low confidence unless that thing is added below with its MCC code.</small></label><input type="checkbox" role="switch" class="sw" id="mk${i}" ${mixOn(r)?'checked':''} onchange="admMix(${i},this.checked)"></div>
   <div class="ments">${r.e.slice(1).length?`<div class="ihd"><span>Thing they buy</span><span>MCC code</span><span>Sub category</span><span></span></div>`:''}${r.e.slice(1).map((e,k)=>{const j=k+1;return `<div class="irow2"><div class="ac"><input type="text" value="${esc(e.t)}" placeholder="Type or pick, e.g. Gold coin" aria-label="Thing they buy" autocomplete="off" role="combobox" aria-expanded="false" onfocus="admSug(${i},${j},this)" oninput="admEd(${i},${j},'t',this);admSug(${i},${j},this)" onblur="admSugHide(this)" onkeydown="if(event.key==='Escape')admSugHide(this,1)"><div class="sugl acl" role="listbox" hidden></div></div><div class="ac mc" data-i="${i}" data-j="${j}"><input type="text" inputmode="numeric" value="${esc(e.m)}" placeholder="MCC code" aria-label="MCC codes" autocomplete="off" role="combobox" aria-expanded="false" onfocus="mccSug(this)" oninput="admEd(${i},${j},'m',this);mccSug(this)" onblur="admSugHide(this)" onkeydown="if(event.key==='Escape')admSugHide(this,1)"><div class="sugl acl acm" role="listbox" hidden></div></div><span class="sub${e.s?'':' none'}">${e.s?esc(e.s):'Not calculated yet'}</span><button type="button" class="ed" onclick="ADM[${i}].e.splice(${j},1);admTouch();renderAdm()" aria-label="Remove this item">✕</button></div>`}).join('')}
   <div class="calcrow"><button type="button" class="lnk" onclick="ADM[${i}].e.push({t:'',i:'',m:'',s:'',c:'Other'});admTouch();renderAdm()">+ Add something they buy</button>${r.e.length>1?`<button type="button" class="btn ghost sm" onclick="admCalc(${i},this)">Calculate sub category</button>`:''}<button type="button" class="btn sm admsv${S.admDirty?' dirty':''}${admOkNow()?' done':''}" data-l="Save" onclick="admSave(this)">${admOkNow()?'✓ Saved':'Save'}</button></div></div></div>`}
+const mixOn=r=>!r.e[0].g&&(r.e[0].k==='mix'||(r.e[0].k!=='one'&&MIX0.includes(String(r.n||'').trim())));
+function admGen(i,on){const e=ADM[i].e[0];if(on)e.g=1;else delete e.g;const k=$('mk'+i);if(k)k.checked=mixOn(ADM[i]);admTouch()}
+function admMix(i,on){const e=ADM[i].e[0];e.k=on?'mix':'one';if(on){delete e.g;const g=$('mg'+i);if(g)g.checked=false}admTouch()}
 function admFilter(v){S.admq=v;const q=v.toLowerCase().trim();let n=0;document.querySelectorAll('#mlist .mcard').forEach(c=>{const h=!!q&&!c.dataset.n.includes(q);c.hidden=h;if(!h)n++});const c=$('admc');if(c)c.textContent=n+(q?' of '+ADM.length:'')+' merchants'}
 
 const setSub=(row,t,none)=>{const sp=row.querySelector('.sub');if(sp){sp.textContent=t||'Not calculated yet';sp.classList.toggle('none',!t||!!none)}};
@@ -4825,7 +4932,7 @@ async function saveLists(){if(ADMP){const o={};Object.keys(PUSHT0).forEach(k=>{c
   const seen=new Set(),rows=[],bad=[],noi=[],dupi=[];
   ADM.forEach(r=>{const n=r.n.trim();if(!n||seen.has(n))return;seen.add(n);
     const dup=new Set();r.e.forEach((x,k)=>{if(k){const t=String(x.t||'').trim().toLowerCase();if(!t&&(x.m||'').trim())noi.push(n);else if(t){if(dup.has(t))dupi.push(n+' / '+x.t);dup.add(t)}}});
-    const e=r.e.filter((x,k)=>!k||String(x.t||'').trim()).map((x,k)=>{const t=String(x.m||'').split(/[\s,;]+/).filter(Boolean);t.forEach(q=>{if(!/^\d{4}$/.test(q))bad.push(n+' "'+q+'"')});const o={c:c.includes(x.c)?x.c:'Other',m:t.filter(q=>/^\d{4}$/.test(q)).join(', ')};if(k){o.t=String(x.t).trim();if(x.i)o.i=x.i;o.s=x.s||''}else if(x.g)o.g=1;return o});rows.push({n,e})});
+    const e=r.e.filter((x,k)=>!k||String(x.t||'').trim()).map((x,k)=>{const t=String(x.m||'').split(/[\s,;]+/).filter(Boolean);t.forEach(q=>{if(!/^\d{4}$/.test(q))bad.push(n+' "'+q+'"')});const o={c:c.includes(x.c)?x.c:'Other',m:t.filter(q=>/^\d{4}$/.test(q)).join(', ')};if(k){o.t=String(x.t).trim();if(x.i)o.i=x.i;o.s=x.s||''}else if(x.g)o.g=1;else if(x.k)o.k=x.k;return o});rows.push({n,e})});
   const ibad=Object.keys(ADMI).filter(k=>ADMI[k].mcc&&!/^\d{4}$/.test(ADMI[k].mcc)).map(k=>ITEMS[k].t+' "'+ADMI[k].mcc+'"');
   if(noi.length)return err('Add the thing they buy for every MCC code. Check: '+[...new Set(noi)].slice(0,4).join(', '),'lmsg');
   if(dupi.length)return err('A thing can only be listed once per merchant: '+dupi.slice(0,3).join(', '),'lmsg');
@@ -4838,7 +4945,7 @@ async function saveLists(){if(ADMP){const o={};Object.keys(PUSHT0).forEach(k=>{c
   for(const k of Object.keys(ADMI)){const v=ADMI[k];if(!v.s){const x=await calcSub(ITEMS[k].t,v.mcc);v.s=x.s;v.c=x.c}}
   if(lm)lm.textContent='';
   MERCH.splice(0,MERCH.length,...rows.map(r=>r.n));Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.keys(MM).forEach(k=>delete MM[k]);
-  rows.forEach(r=>{MCAT[r.n]=r.e[0].c;if(!r.e[0].g)delete r.e[0].g;if(r.e.length>1||r.e[0].m||r.e[0].g)MM[r.n]=r.e});
+  rows.forEach(r=>{MCAT[r.n]=r.e[0].c;if(!r.e[0].g)delete r.e[0].g;if(r.e.length>1||r.e[0].m||r.e[0].g||r.e[0].k)MM[r.n]=r.e});
   const im={};Object.keys(ADMI).forEach(k=>{const v=ADMI[k],cc=c.includes(v.c)?v.c:IBASE[k].c;if(cc!==IBASE[k].c||v.mcc!==(IBASE[k].mcc||'')||v.s!==IBASE[k].s)im[k]={c:cc,mcc:v.mcc,s:v.s}});applyIM(im);
   CATS.splice(0,CATS.length,...c);ADM=null;ADMC=null;ADMI=null;S.admDirty=false;S.abk=0;saveDB();S.res=null;render();return await pushShared()}
 /* ---------- forgiving search: typo-tolerant matching used by every search box ----------
@@ -6520,7 +6627,7 @@ function scanRes0(r){
 function qrDone(t){const r=parseUpi(t);if(r&&r.kind!=='other'){S.lockT=Date.now();lockFx()}else hap();S.scan=r;S.scanMsg='';S.scSel=0;S.scanAmt=r&&+r.am>0?String(r.am):'';const e=$('scres');if(e){e.innerHTML=scanRes();swInit()}const m=$('scm');if(m)m.textContent='';setTimeout(()=>{const t=document.querySelector('#scres .lpsw')||$('scres');if(t)window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-12),behavior:calm()?'auto':'smooth'})},120)}
 function qrText(){const v=($('qrt')||{}).value;if(!v||!v.trim()){err('Paste a UPI link or type a 4-digit MCC.','scm');return}stopCam();qrDone(v)}
 function scanUse(){const r=S.scan;if(!r||!r.mc)return;const i=mccInfo(r.mc),cat=CATS.includes(i.cat)?i.cat:'Other';
-  stopCam();S.useOther=true;S.q='Other';S.other={n:(r.pn||'UPI merchant').slice(0,60),c:cat,mcc:r.mc};S.form.ch='offline';if(+r.am>0)S.amt=String(r.am);S.tab='pick';S.res=null;S.note='';render();go()}
+  stopCam();S.useOther=true;S.q='Other';S.other={n:(r.pn||'UPI merchant').slice(0,60),c:cat,mcc:r.mc,src:r.kind==='mcc'?'typed':'qr'};S.form.ch='offline';if(+r.am>0)S.amt=String(r.am);S.tab='pick';S.res=null;S.note='';render();go()}
 function loadJsQR(){return new Promise((res,rej)=>{if(window.jsQR)return res(window.jsQR);const urls=['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js'];
   const next=()=>{const u=urls.shift();if(!u)return rej(new Error('load'));const sc=document.createElement('script');sc.src=u;sc.onload=()=>window.jsQR?res(window.jsQR):next();sc.onerror=next;document.head.appendChild(sc)};next()})}
 let LIBFAIL=false;
