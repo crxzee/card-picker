@@ -2557,6 +2557,31 @@ html.rail .gnav .gb svg{width:24px!important;height:24px!important}html.rail .gc
 :root:not([data-theme=dark]) .tapg circle{fill:rgba(20,20,20,.16);stroke-opacity:.5}
 .mgen{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px;padding:12px 14px;border:1px solid var(--ln2);border-radius:14px}
 .mgen label{display:flex;flex-direction:column;gap:3px;font-size:14px;cursor:pointer}.mgen small{color:var(--mu);font-size:12.5px;line-height:1.4;font-weight:500}.mgen label{margin:0!important;padding:0}.mgen .sw{flex:none}
+
+/* family requests: boxes and card pictures match the spends list */
+.frq{padding:12px 14px 12px 12px!important;margin:10px 0 0!important;border:1px solid var(--ln)!important;border-radius:16px!important;background:var(--bg)!important}
+.frq:first-of-type{margin-top:0!important}
+.frqh{align-items:center}
+.frq .pp3d.frc3{flex:none;width:82px;perspective:520px;margin-left:6px;position:relative}
+.frq .pp3d.frc3.v{width:46px;margin:0 21px 0 27px}
+.frq .pp3d.frc3::before{content:"";position:absolute;inset:-14% -18%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cc) 55%,transparent),transparent);filter:blur(8px);pointer-events:none}
+.frq .pp3di.adimg-in{border-radius:6px;transform:rotateZ(-6deg) rotateY(-8deg) rotateX(4deg);animation:none;box-shadow:-8px 12px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1),0 0 30px 5px color-mix(in srgb,var(--cc) 85%,transparent)}
+:root:not([data-theme=dark]) .frq .pp3di.adimg-in{box-shadow:-6px 10px 18px rgba(20,30,40,.18),0 0 0 1px rgba(0,0,0,.05),0 0 18px -2px color-mix(in srgb,var(--cc) 40%,transparent)!important}
+@media (max-width:380px){.frq .pp3d.frc3{width:72px}.frq .pp3d.frc3.v{width:40px;margin:0 16px 0 22px}}
+/* light mode: the area around the app is a soft grey, a little darker than the Your Cards box */
+html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#e6e6e9}
+/* bottom bar: big tabs, small Scan QR and Menu circles */
+.gnav{align-items:center!important}
+.gpill{padding:6px!important}
+.gnav .gpill .gb{padding-top:11px!important;padding-bottom:10px!important;font-size:12px;gap:4px}
+.gnav .gpill .gb svg{width:29px!important;height:29px!important}
+.gcirc{width:58px!important;height:58px!important;padding:3px!important;flex:none}
+.gcirc .gb{padding:4px 0 3px!important;gap:2px}
+.gcirc .gb svg{width:21px!important;height:21px!important}
+.gcirc .gb span{font-size:9px!important}
+@media (max-width:400px){.gnav{gap:6px!important}.gnav .gpill .gb{font-size:11px;padding-top:10px!important;padding-bottom:9px!important}.gnav .gpill .gb svg{width:27px!important;height:27px!important}.gcirc{width:52px!important;height:52px!important}.gcirc .gb svg{width:19px!important;height:19px!important}.gcirc .gb span{font-size:8.5px!important}}
+@media (max-width:350px){.gcirc{width:48px!important;height:48px!important}.gnav .gpill .gb svg{width:24px!important;height:24px!important}}
+html.rail .gcirc{width:auto!important;height:auto!important}html.rail .gnav .gpill .gb svg{width:24px!important;height:24px!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3270,7 +3295,7 @@ function reqCard(r){const d=r.data||{},o=frOther(r),mine=frMine(r),hd=isHead(),s
     else if(mine&&st==='paid')acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','open','Sent back. They’ll check the payment.')">Not received</button><button type="button" class="btn famgo" onclick="reqDo('${r.id}','confirmed','Confirmed.')">Confirm</button></div>`;
     else if(mine&&open)acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','cancelled','Request cancelled.')">Cancel</button></div>`}
   const done=!acts&&!(r.kind==='pay'&&st==='paid'&&!mine);
-  return `<div class="frq st-${st}${done?' done':''}" data-rq="${r.id}"><div class="frqh">${c?`<div class="frqc${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}">${faceSVG(c)}</div>`:''}<div class="frqb"><span class="frtop">${top}</span><b class="framt">${rsF(d.amt)}${d.m?` <i>at ${esc(d.m)}</i>`:''}</b><span class="frsub">${esc(d.card||'')}${d.note?' · “'+esc(d.note)+'”':''}</span>${d.sug?`<span class="frsub">Suggested: <b>${esc(shortCard(d.sug.card))}</b></span>`:''}${r.reply?`<span class="frrepl">“${esc(r.reply)}”</span>`:''}<span class="frchip">${(RQST[r.kind]||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div></div>${acts}</div>`}
+  return `<div class="frq st-${st}${done?' done':''}" data-rq="${r.id}"><div class="frqh">${c?`<div class="pp3d frc3${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" style="--cc:${glowOf(c)}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`:''}<div class="frqb"><span class="frtop">${top}</span><b class="framt">${rsF(d.amt)}${d.m?` <i>at ${esc(d.m)}</i>`:''}</b><span class="frsub">${esc(d.card||'')}${d.note?' · “'+esc(d.note)+'”':''}</span>${d.sug?`<span class="frsub">Suggested: <b>${esc(shortCard(d.sug.card))}</b></span>`:''}${r.reply?`<span class="frrepl">“${esc(r.reply)}”</span>`:''}<span class="frchip">${(RQST[r.kind]||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div></div>${acts}</div>`}
 function famReqHTML(){const todo=reqTodo(),ids=new Set(todo.map(r=>r.id)),rest=FREQ.filter(r=>!ids.has(r.id)),live=rest.filter(r=>r.status==='open'||r.status==='paid'),old=rest.filter(r=>!(r.status==='open'||r.status==='paid')).slice(0,S.frAll?30:4);
   let h='';if(isHead())h+=`<button type="button" class="btn famreqb" onclick="famPayReq()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Request money</button>`;
   if(todo.length)h+=`<h2 class="hs">Needs you <span class="frn">${todo.length}</span></h2><div class="box frbox">${todo.map(reqCard).join('')}</div>`;
