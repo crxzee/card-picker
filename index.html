@@ -2677,6 +2677,21 @@ html.rail .gcirc{aspect-ratio:auto;align-self:center!important}
 /* page titles added to Vault, Milestones and Scan QR: proper spacing in dark mode, no repeated heading */
 .hzt{margin:6px 2px 18px}
 #app .hzdup{display:none!important}
+/* add-on cards */
+.crow.cr2{flex-wrap:wrap}
+.aost{flex:0 0 100%;display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:-2px 0 6px;font-size:13px;color:var(--mu)}
+.aost span{margin-right:auto;padding-left:4px}
+.aost button{width:32px;height:32px;border-radius:50%;border:1px solid var(--ln2);background:var(--bg);color:var(--tx);font:inherit;font-size:18px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.aost button:disabled{opacity:.35;cursor:default}
+.aost b{min-width:16px;text-align:center;color:var(--tx);font-size:15px}
+.aopick{margin:10px 0 12px}.aopick>span{display:block;font-size:13px;margin-bottom:8px}
+.aopl{display:flex;flex-wrap:wrap;gap:8px}
+.aoc{border:1px solid var(--ln2);background:var(--bg);color:var(--tx);font:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.aoc.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.aosec label{display:block;margin:10px 0 6px;font-size:13px;font-weight:700}.aosec .two{display:flex;gap:10px;margin-top:14px}.aosec .two>*{flex:1}
+.aoaddb{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+/* ads: the colour strip stays inside the rounded box */
+.res.adres{overflow:hidden}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3222,7 +3237,7 @@ async function sbPush(){const m=me();if(!SB||!SBU||!m)return;const mm={...m};['v
   const {error}=await SB.from('user_state').upsert({user_id:SBU.id,data:{member:mm,hist:S.hist||[],v:1},updated_at:new Date().toISOString()});
   if(error){S.sbOff=1;clearTimeout(SBT);SBT=setTimeout(sbPush,8000)}else S.sbOff=0}
 /* ---------- Families (Stage 2) ---------- */
-const FKEYS=['cards','limits','ms','msOn','off','pv','noRupay','rp','upi','upiR','ppupi','prepays','gvAdj','gvAdjLog','spUsed','own'];
+const FKEYS=['cards','limits','ms','msOn','off','pv','noRupay','rp','upi','upiR','ppupi','prepays','gvAdj','gvAdjLog','spUsed','own','addon'];
 let FAM=null,FST=null;
 const inFam=()=>!!(ON&&FAM&&FAM.family);
 const isHead=()=>!inFam()||!!(SBU&&FAM.family.head_id===SBU.id);
@@ -3487,7 +3502,7 @@ function reqPop(r){const d0=r.data||{},o=r.__who||frOther(r),c=cardById(d0.cid);
   hap&&hap()}
 /* family cards ranked for this exact spend, using the same maths as Picker */
 function sugList(r){const d0=r.data||{},f={...(S.form||{}),m:d0.m||'Other',c:d0.c||'Other',i:''},a=+d0.amt||0;
-  return myCards().map(c=>{let x={r:0,v:0};try{const sc=score(c,f);x.r=sc.r||0;x.v=a>0?earn(c,sc.r,a).v:0}catch(e){}return {c,r:x.r,v:x.v,mine:c.id===d0.cid}}).sort((a,b)=>b.v-a.v||b.r-a.r)}
+  return aoUniqC(myCards()).map(c=>{let x={r:0,v:0};try{const sc=score(c,f);x.r=sc.r||0;x.v=a>0?earn(c,sc.r,a).v:0}catch(e){}return {c,r:x.r,v:x.v,mine:c.id===d0.cid}}).sort((a,b)=>b.v-a.v||b.r-a.r)}
 function reqPopEnd(msg,quiet){if(!RPOP)return;clearInterval(RPOP.t);const d=RPOP.d;RPOP=null;if(d&&d.isConnected)fxClose(d);if(msg)toast(msg);setTimeout(reqPopNext,350)}
 /* sender: full screen "waiting for the head" with a one-minute ring */
 function waitShow(r,demo){waitEnd(1);const d0=r.data||{},h=demo?{name:'Parth'}:famHead();const el=document.createElement('div');el.className='wscr';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','wst');
@@ -3784,9 +3799,9 @@ function capApply(c0,x,a,v,f,nt){const k=pk(c0),c=k===1?c0:{...c0,base:c0.base*k
   return v}
 /* milestone reward: reward divided by goal is the rate; the reward is a fixed pot, so it stops once the unclaimed part is used up */
 const MS_RES=false; /* milestone rewards in results: switched off for now */
-const msElig=id=>(me().ms||[]).filter(t=>t.card===id&&t.unit==='₹'&&t.show!==false&&+t.rw>0&&+(t.marks[0]||{}).t>0).map(t=>{const g=+t.marks[0].t,rw=+t.rw,c=Math.min(Math.max(+t.cur||0,0),g);return{t,g,rw,left:rw*(1-c/g),rem:g-c}}).filter(e=>e.left>0).sort((a,b)=>a.rem-b.rem||(b.rw/b.g)-(a.rw/a.g));
+const msElig=id=>(me().ms||[]).filter(t=>t.card===aoBase(id)&&t.unit==='₹'&&t.show!==false&&+t.rw>0&&+(t.marks[0]||{}).t>0).map(t=>{const g=+t.marks[0].t,rw=+t.rw,c=Math.min(Math.max(+t.cur||0,0),g);return{t,g,rw,left:rw*(1-c/g),rem:g-c}}).filter(e=>e.left>0).sort((a,b)=>a.rem-b.rem||(b.rw/b.g)-(a.rw/a.g));
 const msBonus=(id,a)=>{const o={pct:0,b:0,left:0,rw:0,names:[],more:0,id:null},L=msElig(id);if(!L.length)return o;const e=L[0];o.id=e.t.id;o.more=L.length-1;o.names.push(e.t.name);o.pct=e.rw/e.g*100;o.rw=e.rw;o.left=e.left;o.b=a>0?Math.min(e.rw/e.g*a,e.left):0;return o};
-const recommend=()=>{const m=me(),pr=m.prio!==false,ids=m.cards.filter(id=>!(m.off||[]).includes(id)),a=S.amtUsed>0?S.amtUsed:0;const L=ids.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean).map(c=>{const x={c,...score(c,{...S.form,m:effM()})},nt=[];
+const recommend=()=>{const m=me(),pr=m.prio!==false,ids=aoUniq(m.cards.filter(id=>!(m.off||[]).includes(id))),a=S.amtUsed>0?S.amtUsed:0;const L=ids.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean).map(c=>{const x={c,...score(c,{...S.form,m:effM()})},nt=[];
   const r0=x.r;let rb=r0;
   if(a>0){const e0=earn(c,r0,a),f={...S.form,m:effM()};let v=e0.v,pt=e0.pt;
     if(!x.x&&r0>0){const v1=capApply(c,x,a,v,f,nt);if(Math.abs(v1-v)>1e-9){v=v1;rb=v/a*100;const pv=pval(c);pt=pv>0?v/pv:(pt!=null&&e0.v>0?pt*v/e0.v:pt)}}
@@ -3809,11 +3824,11 @@ function cardPicker(sel,ed,q,noOther){q=(q||'').trim().toLowerCase();const mt=c=
   const ok=c=>vis(c)&&mt(c)&&c.id!=='any';const out=[...new Set(CARDS.filter(ok).map(c=>c.bank))].map(b=>{const cs=CARDS.filter(c=>ok(c)&&c.bank===b),n=cs.filter(c=>sel.includes(c.id)).length,op=!!(S.open[b]||q);
   const[t0,c0]=BL[b]||[String(b),'#5b6b69'],bc=BCOL[b]||c0,ini=String(t0).replace(/\b(BANK|CARD|CARDS|SMALL FINANCE|FINANCE)\b/gi,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()||String(b)[0];
   return `<details class="bank bk2"${op?' open':''} ontoggle="if(!this.dataset.q)S.open[this.dataset.b]=this.open;if(this.open&&!this.dataset.l)psList()" data-q="${q?1:''}" data-b="${esc(b)}"${op?' data-l="1"':''}><summary aria-label="${esc(b)}, ${cs.length} card${cs.length>1?'s':''}${n?', '+n+' selected':''}"><span class="bkav" style="background:${bc};color:${fg(bc)}" aria-hidden="true">${esc(ini)}</span><span class="bkt"><b>${esc(b)}</b><small>${cs.length} card${cs.length>1?'s':''}</small></span>${n?`<span class="bksel">${n} selected</span>`:''}<span class="bkchev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="bkcl">${cs.map(c=>{const ee=EXCL[c.id]||{z:[],o:{}},z=ee.z.filter(k=>!(+(ee.o||{})[k]>0)),rd=ee.z.filter(k=>+(ee.o||{})[k]>0),fv=FACEIMG[c.id]&&FACEIMG[c.id].v;
-  return `<div class="crow cr2"><label class="chk ck2"><span class="ckart${fv?' v':''}" aria-hidden="true">${op?faceSVG(c):''}</span><span class="ckt"><b>${esc(c.name)}${c.own?' <em>Custom</em>':''}</b><small>Base ${bt(c)}${z.length?` · No rewards on ${esc(z.join(', '))}`:''}${rd.length?` · Reduced on ${esc(rd.join(', '))}`:''}</small></span><input type="checkbox" class="ckb" value="${c.id}"${sel.includes(c.id)?' checked':''} aria-label="${esc(c.name)}"></label>${ed?`<button class="ed" onclick="limCard('${c.id}')" aria-label="Set credit limit for ${esc(c.name)}">Limit</button>`:''}${ed&&canEd(c)?`<button class="ed" onclick="editCard('${c.id}')" aria-label="Edit ${esc(c.name)}">Edit</button>`:''}</div>`}).join('')}</div></details>`}).join('');
+  return `<div class="crow cr2"><label class="chk ck2"><span class="ckart${fv?' v':''}" aria-hidden="true">${op?faceSVG(c):''}</span><span class="ckt"><b>${esc(c.name)}${c.own?' <em>Custom</em>':''}</b><small>Base ${bt(c)}${z.length?` · No rewards on ${esc(z.join(', '))}`:''}${rd.length?` · Reduced on ${esc(rd.join(', '))}`:''}</small></span><input type="checkbox" class="ckb" value="${c.id}"${sel.includes(c.id)?' checked':''} aria-label="${esc(c.name)}"></label>${(()=>{const na=sel.filter(x=>isAO(x)&&aoBase(x)===c.id).length;return sel.includes(c.id)||na?`<div class="aost"><span>Add-on cards</span><button type="button" onclick="aoStep('${c.id}',-1)" aria-label="One less add-on ${esc(c.name)}"${na?'':' disabled'}>−</button><b aria-live="polite">${na}</b><button type="button" onclick="aoStep('${c.id}',1)" aria-label="Add an add-on ${esc(c.name)}">+</button></div>`:''})()}${ed?`<button class="ed" onclick="limCard('${c.id}')" aria-label="Set credit limit for ${esc(c.name)}">Limit</button>`:''}${ed&&canEd(c)?`<button class="ed" onclick="editCard('${c.id}')" aria-label="Edit ${esc(c.name)}">Edit</button>`:''}</div>`}).join('')}</div></details>`}).join('');
   return out||''
 }
 function psList(){const l=$('plist');if(!l)return;const h=cardPicker(S.pick||[],false,S.psq,!!(me()&&me().setup));l.innerHTML=h||'<p>No cards match your search.</p>';
-  l.querySelectorAll('.chk input').forEach(i=>i.onchange=()=>{S.pick=i.checked?[...new Set([...(S.pick||[]),i.value])]:(S.pick||[]).filter(x=>x!==i.value);pc()});pc()}
+  l.querySelectorAll('.chk input').forEach(i=>i.onchange=()=>{S.pick=i.checked?[...new Set([...(S.pick||[]),i.value])]:(S.pick||[]).filter(x=>x!==i.value);pc();const r=i.closest('.crow');if(r){const ex=r.querySelector('.aost'),na=(S.pick||[]).filter(x=>isAO(x)&&aoBase(x)===i.value).length;if(i.checked&&!ex){r.insertAdjacentHTML('beforeend',`<div class="aost" style="animation:frin .3s both"><span>Add-on cards</span><button type="button" onclick="aoStep('${i.value}',-1)" aria-label="One less add-on" disabled>−</button><b aria-live="polite">0</b><button type="button" onclick="aoStep('${i.value}',1)" aria-label="Add an add-on">+</button></div>`)}else if(!i.checked&&ex&&!na)ex.remove()}});pc()}
 function pc(){const n=(S.pick||[]).length,e=$('pcnt');document.querySelectorAll('.ptile').forEach(t=>{const on=(S.pick||[]).includes(t.dataset.id);t.classList.toggle('on',on);t.setAttribute('aria-pressed',on)});if(e){e.textContent=n+' selected';e.classList.toggle('on',n>0)}const f=$('pfin');if(f&&me()&&me().setup)f.textContent=n?`Continue with ${n} card${n>1?'s':''}`:'Continue';
   document.querySelectorAll('details.bk2').forEach(d=>{const k=[...d.querySelectorAll('input.ckb')].filter(i=>i.checked).length,sm=d.querySelector('summary'),b=sm.querySelector('.bksel');if(k){if(b)b.textContent=k+' selected';else sm.querySelector('.bkchev').insertAdjacentHTML('beforebegin',`<span class="bksel">${k} selected</span>`)}else if(b)b.remove()})}
 function finishSetup(){if(!(S.pick||[]).length)return err('Pick at least one card.','pmsg');const m=me();coachEnd(true);m.cards=[...S.pick];delete m.setup;delete m.intro;S.pick=null;S.psq='';S.res=null;if(!m.toured){m.toured=1;m.det=1;S.tab='pick';S.q='Swiggy';S.amt='500';S.iq='';S.form.ch='online';S.tryIt=1}const ids=[...m.cards];save();if(!calm()&&!S.editId)wlRun(ids);else{render();window.scrollTo({top:0})}}
@@ -3948,7 +3963,7 @@ async function detSave(){const m=me(),D=S.det||{};let bad=null,saved=0;
   for(const id of m.cards||[]){const d=D[id];if(!d)continue;const ex=$('de_err_'+id);d.err='';if(ex)ex.textContent='';
     const n=String(d.n||'').replace(/\D/g,''),e=String(d.e||'').trim(),c=String(d.c||'').trim(),why=n||e||c?(!/^\d{13,19}$/.test(n)?'Enter the full card number (13 to 19 digits).':!/^(0[1-9]|1[0-2])\/\d{2}$/.test(e)?'Enter the expiry as MM/YY.':c&&!/^\d{3,4}$/.test(c)?'CVV must be 3 or 4 digits.':''):'';
     if(why){bad=bad||id;d.open=true;d.err=why;if(ex)ex.textContent=why;continue}
-    if(d.l){setLimit(id,d.l);const l=m.limits&&m.limits[id];if(l){l.u=Math.min(+String(d.u||0).replace(/[^0-9.]/g,'')||0,l.a);l.t=Date.now()}saved++}
+    if(d.l){setLimit(id,d.l);const l=m.limits&&m.limits[aoBase(id)];if(l){l.u=Math.min(+String(d.u||0).replace(/[^0-9.]/g,'')||0,l.a);l.t=Date.now()}saved++}
     if(n){try{if(!PW&&!(await askPw()))throw 0;const v=await vlock(PW,{n,e,c});v.l4=n.slice(-4);m.vault=m.vault||{};m.vault[id]=v;d.n='';d.e='';d.c='';saved++}catch(x){bad=bad||id;d.err='Could not save the card details. Try again.';if(ex)ex.textContent=d.err}}}
   save();if(bad){detRefresh();const e=$('dtc_'+bad);if(e)e.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});return}detDone(true)}
 function detDone(did){dwOpen()}
@@ -4211,7 +4226,7 @@ function adHTML(A,G,pv){A=A||S.ad;G=G||(A&&A.g)||adSlots()[0]||ADS;const c=A&&ca
   <div class="trow">${typeBadge(c)}<span class="adtag">#Ad</span></div>
   <div class="row"><div><b>${esc(G.nm||cname(c))}</b><div class="mu">${G.r>0?(G.rn||'Up to this much back'):A.v!=null&&A.a>0?'You could have earned this on this purchase':'What this card earns here'}</div></div>
   <div class="rwd"><div class="rate">${G.r>0?'<small class="adup">up to</small>':''}${rr(A.r)}%</div>${A.v!=null&&A.a>0?`<div class="gain">${inr2(A.v)}</div><div class="mu">on ${inr2(A.a)}</div>`:''}</div></div>
-  <div class="adcta"><a class="btn sm" href="${esc(G.url||'#')}" target="_blank" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()${pv?';event.preventDefault();toast(\'Preview: this opens your referral link.\')':''}" aria-label="Apply now (opens in a new tab)">Apply now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button type="button" class="lnkb inl" onclick="${pv?'adWhyPrev()':'adWhy()'}">Why should I get this card?</button></div></div></div></div>`}
+  <div class="adcta"><a class="btn sm" href="${esc(G.url||'#')}" target="_blank" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()${pv?';event.preventDefault();toast(\'Preview: this opens your referral link.\')':''}" aria-label="Apply now (opens in a new tab)">Apply now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><button type="button" class="lnkb inl" onclick="${pv?'adWhyPrev()':'adWhy()'}">Why this card?</button></div></div></div></div>`}
 function adWhy(A,G,pv){A=A||S.ad;G=G||(A&&A.g)||adSlots()[0]||ADS;let d=$('discov');if(d)d.remove();const c=cardById((A||{}).id);if(!c)return;const W=(G.why||[]).filter(x=>String(x).trim());
   d=document.createElement('div');d.id='discov';d.className='popbg';d.onclick=e=>{if(e.target===d)d.remove()};
   d.innerHTML=`<div class="popbox whybox" role="dialog" aria-modal="true" aria-labelledby="whyh"><div class="poph">${popBk("$('discov').remove()")}<span class="adtag" style="margin-right:auto">#Ad</span>${popX("$('discov').remove()")}</div>
@@ -4376,7 +4391,7 @@ const inr2=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const resLim=()=>S.res?S.res.length:0;
 function selCard(i){if(!S.res||!S.res[i])return;if(S.sel!==i)clearCd();S.sel=i;if(S.saved){S.saved=false;render();return}
   document.querySelectorAll('.res[data-ri]').forEach(e=>{const j=+e.dataset.ri;e.classList.toggle('sel',j===i);e.setAttribute('aria-pressed',j===i)});
-  const l=$('swl');if(l)l.textContent='Swipe to confirm';const t=$('swt');if(t)t.setAttribute('aria-label','Swipe right to confirm you used '+S.res[i].c.name+'. Press Enter to confirm.');const sw=$('swp'),dd=$('cdd'+i);if(sw&&dd)dd.after(sw);cdFill()}
+  const l=$('swl');if(l)l.textContent='Swipe to confirm';const t=$('swt');if(t)t.setAttribute('aria-label','Swipe right to confirm you used '+S.res[i].c.name+'. Press Enter to confirm.');const sw=$('swp'),dd=$('cdd'+i);if(sw&&dd)dd.after(sw);document.querySelectorAll('.aopick').forEach(x=>x.remove());if(sw)sw.insertAdjacentHTML('beforebegin',aoPickHTML(S.res[i].c));cdFill()}
 function logIt(){usedIt()}
 
 /* ---------- sidebar ---------- */
@@ -4578,7 +4593,7 @@ function toast(t){const d=document.createElement('div');d.textContent=t;if(/(sav
 const GONE=['kmyntra']; /* discontinued cards, removed everywhere */
 function applyCat(x){
   const mine=CARDS.filter(c=>c.own),ow={};mine.forEach(c=>{if(EXCL[c.id])ow[c.id]=EXCL[c.id]});
-  CARDS.splice(0,CARDS.length,...x.cards.filter(c=>!GONE.includes(c.id)),...mine);(S.members||[]).forEach(m=>{if(m.cards)m.cards=m.cards.filter(id=>!GONE.includes(id))});Object.keys(EXCL).forEach(k=>delete EXCL[k]);Object.assign(EXCL,x.excl||{},ow);
+  CARDS.splice(0,CARDS.length,...x.cards.filter(c=>!GONE.includes(c.id)),...mine);(S.members||[]).forEach(m=>{if(m.cards)m.cards=m.cards.filter(id=>!GONE.includes(aoBase(id)))});Object.keys(EXCL).forEach(k=>delete EXCL[k]);Object.assign(EXCL,x.excl||{},ow);
   if(Array.isArray(x.cats)&&x.cats.length)CATS.splice(0,CATS.length,...x.cats);
   if(Array.isArray(x.merch)&&x.merch.length)MERCH.splice(0,MERCH.length,...x.merch);
   if(x.mcat){Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.assign(MCAT,x.mcat);Object.keys(MM).forEach(k=>delete MM[k]);Object.assign(MM,x.mm||{});applyIM(x.im)}
@@ -4687,7 +4702,7 @@ function admAds(){if(!ADMA){ADMA={on:!!ADS.on,every:+ADS.every||4,slots:adSlots(
    ${g.url&&!/^https:\/\//i.test(g.url)?'<p class="err">The link must start with https:// or this ad won’t show.</p>':''}
    <label for="adw${i}">Why get this card? (one reason per line)</label><textarea id="adw${i}" rows="6" oninput="ADMA.slots[${i}].why=this.value.split(String.fromCharCode(10));admTouch()">${esc((g.why||[]).join('\n'))}</textarea>
    <label for="adwa${i}">Benefits checked on</label><input type="text" id="adwa${i}" maxlength="30" placeholder="e.g. Dec 2026" value="${esc(g.whyAt||'')}" oninput="ADMA.slots[${i}].whyAt=this.value;admTouch()">
-   <details class="adpd" ontoggle="if(this.open){adFit();requestAnimationFrame(adFit)}"><summary>Preview</summary><div id="adprev${i}">${adPrevHTML(i)}</div><button type="button" class="btn ghost" onclick="adWhyPrev(${i})">Preview “Why should I get this card?”</button></details></div>`}).join('')}
+   <details class="adpd" ontoggle="if(this.open){adFit();requestAnimationFrame(adFit)}"><summary>Preview</summary><div id="adprev${i}">${adPrevHTML(i)}</div><button type="button" class="btn ghost" onclick="adWhyPrev(${i})">Preview “Why this card?”</button></details></div>`}).join('')}
   <button type="button" class="btn ghost" onclick="ADMA.slots.push({id:'',url:'',why:[],whyAt:'',on:true});admTouch();renderAdm()">+ Add another card ad</button>`}
 function adminPage(){admInit();const at=S.at||'merch',tabs=[['merch','Merchants'],['items','Items'],['mcc','MCC codes'],['cards','Cards'],['cats','Categories'],['rupay','RuPay merchants'],['ads','Ads'],['sparks','Slice Sparks'],['notes','Notifications']];
   return `<header class="admbar"><button type="button" class="ed" id="admback" onclick="admBack()">← Back</button><h1>Admin</h1></header>
@@ -4796,10 +4811,10 @@ function pickOther(){S.useOther=true;S.q='Other';S.oshow=true;const i=$('mq');if
 function pickM(n){S.useOther=false;S.q=n;S.form.m=n;const i=$('mq');if(i)i.value=n;err('','qerr');upd()}
 
 /* ---------- credit limit ---------- */
-const lim=id=>(me()&&me().limits&&me().limits[id])||null;
+const lim=id=>(me()&&me().limits&&me().limits[aoBase(id)])||null;
 const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));if(m<1)return'just now';if(m<60)return m+(m===1?' minute':' minutes')+' ago';const h=Math.round(m/60);if(h<24)return h+(h===1?' hour':' hours')+' ago';const d=Math.round(h/24);return d+(d===1?' day':' days')+' ago'};
-function setLimit(id,v){const m=me();m.limits=m.limits||{};const t=String(v).replace(/[^0-9.]/g,'');if(t===''){delete m.limits[id];return}const a=+t,o=m.limits[id];if(!o||o.a!==a)m.limits[id]={a,t:Date.now(),u:o&&o.u?Math.min(o.u,a):0}}
+function setLimit(id,v){const m=me();m.limits=m.limits||{};const t=String(v).replace(/[^0-9.]/g,'');if(t===''){delete m.limits[aoBase(id)];return}const a=+t,o=m.limits[aoBase(id)];if(!o||o.a!==a)m.limits[aoBase(id)]={a,t:Date.now(),u:o&&o.u?Math.min(o.u,a):0}}
 const limHTML=id=>{const l=lim(id);return l?`<div class="mu lim">Credit limit <b>${inr(l.a)}</b> <button type="button" class="info" title="Credit limit updated ${ago(l.t)}" aria-label="Credit limit updated ${ago(l.t)}" onclick="toast('Credit limit updated '+ago(${l.t}))">!</button></div>`:''};
 function limCard(id){S.limId=id;S.editId='__lim';renderSide()}
 function limEditor(){const c=CARDS.find(x=>x.id===S.limId)||{name:'Card'},l=lim(S.limId);
@@ -4893,8 +4908,8 @@ const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='M
 const canLater=()=>me().payLater!==false;
 function entTs(x){if(x.ts)return x.ts;const y=new Date().getFullYear();let t=Date.parse(x.d+' '+y);if(isNaN(t))return Date.now();if(t>Date.now()+864e5)t=Date.parse(x.d+' '+(y-1));return t}
 const entDT=x=>(x.d||'')+(x.hasT?', '+new Date(x.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?(am|pm)/i,m=>' '+m.trim().toLowerCase()):'');
-function entCard(x){return CARDS.find(c=>c.id===x.cid)||CARDS.find(c=>c.name===x.card)}
-function swipeHTML(){const x=S.res[S.sel];return `<div class="swp" id="swp"><span class="swl" id="swl">Swipe to confirm</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you used ${esc(x.c.name)}. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>`}
+function entCard(x){return CARDS.find(c=>c.id===x.cid)||(isAO(x.cid)?aoMake(x.cid):null)||CARDS.find(c=>c.name===x.card)}
+function swipeHTML(){const x=S.res[S.sel];return aoPickHTML(x.c)+`<div class="swp" id="swp"><span class="swl" id="swl">Swipe to confirm</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you used ${esc(x.c.name)}. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>`}
 /* ---------- SmartBuy gift cards: what an HDFC card earns on GyFTR / Woohoo brand vouchers, and what's left this month ----------
    Rules checked Dec 2026 (HDFC SmartBuy & GyFTR terms, reported by LiveFromALounge, CardAdvisor, Gizbot):
    m = reward multiplier on vouchers, vc = monthly bonus-point cap for vouchers (since 1 Jul 2026), oc = overall SmartBuy monthly bonus cap, dc = daily bonus cap.
@@ -4910,8 +4925,8 @@ const gvModes=b=>{const o=gvO(b),m=[];if(o.x)m.push('x');if(o.d)m.push('d');retu
 const gvFp=b=>gvO(b).f||0;
 const gvFee=(b,a)=>Math.round(a*gvFp(b)*1.18)/100;
 const gvLim=b=>{const x=GVB.find(y=>y[0].toLowerCase()===String(b||'').trim().toLowerCase());return x?x[1]:0};
-const gvCards=()=>myCards().filter(c=>GVR[c.id]);
-const gvMine=(cid,day)=>{const now=new Date(),mk=mKey(now.getTime()),dk=now.toDateString();return S.hist.filter(e=>e.gv&&e.cid===cid&&mKey(e.ts)===mk&&(!day||new Date(e.ts).toDateString()===dk))};
+const gvCards=()=>aoUniqC(myCards()).filter(c=>GVR[c.id]);
+const gvMine=(cid,day)=>{const now=new Date(),mk=mKey(now.getTime()),dk=now.toDateString();return S.hist.filter(e=>e.gv&&aoBase(e.cid)===aoBase(cid)&&mKey(e.ts)===mk&&(!day||new Date(e.ts).toDateString()===dk))};
 function gvCalc(cid,b,a,md){const c=cardById(cid),R=GVR[cid];if(!c||!R||!(a>0))return null;md=md||'x';const mon=gvMine(cid),today=gvMine(cid,1),bLim=gvLim(b),bUsed=mon.filter(e=>e.gv.b.toLowerCase()===String(b).trim().toLowerCase()).reduce((t,e)=>t+e.amt,0);
   const d=md==='d'?gvO(b).d:0,disc=Math.round(a*d)/100,paid=a-disc;
   const o={c,R,a,md,d,disc,paid,bLim,bUsed,bLeft:bLim?Math.max(0,bLim-bUsed):null,over:bLim?Math.max(0,a-(bLim-bUsed)):0};
@@ -5154,7 +5169,7 @@ function swInit(){const t=$('swt'),p=$('swp');if(!t||!p)return;let sx=0,dx=0,max
   t.onpointerup=end;t.onpointercancel=end}
 function swDone(){{const p0=$('swp');if(p0&&p0.dataset.act==='gv'&&!p0.classList.contains('done')){p0.classList.add('done');p0.style.setProperty('--f','1');const t0=$('swt');if(t0)t0.style.transform='translateX('+(p0.clientWidth-t0.offsetWidth-8)+'px)';hap();burst(t0||p0);setTimeout(gvConfirm,260);return}}{const p0=$('swp');if(p0&&p0.dataset.act==='scantap'&&!p0.classList.contains('done')){p0.classList.add('done');p0.style.setProperty('--f','1');const t0=$('swt');if(t0)t0.style.transform='translateX('+(p0.clientWidth-t0.offsetWidth-8)+'px)';hap();setTimeout(scanTapUsed,220);return}}{const p0=$('swp');if(p0&&p0.dataset.act==='scan'&&!p0.classList.contains('done')){p0.classList.add('done');p0.style.setProperty('--f','1');const t0=$('swt');if(t0)t0.style.transform='translateX('+(p0.clientWidth-t0.offsetWidth-8)+'px)';try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}setTimeout(scanSwiped,220);return}}const p=$('swp'),t=$('swt');if(!p||p.classList.contains('done'))return;p.classList.add('done');p.style.setProperty('--f','1');if(t)t.style.transform='translateX('+(p.clientWidth-t.offsetWidth-8)+'px)';try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}burst(t||p);setTimeout(usedIt,200)}
 function usedIt(){if(S.saved||!S.res||!S.res[S.sel])return;const m=me(),x=S.res[S.sel],amt=S.amtUsed>0?S.amtUsed:0;
-  const e={id:uid(),ts:Date.now(),cid:x.c.id,who:m.name,m:S.eff||S.form.m,c:S.form.c,ch:S.form.ch,card:x.c.name,amt,rw:amt?(x.v!=null?x.v:earn(x.c,x.r,amt).v):0,d:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),pay:amt?'due':''};
+  const cc=aoChosen(x.c);const e={id:uid(),ts:Date.now(),cid:cc.id,who:m.name,m:S.eff||S.form.m,c:S.form.c,ch:S.form.ch,card:cc.name,amt,rw:amt?(x.v!=null?x.v:earn(x.c,x.r,amt).v):0,d:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),pay:amt?'due':''};
   S.hist.push(e);S.saved=true;S.lastId=e.id;save();render();payOpen(e.id,'done')}
 /* confetti */
 let CF=null;
@@ -5478,7 +5493,7 @@ function detailsTab(){const cs=myCards();
 /* ---------- milestones tab ---------- */
 const UNITS=[['₹','₹ spend'],['points','Points'],['miles','Miles'],['count','Count']];
 const fmtU=(n,u)=>{n=Math.round((+n||0)*100)/100;return u==='₹'?inr2(n):Number(n).toLocaleString('en-IN')+(u==='count'?'':' '+u)};
-const msOf=id=>(me().ms||[]).filter(t=>t.card===id);
+const msOf=id=>(me().ms||[]).filter(t=>t.card===aoBase(id));
 const FLAG='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',CHK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function specHTML(t){const mk=t.marks.filter(k=>+k.t>0).sort((a,b)=>a.t-b.t);if(!mk.length)return '<p class="mu">Add at least one milestone target.</p>';
   const max=Math.max(+t.cur||0,mk[mk.length-1].t,1),pc=Math.min(100,(+t.cur||0)/max*100);
@@ -5512,7 +5527,7 @@ function msForm(){const e=S.mse,d=e.d,sy=unitSym(d.unit);
   
   ${d.marks.length>1?`<label>Other goals on this tracker</label>${d.marks.map((k,i)=>i?`<div class="mrow2"><input type="text" value="${esc(k.l)}" placeholder="Name" aria-label="Goal name" oninput="S.mse.d.marks[${i}].l=this.value"><input type="text" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(k.t))}" placeholder="Goal" aria-label="Goal amount" oninput="S.mse.d.marks[${i}].t=nf(this)"><button class="ed" onclick="S.mse.d.marks.splice(${i},1);render()" aria-label="Remove goal">✕</button></div>`:'').join('')}`:''}
   <p class="err" id="msm"></p><button class="btn" onclick="msSave()">Save</button><button class="btn ghost" onclick="S.mse=null;render()">Cancel</button>${e.id?`<button class="btn ghost dng" onclick="msDel()">${e.del?'Tap again to delete':'Delete this milestone'}</button>`:''}</div>`}
-function msTab(){const cs=myCards();
+function msTab(){const cs=myCards().filter(c=>!c.addon);
   if(!cs.length)return '<div class="box"><p style="margin:0">No cards selected yet. Open the menu and tap Select new cards.</p></div>';
   return `<div class="box" style="padding-top:6px"><p class="mu">Track a spend goal on each card, like a fee waiver. Update the progress yourself whenever you like. Use Sync milestones to link milestones on the same card that share the same spend.</p>${cs.map(c=>{const ts=msOf(c.id),ed=S.mse&&S.mse.card===c.id;
     return acc('m'+c.id,esc(c.name),`${ts.map(t=>ed&&S.mse.id===t.id?msForm():trackerHTML(t)).join('')}${ed&&!S.mse.id?msForm():''}${ed?'':S.msy&&S.msy.card===c.id?msyHTML():`<button class="ed" style="width:100%;margin-top:8px" onclick="msyOpen('${c.id}')">Sync milestones</button><button class="ed" style="width:100%;margin-top:8px" onclick="msNew('${c.id}')">Add a milestone</button>`}`,ed||(S.msy&&S.msy.card===c.id),ts.length?ts.length+(ts.length>1?' trackers':' tracker'):'')}).join('')}</div>`}
@@ -5539,16 +5554,16 @@ function popDet(id){const v=(me().vault||{})[id],cd=S.cd&&S.cd.id===id?S.cd:null
   if(!on)return `<div class="plr"><b>Card details</b>${eye}</div><div class="cdp"><div class="cdr"><span class="mu">Card number</span><b>•••• •••• •••• ${esc(v.l4)}</b></div><div class="cdr"><span class="mu">Expiry</span><b>••/••</b></div><div class="cdr"><span class="mu">CVV</span><b>•••</b></div></div>`;
   return `<div class="plr"><b>Card details</b>${eye}</div>${cdDrop(id)}`}
 function popRender(){const id=S.pop,c=cardById(id);let d=$('pop');if(!id||!c){if(d)d.remove();return}
-  const bk=S.popEd&&lim(id);const h=`<div class="popbox" role="dialog" aria-modal="true" aria-label="${esc(cname(c))}"><div class="poph"><button type="button" class="popx popbk" onclick="${bk?'S.popEd=false;popRender()':'popClose()'}" aria-label="${bk?'Back without saving':'Back'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><b class="popn">${esc(cname(c))}</b><button type="button" class="popx popbk" onclick="popClose()" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${cardArt(c,false)}<div class="popsec"><b class="popt">Limit usage</b>${popLim(id)}${S.popEd||!lim(id)?`<button type="button" class="btn ghost popsetb" onclick="popSettings('${id}')">Card settings</button>`:''}</div>${isSlice(c)?`<div class="popsec" id="psp" data-n="${SPARKS.filter(x=>!spExp(x)).length}">${sparkSec()}</div>`:''}<div class="popsec" id="pcd">${popDet(id)}</div><button type="button" class="btn ghost popdone" onclick="popClose()">Done</button></div>`;
+  const bk=S.popEd&&lim(id);const h=`<div class="popbox" role="dialog" aria-modal="true" aria-label="${esc(cname(c))}"><div class="poph"><button type="button" class="popx popbk" onclick="${bk?'S.popEd=false;popRender()':'popClose()'}" aria-label="${bk?'Back without saving':'Back'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><b class="popn">${esc(cname(c))}</b><button type="button" class="popx popbk" onclick="popClose()" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${cardArt(c,false)}<div class="popsec"><b class="popt">Limit usage</b>${popLim(id)}${S.popEd||!lim(id)?`<button type="button" class="btn ghost popsetb" onclick="popSettings('${id}')">Card settings</button>`:''}</div>${isSlice(c)?`<div class="popsec" id="psp" data-n="${SPARKS.filter(x=>!spExp(x)).length}">${sparkSec()}</div>`:''}<div class="popsec" id="pcd">${popDet(id)}</div>${aoSec(id)}<button type="button" class="btn ghost popdone" onclick="popClose()">Done</button></div>`;
   if(!d){d=document.createElement('div');d.id='pop';d.className='popbg';d.onclick=e=>{if(e.target===d)popClose()};document.body.appendChild(d)}
   d.innerHTML=h}
 function openPop(id){S.pop=id;S.popEd=false;popRender()}
 function popSettings(id){popClose();S.side=true;S.sec='cards';editCard(id);renderSide()}
 function popClose(){const id=S.pop;S.pop=null;S.popEd=false;if(S.cd&&S.cd.id===id)hideCd();const d=$('pop');if(d){d.id='';fxClose(d)}}
-function popSave(id){const lv=$('pl').value,uv=$('pu').value;setLimit(id,lv);const m=me(),l=m.limits&&m.limits[id];if(l){l.u=Math.min(+String(uv).replace(/[^0-9.]/g,'')||0,l.a);l.t=Date.now()}save();S.res=null;S.popEd=false;popRender();dRefresh();toast('Limit saved')}
+function popSave(id){const lv=$('pl').value,uv=$('pu').value;setLimit(id,lv);const m=me(),l=m.limits&&m.limits[aoBase(id)];if(l){l.u=Math.min(+String(uv).replace(/[^0-9.]/g,'')||0,l.a);l.t=Date.now()}save();S.res=null;S.popEd=false;popRender();dRefresh();toast('Limit saved')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.pop&&!document.querySelector('[aria-label="Enter password"]'))popClose()});
 /* ---------- coverflow scroller (Card details) ---------- */
-function cardById(id){return CARDS.find(c=>c.id===id)}
+function cardById(id){return CARDS.find(c=>c.id===id)||(isAO(id)?aoMake(id):undefined)}
 function covHTML(cs){if(!cs.length)return'';const n=cs.length,lp=n>1,r=lp?Math.ceil(6/n):1,sets=lp?5:1,per=n*r;let it=[];for(let k=0;k<sets*r;k++)it=it.concat(cs);
   return `<div class="covw"><div class="cov" tabindex="0" onkeydown="if(event.key==='ArrowLeft'){event.preventDefault();covStep(this,-1)}else if(event.key==='ArrowRight'){event.preventDefault();covStep(this,1)}" role="list" aria-label="Your cards, scroll sideways"${lp?` data-loop="${per}" data-sets="${sets}"`:''}>${it.map((c,i)=>`<div class="covs" role="listitem" data-id="${c.id}"${i>=n?' aria-hidden="true"':''} onclick="covGo(this)"><div class="covi">${cardArt(c,false)}</div></div>`).join('')}</div><div class="covn" aria-live="polite"></div></div>`}
 function covNear(cv){const r=cv.getBoundingClientRect(),mid=r.left+r.width/2;let bi=0,bd=1e9;for(let i=0;i<cv.children.length;i++){const b=cv.children[i].getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);if(d<bd){bd=d;bi=i}}return {i:bi,d:bd}}
@@ -5860,12 +5875,42 @@ function bkHide(){const l=$('bkl');if(l)l.hidden=true}
 /* ---------- scan & pay with a RuPay credit card on UPI ---------- */
 const isRupay=c=>{if(!c)return false;const o=(me()||{}).rupay||{};if(c.id in o)return!!o[c.id];return /rupay/i.test(c.name+' '+(c.note||''))};
 function scanList(r,i){const cat=i&&okCat(i.cat)?i.cat:'Other',a=+S.scanAmt>0?+S.scanAmt:0,f={m:r.pn||'',c:cat,ch:'offline'};
-  return myCards().filter(c=>!(me().off||[]).includes(c.id)&&isRupay(c)).map(c=>{const x=score(c,f),u=upiRate(c);let r=+x.r||0,n=x.n;if(u.r!=null&&!x.x&&r>0){r=+u.r;n=rr(r)+'% on UPI'+(u.own?' (your setting)':'')}if(u.min>0&&a&&a<u.min){r=0;n='Earns nothing on UPI under '+inr2(u.min)}else if(u.min>0)n+=' · from '+inr2(u.min);return{c,r,n,v:a?earn(c,r,a).v:null}}).sort((p,q)=>q.r-p.r)}
+  return aoUniqC(myCards()).filter(c=>!(me().off||[]).includes(c.id)&&isRupay(c)).map(c=>{const x=score(c,f),u=upiRate(c);let r=+x.r||0,n=x.n;if(u.r!=null&&!x.x&&r>0){r=+u.r;n=rr(r)+'% on UPI'+(u.own?' (your setting)':'')}if(u.min>0&&a&&a<u.min){r=0;n='Earns nothing on UPI under '+inr2(u.min)}else if(u.min>0)n+=' · from '+inr2(u.min);return{c,r,n,v:a?earn(c,r,a).v:null}}).sort((p,q)=>q.r-p.r)}
 /* UPI reward rate for a RuPay card: your own setting, else the card's shared setting, else a built-in default; null means same as the card's normal rate */
 const UPIDEF={idfcindigo:{r:0.5}};
+/* ---------- add-on cards: a second (third…) copy of a card you hold, id "<card>~<n>" ----------
+   Each copy has its own nickname, name on card and saved card number; limit, milestones and caps stay with the main card. */
+var AOX={},AOK=new Set();
+function aoBase(id){return String(id==null?'':id).split('~')[0]}
+function isAO(id){return String(id||'').indexOf('~')>0}
+function aoInfo(id){try{return ((me()||{}).addon||{})[id]||{}}catch(e){return{}}}
+function aoLabel(id){const a=aoInfo(id);return a.k?String(a.k):a.n?String(a.n).trim().split(/\s+/)[0]+'’s add-on':'Add-on'}
+function aoMake(id){if(!isAO(id))return null;const bid=aoBase(id),b=Array.prototype.find.call(CARDS,c=>c.id===bid);if(!b)return null;AOK.add(id);
+  const lb=aoLabel(id),k=lb+'|'+b.name;let o=AOX[id];if(!o||o._b!==b||o._k!==k){o=Object.assign({},b,{id,aob:bid,addon:true,name:b.name+' · '+lb});Object.defineProperty(o,'_b',{value:b});Object.defineProperty(o,'_k',{value:k});AOX[id]=o}return o}
+Object.defineProperty(CARDS,'find',{configurable:true,writable:true,value:function(f,t){const r=Array.prototype.find.call(this,f,t);if(r!==undefined)return r;let ids=[];try{ids=((me()||{}).cards||[]).filter(isAO)}catch(e){}
+  for(const id of new Set([...ids,...AOK])){const o=aoMake(id);if(o&&f.call(t,o))return o}return undefined}});
+/* catalog maps keyed by card id answer for add-on ids with the main card's entry */
+[FACEIMG,FACE,EXCL,GVR,TYPES,ART,PVDEF,UPIDEF].forEach(O=>{try{Object.setPrototypeOf(O,new Proxy(Object.prototype,{get(t,k,r){if(typeof k==='string'&&k.indexOf('~')>0)return O[k.split('~')[0]];return Reflect.get(t,k,r)},has(t,k){if(typeof k==='string'&&k.indexOf('~')>0)return k.split('~')[0] in O;return k in t}}))}catch(e){}});
+/* one copy per card where rewards are compared (they earn the same) */
+function aoUniq(ids){const p={};ids.forEach(id=>{const b=aoBase(id);if(p[b]===undefined||id===b)p[b]=id});return ids.filter(id=>p[aoBase(id)]===id)}
+function aoUniqC(cs){const ids=aoUniq(cs.map(c=>c.id));return cs.filter(c=>ids.includes(c.id))}
+function aoCopies(id){const m=me(),b=aoBase(id);return (m.cards||[]).filter(x=>aoBase(x)===b&&!(m.off||[]).includes(x))}
+function aoChosen(c){const L=aoCopies(c.id),s=(S.aoSel||{})[aoBase(c.id)];return cardById(L.includes(s)?s:L.includes(c.id)?c.id:L[0]||c.id)||c}
+function aoPickHTML(c){const L=aoCopies(c.id);if(L.length<2)return'';const cur=aoChosen(c).id;
+  return `<div class="aopick" role="radiogroup" aria-label="Which copy did you use?"><span class="mu">Which card did you use?</span><div class="aopl">${L.map(id=>`<button type="button" role="radio" aria-checked="${id===cur}" class="aoc${id===cur?' on':''}" onclick="S.aoSel=Object.assign(S.aoSel||{},{'${aoBase(id)}':'${id}'});document.querySelectorAll('.aoc').forEach(b=>{const on=b===this;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})">${isAO(id)?esc(aoLabel(id)):'Main card'}</button>`).join('')}</div></div>`}
+function aoNew(bid,list){let n=2;while(list.includes(bid+'~'+n))n++;return bid+'~'+n}
+function aoStep(bid,d){const L=S.pick||[];if(d>0){if(!L.includes(bid)&&!L.some(x=>aoBase(x)===bid))L.push(bid);const id=aoNew(bid,[...L,...(me().cards||[])]);let at=-1;L.forEach((x,i)=>{if(aoBase(x)===bid)at=i});L.splice(at+1,0,id)}
+  else{const a=L.filter(x=>aoBase(x)===bid&&isAO(x)).pop();if(a){L.splice(L.indexOf(a),1)}}S.pick=L;hap&&hap();if($('plist'))psList();else renderSide()}
+function aoAdd(bid){if(famGuard())return;const m=me();const id=aoNew(bid,m.cards||[]);let at=-1;(m.cards||[]).forEach((x,i)=>{if(aoBase(x)===bid)at=i});m.cards.splice(at+1,0,id);save();S.res=null;popClose();setTimeout(()=>{render();openPop(id)},260);toast('Add-on card added. Give it a name below.')}
+function aoSave(id){if(famGuard())return;const m=me();m.addon=m.addon||{};const k=($('aok').value||'').trim().slice(0,30),n=($('aon').value||'').trim().slice(0,40);m.addon[id]={k,n};save();S.res=null;popRender();render();toast('Saved')}
+function aoDel(id){if(famGuard())return;const m=me();m.cards=(m.cards||[]).filter(x=>x!==id);if(m.addon)delete m.addon[id];if(m.vault)delete m.vault[id];save();S.res=null;popClose();render();toast('Add-on card removed.')}
+function aoSec(id){const c=cardById(id);if(!c||!(me().cards||[]).includes(id))return'';if(isAO(id)){const a=aoInfo(id);
+  return `<div class="popsec aosec"><b class="popt">Add-on card</b><p class="mu">Shares the main card’s limit, milestones and reward caps.</p><label for="aok">Nickname</label><input type="text" id="aok" maxlength="30" value="${esc(a.k||'')}" placeholder="e.g. Mom’s add-on"><label for="aon">Name on card</label><input type="text" id="aon" maxlength="40" value="${esc(a.n||'')}" placeholder="As printed on the card"><div class="two"><button type="button" class="btn" onclick="aoSave('${id}')">Save</button><button type="button" class="btn ghost" onclick="aoDel('${id}')">Remove add-on</button></div></div>`}
+  if(c.id==='any')return'';const n=aoCopies(id).filter(isAO).length;return `<div class="popsec aosec"><button type="button" class="btn ghost aoaddb" onclick="aoAdd('${id}')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add an add-on card${n?` <span class="mu">(${n} already)</span>`:''}</button></div>`}
+
 function upiRate(c){const u=(me().upiR||{})[c.id];if(u&&(u.r!=null||u.min>0))return{r:u.r,min:u.min||0,own:true};const k=c.upr||UPIDEF[c.id];return k?{r:k.r??null,min:k.min||0}:{r:null,min:0}}
 function tapList(r,i){const cat=i&&okCat(i.cat)?i.cat:'Other',a=+S.scanAmt>0?+S.scanAmt:0,f={m:r.pn||'',c:cat,ch:'offline'};
-  return myCards().filter(c=>!(me().off||[]).includes(c.id)).map(c=>{const x=score(c,f),rt=+x.r||0;return{c,r:rt,n:x.n,v:a?earn(c,rt,a).v:null}}).sort((p,q)=>q.r-p.r)}
+  return aoUniqC(myCards()).filter(c=>!(me().off||[]).includes(c.id)).map(c=>{const x=score(c,f),rt=+x.r||0;return{c,r:rt,n:x.n,v:a?earn(c,rt,a).v:null}}).sort((p,q)=>q.r-p.r)}
 function scMode(){const m=me();if(m.scMode)return m.scMode;return myCards().some(c=>isRupay(c)&&!(m.off||[]).includes(c.id))?'upi':'tap'}
 function scModeSet(v){me().scMode=v;S.scSel=0;save();hap();scanRefresh()}
 const SIC={store:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg>',
@@ -6483,14 +6528,14 @@ let SMS=null;
 function smsRead(text,src){if(!S.auth||!me()){S.inSms=text;return}const p=smsParse(text);
   if(!p){SMS={st:'bad',t:String(text||'').slice(0,400)};smsRender();return}
   const r=smsMatch(p);SMS={st:r.c?'ready':'pick',p,c:r.c||null,guess:!!r.guess,pick:r.pick||[],src};if(r.c)smsApply();else smsRender()}
-function smsApply(){const p=SMS.p,c=SMS.c,m=me();m.limits=m.limits||{};const o=m.limits[c.id]?{...m.limits[c.id]}:null;
+function smsApply(){const p=SMS.p,c=SMS.c,m=me();m.limits=m.limits||{};const o=m.limits[aoBase(c.id)]?{...m.limits[aoBase(c.id)]}:null;
   if(p.l4){m.smsmap=m.smsmap||{};m.smsmap[p.l4]=c.id}
   let a=o?+o.a||0:0,u=o?+o.u||0:0;if(p.tot)a=p.tot;
   if(p.avl!=null){if(!a){SMS={...SMS,st:'needlim',prev:o};smsRender();return}u=Math.max(0,a-p.avl)}
   else if(p.amt!=null)u=Math.max(0,u+(p.pay?-p.amt:p.amt));
-  if(a)u=Math.min(u,a);m.limits[c.id]={...(o||{}),a,u,t:Date.now(),src:'sms'};SMS={...SMS,st:'done',prev:o,u0:o?+o.u||0:0,u,a};save();render();smsRender()}
-function smsSetLim(){const i=$('smsl'),v=+String(i&&i.value||'').replace(/[^0-9.]/g,'');if(!(v>0)){toast('Add the card’s total credit limit.');return}const m=me();m.limits=m.limits||{};m.limits[SMS.c.id]={...(m.limits[SMS.c.id]||{}),a:v,u:0,t:Date.now()};smsApply()}
-function smsUndo(){const m=me();if(SMS&&SMS.c){if(SMS.prev)m.limits[SMS.c.id]=SMS.prev;else delete m.limits[SMS.c.id];save();render()}smsClose();toast('Undone. The limit is back to what it was.')}
+  if(a)u=Math.min(u,a);m.limits[aoBase(c.id)]={...(o||{}),a,u,t:Date.now(),src:'sms'};SMS={...SMS,st:'done',prev:o,u0:o?+o.u||0:0,u,a};save();render();smsRender()}
+function smsSetLim(){const i=$('smsl'),v=+String(i&&i.value||'').replace(/[^0-9.]/g,'');if(!(v>0)){toast('Add the card’s total credit limit.');return}const m=me();m.limits=m.limits||{};m.limits[aoBase(SMS.c.id)]={...(m.limits[aoBase(SMS.c.id)]||{}),a:v,u:0,t:Date.now()};smsApply()}
+function smsUndo(){const m=me();if(SMS&&SMS.c){if(SMS.prev)m.limits[aoBase(SMS.c.id)]=SMS.prev;else delete m.limits[aoBase(SMS.c.id)];save();render()}smsClose();toast('Undone. The limit is back to what it was.')}
 function smsClose(){SMS=null;const d=$('smsov');if(d)d.remove()}
 async function smsPaste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(t&&smsParse(t)){smsRead(t,'clip');return}SMS={st:'paste',t};smsRender()}
 function smsRender(){if(!SMS){smsClose();return}let d=$('smsov');if(!d){d=document.createElement('div');d.id='smsov';d.className='popbg';d.onclick=e=>{if(e.target===d)smsClose()};document.body.appendChild(d)}
@@ -6506,7 +6551,7 @@ function smsRender(){if(!SMS){smsClose();return}let d=$('smsov');if(!d){d=docume
       <p class="smsdl ${d0>0?'up':d0<0?'down':''}">${d0>0?`Used went up by <b>${inr2(d0)}</b>`:d0<0?`Used went down by <b>${inr2(-d0)}</b>`:'No change in used amount'}${SMS.guess?` · matched by bank name`:''}</p>
       <button type="button" class="btn" onclick="smsClose()">Done</button><button type="button" class="payundo" onclick="smsUndo()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>${SMS.guess?`<button type="button" class="lnkb" onclick="SMS={...SMS,st:'pick',pick:myCards()};smsUndoSilent();smsRender()">Wrong card?</button>`:''}`}
   d.innerHTML=`<div class="popbox paybox smsbox" role="dialog" aria-modal="true" aria-labelledby="smst">${b}</div>`;if(SMS.st==='done')countUps(d);const f=d.querySelector('textarea,#smsl');if(f)f.focus()}
-function smsUndoSilent(){const m=me();if(SMS&&SMS.c){if(SMS.prev)m.limits[SMS.c.id]=SMS.prev;else delete m.limits[SMS.c.id];save();render()}}
+function smsUndoSilent(){const m=me();if(SMS&&SMS.c){if(SMS.prev)m.limits[aoBase(SMS.c.id)]=SMS.prev;else delete m.limits[aoBase(SMS.c.id)];save();render()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SMS)smsClose()});
 /* incoming SMS from the share sheet (?text=) or a link (?sms=) */
 (()=>{try{const q=new URLSearchParams(location.search),t=q.get('sms')||q.get('text')||'';if(t){S.inSms=[q.get('title'),t].filter(Boolean).join(' ');history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}})();
@@ -6577,7 +6622,7 @@ const TRV={asOf:'Dec 2026',
     {ids:['magnus','burgundy'],t:'Card-only payments on Axis Travel EDGE have been paused, so check that the 5X shows before you pay, or book direct.'},
     {ids:['amexplatinumtravel','amexgold','amexmrcc','amexsmartearn','amexplatreserve','amexplatinum'],t:'American Express closed Reward Multiplier on 30 September 2026, so MakeMyTrip and other travel bookings now earn the base rate.'}
   ]};
-function tvOptions(kind,brand,intl,amt){amt=+amt||0;const cs=myCards().filter(c=>c.id!=='any'&&!(me().off||[]).includes(c.id)),out=[],B=brand&&brand!=='Any';
+function tvOptions(kind,brand,intl,amt){amt=+amt||0;const cs=aoUniqC(myCards()).filter(c=>c.id!=='any'&&!(me().off||[]).includes(c.id)),out=[],B=brand&&brand!=='Any';
   cs.forEach(c=>{const cand=[],f={ch:'online',c:'Travel'};
     const d=score(c,{...f,m:B?brand:'__none__'}),dsp=B&&isSlice(c)?sparkBonus(c.id,brand,amt):null;cand.push({sp:dsp,r:(+d.r||0)+(dsp?dsp.bp:0),how:B?`Book on ${TRV.web[brand]||brand}`:(kind==='flight'?'Book on the airline’s website':'Book on the hotel’s website'),n:d.n,kind:'direct',x:d.x});
     TRV.ota[kind].forEach(m=>{if(MCAT[m]===undefined&&!/edge|unbox/i.test(m))return;const s=score(c,{...f,m}),sp=isSlice(c)&&!s.x?sparkBonus(c.id,m,amt):null,rs=+s.r+(sp?sp.bp:0);if((rs>+d.r+.01||sp)&&!s.x)cand.push({sp,r:rs,how:m==='Axis Travel EDGE'&&/^(atlas|horizon)$/.test(c.id)?(kind==='flight'?'Book direct on the airline’s website':'Book direct on the hotel’s website')+' (or Axis Travel EDGE)':`Book on ${m}`,n:s.n,kind:'ota',m:m==='Axis Travel EDGE'&&/^(atlas|horizon)$/.test(c.id)?'':m})});
