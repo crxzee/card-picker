@@ -2775,7 +2775,7 @@ html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((1
 .cfwhy b{font-weight:700}
 .cftip{margin:8px 0 0;font-size:13px;line-height:1.45;text-align:center}
 .cflg{display:flex;flex-direction:column;margin:16px 0 0;border:1px solid var(--ln);border-radius:14px;overflow:hidden}
-.cflr{display:grid;grid-template-columns:auto 68px 1fr;align-items:center;gap:4px 10px;padding:9px 12px;font-size:13px;line-height:1.35;color:var(--mu)}
+.cflr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 12px;padding:9px 12px;font-size:13px;line-height:1.35;color:var(--mu)}
 .cflr+.cflr{border-top:1px solid var(--ln)}
 .cflr b{color:var(--tx);font-weight:700;white-space:nowrap}
 .cflr.on{background:color-mix(in srgb,var(--cf) 12%,transparent)}
@@ -2784,12 +2784,29 @@ html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((1
 .cfact{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .cfact .btn{flex:1 1 120px;margin:0;white-space:nowrap}
 .cflr .cfd{gap:2px}.cflr .cfd i{width:10px;height:5px}
-@media (max-width:360px){.cflr{grid-template-columns:auto 1fr;gap:5px 8px}.cflr>span:last-child{grid-column:1/-1}.cfact .btn{flex-basis:100%}}
+@media (max-width:360px){.cfact .btn{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.cfm.rin,.cfm.rin .cfd i.on,.cfbox .cfhero .cfd i.on{animation:none}}
 /* admin: main MCC code row */
 .mmcr .mmc{flex:1;min-width:0;position:relative}
 .mmcr input{margin:0;width:100%}
 .mmcr .acl{left:auto;right:0}
+
+/* picker results: tighter, no empty columns */
+.pkrh{margin:18px 0 8px}
+.res .row.pkrow{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"img tx rw" "ft ft ft";column-gap:12px;row-gap:6px;align-items:center;min-height:0!important}
+.res .row.pkrow>.pp3d{grid-area:img}
+.res .row.pkrow>.pktx{grid-area:tx}
+.res .row.pkrow>.rwd{grid-area:rw;align-self:center}
+.pkft{grid-area:ft;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px}
+.pkft>.about{margin:0;grid-column:1}
+.pkft>.cdbtn{margin:0;grid-column:2;grid-row:1;align-self:start}
+.pkft>:not(.about):not(.cdbtn){grid-column:1/-1}
+.pkft:not(:has(.about)) .cdbtn{grid-column:1/-1;justify-self:end}
+.cfrow{margin:8px 0 0}
+.pkft .cdb{white-space:nowrap}
+.pkft:has(.about[open])>.about{grid-column:1/-1}
+.pkft:has(.about[open])>.cdbtn{grid-column:1/-1;grid-row:2;justify-self:end;margin-top:10px}
+.pkft:not(:has(.about,.lim,.cdb)){display:none}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4411,7 +4428,7 @@ function render(){{const _a=document.getElementById('app');if(_a)_a.classList.re
       const le=S.saved&&S.hist.find(q=>q.id===S.lastId),SWX=S.saved?`<p class="mu">Marked as used. ${le&&le.amt?`<button type="button" class="lnkb inl" onclick="payOpen('${le.id}','pay')">Pay now</button> or `:''}<button type="button" class="lnkb inl" onclick="tab('history')">see History</button>.</p>`:swipeHTML()+famAskBtn();
       if(S.tryIt===2)h+=TRYD();h+='<h2 class="pkrh">Best match</h2>';
       h+=S.res.slice(0,resLim()).map((x,i)=>`<div class="res${i===S.sel?' sel':''}${S.fresh?' rin':''}" data-ri="${i}" style="--i:${i+1}" role="button" tabindex="0" aria-pressed="${i===S.sel}" onclick="selCard(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selCard(${i})}"><div class="band" style="background:${x.c.col}"></div><div class="in">
-      <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.hp?'<span class="tag" style="background:none;border:1px solid var(--ac);color:var(--ac)">Higher priority</span>':''}${typeBadge(x.c)}${msTag(x)}${x.sp?'<span class="tag sptag">⚡ Spark applied</span>':''}</div>${msPopHTML(x)}<div class="row pkrow"><div class="pp3d tvcard${FACEIMG[x.c.id]&&FACEIMG[x.c.id].v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(x.c)}<span class="adshine"></span></div></div><div class="pktx"><b>${esc(cname(x.c))}</b>${l4tag(x.c.id)}${ownTag(x.c.id)}<div class="mu">${x.x?'<b>Excluded.</b> ':''}${esc(x.n)}</div>${x.sp?'':aboutHTML(x.c)+limHTML(x.c.id)+`<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div>`}</div><div class="rwd"><div class="rate">${rr(x.r)}%</div>${S.amtUsed>0?(()=>{const e={v:x.v!=null?x.v:earn(x.c,x.r,S.amtUsed).v},e0={pt:x.v!=null?x.pt:earn(x.c,x.r,S.amtUsed).pt};return `<div class="gain">${inr2(e.v)}</div>${e0.pt!=null?`<div class="mu">${fpt(e0.pt)} ${ptu(x.c)}</div>`:''}<div class="mu">on ${inr2(S.amtUsed)}</div>`})():''}</div></div>${x.sp?spBox(x)+aboutHTML(x.c)+limHTML(x.c.id)+SLBTN()+`<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div>`:''}</div></div><div class="cddrop" id="cdd${i}">${i===S.sel?cdDrop(x.c.id):''}</div>${i===S.sel?SWX:''}`).reduce((A,h1,i)=>A+h1+(i===0&&S.ad?adHTML():'')+(i===0&&S.res.length>1?'<h2 class="pkrh">Other cards</h2>':''),'')+(resLim()<S.res.length?`<button type="button" class="btn ghost resmore" onclick="S.resAll=1;render()">Show ${S.res.length-resLim()} more card${S.res.length-resLim()>1?'s':''}</button>`:'');
+      <div class="trow">${i===0?'<span class="tag">Recommended card</span>':''}${x.hp?'<span class="tag" style="background:none;border:1px solid var(--ac);color:var(--ac)">Higher priority</span>':''}${typeBadge(x.c)}${msTag(x)}${x.sp?'<span class="tag sptag">⚡ Spark applied</span>':''}</div>${msPopHTML(x)}<div class="row pkrow"><div class="pp3d tvcard${FACEIMG[x.c.id]&&FACEIMG[x.c.id].v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(x.c)}<span class="adshine"></span></div></div><div class="pktx"><b>${esc(cname(x.c))}</b>${l4tag(x.c.id)}${ownTag(x.c.id)}<div class="mu">${x.x?'<b>Excluded.</b> ':''}${esc(x.n)}</div></div><div class="rwd"><div class="rate">${rr(x.r)}%</div>${S.amtUsed>0?(()=>{const e={v:x.v!=null?x.v:earn(x.c,x.r,S.amtUsed).v},e0={pt:x.v!=null?x.pt:earn(x.c,x.r,S.amtUsed).pt};return `<div class="gain">${inr2(e.v)}</div>${e0.pt!=null?`<div class="mu">${fpt(e0.pt)} ${ptu(x.c)}</div>`:''}<div class="mu">on ${inr2(S.amtUsed)}</div>`})():''}</div>${x.sp?'':`<div class="pkft">${aboutHTML(x.c)}<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div>${limHTML(x.c.id)}</div>`}</div>${x.sp?spBox(x)+aboutHTML(x.c)+limHTML(x.c.id)+SLBTN()+`<div class="cdbtn" id="cdb${i}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">${i===S.sel?cdBtn(x.c.id):''}</div>`:''}</div></div><div class="cddrop" id="cdd${i}">${i===S.sel?cdDrop(x.c.id):''}</div>${i===S.sel?SWX:''}`).reduce((A,h1,i)=>A+h1+(i===0&&S.ad?adHTML():''),'')+(resLim()<S.res.length?`<button type="button" class="btn ghost resmore" onclick="S.resAll=1;render()">Show ${S.res.length-resLim()} more card${S.res.length-resLim()>1?'s':''}</button>`:'');
     }
   }
   if(S.tab==='home')h+=homeTab();
@@ -4524,7 +4541,8 @@ function confOpen(){const f=S.conf;if(!f)return;let d=$('cfov');if(d)d.remove();
   const acts=top?'':((f.k==='typed'||unk)?`<button type="button" class="btn ghost" onclick="confClose();tab('scan')">Scan QR</button>`:'')+(f.k==='typed'?'':`<button type="button" class="btn ghost" onclick="confReport()">${unk?'Help us improve':'Send us the code'}</button>`);
   d.innerHTML=`<div class="popbox cfbox" role="dialog" aria-modal="true" aria-labelledby="cfh"><div class="poph"><span></span><b>Confidence</b>${popX('confClose()')}</div>
     <div class="cfhero cl${f.l}">${cfDash(f.l,' big')}<h2 id="cfh">${CFL[f.l]}</h2></div>
-    <p class="cfwhy">Every shop’s category code (MCC) is set by its payment gateway. This shows how sure we are that we’ve matched it: the more we know about the merchant and what you’re buying, the higher it goes.</p>
+    <p class="cfwhy">Confidence shows how sure PiKa is that it has this purchase right. PiKa Miles isn’t 100% accurate, but it always does its best to give you the right answer.</p>
+    <div class="cflg" role="list" aria-label="Confidence levels">${[5,4,3,2,1].map(l=>`<div class="cflr cl${l}${l===f.l?' on':''}" role="listitem"${l===f.l?' aria-current="true"':''}>${cfDash(l)}<b>${CFL[l]}</b></div>`).join('')}</div>
     <div class="cfact">${acts}<button type="button" class="btn" id="cfok" onclick="confClose()">Got it</button></div></div>`;
   document.body.appendChild(d);document.addEventListener('keydown',confEsc);setTimeout(()=>{const b=$('cfok');if(b)b.focus({preventScroll:true})},60)}
 function confEsc(e){if(e.key==='Escape')confClose()}
