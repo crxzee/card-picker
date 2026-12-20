@@ -2456,17 +2456,7 @@ html.rail .gcirc{width:auto!important}
 .btn.flgo.ready{background:#e5383b!important;color:#fff!important;border-color:#e5383b!important}.flgo.ready .flfill{opacity:0}
 .flbox .btn.ghost{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.flli li{animation:none}.flgo.run .flfill{transition:none}}
-/* light mode Home: monochrome black backdrop behind the boxes */
-html.homemono:not([data-theme=dark]),html.homemono:not([data-theme=dark]) body{background:#000}
-html.homemono:not([data-theme=dark]) #app{background:#000!important;border-color:#000!important;box-shadow:none!important}
-html:not([data-theme=dark]) #app,html:not([data-theme=dark]) body{transition:background-color .35s ease}
-html.homemono:not([data-theme=dark]) #app>.bar{color:#fff}
-html.homemono:not([data-theme=dark]) #app>.bar :is(.hd,.hd *){color:#fff}
-html.homemono:not([data-theme=dark]) #app>.bar button{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.18)!important;color:#fff!important}
-html.homemono:not([data-theme=dark]) #app>.bar button svg{color:#fff;stroke:currentColor}
-html.homemono:not([data-theme=dark]) #app .hgreet{color:rgba(255,255,255,.55)}html.homemono:not([data-theme=dark]) #app .hgreet b{color:#fff}
-html.homemono:not([data-theme=dark]) #app .ptools{color:#fff}
-html.homemono:not([data-theme=dark]) #app .pslot .pstrip{background:#fff}
+
 /* statement v2: grouped by day, icons, bold amounts */
 .stday{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--mu)}.stday b{font-size:12.5px;color:var(--mu);font-variant-numeric:tabular-nums}
 .stl{display:flex;flex-direction:column;border-radius:18px;border:1px solid var(--ln);background:var(--sf);overflow:hidden}
@@ -2480,6 +2470,14 @@ html.homemono:not([data-theme=dark]) #app .pslot .pstrip{background:#fff}
 .stst{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mu)}.stst svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .stst.ok{color:var(--good)}.stst.due{color:#f5b942}:root:not([data-theme=dark]) .stst.due{color:#9a6200}
 .stun{flex:none;width:32px;height:32px;margin-left:-2px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s,color .2s}.stun:active{transform:scale(.9)}.stun svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* light mode: black only outside the app panel */
+html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#000}
+html:not([data-theme=dark]) #app{background:var(--bg)}
+/* theme switch: the new theme grows out of where you tapped */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}::view-transition-old(root){z-index:1}
+.thfade{position:fixed;inset:0;z-index:9999;pointer-events:none;animation:thfade .5s ease forwards}
+@keyframes thfade{from{opacity:1}to{opacity:0}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3897,6 +3895,16 @@ async function doSignup(){const n=$('nm').value.trim(),p=$('pw').value;
   S.members.push({id:'u'+Date.now(),name:n,s,h:await hp(p,s),cards:[],setup:true,intro:1});PW=p;if(bioOK)S.bioPend=1;S.pick=[];S.psq='';authReset();S.active=S.members.length-1;S.auth=true;S.tab='pick';S.res=null;S.msg='';save();render()}
 const themeCur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
 function setTheme(t){if(t==='royal')t='dark';const R=document.documentElement;if(t==='dark'||t==='royal')R.setAttribute('data-theme','dark');else R.removeAttribute('data-theme');if(t==='royal')R.setAttribute('data-skin','royal');else R.removeAttribute('data-skin');document.querySelectorAll('.lens').forEach(l=>l.remove());render();try{localStorage.setItem('cardpicker_theme',t)}catch(e){}renderSide()}
+
+/* theme switch animation: a circle of the new theme grows from the tap (View Transitions), with a soft fade where that isn't supported */
+let THPT=null;addEventListener('pointerdown',e=>{THPT={x:e.clientX,y:e.clientY}},true);
+const _setTheme=setTheme;
+setTheme=function(t){const R=document.documentElement,cur=R.getAttribute('data-theme')==='dark'?'dark':'light',nxt=(t==='dark'||t==='royal')?'dark':'light';
+  if(cur===nxt||calm())return _setTheme(t);
+  const p=THPT||{x:innerWidth/2,y:innerHeight/2},rad=Math.hypot(Math.max(p.x,innerWidth-p.x),Math.max(p.y,innerHeight-p.y));
+  if(document.startViewTransition){try{const vt=document.startViewTransition(()=>_setTheme(t));
+      vt.ready.then(()=>{R.animate({clipPath:[`circle(0px at ${p.x}px ${p.y}px)`,`circle(${rad}px at ${p.x}px ${p.y}px)`]},{duration:700,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{});return}catch(e){}}
+  const f=document.createElement('div');f.className='thfade';f.style.background=cur==='dark'?'#000':'#fff';document.body.appendChild(f);_setTheme(t);setTimeout(()=>f.remove(),520)};
 /* ---------- fingerprint / Face ID (device lock; the password still protects saved card numbers) ---------- */
 let bioOK=false;
 /* Which unlock does this device have? Browsers don't say, so go by the device: recent iPhones use Face ID, iPhones with a
@@ -3998,7 +4006,7 @@ function delAcct(){const b=$('delgo');if(!b||b.disabled)return;clearInterval(DEL
   location.reload()}
 
 /* ---------- main page ---------- */
-function render(){if(!S.auth||S.tab!=='home')document.documentElement.classList.remove('homemono');
+function render(){
   syncFaceColours();
   const a=$('app');if(a&&a.classList.contains('tabin')){a.classList.remove('tabin');clearTimeout(a._ti)} /* only a tab change plays the page-in animation; tab() adds it back right after */
   setTimeout(()=>{const m=S.auth&&me();if(m&&m.pkHint&&!m.det&&!m.setup&&!m.intro&&S.tab==='home'&&!$('pkh')&&!$('dwov'))pkHint()},600);
@@ -4049,7 +4057,7 @@ function render(){if(!S.auth||S.tab!=='home')document.documentElement.classList.
   if(S.tab==='travel')h+=travelTab();
   if(S.tab==='gv')h+=gvTab();
   if(S.tab==='scan')h+=scanTab();
-  h+=navHTML();a.innerHTML=h;segSync();document.documentElement.classList.toggle('homemono',S.tab==='home');
+  h+=navHTML();a.innerHTML=h;segSync();
   const mq=$('mq');if(mq)mq.oninput=()=>{S.q=mq.value;S.useOther=false;err('','qerr');upd()};
   const cc=$('c');if(cc)cc.onchange=()=>S.form.c=cc.value;
   swInit();S.fresh=false;renderSide();scrubInit();wheelInit();adFit();requestAnimationFrame(adFit);
