@@ -2893,6 +2893,8 @@ html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((1
 .aoav img,.aoli .favi img,.aochip .favi img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .aohr.prim .ed.gear{flex:none;width:36px;height:36px;margin-left:auto}
 .aoli .aolib.gear{width:36px;height:36px}
+
+html.rfsh body{opacity:0;transition:opacity .2s ease}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -5155,6 +5157,15 @@ function pinGate(go){if(!ON||!SBU||window.__PIKA_NOPIN){go();return}const p=pinG
 function pinFresh(){try{sessionStorage.setItem('pika_fresh','1')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){PINHID=Date.now();return}
   if(PINHID&&ON&&S.auth&&SBU&&!PINUP&&Date.now()-PINHID>30000&&pinGet()){pinShow('lock',()=>{})}PINHID=0});
+/* Away for more than 6 minutes: reload (which picks up the latest version) and start again on Home.
+   Online, the reload also brings back the PIN lock. */
+const AWAYMS=6*60*1000;let AWAY=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){AWAY=Date.now();return}
+  const t=AWAY;AWAY=0;if(t&&Date.now()-t>AWAYMS)appFresh()});
+addEventListener('pageshow',e=>{if(e.persisted&&AWAY&&Date.now()-AWAY>AWAYMS){AWAY=0;appFresh()}});
+function appFresh(){document.documentElement.classList.add('rfsh');try{S.tab='home';S.side=false;S.pop=null;S.res=null;save()}catch(e){}
+  const go=()=>location.reload();
+  if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>r?Promise.race([r.update(),new Promise(z=>setTimeout(z,1500))]):0).catch(()=>0).then(go);else go()}
 const PIND=['1','2','3','4','5','6','7','8','9','b','0','x'];
 function pinShow(mode,go){const old=$('pinov');if(old)old.remove();PINUP=true;const d=document.createElement('div');d.id='pinov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','pint');
   const st={mode,first:'',val:'',go,busy:false};d._st=st;const p=pinGet()||{},bio=mode==='lock'&&p.b;
