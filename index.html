@@ -2502,6 +2502,18 @@ html:not([data-theme=dark]) #app{background:var(--bg)}
 .sdrepb{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:42px;border-radius:99px;border:1px dashed color-mix(in srgb,var(--tx) 25%,transparent);background:none;color:var(--mu);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.sdrepb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sdform{padding:14px;border-radius:16px;background:color-mix(in srgb,var(--tx) 5%,transparent)}.sdform>b{font-size:15px}.sdform>p.mu{margin:4px 0 6px;font-size:13px;line-height:1.4}.sdform .btn{margin-top:10px}
 .sddone{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--good) 12%,transparent);color:var(--good);font-size:13.5px;font-weight:600}.sddone svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* spend details v2: tiles */
+.sdg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.sdt{display:flex;flex-direction:column;gap:4px;padding:11px 12px;border-radius:14px;background:color-mix(in srgb,var(--tx) 5%,transparent);border:1px solid color-mix(in srgb,var(--tx) 7%,transparent);min-width:0;animation:frin .35s cubic-bezier(.2,.8,.2,1) both}
+.sdt.w{grid-column:1/-1}
+.sdt .sdk{display:flex;align-items:center;gap:6px;width:auto;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}.sdt .sdk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sdt .sdv{text-align:left;font-size:14.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.sdmcc{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:6px;background:var(--tx);color:var(--bg);font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.sdfh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sdfx{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:color-mix(in srgb,var(--tx) 9%,transparent);color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0}.sdfx svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+/* light mode: black frame visible on the sides too */
+html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#000!important}
+@media (max-width:600px){html:not([data-theme=dark]) #app{margin-left:8px!important;margin-right:8px!important;border-radius:26px}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3461,35 +3473,41 @@ async function famRemove(id){const x=famMem(id),nm=x?esc(fnm(x)):'this person';
     go:async()=>{const r=await famCall('family_remove',{p_user:id},'Removed from the family.');if(!r)return false;await famLoad(me());render();return true}})}
 
 /* statement: tap a spend for its details, with a way to report a wrong category */
+/* MCC for a spend: saved one, else the merchant's usual MCC, else the usual MCC for its category (marked as a guess) */
+function mccOf(e){let code=e.mcc;if(!code){const mm=MM[e.m];if(mm&&mm[0]&&mm[0].m)code=mm[0].m;if(!code&&mm){const x=mm.find(y=>y&&y.m&&y.c===e.c);if(x)code=x.m}}
+  if(code&&/^\d{4}$/.test(String(code))){const mi=mccInfo(code);return [String(code),mi.name,0]}
+  const L=MCCL.find(r=>r[2]===e.c);return L?[String(L[0]),L[1],1]:null}
 function stFind(u,id){return histAll().find(e=>e.id===id&&(u==='me'?(!e.__u||e.__mine):e.__u===u))}
 function stOpen(u,id){const e=stFind(u,id);if(!e)return;const c=entCard(e),o=famOf(e),other=o&&!e.__mine,paid=e.pay==='paid',due=e.pay==='due'&&e.amt>0,act=canAct(e),U=e.__u&&!e.__mine?e.__u:'';
   const dt=new Date(e.ts),when=dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+(e.hasT?' · '+dt.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?(am|pm)/i,m=>' '+m.trim().toLowerCase()):'');
-  const I=p=>`<span class="sdi" aria-hidden="true"><svg viewBox="0 0 24 24">${p}</svg></span>`,row=(ic,k,v)=>`<div class="sdr">${I(ic)}<span class="sdk">${k}</span><b class="sdv">${v}</b></div>`;
-  const rate=e.amt>0&&e.rw?(Math.round(e.rw/e.amt*1000)/10)+'%':'';
+  const I=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,tile=(ic,k,v,w)=>`<div class="sdt${w?' w':''}"><span class="sdk">${I(ic)}${k}</span><b class="sdv">${v}</b></div>`;
+  const rate=e.amt>0&&e.rw?(Math.round(e.rw/e.amt*1000)/10)+'%':'',mc=mccOf(e);
   const d=document.createElement('div');d.className='popbg';d.id='sdov';d.onclick=ev=>{if(ev.target===d)fxClose(d)};
   d.innerHTML=`<div class="popbox sdbox" role="dialog" aria-modal="true" aria-labelledby="sdt"><div class="poph"><span></span><b>Spend details</b>${popX("fxClose($('sdov'))")}</div>
     <div class="sdhd">${c?`<div class="sdcard">${gv3d(c)}</div>`:''}<div class="sdamt">${e.amt?inr2(e.amt):'—'}</div><h2 id="sdt">${esc(e.m)}</h2>
       <span class="sdst ${paid?'ok':due?'due':''}">${paid?svI(STRI.ok)+'Paid':due?svI(STRI.due)+'To pay':'Recorded'}</span></div>
-    <div class="sdl">
-      ${row('<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/>','When',esc(when))}
-      ${row('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>','Card',esc(c?cname(c):e.card||'Card'))}
-      ${row('<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>','Category',esc(e.c||'Other')+(e.mcc?` <i class="mu">· MCC ${esc(e.mcc)}</i>`:''))}
-      ${row(e.ch==='offline'?STRI.off:STRI.on,'Paid',e.ch==='offline'?'In-store':'Online')}
-      ${e.rw?row('<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.5 5.8 21l1.4-7L2 9.3l7-.8z"/>','Reward',`<span class="gd">${inr2(e.rw)}</span>${rate?' <i class="mu">· '+rate+'</i>':''}`):''}
-      ${o?row('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>','Spent by',`<span class="sdwho">${avi(o)}${esc(e.__mine?'You':fnm(o))}</span>`):''}
-      ${paid&&e.paidAt?row('<path d="M5 12.5l4.5 4.5L19 7.5"/>','Paid off',esc(new Date(e.paidAt).toLocaleDateString('en-IN',{day:'numeric',month:'short'}))):''}
+    <div class="sdg">
+      ${tile('<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/>','When',esc(when),1)}
+      ${tile('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>','Card',esc(c?shortCard(cname(c)):e.card||'Card'))}
+      ${tile(e.ch==='offline'?STRI.off:STRI.on,'Paid',e.ch==='offline'?'In-store':'Online')}
+      ${tile('<path d="M4 7h16M4 12h16M4 17h10"/>','MCC',mc?`<span class="sdmcc">${mc[0]}</span>${esc(mc[1])}${mc[2]?'<i class="mu"> · usual for '+esc(e.c||'this')+'</i>':''}`:esc(e.c||'Other'),1)}
+      ${e.rw?tile('<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.5 5.8 21l1.4-7L2 9.3l7-.8z"/>','Reward',`<span class="gd">${inr2(e.rw)}</span>${rate?' <i class="mu">· '+rate+'</i>':''}`):''}
+      ${o?tile('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>','Spent by',`<span class="sdwho">${avi(o)}${esc(e.__mine?'You':fnm(o))}</span>`):''}
+      ${paid&&e.paidAt?tile('<path d="M5 12.5l4.5 4.5L19 7.5"/>','Paid off',esc(new Date(e.paidAt).toLocaleDateString('en-IN',{day:'numeric',month:'short'}))):''}
     </div>
     ${act&&due?`<div class="sdbt"><button type="button" class="btn" onclick="fxClose($('sdov'));${U?`famPayOpen('${U}','${e.id}')`:`payOpen('${e.id}','pay')`}">Pay ${inr2(e.amt)}</button><button type="button" class="btn ghost" onclick="fxClose($('sdov'));${U?`famMark('${U}','${e.id}',true)`:`markPaid('${e.id}',true)`}">Mark as paid</button></div>`:''}
     ${act&&paid?`<button type="button" class="btn ghost" onclick="fxClose($('sdov'));${U?`famMark('${U}','${e.id}',false)`:`markPaid('${e.id}',false)`}">Move back to To pay</button>`:''}
-    <div class="sdrep" id="sdrep"><button type="button" class="sdrepb" onclick="stRepOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h11l-1 4h6v9h-9l1-4H4"/></svg>Wrong category? Report it</button></div></div>`;
+    <div class="sdrep" id="sdrep"><button type="button" class="sdrepb" onclick="stRepOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h11l-1 4h6v9h-9l1-4H4"/></svg>Wrong MCC? Report it</button></div></div>`;
   d._e=e;document.body.appendChild(d)}
 function stRepOpen(){const d=$('sdov');if(!d)return;const e=d._e,w=$('sdrep');
-  w.innerHTML=`<div class="sdform"><b>What did your bank show?</b><p class="mu">We showed <b>${esc(e.c||'Other')}</b>${e.mcc?' (MCC '+esc(e.mcc)+')':''} for ${esc(e.m)}. Tell us what your statement or SMS says and we’ll fix it for everyone.</p>
+  w.innerHTML=`<div class="sdform"><div class="sdfh"><b>What did your bank show?</b><button type="button" class="sdfx" aria-label="Close report" onclick="stRepClose()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><p class="mu">We showed <b>${(m=>m?'MCC '+m[0]+' · '+esc(m[1]):esc(e.c||'Other'))(mccOf(e))}</b> for ${esc(e.m)}. Tell us what your statement or SMS says and we’ll fix it for everyone.</p>
     <label for="sdmc">MCC on your statement <span class="mu">(optional)</span></label><input type="text" id="sdmc" inputmode="numeric" maxlength="4" placeholder="e.g. 5411" autocomplete="off">
-    <label for="sdc">Category it should be</label><select id="sdc"><option value="">Not sure</option>${CATS.filter(x=>x!==e.c).map(x=>`<option>${esc(x)}</option>`).join('')}</select>
+    <label for="sdc">Category it should be <span class="mu">(optional)</span></label><select id="sdc"><option value="">Not sure</option>${CATS.filter(x=>x!==e.c).map(x=>`<option>${esc(x)}</option>`).join('')}</select>
     <label for="sdn">Anything else? <span class="mu">(optional)</span></label><input type="text" id="sdn" maxlength="140" placeholder="e.g. statement said Grocery store" autocomplete="off">
     <p class="err" id="sde" role="alert"></p><button type="button" class="btn" onclick="stRepSend()">Send report</button></div>`;
   const f=w.firstElementChild;if(!calm())f.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});setTimeout(()=>{const i=$('sdmc');if(i)i.focus()},100)}
+function stRepClose(){const w=$('sdrep');if(!w)return;const go=()=>{w.innerHTML=`<button type="button" class="sdrepb" onclick="stRepOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h11l-1 4h6v9h-9l1-4H4"/></svg>Wrong MCC? Report it</button>`};
+  const f=w.firstElementChild;if(f&&!calm()&&f.animate)f.animate([{opacity:1},{opacity:0,transform:'translateY(6px)'}],{duration:180,fill:'forwards'}).onfinish=go;else go()}
 function stRepSend(){const d=$('sdov');if(!d)return;const e=d._e,mc=($('sdmc').value||'').trim(),ct=$('sdc').value,nt=($('sdn').value||'').trim();
   if(mc&&!/^\d{4}$/.test(mc))return err('An MCC is 4 digits, like 5411.','sde');if(!mc&&!ct&&!nt)return err('Tell us the MCC, the right category, or a short note.','sde');
   rpReport({kind:'mcc',n:e.m,mc,cat:e.c||'',want:ct,note:nt,card:(entCard(e)?cname(entCard(e)):e.card||''),ch:e.ch||''},true);
@@ -4256,7 +4274,7 @@ function renderSide0(){
     const promo=ppc?`<div class="mpromo"><span class="mpi">${cardArt(ppc)}</span><p>Pre-pay your ${esc(ppc.name)} on UPI</p><button type="button" onclick="closeSide();ppOpen('${ppc.id}')">Pay now</button></div>`
       :`<div class="mpromo"><span class="mpi mpi2">${sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>')}</span><p>Add every card you carry</p><button type="button" onclick="sec('cards')">Add cards</button></div>`;
     sd.innerHTML=`<div class="mtop">${popBk('closeSide()','Close menu')}<button type="button" class="mpill" onclick="S.side=false;tab('contact')">${sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/>')}Support</button></div>
-    <div class="mprof"><span class="mavw"><button type="button" class="mav" onclick="openProf()" aria-label="Open your profile">${avIn(m)}</button><button type="button" class="mcam" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${CAMI}</button></span><div class="mpn"><b>${esc(m.name)}</b><span>${since?shd+'Member since '+since:m.cards.length+' card'+(m.cards.length===1?'':'s')+' in your wallet'}</span></div><button type="button" class="mpen" onclick="openProf()" aria-label="Edit profile"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg></button></div>
+    <div class="mprof"><span class="mavw"><button type="button" class="mav" onclick="openProf()" aria-label="Open your profile">${avIn(m)}</button><button type="button" class="mcam" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${CAMI}</button></span><div class="mpn"><b>${esc(m.name)}</b><span>${since?shd+'Member since '+since:m.cards.length+' card'+(m.cards.length===1?'':'s')+' in your wallet'}</span></div><button type="button" class="mpen" onclick="openProf()" aria-label="Profile and settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
     <nav aria-label="Menu"><div class="mgrp">${li("sec('cards')",sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Cards',m.cards.length)}${li("S.side=false;tab('ms')",sv(NAVI.ms),'Milestones',null)}${ON?li("S.side=false;tab('fam')",sv('<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3.1"/>'),'Family',inFam()?(FAM.members||[]).length:null):''}</div>
     <h3 class="mhd">Spending</h3>${li("S.side=false;tab('stats')",sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),'Stats',null)}${gvCards().length?li("S.side=false;tab('gv')",sv('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/>'),'SmartBuy Tracker',null):''}${li("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI shops',null)}
     <h3 class="mhd">Help &amp; support</h3>${li("S.side=false;tab('help')",sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),'Help',null)}${li("S.side=false;tab('contact')",sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),'Contact us',null)}
