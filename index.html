@@ -2814,6 +2814,39 @@ html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((1
 #app .stg{animation:stgin .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--sd,0ms)}
 @keyframes stgin{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){#app .stg{animation:none}}
+
+/* Vault top: search with an (i), filters side by side, no labels */
+.vtop .vsr{display:flex;align-items:center;gap:10px}
+.vsearch{flex:1;min-width:0;position:relative;display:flex;align-items:center}
+.vsearch svg{position:absolute;left:14px;color:var(--mu);pointer-events:none}
+.vsearch input{margin:0;width:100%;padding-left:42px}
+.vfl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.vfl select{margin:0;min-width:0}
+.vtip{position:relative;flex:none;display:inline-flex}
+.vib{width:36px;height:36px;border-radius:50%;padding:0;display:grid;place-items:center;border:1px solid var(--ln2);background:var(--sf);color:var(--tx);font:700 15px/1 Georgia,serif;font-style:italic;cursor:pointer;transition:border-color .2s,transform .15s}
+.vib:active{transform:scale(.94)}
+.vib:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.vtip.open .vib{border-color:var(--ac);color:var(--ac)}
+.vbub{position:absolute;right:-4px;top:calc(100% + 10px);z-index:40;width:min(280px,calc(100vw - 48px));padding:12px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--rs,var(--bg));box-shadow:0 14px 34px var(--shade);font-size:13.5px;line-height:1.5;color:var(--tx);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .2s ease,transform .25s cubic-bezier(.2,.9,.3,1)}
+.vbub::before{content:"";position:absolute;right:16px;top:-6px;width:10px;height:10px;background:inherit;border-left:1px solid var(--ln);border-top:1px solid var(--ln);transform:rotate(45deg)}
+.vtip.open .vbub{opacity:1;transform:none;pointer-events:auto}
+@media (hover:hover){.vtip:hover .vbub{opacity:1;transform:none;pointer-events:auto}.vtip:hover .vib{border-color:var(--ac);color:var(--ac)}}
+/* add-on cards listed under their main card */
+.selrow.hasao{flex-wrap:wrap}
+.aosub{flex:1 0 100%;min-width:0;box-sizing:border-box;position:relative;margin:8px 0 2px;padding-left:44px;display:flex;flex-direction:column;gap:6px}
+.aosub::before{content:"";position:absolute;left:28px;top:-4px;bottom:22px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--cc) 55%,var(--ln))}
+.aohr{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 6px 6px 10px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);transition:opacity .2s}
+.aohr::before{content:"";position:absolute;left:-15px;top:50%;width:14px;height:2px;background:color-mix(in srgb,var(--cc) 55%,var(--ln))}
+.aohr.prim{background:transparent;border-style:dashed}
+.aohr.off .aonm,.aohr.off .aoav{opacity:.5}
+.aoav{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,var(--sf))}
+.aonm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;overflow-wrap:anywhere}
+.aonm b{font-size:14px;line-height:1.25}
+.aonm small{font-size:12px;color:var(--mu)}
+.aohr .sw{flex:none}
+.aohr .ed.gear{flex:none;width:36px;height:36px}
+.aoc{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;gap:1px}
+.aoc small{font-size:11px;font-weight:600;opacity:.7}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -5029,17 +5062,19 @@ const GEAR='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="
 function cardTog(id,on){const m=me(),o=(m.off||[]).filter(x=>x!==id);if(!on)o.push(id);m.off=o;
   if(S.res&&S.auth){const k=S.res[S.sel]&&S.res[S.sel].c.id;S.res=recommend();const i=S.res.findIndex(x=>x.c.id===k);S.sel=i>=0?i:0}
   save();renderSide();if(S.tab==='pick')render()}
-const selList=()=>{const m=me(),cs=m.cards.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean);
-  return cs.length?cs.map(c=>{const v=(m.vault||{})[c.id];const off=(m.off||[]).includes(c.id);return `<div class="selrow c3row c3s${off?' off':''}" data-id="${c.id}" style="--cc:${liftCol(glowOf(c))}"><button class="drag" aria-label="Move ${esc(c.name)}. Drag, or press the up or down arrow keys." onpointerdown="dragStart(event,'${c.id}')" onkeydown="dragKey(event,'${c.id}')">⋮⋮</button><div class="selmain c3m">${c3d(c)}<div class="c3t"><small class="c3b">${esc(c.bank)}</small><b>${esc(c.name)}</b><small class="mu" style="display:block">Base ${bt(c)}${v?' · Details saved •••• '+esc(v.l4):''}</small></div></div><div class="selbtn"><input type="checkbox" role="switch" class="sw" ${off?'':'checked'} onchange="cardTog('${c.id}',this.checked)" aria-label="Include ${esc(c.name)} in results"><button class="ed gear" onclick="editCard('${c.id}')" aria-label="Settings for ${esc(c.name)}">${GEAR}</button></div></div>`}).join(''):'<p>No cards selected yet. Tap Select new cards to add some.</p>'};
+const aoSub=(c,m)=>{const L=(m.cards||[]).filter(x=>isAO(x)&&aoBase(x)===c.id);if(!L.length)return'';const ini=t=>esc(String(t||'?').trim().charAt(0).toUpperCase());
+  return `<div class="aosub" role="group" aria-label="Card holders for ${esc(c.name)}"><div class="aohr prim"><span class="aoav" aria-hidden="true">${ini(aoPrim(c.id))}</span><div class="aonm"><b>${esc(aoPrim(c.id))}</b><small>Primary card holder</small></div></div>${L.map(id=>{const a=aoInfo(id),off=(m.off||[]).includes(id),lb=aoLabel(id);return `<div class="aohr${off?' off':''}"><span class="aoav" aria-hidden="true">${ini(a.n||a.k||'A')}</span><div class="aonm"><b>${esc(lb)}</b><small>${a.n?'Add-on · '+esc(a.n):'Add-on card'}</small></div><input type="checkbox" role="switch" class="sw" ${off?'':'checked'} onchange="cardTog('${id}',this.checked);this.closest('.aohr').classList.toggle('off',!this.checked)" aria-label="Include ${esc(lb)} in results"><button class="ed gear" onclick="openPop('${id}')" aria-label="Settings for ${esc(lb)}">${GEAR}</button></div>`}).join('')}</div>`};
+const selList=()=>{const m=me(),cs=m.cards.filter(id=>!isAO(id)||!m.cards.includes(aoBase(id))).map(id=>CARDS.find(c=>c.id===id)).filter(Boolean);
+  return cs.length?cs.map(c=>{const v=(m.vault||{})[c.id];const off=(m.off||[]).includes(c.id);const sub=isAO(c.id)?'':aoSub(c,m);return `<div class="selrow c3row c3s${off?' off':''}${sub?' hasao':''}" data-id="${c.id}" style="--cc:${liftCol(glowOf(c))}"><button class="drag" aria-label="Move ${esc(c.name)}. Drag, or press the up or down arrow keys." onpointerdown="dragStart(event,'${c.id}')" onkeydown="dragKey(event,'${c.id}')">⋮⋮</button><div class="selmain c3m">${c3d(c)}<div class="c3t"><small class="c3b">${esc(c.bank)}</small><b>${esc(c.name)}</b><small class="mu" style="display:block">Base ${bt(c)}${v?' · Details saved •••• '+esc(v.l4):''}</small></div></div><div class="selbtn"><input type="checkbox" role="switch" class="sw" ${off?'':'checked'} onchange="cardTog('${c.id}',this.checked)" aria-label="Include ${esc(c.name)} in results"><button class="ed gear" onclick="editCard('${c.id}')" aria-label="Settings for ${esc(c.name)}">${GEAR}</button></div>${sub}</div>`}).join(''):'<p>No cards selected yet. Tap Select new cards to add some.</p>'};
 const prioSw=()=>{const on=me().prio!==false;return `<label class="swr"><span><b>Use card priority</b><small class="mu" style="display:block">Drag cards to set their order. When two cards earn the same reward, the higher one is recommended and tagged Higher priority.</small></span><input type="checkbox" role="switch" class="sw" ${on?'checked':''} onchange="setPrio(this.checked)"></label>`};
 function setPrio(v){me().prio=!!v;S.res=null;save();renderSide();if(S.q&&S.tab==='pick')render()}
 function reorder(id,to){const a=me().cards,i=a.indexOf(id);if(i<0||to<0||to>=a.length)return;a.splice(i,1);a.splice(to,0,id);S.res=null;save()}
 let DG=null;
 function dragStart(e,id){if(e.button>0)return;e.preventDefault();const row=e.currentTarget.closest('.selrow'),box=row.parentNode;DG={id,row,box};row.classList.add('dragging');try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}
   const mv=ev=>{const y=ev.clientY,rs=[...box.querySelectorAll('.selrow')].filter(r=>r!==row);let ref=null;for(const r of rs){const b=r.getBoundingClientRect();if(y<b.top+b.height/2){ref=r;break}}box.insertBefore(row,ref)};
-  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);row.classList.remove('dragging');const ids=[...box.querySelectorAll('.selrow')].map(r=>r.dataset.id),cur=me().cards;if(ids.join()!==cur.join()){me().cards=ids.concat(cur.filter(x=>!ids.includes(x)));S.res=null;save();if(S.tab==='pick'&&S.q)render()}DG=null;renderSide()};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);row.classList.remove('dragging');const ids0=[...box.querySelectorAll('.selrow')].map(r=>r.dataset.id),cur=me().cards,ids=ids0.flatMap(id=>[id,...cur.filter(x=>isAO(x)&&aoBase(x)===id&&!ids0.includes(x))]);if(ids.join()!==cur.join()){me().cards=ids.concat(cur.filter(x=>!ids.includes(x)));S.res=null;save();if(S.tab==='pick'&&S.q)render()}DG=null;renderSide()};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
-function dragKey(e,id){const k=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!k)return;e.preventDefault();const i=me().cards.indexOf(id);reorder(id,i+k);renderSide();const b=document.querySelector(`.selrow[data-id="${id}"] .drag`);if(b)b.focus()}
+function dragKey(e,id){const k=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!k)return;e.preventDefault();const m=me(),grp=x=>[x,...m.cards.filter(y=>isAO(y)&&aoBase(y)===x)],mains=m.cards.filter(x=>!isAO(x)||!m.cards.includes(aoBase(x))),i=mains.indexOf(id),j=i+k;if(j<0||j>=mains.length)return;mains.splice(i,1);mains.splice(j,0,id);m.cards=mains.flatMap(x=>isAO(x)?[x]:grp(x));S.res=null;save();renderSide();const b=document.querySelector(`.selrow[data-id="${id}"] .drag`);if(b)b.focus()}
 function selView(){return `<div class="sh shi">${popBk("closeSel()")}<h2>Select new cards</h2></div><label style="margin-top:0" for="psq">Search cards</label><input type="text" id="psq" value="${esc(S.psq||'')}" placeholder="Search by bank or card, e.g. Atlas" autocomplete="off" oninput="S.psq=this.value;psList()"><p class="mu" id="pcnt" style="margin:8px 0 0"></p><div id="plist" style="margin-top:8px"></div><p class="err" id="pmsg"></p><button class="btn" onclick="saveSel()">Save cards</button>`}
 function openSel(){if(famGuard())return;S.pick=[...me().cards];S.psq='';S.editId='__sel';renderSide()}
 function closeSel(){S.pick=null;S.psq='';S.editId=null;renderSide()}
@@ -5746,14 +5781,20 @@ function dListHTML(){const all=myCards().length,cs=dRows();
 function dRefresh(){const l=$('dlist');if(l){l.innerHTML=dListHTML();cdFill()}}
 function dLim(id){if(famGuard())return;S.dlim=S.dlim===id?null:id;dRefresh();if(S.dlim){const i=$('dl-'+id);if(i){i.focus();i.select()}}}
 function dSave(id){if(famGuard())return;const i=$('dl-'+id);if(!i)return;setLimit(id,i.value);save();S.dlim=null;S.res=null;dRefresh();toast(i.value.trim()?'Credit limit updated.':'Credit limit removed.')}
+/* small (i) that shows a note on hover, or on tap on phones */
+const vtip=(html,label)=>`<span class="vtip"><button type="button" class="vib" aria-label="${esc(label)}" aria-expanded="false" onclick="event.stopPropagation();vtipTog(this)">i</button><span class="vbub" role="tooltip">${html}</span></span>`;
+function vtipTog(b,on){const t=b.closest('.vtip'),o=on==null?!t.classList.contains('open'):on;document.querySelectorAll('.vtip.open').forEach(x=>{if(x!==t){x.classList.remove('open');x.querySelector('.vib').setAttribute('aria-expanded','false')}});t.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
+document.addEventListener('click',e=>{if(!e.target.closest('.vtip'))document.querySelectorAll('.vtip.open').forEach(x=>{x.classList.remove('open');x.querySelector('.vib').setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.vtip.open').forEach(x=>x.classList.remove('open'))});
 function detailsTab(){const cs=myCards();
   if(!cs.length)return '<div class="box"><p style="margin:0">No cards selected yet. Open the menu and tap Select new cards.</p></div>';
   const banks=[...new Set(cs.map(c=>c.bank))].sort((a,b)=>a.localeCompare(b));if(S.dbank&&!banks.includes(S.dbank))S.dbank='';
   const so=S.dsort||'';
-  return `${inFam()?`<div class="famban"><span class="famic">${FAMI}</span><p>Cards in <b>${esc(famNm(FAM.family.name))}</b> are shared. Anyone in the family can add and edit them. Card numbers stay on each person’s phone.</p></div>`:''}<div class="box"><h2 style="font-size:23px;line-height:1.2;margin-bottom:8px">${inFam()?'Family Vault.':'Your Vault.'}</h2><p class="mu" style="margin-top:0;font-size:16px;line-height:1.5">Your Vault stores all your card details securely and keeps your cards ready for your next payment.</p>
-  <label for="dq" style="margin-top:6px">Search cards</label><input type="text" id="dq" value="${esc(S.dq||'')}" placeholder="Search by bank or card, e.g. Atlas" autocomplete="off" oninput="S.dq=this.value;dRefresh()">
-  <div class="g2"><div><label for="dbk">Bank</label><select id="dbk" onchange="S.dbank=this.value;dRefresh()"><option value="">All banks</option>${banks.map(b=>`<option value="${esc(b)}"${S.dbank===b?' selected':''}>${esc(b)}</option>`).join('')}</select></div>
-  <div><label for="dso">Sort by</label><select id="dso" onchange="S.dsort=this.value;dRefresh()"><option value="">Wallet order</option><option value="hi"${so==='hi'?' selected':''}>Highest limit</option><option value="lo"${so==='lo'?' selected':''}>Lowest limit</option><option value="bank"${so==='bank'?' selected':''}>Bank A to Z</option></select></div></div>
+  const tip=`Your Vault keeps your card details safe and your cards ready for your next payment.${inFam()?` Cards in <b>${esc(famNm(FAM.family.name))}</b> are shared: anyone in the family can add and edit them. Card numbers stay on each person’s phone.`:' Card numbers stay encrypted on this phone.'}`;
+  return `<div class="box vtop"><h2 style="font-size:23px;line-height:1.2;margin-bottom:8px">${inFam()?'Family Vault.':'Your Vault.'}</h2>
+  <div class="vsr"><div class="vsearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="text" id="dq" value="${esc(S.dq||'')}" placeholder="Search your cards" aria-label="Search cards" autocomplete="off" oninput="S.dq=this.value;dRefresh()"></div>${vtip(tip,'About the Vault')}</div>
+  <div class="vfl"><select id="dbk" aria-label="Bank" onchange="S.dbank=this.value;dRefresh()"><option value="">All banks</option>${banks.map(b=>`<option value="${esc(b)}"${S.dbank===b?' selected':''}>${esc(b)}</option>`).join('')}</select>
+  <select id="dso" aria-label="Sort by" onchange="S.dsort=this.value;dRefresh()"><option value="">Wallet order</option><option value="hi"${so==='hi'?' selected':''}>Highest limit</option><option value="lo"${so==='lo'?' selected':''}>Lowest limit</option><option value="bank"${so==='bank'?' selected':''}>Bank A to Z</option></select></div>
   <div id="dlist">${dListHTML()}</div></div>`}
 
 /* ---------- milestones tab ---------- */
@@ -6150,7 +6191,9 @@ var AOX={},AOK=new Set();
 function aoBase(id){return String(id==null?'':id).split('~')[0]}
 function isAO(id){return String(id||'').indexOf('~')>0}
 function aoInfo(id){try{return ((me()||{}).addon||{})[id]||{}}catch(e){return{}}}
-function aoLabel(id){const a=aoInfo(id);return a.k?String(a.k):a.n?String(a.n).trim().split(/\s+/)[0]+'’s add-on':'Add-on'}
+function aoLabel(id){const a=aoInfo(id);if(a.k)return String(a.k);if(a.n)return String(a.n).trim().split(/\s+/)[0]+'’s add-on';let L=[];try{L=((me()||{}).cards||[]).filter(x=>isAO(x)&&aoBase(x)===aoBase(id))}catch(e){}return L.length>1?'Add-on '+(L.indexOf(id)+1):'Add-on'}
+/* who holds the main card: the family owner if one is set, otherwise this profile */
+function aoPrim(cid){const m=me()||{},o=(m.own||{})[aoBase(cid)];let n=o&&o.n;if(!n&&o&&o.u&&typeof famMem==='function'){const x=famMem(o.u);n=x&&x.name}n=String(n||m.name||'You').trim();return n.split(/\s+/)[0]}
 function aoMake(id){if(!isAO(id))return null;const bid=aoBase(id),b=Array.prototype.find.call(CARDS,c=>c.id===bid);if(!b)return null;AOK.add(id);
   const lb=aoLabel(id),k=lb+'|'+b.name;let o=AOX[id];if(!o||o._b!==b||o._k!==k){o=Object.assign({},b,{id,aob:bid,addon:true,name:b.name+' · '+lb});Object.defineProperty(o,'_b',{value:b});Object.defineProperty(o,'_k',{value:k});AOX[id]=o}return o}
 Object.defineProperty(CARDS,'find',{configurable:true,writable:true,value:function(f,t){const r=Array.prototype.find.call(this,f,t);if(r!==undefined)return r;let ids=[];try{ids=((me()||{}).cards||[]).filter(isAO)}catch(e){}
@@ -6163,7 +6206,7 @@ function aoUniqC(cs){const ids=aoUniq(cs.map(c=>c.id));return cs.filter(c=>ids.i
 function aoCopies(id){const m=me(),b=aoBase(id);return (m.cards||[]).filter(x=>aoBase(x)===b&&!(m.off||[]).includes(x))}
 function aoChosen(c){const L=aoCopies(c.id),s=(S.aoSel||{})[aoBase(c.id)];return cardById(L.includes(s)?s:L.includes(c.id)?c.id:L[0]||c.id)||c}
 function aoPickHTML(c){const L=aoCopies(c.id);if(L.length<2)return'';const cur=aoChosen(c).id;
-  return `<div class="aopick" role="radiogroup" aria-label="Which copy did you use?"><span class="mu">Which card did you use?</span><div class="aopl">${L.map(id=>`<button type="button" role="radio" aria-checked="${id===cur}" class="aoc${id===cur?' on':''}" onclick="S.aoSel=Object.assign(S.aoSel||{},{'${aoBase(id)}':'${id}'});document.querySelectorAll('.aoc').forEach(b=>{const on=b===this;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})">${isAO(id)?esc(aoLabel(id)):'Main card'}</button>`).join('')}</div></div>`}
+  return `<div class="aopick" role="radiogroup" aria-label="Which copy did you use?"><span class="mu">Which card did you use?</span><div class="aopl">${L.map(id=>`<button type="button" role="radio" aria-checked="${id===cur}" class="aoc${id===cur?' on':''}" onclick="S.aoSel=Object.assign(S.aoSel||{},{'${aoBase(id)}':'${id}'});document.querySelectorAll('.aoc').forEach(b=>{const on=b===this;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})"><b>${esc(isAO(id)?(aoInfo(id).n?String(aoInfo(id).n).trim().split(/\s+/)[0]:aoLabel(id)):aoPrim(id))}</b><small>${isAO(id)?'Add-on':'Primary'}</small></button>`).join('')}</div></div>`}
 function aoNew(bid,list){let n=2;while(list.includes(bid+'~'+n))n++;return bid+'~'+n}
 function aoStep(bid,d){const L=S.pick||[];if(d>0){if(!L.includes(bid)&&!L.some(x=>aoBase(x)===bid))L.push(bid);const id=aoNew(bid,[...L,...(me().cards||[])]);let at=-1;L.forEach((x,i)=>{if(aoBase(x)===bid)at=i});L.splice(at+1,0,id)}
   else{const a=L.filter(x=>aoBase(x)===bid&&isAO(x)).pop();if(a){L.splice(L.indexOf(a),1)}}S.pick=L;hap&&hap();if($('plist'))psList();else renderSide()}
