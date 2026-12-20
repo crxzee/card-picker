@@ -2692,17 +2692,6 @@ html.rail .gcirc{aspect-ratio:auto;align-self:center!important}
 .aoaddb{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
 /* ads: the colour strip stays inside the rounded box */
 .res.adres{overflow:hidden}
-/* bottom bar highlight: one white pill that slides between tabs and turns whatever it covers black, so no label ever disappears mid-switch */
-.gnav:not(.glens-in) .gpill{isolation:isolate;overflow:hidden}
-.gnav:not(.glens-in) .gpill.lg-on>.gb,.gnav:not(.glens-in) .gpill.lg-on>.gb.on{color:#fff!important;background:transparent!important;box-shadow:none!important}
-.gnav:not(.glens-in) .gpill.lg-on>.gb:not(.on){opacity:.74!important}
-.gnav .gpill>.lens,.gnav .gpill>.lens.mv{z-index:2!important;background:#fff!important;border-color:transparent!important;box-shadow:none!important;mix-blend-mode:difference;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-  transition:transform .42s cubic-bezier(.22,.8,.24,1),width .42s cubic-bezier(.22,.8,.24,1),height .42s cubic-bezier(.22,.8,.24,1),opacity .2s!important}
-.gnav .gpill>.lens.nt{transition:none!important}
-.gnav .gb:active{transform:none}
-.gnav .gpill.lgx-on>.gb.on{opacity:.74!important}
-.gnav:not(.glens-in) .gpill>.gb,.gnav:not(.glens-in) .gpill>.gb.on{background:transparent!important;box-shadow:none!important;color:#fff!important;transition:opacity .25s!important}
-.gnav:not(.glens-in) .gpill>.gb:not(.on){opacity:.74!important}
 /* app lock */
 #pinov{position:fixed;inset:0;z-index:10050;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));outline:none}
 .pinin{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -2717,6 +2706,23 @@ html.rail .gcirc{aspect-ratio:auto;align-self:center!important}
 .pinforgot{margin-top:22px;background:none;border:0;color:rgba(255,255,255,.7);font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;cursor:pointer}
 .pbic{width:64px;height:64px;margin:6px auto 0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--tx) 8%,transparent)}.pbic svg{width:32px;height:32px}
 @media (max-height:640px){.pinpad{grid-template-columns:repeat(3,64px);gap:10px 22px}.pk{width:64px;height:64px;font-size:26px}.pindots{margin:18px 0 6px}.pinlogo{width:48px;height:48px;margin-bottom:10px}}
+/* ================= bottom bar, final: icon circles; the open tab grows into a white pill with its name ================= */
+.gnav .gpill>.lens{display:none!important}
+.gnav{gap:6px!important;align-items:center!important}
+.gnav:not(.glens-in) .gpill{padding:5px!important;gap:4px!important;align-items:center!important;height:auto!important;overflow:visible}
+.gnav:not(.glens-in) .gpill>.gb{flex:0 0 42px!important;width:42px;height:42px;min-width:0;padding:0!important;margin:0!important;border-radius:999px!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:6px!important;
+  background:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.85)!important;opacity:1!important;box-shadow:none!important;transition:none!important;overflow:hidden}
+.gnav:not(.glens-in) .gpill>.gb svg{width:21px!important;height:21px!important;flex:none}
+.gnav:not(.glens-in) .gpill>.gb .nl,.gnav:not(.glens-in) .gpill>.gb .ns{display:none!important}
+.gnav:not(.glens-in) .gpill>.gb.on{flex:1 1 auto!important;width:auto;padding:0 14px 0 12px!important;background:#fff!important;color:#000!important}
+.gnav:not(.glens-in) .gpill>.gb.on .nl{display:block!important;font-size:13.5px!important;font-weight:800!important;letter-spacing:0!important;white-space:nowrap;line-height:1;text-overflow:clip!important;overflow:visible!important;max-width:none!important}
+.gnav .gbdot{top:-3px!important;right:-3px!important;left:auto!important}
+.gnav:not(.glens-in) .gcirc{width:52px!important;height:52px!important;padding:0!important;align-self:center!important;flex:none!important}
+.gnav:not(.glens-in) .gcirc .gb{width:100%;height:100%;padding:0!important;gap:0!important;border-radius:50%!important}
+.gnav:not(.glens-in) .gcirc .gb .nl,.gnav:not(.glens-in) .gcirc .gb .ns{display:none!important}
+.gnav:not(.glens-in) .gcirc .gb svg{width:22px!important;height:22px!important}
+@media (max-width:380px){.gnav:not(.glens-in) .gpill>.gb{flex-basis:38px!important;width:38px;height:38px}.gnav:not(.glens-in) .gcirc{width:48px!important;height:48px!important}.gnav:not(.glens-in) .gpill>.gb.on{padding:0 11px 0 10px!important}.gnav:not(.glens-in) .gpill>.gb.on .nl{font-size:12.5px!important}}
+html.rail .gnav:not(.glens-in) .gpill>.gb{flex:0 0 42px!important}html.rail .gnav:not(.glens-in) .gpill>.gb.on{flex:0 0 auto!important;width:42px;padding:0!important}html.rail .gnav:not(.glens-in) .gpill>.gb.on .nl{display:none!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3183,7 +3189,7 @@ const SEGP={};function segSync(){document.querySelectorAll('.pkseg').forEach((g,
   const start=(p,e0,a)=>{kill();const o=make(p),cur=o.bs.findIndex(b=>b.classList.contains('on'));
     Object.assign(o,{x:cur>=0?centre(o,cur):a,v:0,T:a,pt:a,g:.72,op:1,m:0,drag:true,id:e0.pointerId,t:0});{const [a0,a1]=lim(o);o.T=Math.max(a0,Math.min(a1,a))}L=o;draw(o);o.raf=requestAnimationFrame(tick);
     try{p.setPointerCapture(e0.pointerId)}catch(x){}};
-  document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('.gnav .gpill');if(!p||calm()||e.button>0)return;
+  document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('.gnav .gpill');if(!p||calm()||e.button>0||NAVNODRAG)return;
     const vert=p.getBoundingClientRect().height>p.getBoundingClientRect().width;H={p,id:e.pointerId,sx:e.clientX,sy:e.clientY,a:vert?e.clientY:e.clientX,vert,e};
     H.t=setTimeout(()=>{if(H&&H.p.isConnected){start(H.p,H.e,H.a);H=null}},200)},{passive:true});
   const endHold=()=>{if(H){clearTimeout(H.t);H=null}};
@@ -4351,13 +4357,24 @@ function render(){{const _a=document.getElementById('app');if(_a)_a.classList.re
   if(S.tab==='travel')h+=travelTab();
   if(S.tab==='gv')h+=gvTab();
   if(S.tab==='scan')h+=scanTab();
-  h+=navHTML();a.innerHTML=h;segSync();try{heroMark()}catch(e){}
+  h+=navHTML();const NR=navSnap();a.innerHTML=h;segSync();try{navFlip(NR)}catch(e){}try{heroMark()}catch(e){}
   const mq=$('mq');if(mq)mq.oninput=()=>{S.q=mq.value;S.useOther=false;err('','qerr');upd()};
   const cc=$('c');if(cc)cc.onchange=()=>S.form.c=cc.value;
   swInit();S.fresh=false;renderSide();scrubInit();wheelInit();adFit();requestAnimationFrame(adFit);
 }
 const NAVI={travel:'<path d="M10.5 13.5 3 11l1.5-1.5 8 1L17 6c.8-.8 2.2-.8 3 0s.8 2.2 0 3l-4.5 4.5 1 8L15 23l-2.5-7.5L9 19v2.5L7.5 23l-1-3.5L3 18.5 4.5 17H7l3.5-3.5z"/>',home:'<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',history:'<path d="M12 7.5V12l3 1.8"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8"/>',pick:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',fam:'<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3.1"/>',details:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16.4c.6-1.5 1.8-2.2 3.2-2.2s2.6.7 3.2 2.2M14.5 9.5h3.5M14.5 13.5h2.5"/>',ms:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3" rx=".5"/><rect x="13" y="8" width="3" height="3" rx=".5"/><rect x="8" y="13" width="3" height="3" rx=".5"/><path d="M13 13h3v3"/>'};
-function navHTML(){const it=(k,l)=>`<button type="button" class="gb${S.tab===k?' on':''}" onclick="tab('${k}')" aria-label="${l}"${S.tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAVI[k]}</svg><span class="nl">${l}</span><span class="ns" aria-hidden="true">${({home:'Home',pick:'Picker',travel:'Travel',details:'Vault',history:'History',ms:'Goals',scan:'Scan',fam:'Family'})[k]||l}</span></button>`;
+
+/* bottom bar: when the open tab changes, the old one shrinks back to a circle while the new one grows into a white pill with its name */
+var NAVNODRAG=1; /* the bar is tap-only now: the open tab grows into a pill instead of a droplet you drag */
+function navSnap(){const o={};document.querySelectorAll('.gnav:not(.glens-in) .gpill>.gb[data-k]').forEach(b=>{o[b.dataset.k]={w:b.getBoundingClientRect().width,on:b.classList.contains('on')}});return o}
+function navFlip(o){if(!o||calm())return;const L=[...document.querySelectorAll('.gnav:not(.glens-in) .gpill>.gb[data-k]')];if(!L.length)return;
+  const was=Object.keys(o).find(k=>o[k].on),now=(L.find(b=>b.classList.contains('on'))||{}).dataset;if(!was||!now||was===now.k)return;
+  const E='cubic-bezier(.4,0,.2,1)',D=380;
+  L.forEach(b=>{const k=b.dataset.k,p=o[k];if(!p)return;const w=b.getBoundingClientRect().width;if(Math.abs(w-p.w)<1)return;
+    b.animate([{flexGrow:0,flexShrink:0,flexBasis:p.w+'px',width:p.w+'px'},{flexGrow:0,flexShrink:0,flexBasis:w+'px',width:w+'px'}],{duration:D,easing:E});
+    if(k===now.k){b.animate([{backgroundColor:'rgba(255,255,255,.1)',color:'rgba(255,255,255,.85)'},{backgroundColor:'#fff',color:'#000'}],{duration:260,easing:'ease-out'});const t=b.querySelector('.nl');if(t)t.animate([{opacity:0,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:260,delay:200,easing:'ease-out',fill:'backwards'})}
+    if(k===was)b.animate([{backgroundColor:'#fff',color:'#000'},{backgroundColor:'rgba(255,255,255,.1)',color:'rgba(255,255,255,.85)'}],{duration:260,easing:'ease-out'})})}
+function navHTML(){const it=(k,l)=>`<button type="button" class="gb${S.tab===k?' on':''}" data-k="${k}" onclick="tab('${k}')" aria-label="${l}"${S.tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAVI[k]}</svg><span class="nl">${l}</span><span class="ns" aria-hidden="true">${({home:'Home',pick:'Picker',travel:'Travel',details:'Vault',history:'History',ms:'Goals',scan:'Scan',fam:'Family'})[k]||l}</span></button>`;
   return `<div class="gsp" aria-hidden="true"></div><nav class="gnav" aria-label="Main"><div class="gpill">${it('home','Home')}${it('details','Vault')}${it('pick','Picker')}${(()=>{const n=ON&&typeof reqTodo==='function'?reqTodo().length:0,b=it('fam','Family');return n?b.replace(/<\/button>$/,`<i class="gbdot" aria-hidden="true">${n}</i></button>`):b})()}${it('history','History')}</div><div class="gcirc${S.tab==='scan'?' on':''}">${it('scan','Scan QR')}</div><div class="gcirc gmc${MENUTABS.includes(S.tab)?' on':''}"><button type="button" class="gb${MENUTABS.includes(S.tab)?' on':''}" onclick="navMenu()" aria-label="Menu" aria-haspopup="menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" stroke="none" aria-hidden="true">${MENUI}</svg><span class="nl">Menu</span><span class="ns" aria-hidden="true">Menu</span></button></div></nav>${airFab()}`}
 const calm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 function countUps(root){if(calm()||!root)return;root.querySelectorAll('[data-v]').forEach(el=>{const v=+el.dataset.v;if(!(v>0))return;const fin=el.textContent,F=el.dataset.f,fm=x=>F==='num'?(v%1?x.toFixed(v<10?2:1):String(Math.round(x))):F==='inrn'?inr2(Math.round(x)).replace('₹',''):F==='pct'?(v%1?x.toFixed(v<10?2:1):Math.round(x))+'%':F==='n'?String(Math.round(x)):inr2(Math.round(x)),t0=performance.now(),D=el.classList.contains('hnum')?1300:800,f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=k<1?fm(v*e):fin;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
@@ -6549,7 +6566,7 @@ initShared();
 ;(()=>{const G='.gpill';/* only the bottom bar; toggles (.seg) show their selected button directly */let prev=new Map(),q=0;
   const keyOf=(g,i)=>(g.getAttribute('aria-label')||g.className.split(' ')[0])+'#'+i;
   const pass=()=>{q=0;const now=new Map(),cnt={};
-    document.querySelectorAll(G).forEach(g=>{if(g.closest('.glens'))return;const b0=g.className.split(' ')[0];cnt[b0]=(cnt[b0]||0)+1;const k=keyOf(g,cnt[b0]),sel=g.querySelector(':scope>.on');
+    document.querySelectorAll(G).forEach(g=>{if(g.closest('.glens')||g.closest('.gnav'))return;const b0=g.className.split(' ')[0];cnt[b0]=(cnt[b0]||0)+1;const k=keyOf(g,cnt[b0]),sel=g.querySelector(':scope>.on');
       /* watch sizes too: buttons can change width after fonts load, a panel slides in, or the box resizes, with no DOM change */
       if(RO){if(!g._ro){g._ro=1;RO.observe(g)}if(sel&&!sel._ro){sel._ro=1;RO.observe(sel)}}
       let L=g.querySelector(':scope>.lens'),fresh=false;
