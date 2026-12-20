@@ -2614,23 +2614,29 @@ html:not([data-theme=dark]) .hzon .htile{background:#fff!important;border:1px so
 html:not([data-theme=dark]) .hzon .htile .lic,html:not([data-theme=dark]) .hzon .hcico{width:48px!important;height:48px!important;border-radius:50%!important;background:#fff!important;border:1px solid #e4e4e4!important;color:#111!important;box-shadow:none!important}
 html:not([data-theme=dark]) .hzon .htile .lic svg{stroke:#111!important;color:#111}
 html:not([data-theme=dark]) .hzon .htile .hqa{background:#f4f4f4!important;color:#111}
-/* ================= bottom bar: small black pill, icons only, white circle on the open tab ================= */
-.gnav .gb span{display:none!important}
+/* ================= bottom bar: black pill with icons and names, white highlight on the open tab ================= */
 .gpill,.gcirc{background:#0b0b0b!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 10px 30px rgba(0,0,0,.28)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .gpill::before,.gpill::after,.gcirc::before,.gcirc::after{display:none!important}
-.gpill{padding:6px!important;height:62px;align-items:center!important;max-width:330px!important;flex:0 1 330px!important}
-.gnav .gpill .gb{height:50px;padding:0!important;border-radius:50%!important;color:rgba(255,255,255,.7)!important;opacity:1!important;background:none!important;box-shadow:none!important}
-.gnav .gpill .gb svg,.gnav .gcirc .gb svg{width:24px!important;height:24px!important}
-.gnav .gpill .gb.on{background:#fff!important;color:#000!important;flex:0 0 50px!important;width:50px!important;margin:0 4px}
-.gcirc{width:54px!important;height:54px!important;padding:0!important}
-.gcirc .gb{padding:0!important;color:rgba(255,255,255,.8)!important;opacity:1!important;background:none!important;box-shadow:none!important}
-.gcirc.on .gb,.gmc.open .gb{color:#fff!important}
-.gcirc.on{background:#fff!important}.gcirc.on .gb{color:#000!important}
-.gnav .gbdot{top:2px;right:calc(50% - 22px);box-shadow:0 0 0 2px #0b0b0b}
 .gnav{gap:8px!important}
-@media (max-width:400px){.gpill{height:58px;max-width:none!important;flex:1 1 auto!important}.gnav .gpill .gb{height:46px}.gnav .gpill .gb.on{flex-basis:46px!important;width:46px!important;margin:0 2px}.gcirc{width:50px!important;height:50px!important}.gnav .gpill .gb svg,.gnav .gcirc .gb svg{width:22px!important;height:22px!important}}
-.glens-in .gb{color:#000!important}
-html.rail .gpill{height:auto;flex-direction:column}html.rail .gnav .gpill .gb{width:50px;flex:none!important}
+.gpill{padding:6px!important}
+.gnav:not(.glens-in) .gpill>.gb{color:rgba(255,255,255,.72)!important;opacity:1!important}
+.gnav:not(.glens-in) .gpill>.gb.on{background:#fff!important;color:#000!important;box-shadow:none!important}
+.gnav:not(.glens-in) .gpill.lg-on>.gb.on{background:transparent!important}
+.gnav .gpill>.lens{background:#fff!important;border-color:transparent!important;box-shadow:0 2px 8px rgba(0,0,0,.25)!important}
+.gnav .gpill.lgx-on>.gb.on,.gnav .gpill.lgx-on>.gb.on svg{color:rgba(255,255,255,.72)!important}
+.glens-in .gb{color:#fff!important}
+:root:not([data-theme=dark]) .glens-in{background:#fff!important}:root:not([data-theme=dark]) .glens-in .gb{color:#000!important}
+.gcirc{width:58px!important;height:58px!important;padding:3px!important;align-self:center}
+.gcirc .gb{color:rgba(255,255,255,.8)!important;opacity:1!important;background:none!important;box-shadow:none!important;padding:4px 0 3px!important;gap:2px}
+.gcirc.on{background:#fff!important}.gcirc.on .gb{color:#000!important}
+.gmc.open .gb{color:#fff!important}
+.gnav .gbdot{box-shadow:0 0 0 2px #0b0b0b}
+@media (max-width:400px){.gcirc{width:52px!important;height:52px!important}}
+@media (max-width:350px){.gcirc{width:48px!important;height:48px!important}}
+html.rail .gcirc{width:auto!important;height:auto!important}
+/* header: room for the logo name when the guides ring is showing */
+.bar:has(.gdr) .brandh{font-size:clamp(15px,4.3vw,21px)!important;gap:6px!important}
+html:not([data-theme=dark]) .hzon .bar .gdr{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
 html:not([data-theme=dark]) .hzon .whlbox.hz .whlh{margin-left:2px!important}
 html:not([data-theme=dark]) .hzon .whlbox.hz .whl-cap>i{background:#fff!important;color:#000!important;box-shadow:none!important}
 html:not([data-theme=dark]) .hzon .hz:not(.bar):not(.whlbox) button{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:none!important}
@@ -5969,7 +5975,7 @@ const HZT={details:()=>inFam()?'Family Vault':'Vault',ms:()=>'Milestones',scan:(
 function heroMark(){const a=$('app');if(!a)return;const on=!!(S.auth&&me()&&S.tab!=='admin'&&a.querySelector(':scope>.bar'));a.classList.toggle('hzon',on);if(!on){a.style.removeProperty('--hb');return}
   a.querySelectorAll('.hz,.hzlast,.hzdup').forEach(e=>e.classList.remove('hz','hzlast','hzdup'));
   const bar=a.querySelector(':scope>.bar'),L=[bar];let t=S.tab;
-  if(t==='home'){const g=a.querySelector(':scope>.hgreet'),w=a.querySelector(':scope>.whlbox');if(g)L.push(g);if(w){L.push(w);[...a.querySelectorAll(':scope>.ntbox,:scope>.pslot')].reverse().forEach(x=>w.after(x))}}
+  if(t==='home'){const g=a.querySelector(':scope>.hgreet');if(g)L.push(g)}
   else if(HZT[t]){let h=a.querySelector(':scope>.hzt');if(!h){h=document.createElement('h1');h.className='hzt';bar.after(h)}h.textContent=HZT[t]();L.push(h);
     if(t==='details'){const d=[...a.querySelectorAll(':scope>.box>h2')].find(x=>/Vault\.$/.test(x.textContent.trim()));if(d)d.classList.add('hzdup')}
     if(t==='scan'){const d=a.querySelector('.schd>h2');if(d)d.classList.add('hzdup')}}
