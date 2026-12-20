@@ -2471,7 +2471,7 @@ html.rail .gcirc{width:auto!important}
 .stst.ok{color:var(--good)}.stst.due{color:#f5b942}:root:not([data-theme=dark]) .stst.due{color:#9a6200}
 .stun{flex:none;width:32px;height:32px;margin-left:-2px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s,color .2s}.stun:active{transform:scale(.9)}.stun svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 /* light mode: black only outside the app panel */
-html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#000}
+html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#2c2c2e}
 html:not([data-theme=dark]) #app{background:var(--bg)}
 /* theme switch: the new theme grows out of where you tapped */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -2512,8 +2512,19 @@ html:not([data-theme=dark]) #app{background:var(--bg)}
 .sdfh{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sdfx{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:color-mix(in srgb,var(--tx) 9%,transparent);color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0}.sdfx svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 /* light mode: black frame visible on the sides too */
-html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#000!important}
-@media (max-width:600px){html:not([data-theme=dark]) #app{margin-left:8px!important;margin-right:8px!important;border-radius:26px}}
+html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#2c2c2e!important}
+
+.sdhd2{display:flex;align-items:center;gap:16px;margin:6px 0 16px}
+.sdflat{flex:none;width:128px;aspect-ratio:337/212;border-radius:9px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 22px -6px var(--glow,transparent)}.sdflat svg,.sdflat img{display:block;width:100%;height:100%;object-fit:cover}
+.sdflat.v{width:80px;aspect-ratio:212/337}
+:root:not([data-theme=dark]) .sdflat{box-shadow:0 8px 18px rgba(20,30,40,.18)}
+.sdinfo{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.sdinfo .sdamt{font-size:30px;line-height:1.1}.sdinfo h2{margin:0 0 6px;font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.sdup{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--tx) 25%,transparent);color:var(--mu);font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}.sdup:active{background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.sdup svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sdph{position:relative;display:inline-block;animation:frin .3s both}.sdph img{display:block;max-width:100%;max-height:160px;border-radius:12px;border:1px solid color-mix(in srgb,var(--tx) 14%,transparent)}
+.sdform .err:empty{display:none}
+.sdphx{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}.sdphx svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3484,8 +3495,8 @@ function stOpen(u,id){const e=stFind(u,id);if(!e)return;const c=entCard(e),o=fam
   const rate=e.amt>0&&e.rw?(Math.round(e.rw/e.amt*1000)/10)+'%':'',mc=mccOf(e);
   const d=document.createElement('div');d.className='popbg';d.id='sdov';d.onclick=ev=>{if(ev.target===d)fxClose(d)};
   d.innerHTML=`<div class="popbox sdbox" role="dialog" aria-modal="true" aria-labelledby="sdt"><div class="poph"><span></span><b>Spend details</b>${popX("fxClose($('sdov'))")}</div>
-    <div class="sdhd">${c?`<div class="sdcard">${gv3d(c)}</div>`:''}<div class="sdamt">${e.amt?inr2(e.amt):'—'}</div><h2 id="sdt">${esc(e.m)}</h2>
-      <span class="sdst ${paid?'ok':due?'due':''}">${paid?svI(STRI.ok)+'Paid':due?svI(STRI.due)+'To pay':'Recorded'}</span></div>
+    <div class="sdhd2">${c?`<div class="sdflat${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" style="--glow:${glowOf(c)}">${faceSVG(c)}</div>`:''}<div class="sdinfo"><div class="sdamt">${e.amt?inr2(e.amt):'—'}</div><h2 id="sdt">${esc(e.m)}</h2>
+      <span class="sdst ${paid?'ok':due?'due':''}">${paid?svI(STRI.ok)+'Paid':due?svI(STRI.due)+'To pay':'Recorded'}</span></div></div>
     <div class="sdg">
       ${tile('<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/>','When',esc(when),1)}
       ${tile('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>','Card',esc(c?shortCard(cname(c)):e.card||'Card'))}
@@ -3499,19 +3510,29 @@ function stOpen(u,id){const e=stFind(u,id);if(!e)return;const c=entCard(e),o=fam
     ${act&&paid?`<button type="button" class="btn ghost" onclick="fxClose($('sdov'));${U?`famMark('${U}','${e.id}',false)`:`markPaid('${e.id}',false)`}">Move back to To pay</button>`:''}
     <div class="sdrep" id="sdrep"><button type="button" class="sdrepb" onclick="stRepOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h11l-1 4h6v9h-9l1-4H4"/></svg>Wrong MCC? Report it</button></div></div>`;
   d._e=e;document.body.appendChild(d)}
-function stRepOpen(){const d=$('sdov');if(!d)return;const e=d._e,w=$('sdrep');
-  w.innerHTML=`<div class="sdform"><div class="sdfh"><b>What did your bank show?</b><button type="button" class="sdfx" aria-label="Close report" onclick="stRepClose()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><p class="mu">We showed <b>${(m=>m?'MCC '+m[0]+' · '+esc(m[1]):esc(e.c||'Other'))(mccOf(e))}</b> for ${esc(e.m)}. Tell us what your statement or SMS says and we’ll fix it for everyone.</p>
+/* swap the report area's content while its height glides, so opening and closing never jump */
+function sdSwap(w,html,after){const h0=w.offsetHeight;w.style.height=h0+'px';w.style.overflow='hidden';const old=w.firstElementChild;
+  const go=()=>{w.innerHTML=html;w.style.height='auto';const h1=w.offsetHeight;w.style.height=h0+'px';void w.offsetHeight;
+    if(calm()||!w.animate){w.style.height='';w.style.overflow='';after&&after();return}
+    const a=w.animate([{height:h0+'px'},{height:h1+'px'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'});const n=w.firstElementChild;if(n)n.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,delay:60,easing:'ease',fill:'backwards'});
+    a.onfinish=()=>{w.style.height='';w.style.overflow='';after&&after()}};
+  if(old&&!calm()&&old.animate)old.animate([{opacity:1},{opacity:0}],{duration:140,fill:'forwards'}).onfinish=go;else go()}
+let SDPH='';
+function stRepOpen(){const d=$('sdov');if(!d)return;const e=d._e,w=$('sdrep');SDPH='';
+  sdSwap(w,`<div class="sdform"><div class="sdfh"><b>What did your bank show?</b><button type="button" class="sdfx" aria-label="Close report" onclick="stRepClose()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><p class="mu">We showed <b>${(m=>m?'MCC '+m[0]+' · '+esc(m[1]):esc(e.c||'Other'))(mccOf(e))}</b> for ${esc(e.m)}. Tell us what your statement or SMS says and we’ll fix it for everyone.</p>
     <label for="sdmc">MCC on your statement <span class="mu">(optional)</span></label><input type="text" id="sdmc" inputmode="numeric" maxlength="4" placeholder="e.g. 5411" autocomplete="off">
     <label for="sdc">Category it should be <span class="mu">(optional)</span></label><select id="sdc"><option value="">Not sure</option>${CATS.filter(x=>x!==e.c).map(x=>`<option>${esc(x)}</option>`).join('')}</select>
     <label for="sdn">Anything else? <span class="mu">(optional)</span></label><input type="text" id="sdn" maxlength="140" placeholder="e.g. statement said Grocery store" autocomplete="off">
-    <p class="err" id="sde" role="alert"></p><button type="button" class="btn" onclick="stRepSend()">Send report</button></div>`;
-  const f=w.firstElementChild;if(!calm())f.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});setTimeout(()=>{const i=$('sdmc');if(i)i.focus()},100)}
-function stRepClose(){const w=$('sdrep');if(!w)return;const go=()=>{w.innerHTML=`<button type="button" class="sdrepb" onclick="stRepOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h11l-1 4h6v9h-9l1-4H4"/></svg>Wrong MCC? Report it</button>`};
-  const f=w.firstElementChild;if(f&&!calm()&&f.animate)f.animate([{opacity:1},{opacity:0,transform:'translateY(6px)'}],{duration:180,fill:'forwards'}).onfinish=go;else go()}
+    <label>Photo of the statement or SMS <span class="mu">(optional)</span></label><div id="sdphw">${sdPhHTML()}</div>
+    <p class="err" id="sde" role="alert"></p><button type="button" class="btn" onclick="stRepSend()">Send report</button></div>`,()=>{const f=$('sdrep');if(f&&f.getBoundingClientRect().bottom>innerHeight)f.scrollIntoView({behavior:calm()?'auto':'smooth',block:'nearest'})})}
+function sdPhHTML(){return SDPH?`<div class="sdph"><img src="${SDPH}" alt="Your photo"><button type="button" class="sdphx" aria-label="Remove photo" onclick="SDPH='';$('sdphw').innerHTML=sdPhHTML()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>`
+  :`<label class="sdup"><input type="file" accept="image/*" hidden onchange="sdPhoto(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 5l1.5-2h4l1.5 2"/></svg><span>Add a photo</span></label>`}
+function sdPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;if(!/^image\//.test(f.type)){err('Please pick a photo.','sde');return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M=1024,sc=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.72,u=c.toDataURL('image/jpeg',q);while(u.length>140000&&q>.35){q-=.1;u=c.toDataURL('image/jpeg',q)}SDPH=u;const w=$('sdphw');if(w)w.innerHTML=sdPhHTML()};im.onerror=()=>err('Couldn’t read that photo. Try another one.','sde');im.src=rd.result};rd.readAsDataURL(f)}
+function stRepClose(){const w=$('sdrep');if(!w)return;SDPH='';sdSwap(w,`<button type="button" class="sdrepb" onclick="stRepOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h11l-1 4h6v9h-9l1-4H4"/></svg>Wrong MCC? Report it</button>`)}
 function stRepSend(){const d=$('sdov');if(!d)return;const e=d._e,mc=($('sdmc').value||'').trim(),ct=$('sdc').value,nt=($('sdn').value||'').trim();
-  if(mc&&!/^\d{4}$/.test(mc))return err('An MCC is 4 digits, like 5411.','sde');if(!mc&&!ct&&!nt)return err('Tell us the MCC, the right category, or a short note.','sde');
-  rpReport({kind:'mcc',n:e.m,mc,cat:e.c||'',want:ct,note:nt,card:(entCard(e)?cname(entCard(e)):e.card||''),ch:e.ch||''},true);
-  $('sdrep').innerHTML=`<div class="sddone">${svI(STRI.ok)}<span>Thanks. We’ll check ${esc(e.m)} and fix it for everyone.</span></div>`;hap&&hap()}
+  if(mc&&!/^\d{4}$/.test(mc))return err('An MCC is 4 digits, like 5411.','sde');if(!mc&&!ct&&!nt&&!SDPH)return err('Tell us the MCC, the right category, a short note or add a photo.','sde');
+  rpReport({kind:'mcc',n:e.m,mc,cat:e.c||'',want:ct,note:nt,card:(entCard(e)?cname(entCard(e)):e.card||''),ch:e.ch||'',photo:SDPH||undefined},true);SDPH='';
+  sdSwap($('sdrep'),`<div class="sddone">${svI(STRI.ok)}<span>Thanks. We’ll check ${esc(e.m)} and fix it for everyone.</span></div>`);hap&&hap()}
 
 function pkidCopy(){const m=me();const t=m.uname+'#'+m.utag;try{navigator.clipboard.writeText(t);toast('Copied '+t)}catch(e){toast(t)}}
 async function sbResetMe(){const m=me();if(!SB||!m.email)return;const {error}=await SB.auth.resetPasswordForEmail(m.email,{redirectTo:location.origin+location.pathname});toast(error?'Couldn’t send it. Try again.':'Reset link sent to '+m.email)}
@@ -5860,7 +5881,7 @@ let RPF=0;
 async function rpFlush(){if(RPF)return;const q=rpQ();if(!q.length)return;RPF=1;let sent=0;
   try{if(SH.db&&SH.uid){const ref=SH.db.doc('reports/'+SH.uid);let cur=[];try{const d=await ref.get();if(d.exists)cur=d.data().list||[]}catch(e){}
       let L=[...cur,...q].slice(-300);let ph=0;for(let z=L.length-1;z>=0;z--){if(L[z].photo){ph++;if(ph>6)L[z]=Object.assign({},L[z],{photo:'',photoCut:1})}}await ref.set({list:L,v:Date.now()});sent=q.length}
-    else if(!window.claude&&location.protocol.startsWith('http')){for(const x of q){let r;if(x.kind==='merchant'){const fd=new FormData(),fo=rpForm(x);fd.append('form-name','pika-merchant');['subject','Summary','Shop name','MCC','Category','Message','Sent at'].forEach(k=>fd.append(k,fo[k]||''));if(x.photo){try{const bl=await (await fetch(x.photo)).blob();fd.append('Photo',bl,'proof.jpg')}catch(e){}}r=await fetch('/',{method:'POST',body:fd})}
+    else if(!window.claude&&location.protocol.startsWith('http')){for(const x of q){let r;if(x.kind==='merchant'||x.photo){const fd=new FormData(),fo=rpForm(x);fd.append('form-name','pika-merchant');['subject','Summary','Shop name','MCC','Category','Message','Sent at'].forEach(k=>fd.append(k,fo[k]||''));if(x.photo){try{const bl=await (await fetch(x.photo)).blob();fd.append('Photo',bl,'proof.jpg')}catch(e){}}r=await fetch('/',{method:'POST',body:fd})}
         else{const b=new URLSearchParams(rpForm(x));r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()})}if(!r.ok)break;sent++}}}catch(e){}
   if(sent){rpQset(rpQ().slice(sent))}RPF=0}
 addEventListener('online',()=>rpFlush());addEventListener('resize',()=>adFit());
