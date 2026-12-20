@@ -2648,6 +2648,19 @@ html:not([data-theme=dark]) .gmic{border-radius:50%!important;background:#fff!im
 html:not([data-theme=dark]) .gmi.on .gmic{background:#000!important;color:#fff!important;border-color:#000!important}
 html:not([data-theme=dark]) .gmi.on{background:none!important;color:var(--tx)}
 html:not([data-theme=dark]) .sdg>*{background:#fff!important;border:1px solid #ececec!important}
+/* the droplet's copy of the bar never gets its own highlight */
+.glens .lens,.glens-in .lens{display:none!important}
+/* roomier bottom bar: slimmer circles so the five tabs get the width */
+.gnav{gap:6px!important;padding-left:max(10px,env(safe-area-inset-left,0px))!important;padding-right:max(10px,env(safe-area-inset-right,0px))!important}
+.gpill{padding:5px!important;gap:0!important}
+.gnav .gpill>.gb{padding:9px 0 8px!important;gap:4px!important;min-width:0}
+.gnav .gpill>.gb svg{width:23px!important;height:23px!important}
+.gnav .gpill>.gb span{font-size:11px!important;letter-spacing:0!important}
+.gcirc{width:54px!important;height:54px!important}
+.gcirc .gb svg{width:20px!important;height:20px!important}.gcirc .gb span{font-size:9px!important}
+@media (max-width:400px){.gcirc{width:50px!important;height:50px!important}.gnav .gpill>.gb span{font-size:10.5px!important}.gnav .gpill>.gb svg{width:22px!important;height:22px!important}.gcirc .gb svg{width:19px!important;height:19px!important}.gcirc .gb span{font-size:8.5px!important}}
+@media (max-width:350px){.gcirc{width:46px!important;height:46px!important}.gnav .gpill>.gb span{font-size:9.5px!important}}
+html.rail .gcirc{width:auto!important;height:auto!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -6384,7 +6397,7 @@ initShared();
 ;(()=>{const G='.gpill';/* only the bottom bar; toggles (.seg) show their selected button directly */let prev=new Map(),q=0;
   const keyOf=(g,i)=>(g.getAttribute('aria-label')||g.className.split(' ')[0])+'#'+i;
   const pass=()=>{q=0;const now=new Map(),cnt={};
-    document.querySelectorAll(G).forEach(g=>{const b0=g.className.split(' ')[0];cnt[b0]=(cnt[b0]||0)+1;const k=keyOf(g,cnt[b0]),sel=g.querySelector(':scope>.on');
+    document.querySelectorAll(G).forEach(g=>{if(g.closest('.glens'))return;const b0=g.className.split(' ')[0];cnt[b0]=(cnt[b0]||0)+1;const k=keyOf(g,cnt[b0]),sel=g.querySelector(':scope>.on');
       /* watch sizes too: buttons can change width after fonts load, a panel slides in, or the box resizes, with no DOM change */
       if(RO){if(!g._ro){g._ro=1;RO.observe(g)}if(sel&&!sel._ro){sel._ro=1;RO.observe(sel)}}
       let L=g.querySelector(':scope>.lens'),fresh=false;
