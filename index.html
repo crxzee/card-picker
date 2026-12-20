@@ -2718,6 +2718,9 @@ html.rail .gcirc{aspect-ratio:auto;align-self:center!important}
 .pinforgot{margin-top:22px;background:none;border:0;color:rgba(255,255,255,.7);font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;cursor:pointer}
 .pbic{width:64px;height:64px;margin:6px auto 0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--tx) 8%,transparent)}.pbic svg{width:32px;height:32px}
 @media (max-height:640px){.pinpad{grid-template-columns:repeat(3,64px);gap:10px 22px}.pk{width:64px;height:64px;font-size:26px}.pindots{margin:18px 0 6px}.pinlogo{width:48px;height:48px;margin-bottom:10px}}
+
+/* wide screens: the bottom bar stays the width of the app, centred, instead of stretching across the window */
+html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((100vw - 560px) / 2))!important;padding-right:max(8px,env(safe-area-inset-right,0px),calc((100vw - 560px) / 2))!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
