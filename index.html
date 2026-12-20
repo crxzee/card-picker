@@ -2425,6 +2425,22 @@ html.rail .gcirc{width:auto!important}
 :root:not([data-theme=dark]) .laterc{border-color:rgba(201,132,0,.35);background:rgba(201,132,0,.06)}
 :root:not([data-theme=dark]) .fpchip{color:var(--tx);border-color:color-mix(in srgb,var(--tx) 25%,transparent)}
 :root:not([data-theme=dark]) .ntemo{background:var(--bg);box-shadow:0 0 0 2px var(--bg)}
+.ownwrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px}
+.ownp{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border-radius:99px;background:color-mix(in srgb,var(--tx) 8%,transparent);font-size:12.5px;font-weight:700;color:var(--tx)}
+.ownp .favi{width:22px;height:22px;font-size:10.5px}.ownp i{font-style:normal}
+.ownwrap:not(:has(.favi)) .ownp{padding-left:10px}
+.ownn{font-size:12px;color:var(--mu)}
+/* To pay v2: compact, nothing cut off */
+.duec{gap:12px;padding:12px 14px 12px 12px;align-items:flex-start}
+.ducard,.ducard .pp3d.tvcard{width:56px!important}.ducard .pp3d.tvcard.v{width:36px!important;margin:0 10px!important}.ducard{padding-top:3px}
+.dut{align-items:flex-start!important;gap:10px}
+.dut .dum{flex:1 1 auto!important;min-width:0;font-size:15.5px;line-height:1.25;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.duamt{margin-left:0!important;line-height:1.25}
+.dumeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:3px}
+.dumeta .dusub{white-space:normal!important;overflow:visible!important;font-size:12.5px;line-height:1.3}
+.duwho{padding:2px 9px 2px 2px!important}
+.duact{margin-top:10px}
+.btn.dupay,.cdb.duok{min-height:36px!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -2978,7 +2994,7 @@ const famRO=()=>inFam()&&!isHead();
 const famHead=()=>inFam()?((FAM.members||[]).find(x=>x.role==='head')||{}):{};
 const famMem=id=>((FAM&&FAM.members)||[]).find(x=>x.user_id===id);
 const fnm=x=>x?(x.user_id===(SBU&&SBU.id)?'You':String(x.name||x.username||'Someone').split(' ')[0]):'';
-function famGuard(){if(!famRO())return false;toast('Only '+(String(famHead().name||'the family head').split(' ')[0])+', the family head, can change this.');return true}
+function famGuard(){if(!famRO())return false;toast('Only your family manager can edit this.');return true}
 async function famLoad(m){if(!SB||!SBU)return;try{const {data,error}=await SB.rpc('family_overview');if(error)throw error;FAM=data||null;
     if(inFam()){const {data:st}=await SB.from('family_state').select('data').eq('family_id',FAM.family.id).maybeSingle();FST=(st&&st.data)||{};
       if(isHead()){FKEYS.forEach(k=>{if(FST[k]!==undefined&&m[k]===undefined)m[k]=FST[k]})}
@@ -2988,7 +3004,7 @@ async function famRefresh(){const m=me();if(!ON||!SB||!SBU||!m)return;const was=
   if(JSON.stringify([FAM,FST,FREQ])!==was&&!document.querySelector('.popbg')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ON&&S.auth)famRefresh()});
 setInterval(()=>{if(ON&&S.auth&&!document.hidden)famRefresh()},20000);
-const FERR={no_such_user:'No one has that PiKa ID. Check the name and the 4 digits.',already_in_family:'They’re already in a family.',is_you:'That’s your own PiKa ID.',not_head:'Only the family head can do that.',bad_code:'That invite link has expired or is wrong.',head_has_members:'Remove the other members first, then you can delete the family.',no_invite:'That invite is no longer open.'};
+const FERR={no_such_user:'No one has that PiKa ID. Check the name and the 4 digits.',already_in_family:'They’re already in a family.',is_you:'That’s your own PiKa ID.',not_head:'Only the family manager can do that.',bad_code:'That invite link has expired or is wrong.',head_has_members:'Remove the other members first, then you can delete the family.',no_invite:'That invite is no longer open.'};
 const ferr=e=>{const k=Object.keys(FERR).find(k=>String(e&&e.message||'').includes(k));return k?FERR[k]:'Something went wrong. Check your internet and try again.'};
 async function famCall(fn,args,ok){if(!SB)return null;const {data,error}=await SB.rpc(fn,args||{});if(error){toast(ferr(error));return null}if(ok)toast(ok);return data===null||data===undefined?true:data}
 const famLink=()=>FAM&&FAM.family&&FAM.family.code?location.origin+location.pathname+'?join='+FAM.family.code:'';
@@ -3009,40 +3025,41 @@ async function famJoined(){TXS=null;rtStop();const m=me();await famLoad(m);delet
 async function famJoinCode(code){code=String(code||'').trim().replace(/.*join=/,'');if(!code)return;const r=await famCall('family_join_code',{p_code:code});if(r)await famJoined()}
 function famJoinCheck(){let c='';try{c=sessionStorage.getItem('pika_join')||''}catch(e){}
   if(!c&&SB&&!inFam()&&FAM&&(FAM.received||[]).length&&!S.famAsked){S.famAsked=1;const i=FAM.received[0];const d=document.createElement('div');d.className='popbg';d.id='fiov';
-    d.innerHTML=`<div class="popbox famjp" role="dialog" aria-modal="true" aria-labelledby="fit"><span class="famic" aria-hidden="true">${FAMI}</span><h3 id="fit">${esc(i.head||'Someone')} invited you to ${esc(i.family)}</h3><p class="mu">The family head manages the cards, limits and UPI IDs, and can see what you spend. Your own cards are replaced by the family’s.</p><button type="button" class="btn" id="fiy">Join family</button><button type="button" class="btn ghost" id="fin">Not now</button></div>`;
+    d.innerHTML=`<div class="popbox famjp" role="dialog" aria-modal="true" aria-labelledby="fit"><span class="famic" aria-hidden="true">${FAMI}</span><h3 id="fit">${esc(i.head||'Someone')} invited you to ${esc(i.family)}</h3><p class="mu">The family manager manages the cards, limits and UPI IDs, and can see what you spend. Your own cards are replaced by the family’s.</p><button type="button" class="btn" id="fiy">Join family</button><button type="button" class="btn ghost" id="fin">Not now</button></div>`;
     document.body.appendChild(d);const x=()=>fxClose(d);$('fin').onclick=x;$('fiy').onclick=async()=>{x();await famAccept(i.id)};return}
   if(!c||!SB)return;try{sessionStorage.removeItem('pika_join')}catch(e){}
   if(inFam()){toast('You’re already in a family. Leave it first to join another.');return}
   SB.rpc('family_code_info',{p_code:c}).then(({data})=>{if(!data){toast(FERR.bad_code);return}const d=document.createElement('div');d.className='popbg';d.id='fjov';
-    d.innerHTML=`<div class="popbox famjp" role="dialog" aria-modal="true" aria-labelledby="fjt"><span class="famic" aria-hidden="true">${FAMI}</span><h3 id="fjt">Join ${esc(data.name)}?</h3><p class="mu">${esc(data.head||'The family head')} invited you.${+data.members>1?' '+esc(data.members)+' people are in it.':''} The family head manages the cards, limits and UPI IDs, and can see what you spend. Your own cards are replaced by the family’s.</p><button type="button" class="btn" id="fjy">Join family</button><button type="button" class="btn ghost" id="fjn">Not now</button></div>`;
+    d.innerHTML=`<div class="popbox famjp" role="dialog" aria-modal="true" aria-labelledby="fjt"><span class="famic" aria-hidden="true">${FAMI}</span><h3 id="fjt">Join ${esc(data.name)}?</h3><p class="mu">${esc(data.head||'The family manager')} invited you.${+data.members>1?' '+esc(data.members)+' people are in it.':''} The family manager manages the cards, limits and UPI IDs, and can see what you spend. Your own cards are replaced by the family’s.</p><button type="button" class="btn" id="fjy">Join family</button><button type="button" class="btn ghost" id="fjn">Not now</button></div>`;
     document.body.appendChild(d);const x=()=>fxClose(d);$('fjn').onclick=x;$('fjy').onclick=async()=>{x();await famJoinCode(c)}})}
 try{const q=new URLSearchParams(location.search).get('join');if(q){sessionStorage.setItem('pika_join',q);history.replaceState(null,'',location.pathname)}}catch(e){}
 const FAMI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3.1"/></svg>';
 const avi=x=>`<span class="favi" aria-hidden="true">${x&&picOk(x.avatar)?`<img src="${esc(x.avatar)}" alt="" referrerpolicy="no-referrer">`:esc(String((x&&x.name)||'?').trim().charAt(0).toUpperCase())}</span>`;
 function famTab(){let h=`<header class="pkhd"><div><h1>Family</h1><p>Share cards and keep spends in one place.</p></div></header>`;
-  if(!ON)return h+`<div class="box famhero"><span class="famic">${FAMI}</span><h2>Share cards with your family</h2><p class="mu">The family head manages the cards and limits, members ask before a spend, and everyone’s spends add up in one place. Families need everyone to sign in, so they work in the online PiKa Miles app.</p></div>`;
+  if(!ON)return h+`<div class="box famhero"><span class="famic">${FAMI}</span><h2>Share cards with your family</h2><p class="mu">The family manager manages the cards and limits, members ask before a spend, and everyone’s spends add up in one place. Families need everyone to sign in, so they work in the online PiKa Miles app.</p></div>`;
   const F=FAM||{},me1=SBU&&SBU.id;
   if(!inFam()){
-    h+=`<div class="box famhero"><span class="famic">${FAMI}</span><h2>Manage cards together</h2><p class="mu">Create a family to share cards with the people you live with. As the family head you add the cards, set limits and UPI IDs, and see what everyone spends.</p>
+    h+=`<div class="box famhero"><span class="famic">${FAMI}</span><h2>Manage cards together</h2><p class="mu">Create a family to share cards with the people you live with. As the family manager you add the cards, set limits and UPI IDs, and see what everyone spends.</p>
       <label for="fmn">Family name</label><input type="text" id="fmn" maxlength="40" placeholder="e.g. Raswant family" autocomplete="off" onkeydown="if(event.key==='Enter')famCreate()"><button type="button" class="btn" id="fmcb" onclick="famCreate()">Create family</button></div>`;
     if((F.received||[]).length)h+=`<h2 class="hs">Invites for you</h2><div class="box">${F.received.map(i=>`<div class="famrow"><span class="favi" aria-hidden="true">${FAMI}</span><div class="famrt"><b>${esc(i.family)}</b><span>${esc(i.head||'Someone')} invited you</span></div><div class="fambt"><button type="button" class="cdb" onclick="famDecline('${i.id}')">Decline</button><button type="button" class="btn famgo" onclick="famAccept('${i.id}')">Join</button></div></div>`).join('')}<p class="mu famnote">Joining replaces your cards with the family’s cards.</p></div>`;
-    h+=`<h2 class="hs">Got an invite link?</h2><div class="box"><div style="display:flex;gap:8px"><input type="text" id="fmc" placeholder="Paste the link or code" autocomplete="off" style="flex:1" onkeydown="if(event.key==='Enter')famJoinCode(this.value)"><button type="button" class="btn famgo" onclick="famJoinCode($('fmc').value)">Join</button></div><p class="mu famnote">Your PiKa ID is <b>${esc((me().uname||'')+'#'+(me().utag||''))}</b>. Share it so a family head can invite you.</p></div>`;
+    h+=`<h2 class="hs">Got an invite link?</h2><div class="box"><div style="display:flex;gap:8px"><input type="text" id="fmc" placeholder="Paste the link or code" autocomplete="off" style="flex:1" onkeydown="if(event.key==='Enter')famJoinCode(this.value)"><button type="button" class="btn famgo" onclick="famJoinCode($('fmc').value)">Join</button></div><p class="mu famnote">Your PiKa ID is <b>${esc((me().uname||'')+'#'+(me().utag||''))}</b>. Share it so a family manager can invite you.</p></div>`;
     return h}
   const hd=isHead(),fam=F.family;
-  h+=`<div class="box famtop"><span class="famic">${FAMI}</span><div><h2>${esc(fam.name)}</h2><p class="mu">${hd?'You’re the family head. You manage the cards.':'Managed by '+esc(famHead().name||'the family head')+'.'}</p></div></div>`;
+  h+=`<div class="box famtop"><span class="famic">${FAMI}</span><div><h2>${esc(fam.name)}</h2><p class="mu">${hd?'You’re the family manager. You manage the cards.':'Managed by '+esc(famHead().name||'the family manager')+'.'}</p></div></div>`;
   h+=famReqHTML()+pushBox();
   if(hd)h+=`<h2 class="hs">Invite someone</h2><div class="box"><label for="fmi" style="margin-top:0">Their PiKa ID</label><div style="display:flex;gap:8px"><input type="text" id="fmi" placeholder="name#1234" autocomplete="off" autocapitalize="off" style="flex:1" onkeydown="if(event.key==='Enter')famInvite()"><button type="button" class="btn famgo" onclick="famInvite()">Invite</button></div><p class="err" id="fmie" role="alert"></p>
     <div class="famor"><span>or</span></div><button type="button" class="btn ghost famsh" onclick="famShare()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5h14v-5"/></svg>Share invite link</button><button type="button" class="payundo famnl" onclick="famNewLink()">Make a new link</button></div>`;
-  h+=`<h2 class="hs">Members</h2><div class="box">${(F.members||[]).map(x=>`<div class="famrow">${avi(x)}<div class="famrt"><b>${esc(x.name||x.username)}${x.user_id===me1?' <i>(you)</i>':''}</b><span>${esc(x.username)}#${esc(x.tag)}</span></div>${x.role==='head'?'<span class="famhd">Head</span>':hd?`<div class="fambt"><button type="button" class="cdb" onclick="famSpends('${x.user_id}')">Spends</button><button type="button" class="cdb" aria-label="Remove ${esc(x.name||x.username)}" onclick="famRemove('${x.user_id}')">Remove</button></div>`:''}</div>`).join('')}
+  h+=`<h2 class="hs">Members</h2><div class="box">${(F.members||[]).map(x=>`<div class="famrow">${avi(x)}<div class="famrt"><b>${esc(x.name||x.username)}${x.user_id===me1?' <i>(you)</i>':''}</b><span>${esc(x.username)}#${esc(x.tag)}</span></div>${x.role==='head'?'<span class="famhd">Manager</span>':hd?`<div class="fambt"><button type="button" class="cdb" onclick="famSpends('${x.user_id}')">Spends</button><button type="button" class="cdb" aria-label="Remove ${esc(x.name||x.username)}" onclick="famRemove('${x.user_id}')">Remove</button></div>`:''}</div>`).join('')}
     ${hd&&(F.sent||[]).length?F.sent.map(i=>`<div class="famrow famp"><span class="favi" aria-hidden="true">…</span><div class="famrt"><b>${esc(i.name||i.username)}</b><span>${esc(i.username)}#${esc(i.tag)} · invite sent</span></div><button type="button" class="cdb" onclick="famDecline('${i.id}')">Cancel</button></div>`).join(''):''}</div>`;
   h+=`<div class="box famleave"><button type="button" class="btn ghost" onclick="famLeave()">${hd?'Delete family':'Leave family'}</button>${hd&&(F.members||[]).length>1?'<p class="mu famnote">To delete the family, remove the other members first.</p>':''}</div>`;
   return h}
 /* card owner and name on card (the head sets it in Vault) */
 function ownTag(cid){if(!inFam())return'';const o=((me()||{}).own||{})[cid];if(!o||(!o.u&&!o.n))return isHead()&&S.tab==='details'?`<span class="owntag none">No owner set</span>`:'';const x=famMem(o.u);
-  return `<span class="owntag">${x?(x.user_id===(SBU&&SBU.id)?'Your card':esc(fnm(x))+'’s card'):'Family card'}${o.n?' · in '+esc(o.n)+'’s name':''}</span>`}
+  const mine=x&&x.user_id===(SBU&&SBU.id),diff=o.n&&(!x||String(o.n).trim().toLowerCase()!==String(x.name||'').trim().toLowerCase());
+  return `<span class="ownwrap"><span class="ownp">${x?avi(x):''}<i>${x?(mine?'You':esc(fnm(x))):'Family'}</i></span>${diff?`<span class="ownn">Name on card: ${esc(o.n)}</span>`:''}</span>`}
 function famOwnEd(cid){if(famGuard())return;const c=cardById(cid),m=me(),o=(m.own||{})[cid]||{};const d=document.createElement('div');d.className='popbg';d.id='foov';d.onclick=e=>{if(e.target===d)fxClose(d)};
   d.innerHTML=`<div class="popbox" role="dialog" aria-modal="true" aria-labelledby="fot"><div class="gvcaph">${gv3d(c)}<div><h3 id="fot">Who owns this card?</h3><span>${esc(cname(c))}</span></div></div>
-    <label for="fou">Belongs to</label><select id="fou" onchange="const x=famMem(this.value),n=$('fon');if(x&&!n.dataset.ed)n.value=x.name||''"><option value="">Not set</option>${(FAM.members||[]).map(x=>`<option value="${x.user_id}"${o.u===x.user_id?' selected':''}>${esc(x.name||x.username)}${x.role==='head'?' (head)':''}</option>`).join('')}</select>
+    <label for="fou">Belongs to</label><select id="fou" onchange="const x=famMem(this.value),n=$('fon');if(x&&!n.dataset.ed)n.value=x.name||''"><option value="">Not set</option>${(FAM.members||[]).map(x=>`<option value="${x.user_id}"${o.u===x.user_id?' selected':''}>${esc(x.name||x.username)}${x.role==='head'?' (manager)':''}</option>`).join('')}</select>
     <label for="fon">Name on card</label><input type="text" id="fon" maxlength="40" value="${esc(o.n||'')}" placeholder="As printed on the card" oninput="this.dataset.ed=1">
     <p class="mu" style="margin:8px 0 12px">Everyone in the family sees this in Picker, so they know whose card it is.</p><button type="button" class="btn" onclick="famOwnSave('${cid}')">Save</button></div>`;document.body.appendChild(d)}
 function famOwnSave(cid){const m=me();m.own=m.own||{};const u=$('fou').value,n=($('fon').value||'').trim();if(!u&&!n)delete m.own[cid];else m.own[cid]={u,n};save();const d=$('foov');if(d)fxClose(d);render();toast('Owner saved.')}
@@ -3052,7 +3069,7 @@ let FREQ=[],TXS=null,FTXC={},PUSHST='';
 const rsF=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
 const frMine=r=>SBU&&r.from_id===SBU.id;
 const frOther=r=>famMem(frMine(r)?r.to_id:r.from_id)||{name:'Someone'};
-Object.assign(FERR,{signed_out:'You’ve been signed out. Sign in again.',not_in_family:'Join a family first.',is_head:'You’re the family head, so you don’t need to ask.',not_member:'They’re not in your family anymore.',bad_amount:'Enter an amount.',not_allowed:'This request was already answered.',no_request:'This request no longer exists.'});
+Object.assign(FERR,{signed_out:'You’ve been signed out. Sign in again.',not_in_family:'Join a family first.',is_head:'You’re the family manager, so you don’t need to ask.',not_member:'They’re not in your family anymore.',bad_amount:'Enter an amount.',not_allowed:'This request was already answered.',no_request:'This request no longer exists.'});
 async function reqLoad(){if(!SB||!SBU||!inFam()){FREQ=[];return}
   try{const {data,error}=await SB.from('family_req').select('*').or(`from_id.eq.${SBU.id},to_id.eq.${SBU.id}`).order('updated_at',{ascending:false}).limit(60);if(!error){FREQ=data||[];appBadge()}}catch(e){}}
 function appBadge(){try{const n=reqTodo().length;if(navigator.setAppBadge)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
@@ -3279,7 +3296,7 @@ function demoReq(kind){const now=new Date().toISOString(),r={id:'demo-'+Date.now
   if(kind==='ban'){liveBan('₹850 at Swiggy · Approved ✅','HDFC Infinia · Parth: “Ok, go ahead”');return}
   r.__ms=kind==='late'?6000:WAITMS;waitShow(r,1);if(kind==='ok')setTimeout(()=>WAIT&&WAIT.demo&&waitDone(true,'Ok, go ahead'),3200);if(kind==='no')setTimeout(()=>WAIT&&WAIT.demo&&waitDone(false,'Not this week'),3200)}
 function admLive(){return `<h2 class="hi" style="margin-top:28px">In-app alerts</h2><p class="mu">What people see while the app is open. These are previews only and send nothing. On a waiting screen, tap Close and go back to Home to see the strip that stays above Your Cards.</p>
-  <div class="admlive"><button type="button" class="btn ghost" onclick="demoReq('pop')">Head: a request comes in</button><button type="button" class="btn ghost" onclick="demoReq('ok')">Member: waiting, then approved</button><button type="button" class="btn ghost" onclick="demoReq('no')">Member: waiting, then declined</button><button type="button" class="btn ghost" onclick="demoReq('sug')">Member: waiting, then another card suggested</button><button type="button" class="btn ghost" onclick="demoReq('late')">Member: no reply in time</button><button type="button" class="btn ghost" onclick="demoReq('ban')">Banner at the top</button></div>`}
+  <div class="admlive"><button type="button" class="btn ghost" onclick="demoReq('pop')">Manager: a request comes in</button><button type="button" class="btn ghost" onclick="demoReq('ok')">Member: waiting, then approved</button><button type="button" class="btn ghost" onclick="demoReq('no')">Member: waiting, then declined</button><button type="button" class="btn ghost" onclick="demoReq('sug')">Member: waiting, then another card suggested</button><button type="button" class="btn ghost" onclick="demoReq('late')">Member: no reply in time</button><button type="button" class="btn ghost" onclick="demoReq('ban')">Banner at the top</button></div>`}
 
 /* ---------- a live strip for the member's request, on Home and in Picker ---------- */
 const WEXP={};
@@ -3353,8 +3370,8 @@ let FHRT=0;function fhLive(){clearTimeout(FHRT);FHRT=setTimeout(async()=>{await 
 /* To pay: one tidy row per spend, with whose spend it is */
 function dueRow(e,cn){const c=entCard(e),o=famOf(e),u=e.__u&&!e.__mine?e.__u:'',lt=u?(me().later2||{})[u+'|'+e.id]:e.later,act=canAct(e);
   return `<div class="duec${lt&&lt<=Date.now()?' late':''}"><div class="ducard"><div class="ducin">${c?gv3d(c):''}</div></div>
-    <div class="dutx"><div class="dut"><b>${esc(e.m)}</b>${o?`<span class="duwho">${avi(o)}<i>${esc(e.__mine?'You':fnm(o))}</i></span>`:''}<b class="duamt">${inr2(e.amt)}</b></div>
-      <span class="dusub">${esc(shortCard(cn(e)))} · ${esc(entDT(e))}</span>
+    <div class="dutx"><div class="dut"><b class="dum">${esc(e.m)}</b><b class="duamt">${inr2(e.amt)}</b></div>
+      <div class="dumeta">${o?`<span class="duwho">${avi(o)}<i>${esc(e.__mine?'You':fnm(o))}</i></span>`:''}<span class="dusub">${esc(shortCard(cn(e)))} · ${esc(entDT(e))}</span></div>
       ${lt?`<span class="dulat">⏰ ${lt<=Date.now()?'Due now':laterLbl(lt)}</span>`:''}
       ${act?`<div class="duact"><button type="button" class="btn dupay" onclick="${u?`famPayOpen('${u}','${e.id}')`:`payOpen('${e.id}','pay')`}">Pay ${inr2(e.amt)}</button><button type="button" class="cdb duok" aria-label="Mark as paid" onclick="${u?`famMark('${u}','${e.id}',true)`:`markPaid('${e.id}',true)`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Paid</button></div>`:''}</div></div>`}
 
@@ -5123,7 +5140,7 @@ function detailsTab(){const cs=myCards();
   if(!cs.length)return '<div class="box"><p style="margin:0">No cards selected yet. Open the menu and tap Select new cards.</p></div>';
   const banks=[...new Set(cs.map(c=>c.bank))].sort((a,b)=>a.localeCompare(b));if(S.dbank&&!banks.includes(S.dbank))S.dbank='';
   const so=S.dsort||'';
-  return `${famRO()?`<div class="famban"><span class="famic">${FAMI}</span><p><b>${esc(FAM.family.name)}</b> cards are managed by ${esc(String(famHead().name||'the family head').split(' ')[0])}. You can see them and save card numbers on this phone.</p></div>`:''}<div class="box"><h2 style="font-size:23px;line-height:1.2;margin-bottom:8px">${inFam()?'Family Vault.':'Your Vault.'}</h2><p class="mu" style="margin-top:0;font-size:16px;line-height:1.5">Your Vault stores all your card details securely and keeps your cards ready for your next payment.</p>
+  return `${famRO()?`<div class="famban"><span class="famic">${FAMI}</span><p><b>${esc(FAM.family.name)}</b> cards are managed by ${esc(String(famHead().name||'the family manager').split(' ')[0])}. You can see them and save card numbers on this phone.</p></div>`:''}<div class="box"><h2 style="font-size:23px;line-height:1.2;margin-bottom:8px">${inFam()?'Family Vault.':'Your Vault.'}</h2><p class="mu" style="margin-top:0;font-size:16px;line-height:1.5">Your Vault stores all your card details securely and keeps your cards ready for your next payment.</p>
   <label for="dq" style="margin-top:6px">Search cards</label><input type="text" id="dq" value="${esc(S.dq||'')}" placeholder="Search by bank or card, e.g. Atlas" autocomplete="off" oninput="S.dq=this.value;dRefresh()">
   <div class="g2"><div><label for="dbk">Bank</label><select id="dbk" onchange="S.dbank=this.value;dRefresh()"><option value="">All banks</option>${banks.map(b=>`<option value="${esc(b)}"${S.dbank===b?' selected':''}>${esc(b)}</option>`).join('')}</select></div>
   <div><label for="dso">Sort by</label><select id="dso" onchange="S.dsort=this.value;dRefresh()"><option value="">Wallet order</option><option value="hi"${so==='hi'?' selected':''}>Highest limit</option><option value="lo"${so==='lo'?' selected':''}>Lowest limit</option><option value="bank"${so==='bank'?' selected':''}>Bank A to Z</option></select></div></div>
@@ -6381,8 +6398,8 @@ function ntClose(){const d=$('ntov');if(d)d.remove();document.removeEventListene
 /* admin: phone-alert wording with a live iPhone preview */
 const PUSHT0={rv_open:['{name} wants to spend {amt}','{shop} · {card}{note}'],rv_ok:['{amt} at {shop} · Approved ✅','{card}{reply}'],rv_no:['{amt} at {shop} · Declined ❌','{card}{reply}'],rv_sug:['{amt} at {shop} · Use {sug} 💳','Suggested by {name}{reply}'],
   pay_open:['{name} requested {amt}','Pay to {card}{note}'],pay_paid:['{name} paid {amt}','To {card} · Tap to confirm'],pay_ok:['Payment confirmed: {amt}','{card} · All settled'],pay_back:['{name} hasn’t received {amt}','Check your payment to {card}']};
-const PUSHL={rv_open:['Member asks before a spend','The head gets this'],rv_ok:['Head approves','The member gets this'],rv_no:['Head declines','The member gets this'],rv_sug:['Head suggests another card','The member gets this'],
-  pay_open:['Head requests money','The member gets this'],pay_paid:['Member marks it paid','The head gets this'],pay_ok:['Head confirms the payment','The member gets this'],pay_back:['Head says “Not received”','The member gets this']};
+const PUSHL={rv_open:['Member asks before a spend','The manager gets this'],rv_ok:['Manager approves','The member gets this'],rv_no:['Manager declines','The member gets this'],rv_sug:['Manager suggests another card','The member gets this'],
+  pay_open:['Manager requests money','The member gets this'],pay_paid:['Member marks it paid','The manager gets this'],pay_ok:['Manager confirms the payment','The member gets this'],pay_back:['Manager says “Not received”','The member gets this']};
 let PUSHT={},ADMP=null;
 const pushTpl=k=>(ADMP||PUSHT)[k]||PUSHT0[k];
 function pushFill(t,k){const pay=k.startsWith('pay'),v={name:/^(rv_open|pay_paid)$/.test(k)?'Riya':'Parth',amt:pay?'₹1,200':'₹850',shop:'Swiggy',card:'HDFC Infinia',note:pay?' · “December spends”':' · “Team lunch”',reply:k==='rv_ok'?' · Parth: “Ok, go ahead”':k==='rv_no'?' · Parth: “Not this week”':k==='rv_sug'?' · “Better points here”':'',sug:'Regalia Gold'};
