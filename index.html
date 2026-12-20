@@ -2441,6 +2441,45 @@ html.rail .gcirc{width:auto!important}
 .duwho{padding:2px 9px 2px 2px!important}
 .duact{margin-top:10px}
 .btn.dupay,.cdb.duok{min-height:36px!important}
+.flbox{text-align:left}.flbox h2{margin:12px 0 4px;font-size:22px;letter-spacing:-.01em}.flbox>.mu{margin:0 0 14px;font-size:14px}
+.flic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,92,97,.14)}.flic svg{width:28px;height:28px;fill:none;stroke:#ff6b70;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.flli{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:10px}
+.flli li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.4;animation:frin .35s calc(80ms + var(--i)*50ms) cubic-bezier(.2,.8,.2,1) both}
+.fli{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(255,92,97,.12)}.fli svg{width:16px;height:16px;fill:none;stroke:#ff6b70;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.flli li.keep .fli{background:color-mix(in srgb,var(--good) 14%,transparent)}.flli li.keep .fli svg{stroke:var(--good)}
+.flli li>span:last-child{padding-top:5px}
+.btn.flgo{position:relative;overflow:hidden;background:rgba(255,92,97,.16)!important;color:#ff7a7e!important;border:1px solid rgba(255,92,97,.35)!important;box-shadow:none!important;margin-top:0}
+.btn.flgo:disabled{opacity:1;cursor:not-allowed}
+.flfill{position:absolute;inset:0;background:rgba(255,92,97,.22);transform-origin:left;transform:scaleX(0)}
+.flgo.run .flfill{transform:scaleX(1);transition:transform var(--d) linear}
+.fltx{position:relative;font-variant-numeric:tabular-nums}
+.btn.flgo.ready{background:#e5383b!important;color:#fff!important;border-color:#e5383b!important}.flgo.ready .flfill{opacity:0}
+.flbox .btn.ghost{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.flli li{animation:none}.flgo.run .flfill{transition:none}}
+/* light mode Home: monochrome black backdrop behind the boxes */
+html.homemono:not([data-theme=dark]),html.homemono:not([data-theme=dark]) body{background:#000}
+html.homemono:not([data-theme=dark]) #app{background:#000!important;border-color:#000!important;box-shadow:none!important}
+html:not([data-theme=dark]) #app,html:not([data-theme=dark]) body{transition:background-color .35s ease}
+html.homemono:not([data-theme=dark]) #app>.bar{color:#fff}
+html.homemono:not([data-theme=dark]) #app>.bar :is(.hd,.hd *){color:#fff}
+html.homemono:not([data-theme=dark]) #app>.bar button{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.18)!important;color:#fff!important}
+html.homemono:not([data-theme=dark]) #app>.bar button svg{color:#fff;stroke:currentColor}
+html.homemono:not([data-theme=dark]) #app .hgreet{color:rgba(255,255,255,.55)}html.homemono:not([data-theme=dark]) #app .hgreet b{color:#fff}
+html.homemono:not([data-theme=dark]) #app .ptools{color:#fff}
+html.homemono:not([data-theme=dark]) #app .pslot .pstrip{background:#fff}
+/* statement v2: grouped by day, icons, bold amounts */
+.stday{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--mu)}.stday b{font-size:12.5px;color:var(--mu);font-variant-numeric:tabular-nums}
+.stl{display:flex;flex-direction:column;border-radius:18px;border:1px solid var(--ln);background:var(--sf);overflow:hidden}
+.str{display:flex;align-items:center;gap:12px;padding:11px 12px;border-bottom:1px solid var(--ln)}.str:last-child{border-bottom:0}
+.stic{position:relative;flex:none;width:46px}.stic .pp3d.tvcard{width:46px}.stic .pp3d.tvcard.v{width:29px;margin:0 8.5px}
+.stav{position:absolute;right:-7px;bottom:-7px}.stav .favi{width:22px;height:22px;font-size:10px;box-shadow:0 0 0 2px var(--sf)}
+.stx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.stx b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.stx span{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mu);line-height:1.3;flex-wrap:wrap}
+.stch{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.str-r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.str-r b{font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.stst{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mu)}.stst svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.stst.ok{color:var(--good)}.stst.due{color:#f5b942}:root:not([data-theme=dark]) .stst.due{color:#9a6200}
+.stun{flex:none;width:32px;height:32px;margin-left:-2px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s,color .2s}.stun:active{transform:scale(.9)}.stun svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3018,9 +3057,6 @@ async function famShare(){const u=famLink();if(!u)return;const t='Join my family
 async function famNewLink(){const r=await famCall('family_new_code',{},'New invite link made. Old links stop working.');if(r){await famLoad(me());render()}}
 async function famAccept(id){const r=await famCall('family_join_invite',{p_invite:id});if(r)await famJoined()}
 async function famDecline(id){const r=await famCall('family_decline',{p_invite:id},'Invite removed.');if(r){await famLoad(me());render()}}
-async function famRemove(id){const x=famMem(id);if(!confirm('Remove '+(x?x.name:'this person')+' from the family?'))return;const r=await famCall('family_remove',{p_user:id},'Removed from the family.');if(r){await famLoad(me());render()}}
-async function famLeave(){const h=isHead();if(!confirm(h?'Delete this family? The cards stay with you.':'Leave this family? You’ll lose access to the family’s cards.'))return;
-  const r=await famCall('family_leave',{},h?'Family deleted.':'You left the family.');if(r){const m=me();if(!h){FKEYS.forEach(k=>delete m[k]);m.cards=[];m.setup=true}rtStop();FAM=null;FST=null;TXS=null;FREQ=[];await famLoad(m);save();render()}}
 async function famJoined(){TXS=null;rtStop();const m=me();await famLoad(m);delete m.setup;delete m.intro;save();S.tab='home';render();confetti();toast('You joined '+(FAM&&FAM.family?FAM.family.name:'the family')+'.')}
 async function famJoinCode(code){code=String(code||'').trim().replace(/.*join=/,'');if(!code)return;const r=await famCall('family_join_code',{p_code:code});if(r)await famJoined()}
 function famJoinCheck(){let c='';try{c=sessionStorage.getItem('pika_join')||''}catch(e){}
@@ -3374,6 +3410,32 @@ function dueRow(e,cn){const c=entCard(e),o=famOf(e),u=e.__u&&!e.__mine?e.__u:'',
       <div class="dumeta">${o?`<span class="duwho">${avi(o)}<i>${esc(e.__mine?'You':fnm(o))}</i></span>`:''}<span class="dusub">${esc(shortCard(cn(e)))} · ${esc(entDT(e))}</span></div>
       ${lt?`<span class="dulat">⏰ ${lt<=Date.now()?'Due now':laterLbl(lt)}</span>`:''}
       ${act?`<div class="duact"><button type="button" class="btn dupay" onclick="${u?`famPayOpen('${u}','${e.id}')`:`payOpen('${e.id}','pay')`}">Pay ${inr2(e.amt)}</button><button type="button" class="cdb duok" aria-label="Mark as paid" onclick="${u?`famMark('${u}','${e.id}',true)`:`markPaid('${e.id}',true)`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Paid</button></div>`:''}</div></div>`}
+
+/* serious confirm for leaving, deleting a family or removing someone: explains everything, 10-second countdown */
+function famSerious({title,lead,items,btn,go}){const d=document.createElement('div');d.className='popbg';d.id='flov';d.onclick=e=>{if(e.target===d)close()};
+  const I={x:'<path d="M7 7l10 10M17 7L7 17"/>',card:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>',hist:'<path d="M12 7.5V12l3 1.8"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8"/>',req:'<path d="M4 12h16M14 6l6 6-6 6"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',inv:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'};
+  d.innerHTML=`<div class="popbox flbox" role="alertdialog" aria-modal="true" aria-labelledby="flt" aria-describedby="fll"><span class="flic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+    <h2 id="flt">${title}</h2><p class="mu" id="fll">${lead}</p>
+    <ul class="flli">${items.map(([ic,t,keep],i)=>`<li class="${keep?'keep':''}" style="--i:${i}"><span class="fli" aria-hidden="true"><svg viewBox="0 0 24 24">${I[ic]||I.x}</svg></span><span>${t}</span></li>`).join('')}</ul>
+    ${btn?`<button type="button" class="btn flgo" id="flgo" disabled><span class="flfill" aria-hidden="true"></span><span class="fltx" id="fltx">${btn} in 10</span></button>`:''}<button type="button" class="btn ghost" id="flno">${btn?'Cancel':'OK'}</button></div>`;
+  document.body.appendChild(d);let n=10,t=null;const close=()=>{clearInterval(t);fxClose(d)};$('flno').onclick=close;
+  if(btn){const g=$('flgo'),tx=$('fltx');g.style.setProperty('--d','10s');requestAnimationFrame(()=>g.classList.add('run'));
+    t=setInterval(()=>{n--;if(n>0){tx.textContent=btn+' in '+n}else{clearInterval(t);tx.textContent=btn;g.disabled=false;g.classList.add('ready');hap&&hap()}},1000);
+    g.onclick=async()=>{if(g.disabled)return;g.disabled=true;tx.textContent='…';const ok=await go();if(ok!==false)close();else{g.disabled=false;tx.textContent=btn}}}
+  setTimeout(()=>$('flno')&&$('flno').focus(),50)}
+async function famLeave(){const h=isHead(),F=FAM&&FAM.family?FAM.family.name:'this family',others=(FAM&&FAM.members||[]).filter(x=>x.role!=='head').length;
+  if(h&&others)return famSerious({title:'Remove everyone first',lead:`You manage ${esc(F)}. To delete it, remove the other ${others} member${others>1?'s':''} first from the Members list.`,items:[['inv','Each member you remove loses the family’s cards and history.'],['lock','Once you’re the only one left, you can delete the family.']]});
+  famSerious(h?{title:`Delete ${esc(F)}?`,lead:'This can’t be undone.',btn:'Delete family',
+      items:[['x','The family is deleted for good.'],['hist','Its shared history, requests and invite links are deleted.'],['link','Invite links and pending invites stop working.'],['card','Your cards, limits and UPI IDs stay with you.',1]],
+      go:()=>famLeaveGo(h)}
+    :{title:`Leave ${esc(F)}?`,lead:'Read this before you go. You can’t undo it yourself.',btn:'Leave family',
+      items:[['card','You lose the family’s cards, limits and UPI IDs. Your card list starts empty.'],['hist','Your spends are removed from the family’s history and charts.'],['req','Open requests to or from you are cancelled.'],['inv','To come back, your family manager has to invite you again.'],['lock','Card numbers saved on this phone stay on this phone.',1]],
+      go:()=>famLeaveGo(h)})}
+async function famLeaveGo(h){const r=await famCall('family_leave',{},h?'Family deleted.':'You left the family.');if(!r)return false;const m=me();if(!h){FKEYS.forEach(k=>delete m[k]);m.cards=[];m.setup=true}rtStop();FAM=null;FST=null;TXS=null;FREQ=[];FHIST=[];await famLoad(m);save();render();return true}
+async function famRemove(id){const x=famMem(id),nm=x?esc(fnm(x)):'this person';
+  famSerious({title:`Remove ${nm}?`,lead:`${nm} will be taken out of the family straight away.`,btn:'Remove',
+    items:[['card',`${nm} loses the family’s cards, limits and UPI IDs.`],['hist',`${nm}’s spends are removed from the family’s history and charts.`],['req','Open requests with them are cancelled.'],['inv','You can invite them again later.',1]],
+    go:async()=>{const r=await famCall('family_remove',{p_user:id},'Removed from the family.');if(!r)return false;await famLoad(me());render();return true}})}
 
 function pkidCopy(){const m=me();const t=m.uname+'#'+m.utag;try{navigator.clipboard.writeText(t);toast('Copied '+t)}catch(e){toast(t)}}
 async function sbResetMe(){const m=me();if(!SB||!m.email)return;const {error}=await SB.auth.resetPasswordForEmail(m.email,{redirectTo:location.origin+location.pathname});toast(error?'Couldn’t send it. Try again.':'Reset link sent to '+m.email)}
@@ -3936,7 +3998,7 @@ function delAcct(){const b=$('delgo');if(!b||b.disabled)return;clearInterval(DEL
   location.reload()}
 
 /* ---------- main page ---------- */
-function render(){
+function render(){if(!S.auth||S.tab!=='home')document.documentElement.classList.remove('homemono');
   syncFaceColours();
   const a=$('app');if(a&&a.classList.contains('tabin')){a.classList.remove('tabin');clearTimeout(a._ti)} /* only a tab change plays the page-in animation; tab() adds it back right after */
   setTimeout(()=>{const m=S.auth&&me();if(m&&m.pkHint&&!m.det&&!m.setup&&!m.intro&&S.tab==='home'&&!$('pkh')&&!$('dwov'))pkHint()},600);
@@ -3987,7 +4049,7 @@ function render(){
   if(S.tab==='travel')h+=travelTab();
   if(S.tab==='gv')h+=gvTab();
   if(S.tab==='scan')h+=scanTab();
-  h+=navHTML();a.innerHTML=h;segSync();
+  h+=navHTML();a.innerHTML=h;segSync();document.documentElement.classList.toggle('homemono',S.tab==='home');
   const mq=$('mq');if(mq)mq.oninput=()=>{S.q=mq.value;S.useOther=false;err('','qerr');upd()};
   const cc=$('c');if(cc)cc.onchange=()=>S.form.c=cc.value;
   swInit();S.fresh=false;renderSide();scrubInit();wheelInit();adFit();requestAnimationFrame(adFit);
@@ -5084,6 +5146,14 @@ function mdRefresh(){const z=document.querySelector('.mdz');if(!z||!MDA){render(
 function chartCol(n,v){const m=me();if(n==null){delete m.ccol}else{m.ccol=Object.assign({},m.ccol||{},{[n]:v})}save();render()}
 function statsTab(){const m=me(),all=histAll(),due=all.filter(e=>e.pay==='due'&&e.amt>0),dueAmt=due.reduce((a,e)=>a+(+e.amt||0),0);
   return `<header class="pkhd"><div><h1>Stats</h1><p>${ON&&inFam()?'Your family’s spending this month.':'How your cards are doing this month.'}</p></div></header>${homeHero(m,all,dueAmt,1)}`}
+const stDay=dk=>{const d=new Date(dk),t=new Date(),y=new Date(t);y.setDate(t.getDate()-1);return d.toDateString()===t.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})};
+const STRI={on:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',off:'<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 1.9A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1.1A3 3 0 0 1 4 11z"/><path d="M5 13v7h14v-7"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',due:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'};
+const svI=(p,c)=>`<svg viewBox="0 0 24 24" class="${c||''}" aria-hidden="true">${p}</svg>`;
+function stRow(e,cn){const c=entCard(e),o=famOf(e),other=o&&!e.__mine,paid=e.pay==='paid',due=e.pay==='due'&&e.amt>0,tm=e.hasT?new Date(e.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?(am|pm)/i,m=>' '+m.trim().toLowerCase()):'';
+  return `<div class="str"><div class="stic">${c?gv3d(c):''}${other?`<span class="stav">${avi(o)}</span>`:''}</div>
+    <div class="stx"><b>${esc(e.m)}</b><span>${svI(e.ch==='offline'?STRI.off:STRI.on,'stch')}${esc(shortCard(cn(e)))}${tm?' · '+tm:''}${other?' · '+esc(fnm(o)):''}</span></div>
+    <div class="str-r">${e.amt?`<b>${inr2(e.amt)}</b>`:'<span class="mu">—</span>'}<span class="stst ${paid?'ok':due?'due':''}">${paid?svI(STRI.ok):due?svI(STRI.due):''}${e.rw?'+'+inr2(e.rw):paid?'Paid':due?'To pay':''}</span></div>
+    ${paid&&canAct(e)?`<button type="button" class="stun" aria-label="Undo paid: ${esc(e.m)}" onclick="${e.__u&&!e.__mine?`famMark('${e.__u}','${e.id}',false)`:`markPaid('${e.id}',false)`}">${svI(STRI.undo)}</button>`:''}</div>`}
 function historyTab(){const all=histAll(),months=histMonths(),cur=months[months.length-1];if(!S.hm||!months.includes(S.hm))S.hm=cur;
   const ppl=(me().prepays||[]).map(p=>({...p,pp:true,m:'Pre-payment',hasT:true,d:p.d||new Date(p.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}));
   const cn=e=>{const c=entCard(e);return c?cname(c):(e.card||'Card')},PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],names=[...new Set(all.map(cn))].sort(),UC=me().ccol||{},colN=chartColFn(all,cn,names),ccol=e=>colN(cn(e));
@@ -5100,7 +5170,8 @@ function historyTab(){const all=histAll(),months=histMonths(),cur=months[months.
   let list=all.filter(e=>(!fc||cn(e)===fc)&&(fs==='all'||(fs==='due'?e.pay==='due'&&e.amt>0:e.pay==='paid')));
   if(fs!=='due')list=list.concat(ppl.filter(e=>!fc||cn(e)===fc)).sort((a,b)=>b.ts-a.ts);
   const grp={};list.forEach(e=>{(grp[mKey(e.ts)]=grp[mKey(e.ts)]||[]).push(e)});
-  const stm=Object.keys(grp).sort().reverse().map(k=>`<div class="mh"><b>${mLab(k,1)}</b><span class="mu">${(t=>t?inr2(t):'')(grp[k].reduce((a,e)=>a+(e.pp?0:+e.amt||0),0))}</span></div>${grp[k].map(e=>e.pp?ppRowHTML(e,cn):`<div class="hist${famOf(e)?' fh':''}">${famOf(e)?`<span class="hav">${avi(famOf(e))}</span>`:''}<div><b>${esc(e.m)}</b> <span class="mu">${esc(e.ch||'')}</span><div class="mu">${famOf(e)?esc(e.__mine?'You':fnm(famOf(e)))+' · ':''}${esc(cn(e))} · ${esc(entDT(e))}</div>${e.pay==='paid'?'<span class="bdg ok">Paid</span>':e.pay==='due'&&e.amt>0?'<span class="bdg due">To pay</span>':''}</div><div class="hr">${e.amt?`<b>${inr2(e.amt)}</b><div class="mu">${e.rw?inr2(e.rw)+' reward':''}</div>`:'<span class="mu">No amount</span>'}${e.pay==='paid'&&canAct(e)?`<button type="button" class="lnkb inl" onclick="${e.__u&&!e.__mine?`famMark('${e.__u}','${e.id}',false)`:`markPaid('${e.id}',false)`}">Undo</button>`:''}</div></div>`).join('')}`).join('')||'<p class="mu">Nothing matches these filters.</p>';
+  const stm=Object.keys(grp).sort().reverse().map(k=>{const days={};grp[k].forEach(e=>{const dk=new Date(e.ts).toDateString();(days[dk]=days[dk]||[]).push(e)});
+    return `<div class="mh"><b>${mLab(k,1)}</b><span class="mu">${(t=>t?inr2(t):'')(grp[k].reduce((a,e)=>a+(e.pp?0:+e.amt||0),0))}</span></div>${Object.keys(days).map(dk=>`<div class="stday"><span>${stDay(dk)}</span><b>${(t=>t?inr2(t):'')(days[dk].reduce((a,e)=>a+(e.pp?0:+e.amt||0),0))}</b></div><div class="stl">${days[dk].map(e=>e.pp?ppRowHTML(e,cn):stRow(e,cn)).join('')}</div>`).join('')}`}).join('')||'<p class="mu">Nothing matches these filters.</p>';
   return `<h2 class="hi" style="margin-top:0">${SI('clock')}History</h2>
   ${histHero(all,due,dueT,spent,rew,cur,cn)}
   ${dueH}
