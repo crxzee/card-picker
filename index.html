@@ -2721,6 +2721,33 @@ html.rail .gcirc{aspect-ratio:auto;align-self:center!important}
 
 /* wide screens: the bottom bar stays the width of the app, centred, instead of stretching across the window */
 html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((100vw - 560px) / 2))!important;padding-right:max(8px,env(safe-area-inset-right,0px),calc((100vw - 560px) / 2))!important}
+
+/* family notifications: laid out like the request pop-up, tighter box */
+.ntbox{padding:14px 12px 12px!important}
+.ntbox .nthd{padding:0 4px;margin-bottom:2px}
+.ntc{padding:12px;margin-top:8px}
+.ntc.ntrq{display:block;padding:10px 10px 12px 12px}
+.ntrh{display:flex;align-items:center;gap:9px;min-height:30px}
+.ntrh .ntav{width:28px;height:28px}
+.ntrh .ntav .favi{width:28px;height:28px;font-size:12px}
+.ntrh .ntemo{width:16px;height:16px;font-size:9px;right:-4px;bottom:-3px}
+.ntrh b{flex:1;min-width:0;font-size:14px;line-height:1.25}
+.ntrh small{flex:none;font-size:11.5px}
+.ntrq .ntx{position:static;flex:none;width:28px;height:28px}
+.ntrm{display:flex;align-items:center;gap:12px;margin-top:10px}
+.ntrm .pp3d.tvcard{width:72px!important;flex:none!important;margin:0 2px 0 0!important}
+.ntrm .pp3d.tvcard.v{width:42px!important;margin:0 17px 0 15px!important}
+.ntrm .rpinfo{flex:1;min-width:0}
+.ntrm .rpamt{font-size:22px;margin-bottom:1px}
+.ntrm .rpinfo .ntam{white-space:nowrap;font-size:inherit;color:inherit;line-height:inherit}
+.ntrm .rpinfo .ntgo{margin:8px 0 0!important;align-self:flex-start}
+.ntrm .rpamt i{font-size:13.5px}
+.ntrm .rpinfo b{font-size:13.5px;line-height:1.3}
+.ntrm .rpinfo span{font-size:12.5px;line-height:1.3;overflow-wrap:anywhere}
+.ntsee{flex:none;width:36px;height:36px;border-radius:50%;padding:0;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);cursor:pointer}
+.ntsee svg{width:16px;height:16px}
+.ntsee:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ntrq .ntemo{background:var(--bg);box-shadow:0 0 0 2px var(--bg)}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3359,14 +3386,15 @@ function appBadge(){try{const n=reqTodo().length;if(navigator.setAppBadge)(n?nav
 /* what needs me right now */
 function reqTodo(){if(!SBU)return [];return FREQ.filter(r=>(r.kind==='review'&&r.status==='open'&&r.to_id===SBU.id)||(r.kind==='pay'&&r.status==='open'&&r.to_id===SBU.id)||(r.kind==='pay'&&r.status==='paid'&&r.from_id===SBU.id))}
 function reqNotes(){if(!inFam()||!SBU)return [];const out=[];FREQ.forEach(r=>{const w=frOther(r),o=fnm(w),d=r.data||{},at=d.m?' at '+d.m:'',ts=Date.parse(r.updated_at)||Date.now(),id='fr-'+r.id+'-'+r.status,cd=shortCard(d.card||'')||'the card',rp=r.reply?' · “'+r.reply+'”':'';
-    if(Date.now()-ts>14*864e5)return;const N=(emo,t,b,btn)=>out.push({id,auto:1,who:w,emo,t,b,act:'fam',btn,ts});
-    if(r.kind==='review'&&r.to_id===SBU.id&&r.status==='open')N('⏳',`${o} wants to spend ${rsF(d.amt)}`,`${d.m?d.m+' · ':''}${cd}${d.note?' · “'+d.note+'”':''}`,'Review');
-    else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='suggested')N('💳',`Use ${shortCard((d.sug||{}).card)} for ${rsF(d.amt)}`,`${o} suggested it${at?' for'+at:''}${rp}`,'See it');
-    else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='approved')N('✅',`${rsF(d.amt)}${at} · Approved`,`${cd}${rp}`,'See it');
-    else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='declined')N('❌',`${rsF(d.amt)}${at} · Declined`,`${cd}${rp}`,'See it');
-    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='open')N('💸',`${o} requested ${rsF(d.amt)}`,`Pay to ${cd}${d.note?' · “'+d.note+'”':''}`,'Pay now');
-    else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='paid')N('💰',`${o} paid ${rsF(d.amt)}`,`To ${cd} · Check it arrived`,'Confirm');
-    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='confirmed')N('✅',`Payment confirmed · ${rsF(d.amt)}`,`${cd} · All settled`,'See it')});return out}
+    if(Date.now()-ts>14*864e5)return;const N=(emo,t,b,btn,h,cd2,sub,c2)=>out.push({id,auto:1,who:w,emo,t,b,act:'fam',btn,ts,rq:{h,amt:d.amt,m:d.m,cd:cd2,sub,c:c2===undefined?cardById(d.cid):c2}});
+    const rq=r.reply?'“'+r.reply+'”':'',sg=d.sug||{};
+    if(r.kind==='review'&&r.to_id===SBU.id&&r.status==='open')N('⏳',`${o} wants to spend ${rsF(d.amt)}`,`${d.m?d.m+' · ':''}${cd}${d.note?' · “'+d.note+'”':''}`,'Review',`${o} wants to spend`,cd,d.note?'“'+d.note+'”':'');
+    else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='suggested')N('💳',`Use ${shortCard((d.sug||{}).card)} for ${rsF(d.amt)}`,`${o} suggested it${at?' for'+at:''}${rp}`,'See it',`${o} suggested a card`,'Use '+(shortCard(sg.card||'')||'another card'),rq,cardById(sg.cid)||null);
+    else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='approved')N('✅',`${rsF(d.amt)}${at} · Approved`,`${cd}${rp}`,'See it',`${o} approved`,cd,rq);
+    else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='declined')N('❌',`${rsF(d.amt)}${at} · Declined`,`${cd}${rp}`,'See it',`${o} declined`,cd,rq);
+    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='open')N('💸',`${o} requested ${rsF(d.amt)}`,`Pay to ${cd}${d.note?' · “'+d.note+'”':''}`,'Pay now',`${o} requested money`,'Pay to '+cd,d.note?'“'+d.note+'”':'');
+    else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='paid')N('💰',`${o} paid ${rsF(d.amt)}`,`To ${cd} · Check it arrived`,'Confirm',`${o} paid you`,'To '+cd,'Check it arrived');
+    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='confirmed')N('✅',`Payment confirmed · ${rsF(d.amt)}`,`${cd} · All settled`,'See it',`${o} confirmed your payment`,cd,'All settled')});return out}
 function reqPush(id){if(!SB||!id)return;try{SB.functions.invoke('push',{body:{op:'send',id}}).catch(()=>{})}catch(e){}}
 async function reqDo(id,st,okMsg){const rr=$('rr-'+id),reply=rr?(rr.value||'').trim():'';const r=await famCall('req_update',{p_id:id,p_status:st,p_reply:reply||null},okMsg);if(r){reqPush(id);await reqLoad();render()}}
 /* spends: every member's history goes to family_tx so the head can see it */
@@ -6868,7 +6896,13 @@ function ntSet(id,k){const m=me();m.nt=m.nt||{};m.nt[id]=Object.assign({},m.nt[i
 function ntAgo(t){if(!t)return'';const d=Date.now()-t,h=d/36e5;if(h<1)return 'Just now';if(h<24)return Math.floor(h)+'h ago';if(h<48)return 'Yesterday';return new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
 function ntIcon(x){if(x.ic==='upd')return `<span class="ntic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>`;return x.ic==='spark'?`<span class="ntic sl" aria-hidden="true"><img src="${UPIIC.S}" alt=""></span>`:`<span class="ntic" aria-hidden="true">${BELLI}</span>`}
 function ntBtn(x){if(!x.act)return'';const l=esc(x.btn||NTACT[x.act]||'Open');if(x.act==='url'&&x.url)return `<a class="ntgo" href="${esc(x.url)}" target="_blank" rel="noopener" onclick="ntSet('${x.id}','r')">${l}</a>`;return `<button type="button" class="ntgo${x.act==='sparks'?' sl':''}" onclick="ntGo('${x.id}')">${l}${CHEVI}</button>`}
-function ntCard(x,inPanel){const st=ntSt(x.id),tap=x.act&&x.act!=='url';return `<div class="ntc${inPanel&&st.d?' old':''}${x.emo?' ntp':''}${tap?' tap':''}" data-id="${esc(x.id)}"${tap?` role="button" tabindex="0" onclick="if(!event.target.closest('button,a'))ntGo('${x.id}')"`:''}>${x.emo?`<span class="ntav" aria-hidden="true">${x.who?avi(x.who):`<span class="favi">${BELLI}</span>`}<i class="ntemo">${x.emo}</i></span>`:ntIcon(x)}<div class="ntb"><div class="ntt"><b>${esc(x.t)}</b><small class="mu">${ntAgo(x.ts)}${inPanel&&st.d?' · dismissed':''}</small></div>${x.b?`<p>${esc(x.b)}</p>`:''}${x.li?`<ul class="ntli">${x.li.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:''}${ntBtn(x)}</div>${inPanel?'':`<button type="button" class="ntx" onclick="ntDismiss('${x.id}')" aria-label="Dismiss: ${esc(x.t)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`}</div>`}
+const NTXI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function ntRq(x,inPanel){const st=ntSt(x.id),q=x.rq,see=(x.btn||'')==='See it';
+  return `<div class="ntc ntrq tap${inPanel&&st.d?' old':''}" data-id="${esc(x.id)}" role="button" tabindex="0" onclick="if(!event.target.closest('button,a'))ntGo('${x.id}')">
+  <div class="ntrh"><span class="ntav" aria-hidden="true">${avi(x.who)}<i class="ntemo">${x.emo}</i></span><b>${esc(q.h)}</b><small class="mu">${ntAgo(x.ts)}${inPanel&&st.d?' · dismissed':''}</small>${inPanel?'':`<button type="button" class="ntx" onclick="ntDismiss('${x.id}')" aria-label="Dismiss: ${esc(x.t)}">${NTXI}</button>`}</div>
+  <div class="ntrm">${q.c?gv3d(q.c):''}<div class="rpinfo"><div class="rpamt"><span class="ntam">${rsF(q.amt)}</span>${q.m?` <i>at ${esc(q.m)}</i>`:''}</div>${q.cd?`<b>${esc(q.cd)}</b>`:''}${q.sub?`<span>${esc(q.sub)}</span>`:''}${see?'':`<button type="button" class="ntgo" onclick="ntGo('${x.id}')">${esc(x.btn)}${CHEVI}</button>`}</div>
+  ${see?`<button type="button" class="ntsee" onclick="ntGo('${x.id}')" aria-label="See it">${CHEVI}</button>`:''}</div></div>`}
+function ntCard(x,inPanel){if(x.rq)return ntRq(x,inPanel);const st=ntSt(x.id),tap=x.act&&x.act!=='url';return `<div class="ntc${inPanel&&st.d?' old':''}${x.emo?' ntp':''}${tap?' tap':''}" data-id="${esc(x.id)}"${tap?` role="button" tabindex="0" onclick="if(!event.target.closest('button,a'))ntGo('${x.id}')"`:''}>${x.emo?`<span class="ntav" aria-hidden="true">${x.who?avi(x.who):`<span class="favi">${BELLI}</span>`}<i class="ntemo">${x.emo}</i></span>`:ntIcon(x)}<div class="ntb"><div class="ntt"><b>${esc(x.t)}</b><small class="mu">${ntAgo(x.ts)}${inPanel&&st.d?' · dismissed':''}</small></div>${x.b?`<p>${esc(x.b)}</p>`:''}${x.li?`<ul class="ntli">${x.li.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:''}${ntBtn(x)}</div>${inPanel?'':`<button type="button" class="ntx" onclick="ntDismiss('${x.id}')" aria-label="Dismiss: ${esc(x.t)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`}</div>`}
 function homeNotes(){const L=myNotes().filter(x=>!ntSt(x.id).d);if(!L.length)return'';
   return `<div class="box ntbox"><div class="nthd"><h2 class="whlh">Notifications</h2><span class="ntn">${L.length}</span></div>${L.map(x=>ntCard(x,false)).join('')}</div>`}
 function ntUnread(){return myNotes().filter(x=>{const s=ntSt(x.id);return !s.r&&!s.d}).length}
