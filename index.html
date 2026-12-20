@@ -2569,7 +2569,7 @@ html.rail .gnav .gb svg{width:24px!important;height:24px!important}html.rail .gc
 :root:not([data-theme=dark]) .frq .pp3di.adimg-in{box-shadow:-6px 10px 18px rgba(20,30,40,.18),0 0 0 1px rgba(0,0,0,.05),0 0 18px -2px color-mix(in srgb,var(--cc) 40%,transparent)!important}
 @media (max-width:380px){.frq .pp3d.frc3{width:72px}.frq .pp3d.frc3.v{width:40px;margin:0 16px 0 22px}}
 /* light mode: the area around the app is a soft grey, a little darker than the Your Cards box */
-html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#e6e6e9}
+html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#e6e6e9!important}
 /* bottom bar: big tabs, small Scan QR and Menu circles */
 .gnav{align-items:center!important}
 .gpill{padding:6px!important}
@@ -2582,6 +2582,66 @@ html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#e6e6e9}
 @media (max-width:400px){.gnav{gap:6px!important}.gnav .gpill .gb{font-size:11px;padding-top:10px!important;padding-bottom:9px!important}.gnav .gpill .gb svg{width:27px!important;height:27px!important}.gcirc{width:52px!important;height:52px!important}.gcirc .gb svg{width:19px!important;height:19px!important}.gcirc .gb span{font-size:8.5px!important}}
 @media (max-width:350px){.gcirc{width:48px!important;height:48px!important}.gnav .gpill .gb svg{width:24px!important;height:24px!important}}
 html.rail .gcirc{width:auto!important;height:auto!important}html.rail .gnav .gpill .gb svg{width:24px!important;height:24px!important}
+/* ================= video look (light mode) ================= */
+html:not([data-theme=dark]) #app.hzon{position:relative;isolation:isolate}
+html:not([data-theme=dark]) #app.hzon::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--hb,0px);background:#000;border-top-left-radius:inherit;border-top-right-radius:inherit;z-index:-1;pointer-events:none;transition:height .4s cubic-bezier(.2,.8,.2,1)}
+html:not([data-theme=dark]) #app.hzon::after{content:"";position:absolute;left:0;right:0;top:calc(var(--hb,0px) - 26px);height:26px;background:var(--bg);border-radius:26px 26px 0 0;z-index:-1;pointer-events:none;transition:top .4s cubic-bezier(.2,.8,.2,1)}
+html:not([data-theme=dark]) #app.hzon .hzlast{margin-bottom:46px!important}
+html:not([data-theme=dark]) #app.hzon .hzdup{display:none!important}
+/* text on the black band */
+html:not([data-theme=dark]) .hzon .hz,html:not([data-theme=dark]) .hzon .hz :is(h1,h2,h3,b,strong,label){color:#fff}
+html:not([data-theme=dark]) .hzon .hz :is(p,.mu,small){color:rgba(255,255,255,.58)!important}
+.hzt{margin:6px 0 0;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+html:not([data-theme=dark]) .hzon .hgreet{color:rgba(255,255,255,.6)}html:not([data-theme=dark]) .hzon .hgreet b{color:#fff}
+html:not([data-theme=dark]) .hzon .hz.pkhd,html:not([data-theme=dark]) .hzon .hz.hi{background:none!important;border:0!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzon .hz.hi{font-size:32px;font-weight:800;letter-spacing:-.02em}
+html:not([data-theme=dark]) .hzon .hz.hi svg{display:none}
+/* header buttons as dark glass */
+html:not([data-theme=dark]) .hzon .bar :is(.menu,.ntbell,.chipb,.gdbtn,.gdb){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzon .bar .brandh{color:#fff}
+html:not([data-theme=dark]) .hzon .bar svg{color:#fff}
+html:not([data-theme=dark]) .hzon .hz :is(.pkq,.howb){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzon .hz .howb span{background:#fff!important;color:#000!important}
+/* home: Your Cards sits on the black band */
+html:not([data-theme=dark]) .hzon .whlbox.hz{background:transparent!important;border-color:transparent!important;box-shadow:none!important;padding-left:0;padding-right:0}
+html:not([data-theme=dark]) .hzon .whlbox.hz .whlh{color:#fff}
+html:not([data-theme=dark]) .hzon .whlbox.hz .whl-cap{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzon .whlbox.hz .whl-cap *{color:inherit}
+/* the white sheet: clean white boxes with a thin line, like the video */
+html:not([data-theme=dark]) .hzon .box:not(.hz){background:#fff!important;border:1px solid #ececec!important;box-shadow:none!important;border-radius:22px}
+html:not([data-theme=dark]) .hzon .htile{background:#fff!important;border:1px solid #ececec!important;box-shadow:none!important}
+/* round outlined icons (the video's action buttons) */
+html:not([data-theme=dark]) .hzon .htile .lic,html:not([data-theme=dark]) .hzon .hcico{width:48px!important;height:48px!important;border-radius:50%!important;background:#fff!important;border:1px solid #e4e4e4!important;color:#111!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzon .htile .lic svg{stroke:#111!important;color:#111}
+html:not([data-theme=dark]) .hzon .htile .hqa{background:#f4f4f4!important;color:#111}
+/* ================= bottom bar: small black pill, icons only, white circle on the open tab ================= */
+.gnav .gb span{display:none!important}
+.gpill,.gcirc{background:#0b0b0b!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 10px 30px rgba(0,0,0,.28)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.gpill::before,.gpill::after,.gcirc::before,.gcirc::after{display:none!important}
+.gpill{padding:6px!important;height:62px;align-items:center!important;max-width:330px!important;flex:0 1 330px!important}
+.gnav .gpill .gb{height:50px;padding:0!important;border-radius:50%!important;color:rgba(255,255,255,.7)!important;opacity:1!important;background:none!important;box-shadow:none!important}
+.gnav .gpill .gb svg,.gnav .gcirc .gb svg{width:24px!important;height:24px!important}
+.gnav .gpill .gb.on{background:#fff!important;color:#000!important;flex:0 0 50px!important;width:50px!important;margin:0 4px}
+.gcirc{width:54px!important;height:54px!important;padding:0!important}
+.gcirc .gb{padding:0!important;color:rgba(255,255,255,.8)!important;opacity:1!important;background:none!important;box-shadow:none!important}
+.gcirc.on .gb,.gmc.open .gb{color:#fff!important}
+.gcirc.on{background:#fff!important}.gcirc.on .gb{color:#000!important}
+.gnav .gbdot{top:2px;right:calc(50% - 22px);box-shadow:0 0 0 2px #0b0b0b}
+.gnav{gap:8px!important}
+@media (max-width:400px){.gpill{height:58px;max-width:none!important;flex:1 1 auto!important}.gnav .gpill .gb{height:46px}.gnav .gpill .gb.on{flex-basis:46px!important;width:46px!important;margin:0 2px}.gcirc{width:50px!important;height:50px!important}.gnav .gpill .gb svg,.gnav .gcirc .gb svg{width:22px!important;height:22px!important}}
+.glens-in .gb{color:#000!important}
+html.rail .gpill{height:auto;flex-direction:column}html.rail .gnav .gpill .gb{width:50px;flex:none!important}
+html:not([data-theme=dark]) .hzon .whlbox.hz .whlh{margin-left:2px!important}
+html:not([data-theme=dark]) .hzon .whlbox.hz .whl-cap>i{background:#fff!important;color:#000!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzon .hz:not(.bar):not(.whlbox) button{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzon .gt{background:#fff!important;border:1px solid #ececec!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzon .gt .gti{border-radius:50%!important;background:#fff!important;border:1px solid #e4e4e4!important;color:#111!important;box-shadow:none!important}
+/* pop-ups rise as bottom sheets with a grabber on phones */
+@media (max-width:559px){html:not([data-theme=dark]) .popbg>.popbox{border-radius:28px 28px 0 0!important;background-image:linear-gradient(#d6d6d6,#d6d6d6);background-size:38px 5px;background-repeat:no-repeat;background-position:center 9px}}
+html:not([data-theme=dark]) .gmic{border-radius:50%!important;background:#fff!important;border:1px solid #e4e4e4!important;color:#111!important;box-shadow:none!important;width:48px;height:48px}
+html:not([data-theme=dark]) .gmi.on .gmic{background:#000!important;color:#fff!important;border-color:#000!important}
+html:not([data-theme=dark]) .gmi.on{background:none!important;color:var(--tx)}
+html:not([data-theme=dark]) .sdg>*{background:#fff!important;border:1px solid #ececec!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4160,7 +4220,7 @@ function delAcct(){const b=$('delgo');if(!b||b.disabled)return;clearInterval(DEL
   location.reload()}
 
 /* ---------- main page ---------- */
-function render(){
+function render(){{const _a=document.getElementById('app');if(_a)_a.classList.remove('hzon')}
   syncFaceColours();
   const a=$('app');if(a&&a.classList.contains('tabin')){a.classList.remove('tabin');clearTimeout(a._ti)} /* only a tab change plays the page-in animation; tab() adds it back right after */
   setTimeout(()=>{const m=S.auth&&me();if(m&&m.pkHint&&!m.det&&!m.setup&&!m.intro&&S.tab==='home'&&!$('pkh')&&!$('dwov'))pkHint()},600);
@@ -4211,7 +4271,7 @@ function render(){
   if(S.tab==='travel')h+=travelTab();
   if(S.tab==='gv')h+=gvTab();
   if(S.tab==='scan')h+=scanTab();
-  h+=navHTML();a.innerHTML=h;segSync();
+  h+=navHTML();a.innerHTML=h;segSync();try{heroMark()}catch(e){}
   const mq=$('mq');if(mq)mq.oninput=()=>{S.q=mq.value;S.useOther=false;err('','qerr');upd()};
   const cc=$('c');if(cc)cc.onchange=()=>S.form.c=cc.value;
   swInit();S.fresh=false;renderSide();scrubInit();wheelInit();adFit();requestAnimationFrame(adFit);
@@ -4546,7 +4606,7 @@ const admOkNow=()=>S.admOk&&Date.now()-S.admOk<2600;
 async function admSave(b){if(b){b.disabled=true;b.textContent='Saving…'}const ok=await saveLists();const lm=$('lmsg');
   if(ok===true){S.admOk=Date.now();if(S.tab==='admin')renderAdm();hap();setTimeout(()=>{if(S.tab==='admin')renderAdm()},2700)}
   else{if(lm&&lm.textContent.trim())window.scrollTo({top:0,behavior:'smooth'});else if(ok===undefined&&!(lm&&lm.textContent.trim()))toast('Nothing was saved. Check the message at the top.');document.querySelectorAll('.admsv').forEach(x=>{x.disabled=false;x.textContent=x.dataset.l||'Save'})}}
-function renderAdm(){const y=window.scrollY;$("app").innerHTML=adminPage();window.scrollTo(0,y);adFit();requestAnimationFrame(adFit)}
+function renderAdm(){const y=window.scrollY;$("app").innerHTML=adminPage();try{heroMark()}catch(e){}window.scrollTo(0,y);adFit();requestAnimationFrame(adFit)}
 function admEdit(id){S.side=true;S.edAdm=true;if(id)editCard(id);else newCard(true);S.edAdm=false;if(ED)ED.adm=true;renderSide()}
 
 /* admin: the shared RuPay merchant list, plus what people have reported */
@@ -5904,6 +5964,21 @@ function homeHero(m,all,dueAmt,stats){const now=new Date(),cur=mKey(now.getTime(
     ${la?tile('gt-lim t-'+(lpc>=90?'bad':'good'),I('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Limit left',left,`<span class="gtbar" aria-hidden="true"><i style="width:${Math.max(2,100-lpc)}%"></i></span>${100-lpc}% free`,"tab('details')",`Credit limit left: ${inr2(left)} of ${inr2(la)}`)
       :`<button type="button" class="gt gt-lim add" onclick="tab('details')"><span class="gti">${I('<path d="M12 5v14M5 12h14"/>')}</span><span class="gtl">Limit left</span><b class="gtv">Add limits</b><span class="gts">See what you can still spend</span></button>`}
    </div><p class="glc">${coach}</p></div>`}
+/* ---------- video look (light mode): black top band with the header and page title, white rounded sheet below ---------- */
+const HZT={details:()=>inFam()?'Family Vault':'Vault',ms:()=>'Milestones',scan:()=>'Scan QR'};
+function heroMark(){const a=$('app');if(!a)return;const on=!!(S.auth&&me()&&S.tab!=='admin'&&a.querySelector(':scope>.bar'));a.classList.toggle('hzon',on);if(!on){a.style.removeProperty('--hb');return}
+  a.querySelectorAll('.hz,.hzlast,.hzdup').forEach(e=>e.classList.remove('hz','hzlast','hzdup'));
+  const bar=a.querySelector(':scope>.bar'),L=[bar];let t=S.tab;
+  if(t==='home'){const g=a.querySelector(':scope>.hgreet'),w=a.querySelector(':scope>.whlbox');if(g)L.push(g);if(w){L.push(w);[...a.querySelectorAll(':scope>.ntbox,:scope>.pslot')].reverse().forEach(x=>w.after(x))}}
+  else if(HZT[t]){let h=a.querySelector(':scope>.hzt');if(!h){h=document.createElement('h1');h.className='hzt';bar.after(h)}h.textContent=HZT[t]();L.push(h);
+    if(t==='details'){const d=[...a.querySelectorAll(':scope>.box>h2')].find(x=>/Vault\.$/.test(x.textContent.trim()));if(d)d.classList.add('hzdup')}
+    if(t==='scan'){const d=a.querySelector('.schd>h2');if(d)d.classList.add('hzdup')}}
+  else{const x=a.querySelector(':scope>header.pkhd,:scope>section>header:first-child,:scope>h2.hi,:scope>.pgh');if(x)L.push(x)}
+  L.forEach(e=>e&&e.classList.add('hz'));const last=L[L.length-1];if(last)last.classList.add('hzlast');heroFit()}
+function heroFit(){const a=$('app');if(!a||!a.classList.contains('hzon'))return;const l=a.querySelector('.hzlast');if(!l)return;const r=a.getBoundingClientRect(),b=l.getBoundingClientRect();a.style.setProperty('--hb',Math.round(b.bottom-r.top+44)+'px')}
+try{new ResizeObserver(()=>heroFit()).observe(document.getElementById('app')||document.body)}catch(e){}
+addEventListener('resize',()=>heroFit());
+
 function homeTab(){const m=me(),due=histAll().filter(e=>e.pay==='due'&&e.amt>0),dueAmt=due.reduce((a,e)=>a+(+e.amt||0),0),g=greet();
   const t=(k,ic,ti,sub)=>`<button type="button" class="htile" onclick="${k}"><span class="lic">${ic}</span><b>${ti}</b><small class="mu">${sub}</small><i class="hqa" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></i></button>`;
   const all=histAll(),PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],cn=e=>{const c=entCard(e);return c?cname(c):(e.card||'Card')},nms=[...new Set(all.map(cn))].sort(),MD=monthDaily(all,cn,chartColFn(all,cn,nms));
