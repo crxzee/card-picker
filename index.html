@@ -2714,6 +2714,7 @@ html.rail .gcirc{aspect-ratio:auto;align-self:center!important}
 .pinpad{display:grid;grid-template-columns:repeat(3,76px);gap:14px 26px;justify-content:center}
 .pk{width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:30px;font-weight:600;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
 .pk:active{background:rgba(255,255,255,.28);transform:scale(.94)}.pk.pkx,.pk.pkb{background:none}.pk.pkb svg{width:32px;height:32px}
+.pinwait .pinpad .pk:not(.pkb){opacity:.3;pointer-events:none;transition:opacity .3s}
 .pinforgot{margin-top:22px;background:none;border:0;color:rgba(255,255,255,.7);font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;cursor:pointer}
 .pbic{width:64px;height:64px;margin:6px auto 0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--tx) 8%,transparent)}.pbic svg{width:32px;height:32px}
 @media (max-height:640px){.pinpad{grid-template-columns:repeat(3,64px);gap:10px 22px}.pk{width:64px;height:64px;font-size:26px}.pindots{margin:18px 0 6px}.pinlogo{width:48px;height:48px;margin-bottom:10px}}
@@ -4879,7 +4880,7 @@ const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub=t=>Uint8Array.fr
 
 /* ---------- app lock: a 4-digit PIN (and Face ID / fingerprint) every time the app opens ----------
    Kept on this phone only, per account. A fresh sign-in doesn't ask for it; reopening the app does, and so does
-   coming back after 5 minutes away. 5 wrong tries pause it for 30 seconds; 10 sign you out. */
+   coming back after 30 seconds away. 5 wrong tries lock the PIN for an hour (Face ID / fingerprint still works). */
 const PIN_URLFRESH=/(access_token|[?&]code)=/.test(location.href);
 const pinKey=()=>'pika_pin_'+(SBU&&SBU.id||'');
 function pinGet(){try{return JSON.parse(localStorage.getItem(pinKey())||'null')}catch(e){return null}}
@@ -4891,7 +4892,7 @@ function pinGate(go){if(!ON||!SBU||window.__PIKA_NOPIN){go();return}const p=pinG
   if(!p||!p.h){pinShow('new',go);return}if(fresh){go();return}pinShow('lock',go)}
 function pinFresh(){try{sessionStorage.setItem('pika_fresh','1')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){PINHID=Date.now();return}
-  if(PINHID&&ON&&S.auth&&SBU&&!PINUP&&Date.now()-PINHID>300000&&pinGet()){pinShow('lock',()=>{})}PINHID=0});
+  if(PINHID&&ON&&S.auth&&SBU&&!PINUP&&Date.now()-PINHID>30000&&pinGet()){pinShow('lock',()=>{})}PINHID=0});
 const PIND=['1','2','3','4','5','6','7','8','9','b','0','x'];
 function pinShow(mode,go){const old=$('pinov');if(old)old.remove();PINUP=true;const d=document.createElement('div');d.id='pinov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','pint');
   const st={mode,first:'',val:'',go,busy:false};d._st=st;const p=pinGet()||{},bio=mode==='lock'&&p.b;
@@ -4900,7 +4901,7 @@ function pinShow(mode,go){const old=$('pinov');if(old)old.remove();PINUP=true;co
       :k==='x'?`<button type="button" class="pk pkx" aria-label="Delete" onclick="pinKeyIn('x')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12z"/><path d="M17 9l-6 6M11 9l6 6"/></svg></button>`
       :`<button type="button" class="pk" onclick="pinKeyIn('${k}')">${k}</button>`).join('')}</div>
     ${mode==='lock'?`<button type="button" class="pinforgot" onclick="pinForgot()">Forgot PIN?</button>`:''}</div>`;
-  document.body.appendChild(d);pinTexts();if(!calm())d.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
+  document.body.appendChild(d);pinTexts();if(mode==='lock'&&p.u&&Date.now()<p.u){pinWaitMsg();pinWaitTick()}if(!calm())d.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
   d.addEventListener('keydown',e=>{if(/^\d$/.test(e.key))pinKeyIn(e.key);else if(e.key==='Backspace')pinKeyIn('x')});d.tabIndex=-1;d.focus();
   if(bio)setTimeout(()=>pinBio(true),350)}
 function pinTexts(){const d=$('pinov');if(!d)return;const st=d._st,t=$('pint'),s=$('pins');
@@ -4910,7 +4911,7 @@ function pinTexts(){const d=$('pinov');if(!d)return;const st=d._st,t=$('pint'),s
 function pinDots(){const d=$('pinov');if(!d)return;const n=d._st.val.length;d.querySelectorAll('#pindots i').forEach((x,i)=>x.classList.toggle('on',i<n))}
 function pinShake(msg){const d=$('pinov');if(!d)return;$('pine').textContent=msg||'';const dt=$('pindots');if(!calm())dt.animate([{transform:'translateX(0)'},{transform:'translateX(-12px)'},{transform:'translateX(10px)'},{transform:'translateX(-6px)'},{transform:'translateX(0)'}],{duration:380,easing:'ease-out'});hap&&hap();setTimeout(()=>{const x=$('pinov');if(x){x._st.val='';pinDots()}},300)}
 async function pinKeyIn(k){const d=$('pinov');if(!d)return;const st=d._st;if(st.busy)return;
-  const p=pinGet()||{};if(st.mode==='lock'&&p.u&&Date.now()<p.u){$('pine').textContent='Too many tries. Wait '+Math.ceil((p.u-Date.now())/1000)+' seconds.';return}
+  const p=pinGet()||{};if(st.mode==='lock'&&p.u&&Date.now()<p.u){pinWaitMsg();return}
   if(k==='x'){st.val=st.val.slice(0,-1);pinDots();return}if(st.val.length>=4)return;st.val+=k;pinDots();$('pine').textContent='';if(st.val.length<4)return;
   st.busy=true;await new Promise(r=>setTimeout(r,120));
   try{if(st.mode==='new'){if(!st.first){st.first=st.val;st.val='';pinTexts();return}
@@ -4918,9 +4919,13 @@ async function pinKeyIn(k){const d=$('pinov');if(!d)return;const st=d._st;if(st.
       const salt=crypto.getRandomValues(new Uint8Array(16));pinPut({s:b64(salt),h:await pinHash(st.val,salt),f:0});pinDone(true);return}
     const ok=p.h&&await pinHash(st.val,ub(p.s))===p.h;
     if(ok){p.f=0;delete p.u;pinPut(p);pinDone();return}
-    p.f=(p.f||0)+1;if(p.f>=10){pinPut(Object.assign(p,{f:0}));pinClose();toast('Too many wrong PINs. Sign in again.');pinPut(null);logout();return}
-    if(p.f%5===0)p.u=Date.now()+30000;pinPut(p);pinShake(p.u&&Date.now()<p.u?'Too many tries. Wait 30 seconds.':'Wrong PIN. '+(10-p.f)+' tries left.')}
+    p.f=(p.f||0)+1;if(p.f>=5){p.f=0;p.u=Date.now()+3600000;pinPut(p);pinShake('');pinWaitMsg();pinWaitTick();return}
+    pinPut(p);pinShake('Wrong PIN. '+(5-p.f)+' '+(5-p.f===1?'try':'tries')+' left.')}
   finally{st.busy=false}}
+function pinWaitMsg(){const p=pinGet()||{},e=$('pine'),d=$('pinov');if(!e||!d)return;const ms=(p.u||0)-Date.now();
+  if(ms<=0){e.textContent='';d.classList.remove('pinwait');return}d.classList.add('pinwait');const m=Math.floor(ms/60000),sec=Math.ceil((ms%60000)/1000);
+  e.textContent='Too many wrong PINs. Try again in '+(m>=1?m+' min'+(sec&&m<5?' '+sec+' s':''):sec+' s')+'.'+(p.b?' You can still use '+BIOK.l+'.':'')}
+let PINT=0;function pinWaitTick(){clearInterval(PINT);PINT=setInterval(()=>{if(!$('pinov')){clearInterval(PINT);return}pinWaitMsg();const p=pinGet()||{};if(!p.u||Date.now()>=p.u){clearInterval(PINT);const x=pinGet();if(x){delete x.u;pinPut(x)}}},1000)}
 function pinClose(){const d=$('pinov');PINUP=false;if(!d)return;if(calm()){d.remove();return}d.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(1.04)'}],{duration:260,easing:'ease-in'}).onfinish=()=>d.remove()}
 function pinDone(isNew){const d=$('pinov'),go=d&&d._st.go;pinClose();if(isNew&&bioOK&&!(pinGet()||{}).b)setTimeout(pinBioAsk,350);else if(isNew)toast('PIN set.');go&&go()}
 async function pinBioReg(){const u=SBU||{},cr=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'PiKa Miles'},user:{id:new TextEncoder().encode(u.id||'pika'),name:u.email||'PiKa',displayName:(me()||{}).name||'PiKa'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
