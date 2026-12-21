@@ -897,7 +897,7 @@ html.rail .gnav .gb{width:58px!important}
 .htot{display:block;font-size:28px;margin:2px 0 6px;font-variant-numeric:tabular-nums}
 .seg.rng{flex:none}.seg.rng button{white-space:nowrap;flex:none}
 .hsrow{margin:22px 0 10px;align-items:center;flex-wrap:nowrap}.hsrow .hs{margin:0!important;min-width:0}.hsrow .seg.rng{margin:0!important}
-.scrub{touch-action:pan-y;cursor:crosshair;outline:none;border-radius:8px}.scrub:focus-visible{box-shadow:0 0 0 2px var(--ac)}
+.scrub{touch-action:pan-y;cursor:pointer;outline:none;border-radius:8px}.scrub:focus-visible{box-shadow:0 0 0 2px var(--ac)}
 .scrd{margin:0 0 4px;min-height:42px;font-size:14px;line-height:1.5}.scrd .scc{display:block;font-size:12.5px;color:var(--mu)}.scrd .scc i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .faqs{width:100%;box-sizing:border-box;padding:12px;font:inherit;background:var(--rs);color:var(--tx);border:1px solid var(--ln2);border-radius:var(--r1);min-height:46px;margin-bottom:6px}
 .faqh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac);margin:18px 0 8px}
@@ -2981,7 +2981,8 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 .lch .hbdot{fill:var(--sf)}
 .lcpl{fill:var(--sf);stroke-width:1.6}
 .lcpl.a{stroke:var(--ac)}.lcpl.b{stroke:var(--mu);stroke-dasharray:2 3}
-.lcpt{font-size:12.5px;font-weight:700;text-anchor:middle;fill:var(--tx)}
+.lcpt.a{font-size:22px;font-weight:800}
+.lcpt{font-size:17px;font-weight:700;text-anchor:middle;fill:var(--tx)}
 .lcpt.b{fill:var(--mu)}
 .lch .hsel{opacity:.3}
 .dax.daxc span:last-child{transform:translateX(-50%)}
@@ -5260,10 +5261,10 @@ function saveName(){const m=me(),v=$('pn').value.trim().replace(/\s+/g,' ');if(!
   if(v===m.name)return err('That is already your name.','pnm');
   const o=m.name;S.hist.forEach(h=>{if(h.who===o)h.who=v});m.name=v;save();if(ON&&SB&&SBU)SB.from('profiles').update({display_name:v}).eq('id',SBU.id).then(()=>{});try{saveDB()}catch(e){}render();toast('Name updated.')}
 function closeProfTour(){profClose();S.side=false;renderSide();tourMain()}
-function openProf(){S.side=false;S.prof=true;S.editId=null;renderSide();render()}
-function profClose(){S.prof=false;const d=$('prof');if(d)d.remove();render()}
+function openProf(){S.profBack=!!S.side;S.side=false;S.prof=true;S.editId=null;renderSide();render()}
+function profClose(back){const m=back===1&&S.profBack;S.profBack=false;S.prof=false;const d=$('prof');if(d)d.remove();render();if(m){S.side=true;S.sec='';S.editId=null;renderSide()}}
 function profRender(){let d=$('prof');if(!S.prof||!S.auth||!me()){if(d)d.remove();return}
-  const m=me(),h=`<div class="popbox pfpop" role="dialog" aria-modal="true" aria-label="Your profile"><div class="poph">${popBk('profClose()')}<b>Your profile</b>${popX('profClose()')}</div>${profBody(m)}</div>`;
+  const m=me(),h=`<div class="popbox pfpop" role="dialog" aria-modal="true" aria-label="Your profile"><div class="poph">${popBk('profClose(1)')}<b>Your profile</b>${popX('profClose()')}</div>${profBody(m)}</div>`;
   if(!d){d=document.createElement('div');d.id='prof';d.className='popbg';d.onclick=e=>{if(e.target===d)profClose()};document.body.appendChild(d)}
   const y=d.scrollTop;d.innerHTML=h;d.scrollTop=y}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.prof)profClose()});
@@ -6268,7 +6269,7 @@ function histMonths(){const out=[],n=new Date();for(let i=5;i>=0;i--)out.push(mK
 /* halftone area chart: stacked smooth areas filled with a dot grid that fades away from each top edge */
 /* daily spend as glowing stacked bars: one rounded column per day, a track behind each, the average as a dashed line and the biggest day labelled */
 /* running total for the month as one smooth gold line with a soft fill, last month dotted behind it for comparison */
-function lineChart(o){const {days,cum,prev,per,mn,pmn,ticks,scrub,aria}=o,n=days.length,W=600,H=210,T=22,GR=prev?62:14,x0=12,x1=W-GR,id='lc'+(++BCN);
+function lineChart(o){const {days,cum,prev,per,mn,pmn,ticks,scrub,aria}=o,n=days.length,W=600,H=210,T=54,GR=prev?80:40,x0=12,x1=W-GR,id='lc'+(++BCN);
   const top=Math.max(1,cum[n-1],...(prev||[0]))*1.12,Y=v=>T+(H-T)*(1-v/top),px=days.map((_,i)=>n>1?x0+(x1-x0)*i/(n-1):x0),N=160;
   const fn=(py)=>{const d=[],m=new Array(n).fill(0);for(let i=0;i<n-1;i++)d[i]=(py[i+1]-py[i])/(px[i+1]-px[i]);m[0]=d[0]||0;m[n-1]=d[n-2]||0;for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
     for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=0;m[i+1]=0}else{const a=m[i]/d[i],b=m[i+1]/d[i],h=Math.hypot(a,b);if(h>3){m[i]=3*a/h*d[i];m[i+1]=3*b/h*d[i]}}}
@@ -6277,8 +6278,8 @@ function lineChart(o){const {days,cum,prev,per,mn,pmn,ticks,scrub,aria}=o,n=days
     samp=vals=>{const f=fn(vals.map(Y)),a=[];for(let j=0;j<N;j++)a.push(f(x0+(x1-x0)*j/(N-1)));return sm(a)},at=(A,i)=>A[Math.round((px[i]-x0)/((x1-x0)||1)*(N-1))],path=a=>a.map((y,j)=>(j?'L':'M')+(x0+(x1-x0)*j/(N-1)).toFixed(1)+' '+y.toFixed(1)).join('');
   const U=samp(cum),P=prev?samp(prev):null,ey=U[N-1],pe=prev?P[N-1]:0;
   const sp=days.map((_,i)=>i).filter(i=>per[i]>0&&i<n-1),dots=sp.length<=14?sp.map(i=>`<ellipse cx="${px[i].toFixed(1)}" cy="${at(U,i).toFixed(1)}" rx="4.6" ry="4.6" class="lcd"/>`).join(''):'';
-  let ly=ey,lp=pe;if(prev&&Math.abs(ly-lp)<24){const mid=(ly+lp)/2,up=ly<=lp;ly=mid+(up?-12:12);lp=mid+(up?12:-12)}
-  const pill=(y,t,c)=>`<rect x="${x1+12}" y="${(y-11).toFixed(1)}" width="46" height="22" rx="11" class="lcpl ${c}"/><text x="${x1+35}" y="${(y+4.5).toFixed(1)}" class="lcpt ${c}">${esc(t)}</text>`;
+  const ly=ey-36,lp=prev&&pe>ey-70&&pe<ey+6?ey+6:pe,ax=Math.min(x1,W-39);
+  const pill=(y,t,c)=>{const w=c==='a'?76:62,h=c==='a'?36:28,cx=c==='a'?ax:x1+12+w/2;return `<rect x="${(cx-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w}" height="${h}" rx="${h/2}" class="lcpl ${c}"/><text x="${cx.toFixed(1)}" y="${(y+(c==='a'?7.5:6)).toFixed(1)}" class="lcpt ${c}">${esc(t)}</text>`};
   const scd=scrub?esc(JSON.stringify({W,x0,x1:+x1.toFixed(1),px:px.map(v=>+v.toFixed(1)),ys:[cum.map((_,i)=>+at(U,i).toFixed(1))],cu:[U.map(v=>Math.round(v*10)/10)],on:[cum.map(()=>1)]})):'';
   const d0=prev?prev[n-1]:0,pc=d0>0?Math.round((cum[n-1]-d0)/d0*100):null;
   return `${scrub?`<div class="scrub" data-sc="${scd}" data-scr="1">`:''}<svg class="hta lch" viewBox="0 0 ${W} ${H+4}" role="img" aria-label="${esc(aria)}"><defs><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:0"/></linearGradient></defs>
@@ -6349,7 +6350,7 @@ const ordn=d=>d+(d%100>=11&&d%100<=13?'th':['th','st','nd','rd'][d%10]||'th');
 function sdRoll(rd,o){const el=rd.querySelector('.sdbig');if(!el)return;const v=+el.dataset.v||0;if(calm()||o===v)return;cancelAnimationFrame(rd._raf);const t0=performance.now(),D=420,
   f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=inr2(Math.round(o+(v-o)*e));if(k<1)rd._raf=requestAnimationFrame(f)};rd._raf=requestAnimationFrame(f)}
 function scrdTxt(d,mn,day,sofar,cards){const t=ordn(d)+' '+mn,cs=cards.filter(c=>c.v>0);
-  return `<span class="sdbig" data-v="${Math.round(day)}">${inr2(Math.round(day))}</span><span class="sdsub">On ${esc(t)}</span><span class="scc">${cs.length?cs.map(c=>`<span class="sch"><i style="background:${c.col}"></i>${esc(shortCard(c.n)||c.n)} <b>${inr2(c.v)}</b></span>`).join(''):'<span class="schh">Drag across the chart to see each day</span>'}</span>`}
+  return `<span class="sdbig" data-v="${Math.round(day)}">${inr2(Math.round(day))}</span><span class="sdsub">On ${esc(t)}</span><span class="scc">${cs.length?cs.map(c=>`<span class="sch"><i style="background:${c.col}"></i>${esc(shortCard(c.n)||c.n)} <b>${inr2(c.v)}</b></span>`).join(''):'<span class="schh">Tap a date on the chart to see that day</span>'}</span>`}
 /* drag or tap across a daily chart to see each day's spend; the line follows */
 function scrubInit(){mdInd();document.querySelectorAll('.scrub').forEach(w=>{if(w.dataset.on)return;w.dataset.on=1;let D;try{D=JSON.parse(w.dataset.sc)}catch(e){return}
   const svg=w.querySelector('svg'),ln=svg.querySelector('.hsel'),cs=[...svg.querySelectorAll('circle')],box=w.closest('.box'),rd=box&&box.querySelector('.scrd');let R=null;try{R=JSON.parse(rd.dataset.day)}catch(e){}
@@ -6363,9 +6364,11 @@ function scrubInit(){mdInd();document.querySelectorAll('.scrub').forEach(w=>{if(
     cs.forEach((c,k)=>{let y=D.ys[k][i];if(smooth){const U=D.cu[k],f=(x-D.x0)/(D.x1-D.x0)*(U.length-1),a=Math.floor(f),t=f-a;y=a>=U.length-1?U[U.length-1]:U[a]+(U[a+1]-U[a])*t}c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.style.display=D.on[k][i]||(i&&D.on[k][i-1])||D.on[k][i+1]?'':'none'});day(i)};
   const snap=()=>{if(cx==null)return;const to=D.px[near(cx)],from=cx;cancelAnimationFrame(anim);if(calm()||Math.abs(to-from)<.5){place(to);return}const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/220),e=1-Math.pow(1-k,3);place(from+(to-from)*e);if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};
   const show=i=>{cancelAnimationFrame(anim);place(D.px[i])};
-  let down=false;w.addEventListener('pointerdown',e=>{down=true;cancelAnimationFrame(anim);try{w.setPointerCapture(e.pointerId)}catch(x){}place(xAt(e))});
-  w.addEventListener('pointermove',e=>{if(down||e.pointerType==='mouse'){cancelAnimationFrame(anim);place(xAt(e))}});
-  const up=()=>{if(down)snap();down=false};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);w.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!down)snap()});
+  const go=i=>{cancelAnimationFrame(anim);const to=D.px[i],from=cx==null?to:cx;if(calm()||Math.abs(to-from)<.5){place(to);return}const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/320),e=1-Math.pow(1-k,3);place(from+(to-from)*e);if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};
+  let st=null,fingers=0;w.addEventListener('pointerdown',e=>{fingers++;st=fingers===1&&e.button===0?{x:e.clientX,y:e.clientY}:null});
+  w.addEventListener('pointerup',e=>{fingers=Math.max(0,fingers-1);if(st&&Math.hypot(e.clientX-st.x,e.clientY-st.y)<10)go(near(xAt(e)));st=null});
+  w.addEventListener('pointercancel',()=>{fingers=Math.max(0,fingers-1);st=null});
+  const ax=box&&w.parentElement.querySelector('.dax');if(ax&&R)ax.querySelectorAll('span').forEach(t=>t.addEventListener('click',()=>{const i=R.d.indexOf(parseInt(t.textContent,10));if(i>=0)go(i)}));
   {const i0=D.px.length-1;cur=i0;cx=D.px[i0]}
   if(w.closest('.mdz')){const P=new Map();let d0=0;const dist=()=>{const a=[...P.values()];return a.length<2?0:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};w.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2)d0=dist()});w.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2&&d0){const r=dist()/d0;if(r>1.3){d0=0;mdZ(1)}else if(r<.77){d0=0;mdZ(-1)}}});const rm=e=>{P.delete(e.pointerId);d0=0};w.addEventListener('pointerup',rm);w.addEventListener('pointercancel',rm);w.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();mdZ(e.deltaY<0?1:-1)},{passive:false})}
   w.tabIndex=0;w.setAttribute('role','slider');w.setAttribute('aria-label','Pick a day');w.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const ki=Math.max(0,Math.min(D.px.length-1,(cur<0?D.px.length-1:cur)+(e.key==='ArrowRight'?1:-1)));show(ki)}})})}
