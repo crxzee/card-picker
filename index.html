@@ -3341,29 +3341,21 @@ html:root:not([data-theme=dark]) #app h2.hi svg{display:none}
 @keyframes hrwin{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.hrwp b,.hrws>div{animation:none}}
 
-/* To pay: merchant logo placeholder with the card as a small tag on its corner */
-.duec{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:12px;align-items:start}
-.duec>.dulg{grid-area:1/1;align-self:start;justify-self:start;width:46px;height:46px;border-radius:14px;font-size:19px}
-.duec>.ducard,.duec>.ducard .pp3d.tvcard{width:32px!important}
-.duec>.ducard{grid-area:1/1;align-self:start;justify-self:end;padding:0;margin-top:34px;z-index:1}
-.duec>.ducard .pp3d.tvcard.v{width:20px!important;margin:0 0 0 12px!important}
-.duec>.dutx{grid-area:1/2}
-.duec.pick{grid-template-columns:auto 60px minmax(0,1fr)}
-.duec.pick>.dupk{grid-area:1/1}.duec.pick>.dulg,.duec.pick>.ducard{grid-column:2}.duec.pick>.dutx{grid-column:3}
-/* wide screens: one tidy line per spend */
-@media (min-width:600px){
-  .duec:not(.pick){grid-template-columns:60px minmax(0,1fr) auto auto;grid-template-rows:auto auto auto;column-gap:14px;row-gap:3px;align-items:center;align-content:center;padding:14px 16px;min-height:86px}
-  .duec:not(.pick) :is(.dutx,.dut){display:contents}
-  .duec:not(.pick)>.dulg{grid-area:1/1/-1/2;align-self:center;margin-bottom:8px}
-  .duec:not(.pick)>.ducard{grid-area:1/1/-1/2;align-self:center;margin-top:32px}
-  .duec:not(.pick) .dum{grid-area:1/2;align-self:end;font-size:16px}
-  .duec:not(.pick) .dumeta{grid-area:2/2;align-self:start;margin:0}
-  .duec:not(.pick) .dulat{grid-column:2;justify-self:start;margin-top:4px}
-  .duec:not(.pick) .duamt{grid-area:1/3/-1/4;align-self:center;justify-self:end;font-size:18px}
-  .duec:not(.pick) .duact{grid-area:1/4/-1/5;align-self:center;margin:0 0 0 6px}
-  .duec:not(.pick) .duact .dupay{flex:none;width:auto;min-width:84px;margin:0}
-  .duec:not(.pick) .dupa{display:none}
-}
+/* To pay: card over shop logo, details, then amount over the two buttons */
+.duec{align-items:center;gap:12px;padding:12px}
+.duleft{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.duleft .ducard,.duleft .ducard .pp3d.tvcard{width:50px!important;padding:0}
+.duleft .ducard .pp3d.tvcard.v{width:30px!important;margin:0 10px!important}
+.duleft .dulg{width:40px;height:40px;border-radius:12px;font-size:17px}
+.dutx{gap:2px}
+.dutx .dum{font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
+.dutx .dulat{align-self:flex-start;white-space:nowrap;font-size:12px;margin-top:4px}
+.dutx .dumeta{margin-top:2px}
+.durt{flex:none;width:104px;display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.durt .duamt{text-align:center;font-size:17px;white-space:nowrap}
+.durt .duact{flex-direction:column;gap:7px;margin:0}
+.durt .duact>button{flex:none;width:100%;margin:0!important;min-height:38px;height:38px;padding:0 10px;justify-content:center}
+.duec.pick .durt{width:auto}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4401,11 +4393,12 @@ async function rqsSend(){if(!RQS)return;const L=rqPicked(),uid=RQS.to,upi=($('rq
   if(!id){b.disabled=false;b.innerHTML='Try again';return}const m=me();m.rqupi=upi;save();
   reqPush(id);fxClose($('rqov'));RQS=null;await reqLoad();render();toast('Request sent to '+fnm(famMem(uid))+'.')}
 function dueRow(e,cn){const c=entCard(e),o=famOf(e),u=e.__u&&!e.__mine?e.__u:'',lt=u?(me().later2||{})[u+'|'+e.id]:e.later,act=canAct(e)&&!RQS,rk=rqKey(e),ask=rqAsked(e);
-  return `<div class="duec${lt&&lt<=Date.now()?' late':''}${RQS?' pick'+(RQS.ids[rk]?' on':''):''}"${RQS?` data-rk="${esc(rk)}" role="checkbox" tabindex="0" aria-checked="${!!RQS.ids[rk]}" onclick="rqsTog(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rqsTog(this)}"`:''}>${RQS?'<span class="dupk" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':''}<span class="frlg dulg" aria-hidden="true">${esc(String(e.m||'?').trim().charAt(0).toUpperCase())}</span><div class="ducard"><div class="ducin">${c?gv3d(c):''}</div></div>
-    <div class="dutx"><div class="dut"><b class="dum">${esc(e.m)}</b><b class="duamt">${inr2(e.amt)}</b></div>
+  return `<div class="duec${lt&&lt<=Date.now()?' late':''}${RQS?' pick'+(RQS.ids[rk]?' on':''):''}"${RQS?` data-rk="${esc(rk)}" role="checkbox" tabindex="0" aria-checked="${!!RQS.ids[rk]}" onclick="rqsTog(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rqsTog(this)}"`:''}>${RQS?'<span class="dupk" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':''}<div class="duleft"><div class="ducard"><div class="ducin">${c?gv3d(c):''}</div></div><span class="frlg dulg" aria-hidden="true">${esc(String(e.m||'?').trim().charAt(0).toUpperCase())}</span></div>
+    <div class="dutx"><b class="dum">${esc(e.m)}</b>
       <div class="dumeta">${o?`<span class="duwho">${avi(o)}<i>${esc(e.__mine?'You':fnm(o))}</i></span>`:''}<span class="dusub">${esc(shortCard(cn(e)))} · ${esc(entDT(e))}</span></div>
-      ${lt?`<span class="dulat">⏰ ${lt<=Date.now()?'Due now':laterLbl(lt)}</span>`:''}${ask?`<span class="dulat durqd">Requested from ${esc(fnm(ask))}</span>`:''}
-      ${act?`<div class="duact"><button type="button" class="btn dupay" onclick="${u?`famPayOpen('${u}','${e.id}')`:`payOpen('${e.id}','pay')`}">Pay<span class="dupa"> ${inr2(e.amt)}</span></button><button type="button" class="cdb duok" aria-label="Mark as paid" onclick="${u?`famMark('${u}','${e.id}',true)`:`markPaid('${e.id}',true)`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Paid</button></div>`:''}</div></div>`}
+      ${lt?`<span class="dulat">⏰ ${lt<=Date.now()?'Due now':laterLbl(lt)}</span>`:''}${ask?`<span class="dulat durqd">Requested from ${esc(fnm(ask))}</span>`:''}</div>
+    <div class="durt"><b class="duamt">${inr2(e.amt)}</b>
+      ${act?`<div class="duact"><button type="button" class="btn dupay" onclick="${u?`famPayOpen('${u}','${e.id}')`:`payOpen('${e.id}','pay')`}">Pay</button><button type="button" class="cdb duok" aria-label="Mark as paid" onclick="${u?`famMark('${u}','${e.id}',true)`:`markPaid('${e.id}',true)`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Paid</button></div>`:''}</div></div>`}
 
 /* serious confirm for leaving, deleting a family or removing someone: explains everything, 10-second countdown */
 function famSerious({title,lead,items,btn,go}){const d=document.createElement('div');d.className='popbg';d.id='flov';d.onclick=e=>{if(e.target===d)close()};
