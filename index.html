@@ -3025,8 +3025,6 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 
 /* a simple red dot on whatever is waiting */
 .frq{position:relative}
-.pdot{position:absolute;top:-4px;right:-4px;z-index:2;width:12px;height:12px;border-radius:50%;background:#ff4d55;box-shadow:0 0 0 3px var(--bg);pointer-events:none}
-.frq.pend{overflow:visible}
 .gmic{position:relative}
 .gnav .gbdot.gdot,.gmn.gdot{min-width:0;width:11px;height:11px;padding:0;font-size:0;line-height:0}
 .gnav .gbdot.gdot{top:7px;right:calc(50% - 17px)}
@@ -3757,7 +3755,7 @@ function reqCard(r){const d=r.data||{},o=frOther(r),mine=frMine(r),hd=isHead(),s
     else if(mine&&st==='paid')acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','open','Sent back. They’ll check the payment.')">Not received</button><button type="button" class="btn famgo" onclick="reqDo('${r.id}','confirmed','Confirmed.')">Confirm</button></div>`;
     else if(mine&&open)acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','cancelled','Request cancelled.')">Cancel</button></div>`}
   const done=!acts&&!(r.kind==='pay'&&st==='paid'&&!mine);
-  const pend=rqPend(r);return `<div class="frq st-${st}${done?' done':''}${pend?' pend':''}" data-rq="${r.id}">${pend?'<i class="pdot" role="img" aria-label="Needs your attention"></i>':''}<div class="frqh">${c?`<div class="pp3d frc3${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" style="--cc:${glowOf(c)}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`:''}<div class="frqb"><span class="frtop">${top}</span><b class="framt">${rsF(d.amt)}${d.m?` <i>at ${esc(d.m)}</i>`:''}</b><span class="frsub">${esc(d.card||'')}${d.note?' · “'+esc(d.note)+'”':''}</span>${d.sug?`<span class="frsub">Suggested: <b>${esc(shortCard(d.sug.card))}</b></span>`:''}${r.reply?`<span class="frrepl">“${esc(r.reply)}”</span>`:''}<span class="frchip">${(RQST[r.kind]||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div></div>${acts}</div>`}
+  const pend=rqPend(r);return `<div class="frq st-${st}${done?' done':''}${pend?' pend':''}" data-rq="${r.id}"><div class="frqh">${c?`<div class="pp3d frc3${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" style="--cc:${glowOf(c)}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`:''}<div class="frqb"><span class="frtop">${top}</span><b class="framt">${rsF(d.amt)}${d.m?` <i>at ${esc(d.m)}</i>`:''}</b><span class="frsub">${esc(d.card||'')}${d.note?' · “'+esc(d.note)+'”':''}</span>${d.sug?`<span class="frsub">Suggested: <b>${esc(shortCard(d.sug.card))}</b></span>`:''}${r.reply?`<span class="frrepl">“${esc(r.reply)}”</span>`:''}<span class="frchip">${(RQST[r.kind]||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div></div>${acts}</div>`}
 function famReqHTML(){const todo=reqTodo(),ids=new Set(todo.map(r=>r.id)),rest=FREQ.filter(r=>!ids.has(r.id)),live=rest.filter(r=>r.status==='open'||r.status==='paid'),old=rest.filter(r=>!(r.status==='open'||r.status==='paid')).slice(0,S.frAll?30:4);
   let h='';if(isHead())h+=`<button type="button" class="btn famreqb" onclick="famPayReq()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Request money</button>`;
   if(todo.length)h+=`<h2 class="hs">Needs you <span class="frn">${todo.length}</span></h2><div class="box frbox">${todo.map(reqCard).join('')}</div>`;
