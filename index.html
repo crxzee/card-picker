@@ -3156,6 +3156,34 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 .rqpw .favi{width:56px;height:56px;font-size:22px}
 .rqpbox .frupi{text-align:left;margin-bottom:14px}
 .rqpbox .paywith{margin-bottom:8px}
+
+/* request notifications: button on the right, no empty half */
+.ntrm{flex-wrap:wrap}
+.ntrm .rpinfo{flex:1 1 120px}
+.ntgo.ntgor{flex:none;margin:0 0 0 auto!important;align-self:center}
+/* Family → Earlier requests */
+.frold{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 0;padding:12px 14px;border-radius:18px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit;cursor:pointer;text-align:left;transition:border-color .2s,transform .15s}
+.frold:active{transform:scale(.985)}
+.frold:hover{border-color:var(--ac)}
+.froi{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.frold b{flex:1;font-size:16px}
+.frold i{font-style:normal;font-weight:700;font-size:13px;color:var(--mu);padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--tx) 8%,transparent)}
+.frold>svg{width:16px;height:16px;color:var(--mu);flex:none}
+.frphd{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.frphd h1{flex:1;min-width:0;margin:0;font-size:24px;line-height:1.15}
+.frpb{position:relative;flex:none;width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb,var(--tx) 16%,transparent);background:color-mix(in srgb,var(--tx) 6%,transparent);color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .2s,background .2s,color .2s}
+.frpb.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+:root:not([data-theme=dark]) .frpb.on{color:var(--tx);border-color:var(--tx)}
+.frpw{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.frpw>div{min-height:0;overflow:hidden}
+.frpw.open{grid-template-rows:1fr;opacity:1}
+.frpw input{margin:2px 0 12px;width:100%}
+.frpcs{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px}
+.frpc{padding:7px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--tx) 18%,transparent);background:none;color:var(--tx);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.frpc.on{background:var(--ac);border-color:var(--ac);color:var(--on,#111)}
+.frpe{margin:14px 4px;text-align:center}
+@media (max-width:380px){.frphd h1{font-size:21px}.frpb{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){.frpw{transition:none}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3753,7 +3781,7 @@ function famJoinCheck(){let c='';try{c=sessionStorage.getItem('pika_join')||''}c
 try{const q=new URLSearchParams(location.search).get('join');if(q){sessionStorage.setItem('pika_join',q);history.replaceState(null,'',location.pathname)}}catch(e){}
 const FAMI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3.1"/></svg>';
 const avi=x=>`<span class="favi" aria-hidden="true">${x&&picOk(x.avatar)?`<img src="${esc(x.avatar)}" alt="" referrerpolicy="no-referrer">`:esc(String((x&&x.name)||'?').trim().charAt(0).toUpperCase())}</span>`;
-function famTab(){let h=`<header class="pkhd"><div><h1>Family</h1><p>Share cards and keep spends in one place.</p></div></header>`;
+function famTab(){if(FRP&&ON&&inFam())return frPageHTML();let h=`<header class="pkhd"><div><h1>Family</h1><p>Share cards and keep spends in one place.</p></div></header>`;
   if(!ON)return h+`<div class="box famhero"><span class="famic">${FAMI}</span><h2>Share cards with your family</h2><p class="mu">The family manager manages the cards and limits, members ask before a spend, and everyone’s spends add up in one place. Families need everyone to sign in, so they work in the online PiKa Miles app.</p></div>`;
   const F=FAM||{},me1=SBU&&SBU.id;
   if(!inFam()){
@@ -3796,20 +3824,20 @@ const frMine=r=>SBU&&r.from_id===SBU.id;
 const frOther=r=>famMem(frMine(r)?r.to_id:r.from_id)||{name:'Someone'};
 Object.assign(FERR,{signed_out:'You’ve been signed out. Sign in again.',not_in_family:'Join a family first.',is_head:'You’re the family manager, so you don’t need to ask.',not_member:'They’re not in your family anymore.',bad_amount:'Enter an amount.',not_allowed:'This request was already answered.',no_request:'This request no longer exists.'});
 async function reqLoad(){if(!SB||!SBU||!inFam()){FREQ=[];return}
-  try{const {data,error}=await SB.from('family_req').select('*').or(`from_id.eq.${SBU.id},to_id.eq.${SBU.id}`).order('updated_at',{ascending:false}).limit(60);if(!error){FREQ=data||[];appBadge()}}catch(e){}}
+  try{const {data,error}=await SB.from('family_req').select('*').or(`from_id.eq.${SBU.id},to_id.eq.${SBU.id}`).order('updated_at',{ascending:false}).limit(200);if(!error){FREQ=data||[];appBadge()}}catch(e){}}
 function appBadge(){try{const n=reqTodo().length;if(navigator.setAppBadge)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
 /* what needs me right now */
 function reqTodo(){if(!SBU)return [];return FREQ.filter(r=>(r.kind==='review'&&r.status==='open'&&r.to_id===SBU.id)||(r.kind==='pay'&&r.status==='open'&&r.to_id===SBU.id)||(r.kind==='pay'&&r.status==='paid'&&r.from_id===SBU.id))}
 function reqNotes(){if(!inFam()||!SBU)return [];const out=[];FREQ.forEach(r=>{const w=frOther(r),o=fnm(w),d=r.data||{},at=d.m?' at '+d.m:'',ts=Date.parse(r.updated_at)||Date.now(),id='fr-'+r.id+'-'+r.status,cd=shortCard(d.card||'')||'the card',rp=r.reply?' · “'+r.reply+'”':'';
-    if(Date.now()-ts>14*864e5)return;const N=(emo,t,b,btn,h,cd2,sub,c2)=>out.push({id,auto:1,who:w,emo,t,b,act:'fam',btn,ts,rq:{h,amt:d.amt,m:d.m,cd:cd2,sub,c:c2===undefined?cardById(d.cid):c2}});
-    const rq=r.reply?'“'+r.reply+'”':'',sg=d.sug||{};
+    if(Date.now()-ts>14*864e5)return;const N=(emo,t,b,btn,h,cd2,sub,c2)=>out.push({id,auto:1,who:w,emo,t,b,act:'fam',btn,ts,pay:r.kind==='pay'?1:0,rq:{h,amt:d.amt,m:d.m,cd:cd2,sub,c:c2===undefined?cardById(d.cid):c2}});
+    const rq=r.reply?'“'+r.reply+'”':'',sg=d.sug||{},ni=(d.items||[]).length,fw=ni&&!d.card?`For ${ni} spend${ni>1?'s':''}`:'To '+cd;
     if(r.kind==='review'&&r.to_id===SBU.id&&r.status==='open')N('⏳',`${o} wants to spend ${rsF(d.amt)}`,`${d.m?d.m+' · ':''}${cd}${d.note?' · “'+d.note+'”':''}`,'Review',`${o} wants to spend`,cd,d.note?'“'+d.note+'”':'');
     else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='suggested')N('💳',`Use ${shortCard((d.sug||{}).card)} for ${rsF(d.amt)}`,`${o} suggested it${at?' for'+at:''}${rp}`,'See it',`${o} suggested a card`,'Use '+(shortCard(sg.card||'')||'another card'),rq,cardById(sg.cid)||null);
     else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='approved')N('✅',`${rsF(d.amt)}${at} · Approved`,`${cd}${rp}`,'See it',`${o} approved`,cd,rq);
     else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='declined')N('❌',`${rsF(d.amt)}${at} · Declined`,`${cd}${rp}`,'See it',`${o} declined`,cd,rq);
     else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='open'){const n=(d.items||[]).length,pt=n&&!d.card?`For ${n} spend${n>1?'s':''}`:'Pay to '+cd;N('‼️',`${o} requested ${rsF(d.amt)}`,`${pt}${d.note?' · “'+d.note+'”':''}`,'Pay now',`${o} requested money`,pt,d.note?'“'+d.note+'”':'')}
-    else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='paid')N('💰',`${o} paid ${rsF(d.amt)}`,`To ${cd} · Check it arrived`,'Confirm',`${o} paid you`,'To '+cd,'Check it arrived');
-    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='confirmed')N('✅',`Payment confirmed · ${rsF(d.amt)}`,`${cd} · All settled`,'See it',`${o} confirmed your payment`,cd,'All settled')});return out}
+    else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='paid')N('💰',`${o} paid ${rsF(d.amt)}`,`${fw} · Check it arrived`,'Confirm',`${o} paid you`,fw,'Check it arrived');
+    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='confirmed')N('✅',`Payment confirmed · ${rsF(d.amt)}`,`${fw} · All settled`,'See it',`${o} confirmed your payment`,fw,'All settled')});return out}
 function reqPush(id){if(!SB||!id)return;try{SB.functions.invoke('push',{body:{op:'send',id}}).catch(()=>{})}catch(e){}}
 async function reqDo(id,st,okMsg){const rr=$('rr-'+id),reply=rr?(rr.value||'').trim():'';const q0=FREQ.find(x=>x.id===id);const r=await famCall('req_update',{p_id:id,p_status:st,p_reply:reply||null},okMsg);if(r){if(st==='confirmed'&&q0&&q0.kind==='pay'&&frMine(q0)){let ch=0;((q0.data||{}).items||[]).forEach(i=>{if(i.u)return;const e=S.hist.find(h=>h.id===i.id);if(e&&e.pay==='due'){e.pay='paid';e.paidAt=Date.now();ch=1}});if(ch)save()}reqPush(id);await reqLoad();render()}}
 /* spends: every member's history goes to family_tx so the head can see it */
@@ -3893,11 +3921,31 @@ function rqPayOpen(id){const r=FREQ.find(x=>x.id===id);if(!r)return;const d=r.da
     <div class="frupi"><span>UPI ID</span><b>${esc(d.upi||'')}</b><button type="button" class="cdb" onclick="try{navigator.clipboard.writeText('${esc(d.upi||'')}');toast('UPI ID copied.')}catch(e){}">Copy</button></div>
     <div class="paywith">Pay with</div>${upiApps(q)}
     <button type="button" class="btn" style="margin-top:14px" onclick="fxClose($('rpov'));reqDo('${r.id}','paid','Marked as paid. ${esc(fnm(o))} will confirm.')">I’ve paid ${rsF(d.amt)}</button></div>`;document.body.appendChild(v)}
+/* Family → Earlier requests: its own page, with search and a date filter */
+let FRP=null;
+const FRPF=[['all','All time'],['7','Last 7 days'],['m','This month'],['lm','Last month']];
+function frpOpen(){FRP={q:'',f:'all',so:0,fo:0};render();pageIn&&pageIn();window.scrollTo({top:0})}
+function frpBack(){FRP=null;render();pageIn&&pageIn()}
+function frpList(){const q=FRP.q.trim().toLowerCase(),n=new Date(),m0=new Date(n.getFullYear(),n.getMonth(),1).getTime(),lm0=new Date(n.getFullYear(),n.getMonth()-1,1).getTime();
+  return FREQ.filter(r=>!(r.status==='open'||r.status==='paid')).filter(r=>{const t=Date.parse(r.updated_at)||0,f=FRP.f;if(f==='7'&&t<Date.now()-7*864e5)return false;if(f==='m'&&t<m0)return false;if(f==='lm'&&(t<lm0||t>=m0))return false;
+    if(!q)return true;const d=r.data||{},o=frOther(r);return [o.name,o.username,d.m,d.card,d.note,r.reply,String(d.amt||''),(RQST[r.kind]||{})[r.status],...(d.items||[]).map(i=>i.m)].some(x=>String(x||'').toLowerCase().includes(q))})}
+function frpListHTML(){const L=frpList();return L.length?L.map(reqCard).join(''):`<p class="mu frpe">${FRP.q||FRP.f!=='all'?'Nothing matches. Try another search or date.':'No earlier requests yet.'}</p>`}
+function frpUpd(){const e=$('frpl');if(e)e.innerHTML=frpListHTML()}
+function frpSearch(){FRP.so=FRP.so?0:1;if(!FRP.so)FRP.q='';const w=$('frpsw');if(w)w.classList.toggle('open',!!FRP.so);const b=$('frpsb');if(b)b.classList.toggle('on',!!FRP.so);const i=$('frpq');if(i){i.value=FRP.q;if(FRP.so)setTimeout(()=>i.focus({preventScroll:true}),calm()?0:260)}frpUpd()}
+function frpFilt(){FRP.fo=FRP.fo?0:1;const w=$('frpfw');if(w)w.classList.toggle('open',!!FRP.fo)}
+function frpSet(f,b){FRP.f=f;document.querySelectorAll('#frpfw .frpc').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});const fb=$('frpfb');if(fb)fb.classList.toggle('on',f!=='all');frpUpd()}
+function frPageHTML(){const IS='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  return `<header class="frphd"><button type="button" class="frpb" onclick="frpBack()" aria-label="Back to Family">${IS}<path d="M15 18l-6-6 6-6"/></svg></button><h1>Earlier requests</h1>
+    <button type="button" class="frpb${FRP.so?' on':''}" id="frpsb" onclick="frpSearch()" aria-label="Search">${IS}<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+    <button type="button" class="frpb${FRP.f!=='all'?' on':''}" id="frpfb" onclick="frpFilt()" aria-label="Filter by date">${IS}<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></header>
+    <div class="frpw${FRP.so?' open':''}" id="frpsw"><div><input type="text" inputmode="search" enterkeyhint="search" id="frpq" placeholder="Search a person, shop or amount" autocomplete="off" value="${esc(FRP.q)}" oninput="FRP.q=this.value;frpUpd()" aria-label="Search earlier requests"></div></div>
+    <div class="frpw${FRP.fo?' open':''}" id="frpfw"><div><div class="frpcs" role="radiogroup" aria-label="Filter by date">${FRPF.map(([k,l])=>`<button type="button" role="radio" class="frpc${FRP.f===k?' on':''}" aria-checked="${FRP.f===k}" onclick="frpSet('${k}',this)">${l}</button>`).join('')}</div></div></div>
+    <div class="box frbox" id="frpl">${frpListHTML()}</div>`}
 function famReqHTML(){const todo=reqTodo(),ids=new Set(todo.map(r=>r.id)),rest=FREQ.filter(r=>!ids.has(r.id)),live=rest.filter(r=>r.status==='open'||r.status==='paid'),old=rest.filter(r=>!(r.status==='open'||r.status==='paid')).slice(0,S.frAll?30:4);
   let h='';if(isHead())h+=`<button type="button" class="btn famreqb" onclick="famPayReq()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Request money</button>`;
   if(todo.length)h+=`<h2 class="hs">Needs you <span class="frn">${todo.length}</span></h2><div class="box frbox">${todo.map(reqCard).join('')}</div>`;
   if(live.length)h+=`<h2 class="hs">Waiting on others</h2><div class="box frbox">${live.map(reqCard).join('')}</div>`;
-  if(old.length)h+=`<h2 class="hs">Earlier requests</h2><div class="box frbox">${old.map(reqCard).join('')}${!S.frAll&&rest.length-live.length>4?`<button type="button" class="payundo famnl" onclick="S.frAll=1;render()">Show more</button>`:''}</div>`;
+  const nOld=rest.length-live.length;if(nOld)h+=`<button type="button" class="frold" onclick="frpOpen()"><span class="froi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5V12l3 1.8"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8"/></svg></span><b>Earlier requests</b><i>${nOld}</i>${CHEVI}</button>`;
   if(!isHead()&&!FREQ.length)h+=`<div class="box frempty"><p class="mu">Want ${esc(fnm(famHead()))}’s OK before a spend? Pick a card in Picker and tap <b>Ask ${esc(fnm(famHead()))} first</b>.</p></div>`;
   return h}
 /* phone alerts (Web Push through the Supabase "push" function) */
@@ -4908,7 +4956,7 @@ function pkStag(m){if(calm())return;const a=$('app'),sec=a&&a.querySelector('.pk
   L.push(...after);let k=0;
   L.forEach(e=>{if(!e.offsetHeight)return;e.style.setProperty('--sd',Math.min(k++,9)*70+'ms');e.classList.remove('stg');void e.offsetWidth;e.classList.add('stg')});
   clearTimeout(pkStag.t);pkStag.t=setTimeout(()=>document.querySelectorAll('#app .stg').forEach(e=>e.classList.remove('stg')),9*70+700)}
-function tab(t){if((t==='help'||t==='contact')&&S.tab!=='help'&&S.tab!=='contact')S.hpPrev=S.tab;if(t==='scan'&&S.tab==='scan'&&!S.scan&&!document.getElementById('stut')){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});if(!CAMS)camToggle();return}if(t==='scan'&&S.tab==='scan'&&S.scan){scanReset();setTimeout(()=>{if(!CAMS)camToggle()},250);return}clearCd();stopCam();RQS=null;if(t!=='pick')S.tryIt=0;if(t==='pick'&&S.tab!=='pick')PKST='in';S.tab=t;save();render();pageIn();if(MENUTABS.includes(t))setTimeout(pendSeen,450,t);if(t==='scan'&&!me().scanTut)setTimeout(stutOpen,250)}
+function tab(t){if((t==='help'||t==='contact')&&S.tab!=='help'&&S.tab!=='contact')S.hpPrev=S.tab;if(t==='scan'&&S.tab==='scan'&&!S.scan&&!document.getElementById('stut')){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});if(!CAMS)camToggle();return}if(t==='scan'&&S.tab==='scan'&&S.scan){scanReset();setTimeout(()=>{if(!CAMS)camToggle()},250);return}clearCd();stopCam();RQS=null;FRP=null;if(t!=='pick')S.tryIt=0;if(t==='pick'&&S.tab!=='pick')PKST='in';S.tab=t;save();render();pageIn();if(MENUTABS.includes(t))setTimeout(pendSeen,450,t);if(t==='scan'&&!me().scanTut)setTimeout(stutOpen,250)}
 function resetForm(){clearCd();S.ad=null;S.pur=null;S.q='';S.iq='';S.eff='';S.useOther=false;S.other={n:'',c:'',mcc:''};S.oerr='';S.amt='';S.amtUsed=0;S.res=null;S.note='';S.saved=false;S.sel=0;S.ipop=null;S.form={m:'Swiggy',ch:'online',c:'Food Delivery'};PKST='in';save();render();window.scrollTo({top:0});const q=$('mq');if(q)q.focus()}
 function setCh(v){clearCd();S.form.ch=v;S.res=null;save();render()}
 /* ---------- confidence: how sure Picker is about the code (MCC) the bank will see ----------
@@ -7613,10 +7661,10 @@ const NTXI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="
 function ntRq(x,inPanel){const st=ntSt(x.id),q=x.rq,see=(x.btn||'')==='See it';
   return `<div class="ntc ntrq tap${inPanel&&st.d?' old':''}" data-id="${esc(x.id)}" role="button" tabindex="0" onclick="if(!event.target.closest('button,a'))ntGo('${x.id}')">
   <div class="ntrh"><span class="ntav" aria-hidden="true">${avi(x.who)}<i class="ntemo">${x.emo}</i></span><b>${esc(q.h)}</b><small class="mu">${ntAgo(x.ts)}${inPanel&&st.d?' · dismissed':''}</small>${inPanel?'':`<button type="button" class="ntx" onclick="ntDismiss('${x.id}')" aria-label="Dismiss: ${esc(x.t)}">${NTXI}</button>`}</div>
-  <div class="ntrm">${q.c?gv3d(q.c):''}<div class="rpinfo"><div class="rpamt"><span class="ntam">${rsF(q.amt)}</span>${q.m?` <i>at ${esc(q.m)}</i>`:''}</div>${q.cd?`<b>${esc(q.cd)}</b>`:''}${q.sub?`<span>${esc(q.sub)}</span>`:''}${see?'':`<button type="button" class="ntgo" onclick="ntGo('${x.id}')">${esc(x.btn)}${CHEVI}</button>`}</div>
-  ${see?`<button type="button" class="ntsee" onclick="ntGo('${x.id}')" aria-label="See it">${CHEVI}</button>`:''}</div></div>`}
+  <div class="ntrm">${q.c?gv3d(q.c):''}<div class="rpinfo"><div class="rpamt"><span class="ntam">${rsF(q.amt)}</span>${q.m?` <i>at ${esc(q.m)}</i>`:''}</div>${q.cd?`<b>${esc(q.cd)}</b>`:''}${q.sub?`<span>${esc(q.sub)}</span>`:''}</div>
+  ${see?`<button type="button" class="ntsee" onclick="ntGo('${x.id}')" aria-label="See it">${CHEVI}</button>`:`<button type="button" class="ntgo ntgor" onclick="ntGo('${x.id}')">${esc(x.btn)}${CHEVI}</button>`}</div></div>`}
 function ntCard(x,inPanel){if(x.rq)return ntRq(x,inPanel);const st=ntSt(x.id),tap=x.act&&x.act!=='url';return `<div class="ntc${inPanel&&st.d?' old':''}${x.emo?' ntp':''}${tap?' tap':''}" data-id="${esc(x.id)}"${tap?` role="button" tabindex="0" onclick="if(!event.target.closest('button,a'))ntGo('${x.id}')"`:''}>${x.emo?`<span class="ntav" aria-hidden="true">${x.who?avi(x.who):`<span class="favi">${BELLI}</span>`}<i class="ntemo">${x.emo}</i></span>`:ntIcon(x)}<div class="ntb"><div class="ntt"><b>${esc(x.t)}</b><small class="mu">${ntAgo(x.ts)}${inPanel&&st.d?' · dismissed':''}</small></div>${x.b?`<p>${esc(x.b)}</p>`:''}${x.li?`<ul class="ntli">${x.li.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:''}${ntBtn(x)}</div>${inPanel?'':`<button type="button" class="ntx" onclick="ntDismiss('${x.id}')" aria-label="Dismiss: ${esc(x.t)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`}</div>`}
-function homeNotes(){const L=myNotes().filter(x=>!ntSt(x.id).d);if(!L.length)return'';
+function homeNotes(){const L=myNotes().filter(x=>!ntSt(x.id).d&&!x.pay);if(!L.length)return'';
   return `<div class="box ntbox"><div class="nthd"><h2 class="whlh">Notifications</h2><span class="ntn">${L.length}</span></div>${L.map(x=>ntCard(x,false)).join('')}</div>`}
 function ntUnread(){return myNotes().filter(x=>{const s=ntSt(x.id);return !s.r&&!s.d}).length}
 function ntBell(){const n=ntUnread(),rg=n&&!S.belled&&!calm();if(rg)S.belled=1;return `<button type="button" class="ntbell${rg?' ring':''}" onclick="ntOpen()" aria-label="Notifications${n?', '+n+' new':''}">${BELLI}${n?`<span class="ntdot">${n>9?'9+':n}</span>`:''}</button>`}
@@ -7631,8 +7679,8 @@ function ntEsc(e){if(e.key==='Escape')ntClose()}
 function ntClose(){const d=$('ntov');if(d)d.remove();document.removeEventListener('keydown',ntEsc);const b=document.querySelector('.ntbell');if(b)b.outerHTML=ntBell()}
 /* Admin: notifications */
 /* admin: phone-alert wording with a live iPhone preview */
-const PUSHT0={rv_open:['🙋 {name} wants to spend {amt}','{shop} · {card}{note}'],rv_ok:['{amt} at {shop} · Approved ✅','{card}{reply}'],rv_no:['{amt} at {shop} · Declined ❌','{card}{reply}'],rv_sug:['{amt} at {shop} · Use {sug} 💳','Suggested by {name}{reply}'],
-  pay_open:['‼️ {name} requested {amt}','{what}{note}'],pay_paid:['💰 {name} paid {amt}','Tap to confirm it arrived'],pay_ok:['✅ Payment confirmed: {amt}','All settled'],pay_back:['⚠️ {name} hasn’t received {amt}','Check your payment']};
+const PUSHT0={rv_open:['{name} wants to spend {amt} 🙋','{shop} · {card}{note}'],rv_ok:['{amt} at {shop} · Approved ✅','{card}{reply}'],rv_no:['{amt} at {shop} · Declined ❌','{card}{reply}'],rv_sug:['{amt} at {shop} · Use {sug} 💳','Suggested by {name}{reply}'],
+  pay_open:['{name} requested {amt} ‼️','{what}{note}'],pay_paid:['{name} paid {amt} 💰','Tap to confirm it arrived'],pay_ok:['Payment confirmed: {amt} ✅','All settled'],pay_back:['{name} hasn’t received {amt} ⚠️','Check your payment']};
 const PUSHL={rv_open:['Member asks before a spend','The manager gets this'],rv_ok:['Manager approves','The member gets this'],rv_no:['Manager declines','The member gets this'],rv_sug:['Manager suggests another card','The member gets this'],
   pay_open:['Manager requests money','The member gets this'],pay_paid:['Member marks it paid','The manager gets this'],pay_ok:['Manager confirms the payment','The member gets this'],pay_back:['Manager says “Not received”','The member gets this']};
 let PUSHT={},ADMP=null;
