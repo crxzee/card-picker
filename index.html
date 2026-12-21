@@ -3341,21 +3341,22 @@ html:root:not([data-theme=dark]) #app h2.hi svg{display:none}
 @keyframes hrwin{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.hrwp b,.hrws>div{animation:none}}
 
-/* To pay: card over shop logo, details, then amount over the two buttons */
-.duec{align-items:center;gap:12px;padding:12px}
-.duleft{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.duleft .ducard,.duleft .ducard .pp3d.tvcard{width:50px!important;padding:0}
-.duleft .ducard .pp3d.tvcard.v{width:30px!important;margin:0 10px!important}
-.duleft .dulg{width:40px;height:40px;border-radius:12px;font-size:17px}
-.dutx{gap:2px}
-.dutx .dum{font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
-.dutx .dulat{align-self:flex-start;white-space:nowrap;font-size:12px;margin-top:4px}
-.dutx .dumeta{margin-top:2px}
-.durt{flex:none;width:104px;display:flex;flex-direction:column;align-items:stretch;gap:7px}
-.durt .duamt{text-align:center;font-size:17px;white-space:nowrap}
-.durt .duact{flex-direction:column;gap:7px;margin:0}
-.durt .duact>button{flex:none;width:100%;margin:0!important;min-height:38px;height:38px;padding:0 10px;justify-content:center}
-.duec.pick .durt{width:auto}
+/* To pay: shop, amount on top; card and actions along the foot */
+.duec{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.dutop{display:flex;align-items:center;gap:12px;padding:14px 14px 10px}
+.dutop .dulg{width:44px;height:44px;border-radius:50%;font-size:18px}
+.dutop .dutx{flex:1;min-width:0;gap:0}
+.dutop .dum{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.dutop .dumeta{margin-top:4px}
+.dutop .duamt{flex:none;font-size:20px;letter-spacing:-.01em;white-space:nowrap;align-self:flex-start;line-height:1.3}
+.dutop .dulat{margin:0;white-space:nowrap;align-self:center}
+.dubot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid color-mix(in srgb,var(--tx) 9%,transparent);background:color-mix(in srgb,var(--tx) 3.5%,transparent)}
+.dubot .ducard,.dubot .ducard .pp3d.tvcard{width:40px!important;padding:0;margin:0}
+.dubot .ducard .pp3d.tvcard.v{width:24px!important;margin:0 8px!important}
+.dubot .ducn{flex:1;min-width:0;white-space:normal;overflow:visible;font-size:12.5px;line-height:1.3;font-weight:600}
+.dubot .duact{flex:none;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;margin:0}
+.dubot .duact>.btn.dupay{flex:none!important;width:auto!important;min-width:70px;height:36px;padding:0 16px;margin:0!important;justify-content:center}
+.dubot .duact>.cdb.duok{height:36px;padding:0 11px!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4393,11 +4394,10 @@ async function rqsSend(){if(!RQS)return;const L=rqPicked(),uid=RQS.to,upi=($('rq
   if(!id){b.disabled=false;b.innerHTML='Try again';return}const m=me();m.rqupi=upi;save();
   reqPush(id);fxClose($('rqov'));RQS=null;await reqLoad();render();toast('Request sent to '+fnm(famMem(uid))+'.')}
 function dueRow(e,cn){const c=entCard(e),o=famOf(e),u=e.__u&&!e.__mine?e.__u:'',lt=u?(me().later2||{})[u+'|'+e.id]:e.later,act=canAct(e)&&!RQS,rk=rqKey(e),ask=rqAsked(e);
-  return `<div class="duec${lt&&lt<=Date.now()?' late':''}${RQS?' pick'+(RQS.ids[rk]?' on':''):''}"${RQS?` data-rk="${esc(rk)}" role="checkbox" tabindex="0" aria-checked="${!!RQS.ids[rk]}" onclick="rqsTog(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rqsTog(this)}"`:''}>${RQS?'<span class="dupk" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':''}<div class="duleft"><div class="ducard"><div class="ducin">${c?gv3d(c):''}</div></div><span class="frlg dulg" aria-hidden="true">${esc(String(e.m||'?').trim().charAt(0).toUpperCase())}</span></div>
-    <div class="dutx"><b class="dum">${esc(e.m)}</b>
-      <div class="dumeta">${o?`<span class="duwho">${avi(o)}<i>${esc(e.__mine?'You':fnm(o))}</i></span>`:''}<span class="dusub">${esc(shortCard(cn(e)))} · ${esc(entDT(e))}</span></div>
-      ${lt?`<span class="dulat">⏰ ${lt<=Date.now()?'Due now':laterLbl(lt)}</span>`:''}${ask?`<span class="dulat durqd">Requested from ${esc(fnm(ask))}</span>`:''}</div>
-    <div class="durt"><b class="duamt">${inr2(e.amt)}</b>
+  return `<div class="duec${lt&&lt<=Date.now()?' late':''}${RQS?' pick'+(RQS.ids[rk]?' on':''):''}"${RQS?` data-rk="${esc(rk)}" role="checkbox" tabindex="0" aria-checked="${!!RQS.ids[rk]}" onclick="rqsTog(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rqsTog(this)}"`:''}><div class="dutop">${RQS?'<span class="dupk" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':''}<span class="frlg dulg" aria-hidden="true">${esc(String(e.m||'?').trim().charAt(0).toUpperCase())}</span>
+      <div class="dutx"><b class="dum">${esc(e.m)}</b><div class="dumeta">${o?`<span class="duwho">${avi(o)}<i>${esc(e.__mine?'You':fnm(o))}</i></span>`:''}<span class="dusub">${esc(entDT(e))}</span>${lt?`<span class="dulat">⏰ ${lt<=Date.now()?'Due now':'Pay '+laterLbl(lt).replace(/^T/,'t')}</span>`:''}${ask?`<span class="dulat durqd">Requested from ${esc(fnm(ask))}</span>`:''}</div></div>
+      <b class="duamt">${inr2(e.amt)}</b></div>
+    <div class="dubot"><div class="ducard"><div class="ducin">${c?gv3d(c):''}</div></div><span class="dusub ducn">${esc(shortCard(cn(e)))}</span>
       ${act?`<div class="duact"><button type="button" class="btn dupay" onclick="${u?`famPayOpen('${u}','${e.id}')`:`payOpen('${e.id}','pay')`}">Pay</button><button type="button" class="cdb duok" aria-label="Mark as paid" onclick="${u?`famMark('${u}','${e.id}',true)`:`markPaid('${e.id}',true)`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Paid</button></div>`:''}</div></div>`}
 
 /* serious confirm for leaving, deleting a family or removing someone: explains everything, 10-second countdown */
