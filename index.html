@@ -3184,6 +3184,45 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 .frpe{margin:14px 4px;text-align:center}
 @media (max-width:380px){.frphd h1{font-size:21px}.frpb{width:38px;height:38px}}
 @media (prefers-reduced-motion:reduce){.frpw{transition:none}}
+
+/* decline a money request */
+.frph .frpt{flex:1}
+.frpx{flex:none;align-self:flex-start;width:32px;height:32px;margin:-4px -4px 0 0;border-radius:50%;border:1px solid color-mix(in srgb,var(--tx) 16%,transparent);background:color-mix(in srgb,var(--tx) 6%,transparent);color:var(--mu);display:grid;place-items:center;cursor:pointer;padding:0;transition:color .2s,border-color .2s}
+.frpx:hover{color:#ff7a7e;border-color:rgba(255,92,97,.5)}
+.rqdbox .payh{margin-top:10px}
+.btn.rqdno{background:#e5484d!important;color:#fff!important;box-shadow:none!important;border-color:transparent!important}
+.stst.bad{color:#ff7a7e}
+:root:not([data-theme=dark]) .stst.bad{color:#c2333a}
+/* spacing: Earlier requests row, phone alerts on Home and in Profile */
+.frold{margin:16px 0 4px}
+.box.frpush{margin-top:14px}
+/* Earlier requests: by day, rows open for details */
+.frpls .stday:first-child{margin-top:4px}
+.frr{border-bottom:1px solid var(--ln)}
+.frr:last-child{border-bottom:0}
+.frr .str{border-bottom:0}
+.frrav{width:40px!important}
+.frrav .favi{width:40px;height:40px;font-size:16px}
+.frrch{flex:none;display:grid;place-items:center;color:var(--mu);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.frrch svg{width:15px;height:15px;transform:rotate(90deg)}
+.frr.open .frrch{transform:rotate(180deg)}
+.frrx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1)}
+.frrx>div{min-height:0;overflow:hidden}
+.frr.open .frrx{grid-template-rows:1fr}
+.frrin{padding:0 12px 14px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .3s}
+.frr.open .frrin{opacity:1;transform:none}
+.frrin .frpn{margin:0 0 8px}
+.frrin .frpl{margin:0 0 8px}
+.frrin .frpd{margin:0;font-size:12.5px}
+.frkv{border-radius:14px;background:color-mix(in srgb,var(--tx) 4%,transparent);padding:2px 12px;margin-bottom:8px}
+.frkv>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px}
+.frkv>div+div{border-top:1px solid var(--ln)}
+.frkv span{color:var(--mu)}
+.frkv b{text-align:right;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.frrx,.frrin,.frrch{transition:none}}
+
+.rqdbox .fambt>*{flex:1}
+#prof .box.frpush{margin:18px 0 0}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3792,7 +3831,7 @@ function famTab(){if(FRP&&ON&&inFam())return frPageHTML();let h=`<header class="
     return h}
   const hd=isHead(),fam=F.family;
   h+=`<div class="box famtop"><span class="famic">${FAMI}</span><div><h2>${esc(famNm(fam.name))}</h2><p class="mu">${hd?'You’re the family manager. Everyone in the family can edit the cards.':'Managed by '+esc(famHead().name||'the family manager')+'. Everyone in the family can edit the cards.'}</p></div></div>`;
-  h+=famReqHTML()+pushBox();
+  h+=famReqHTML();
   if(hd)h+=`<h2 class="hs">Invite someone</h2><div class="box"><label for="fmi" style="margin-top:0">Their PiKa ID</label><div style="display:flex;gap:8px"><input type="text" id="fmi" placeholder="name#1234" autocomplete="off" autocapitalize="off" style="flex:1" onkeydown="if(event.key==='Enter')famInvite()"><button type="button" class="btn famgo" onclick="famInvite()">Invite</button></div><p class="err" id="fmie" role="alert"></p>
     <div class="famor"><span>or</span></div><button type="button" class="btn ghost famsh" onclick="famShare()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5h14v-5"/></svg>Share invite link</button><button type="button" class="payundo famnl" onclick="famNewLink()">Make a new link</button></div>`;
   h+=`<h2 class="hs">Members</h2><div class="box">${(F.members||[]).map(x=>`<div class="famrow">${avi(x)}<div class="famrt"><b>${esc(x.name||x.username)}${x.user_id===me1?' <i>(you)</i>':''}</b><span>${esc(x.username)}#${esc(x.tag)}</span></div>${x.role==='head'?'<span class="famhd">Manager</span>':hd?`<div class="fambt"><button type="button" class="cdb" onclick="famSpends('${x.user_id}')">Spends</button><button type="button" class="cdb" aria-label="Remove ${esc(x.name||x.username)}" onclick="famRemove('${x.user_id}')">Remove</button></div>`:''}</div>`).join('')}
@@ -3837,6 +3876,7 @@ function reqNotes(){if(!inFam()||!SBU)return [];const out=[];FREQ.forEach(r=>{co
     else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='declined')N('❌',`${rsF(d.amt)}${at} · Declined`,`${cd}${rp}`,'See it',`${o} declined`,cd,rq);
     else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='open'){const n=(d.items||[]).length,pt=n&&!d.card?`For ${n} spend${n>1?'s':''}`:'Pay to '+cd;N('‼️',`${o} requested ${rsF(d.amt)}`,`${pt}${d.note?' · “'+d.note+'”':''}`,'Pay now',`${o} requested money`,pt,d.note?'“'+d.note+'”':'')}
     else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='paid')N('💰',`${o} paid ${rsF(d.amt)}`,`${fw} · Check it arrived`,'Confirm',`${o} paid you`,fw,'Check it arrived');
+    else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='declined')N('❌',`${o} declined ${rsF(d.amt)}`,fw.replace(/^To /,''),'See it',`${o} declined your request`,fw.replace(/^To /,''),'');
     else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='confirmed')N('✅',`Payment confirmed · ${rsF(d.amt)}`,`${fw} · All settled`,'See it',`${o} confirmed your payment`,fw,'All settled')});return out}
 function reqPush(id){if(!SB||!id)return;try{SB.functions.invoke('push',{body:{op:'send',id}}).catch(()=>{})}catch(e){}}
 async function reqDo(id,st,okMsg){const rr=$('rr-'+id),reply=rr?(rr.value||'').trim():'';const q0=FREQ.find(x=>x.id===id);const r=await famCall('req_update',{p_id:id,p_status:st,p_reply:reply||null},okMsg);if(r){if(st==='confirmed'&&q0&&q0.kind==='pay'&&frMine(q0)){let ch=0;((q0.data||{}).items||[]).forEach(i=>{if(i.u)return;const e=S.hist.find(h=>h.id===i.id);if(e&&e.pay==='due'){e.pay='paid';e.paidAt=Date.now();ch=1}});if(ch)save()}reqPush(id);await reqLoad();render()}}
@@ -3898,7 +3938,7 @@ async function famPayGo(){const uid=$('fpu').value,cid=$('fpc').value,c=cardById
   if(!id){b.disabled=false;b.textContent='Try again';return}const m=me();if(!(m.ppupi||{})[cid]){m.ppupi=m.ppupi||{};m.ppupi[cid]=upi;save()}
   reqPush(id);fxClose($('fpov'));await reqLoad();render();toast('Request sent to '+fnm(famMem(uid))+'.')}
 /* the requests section on the Family page */
-const RQST={review:{open:'Waiting',approved:'Approved',declined:'Declined',suggested:'Another card suggested',cancelled:'Cancelled'},pay:{open:'To pay',paid:'Paid · to confirm',confirmed:'Settled',cancelled:'Cancelled'}};
+const RQST={review:{open:'Waiting',approved:'Approved',declined:'Declined',suggested:'Another card suggested',cancelled:'Cancelled'},pay:{open:'To pay',paid:'Paid · to confirm',confirmed:'Settled',cancelled:'Cancelled',declined:'Declined'}};
 function reqCard(r){const d=r.data||{},o=frOther(r),mine=frMine(r),hd=isHead(),st=r.status,open=st==='open';
   const c=cardById(d.cid);let top,acts='';
   if(r.kind==='review'){top=mine?`You asked ${esc(fnm(o))}`:`${esc(fnm(o))} is asking`;
@@ -3908,11 +3948,14 @@ function reqCard(r){const d=r.data||{},o=frOther(r),mine=frMine(r),hd=isHead(),s
     else if(mine&&st==='paid')acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','open','Sent back. They’ll check the payment.')">Not received</button><button type="button" class="btn famgo" onclick="reqDo('${r.id}','confirmed','Confirmed.')">Confirm</button></div>`;
     else if(mine&&open)acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','cancelled','Request cancelled.')">Cancel</button></div>`;
     const its=(d.items||[]).length?d.items:[{m:shortCard(d.card||'')||'Card bill',amt:d.amt}],sh=its.slice(0,5),A=`<b>${rsF(d.amt)}</b>`,N=`<b>${esc(fnm(o))}</b>`;
-    const line=mine?(st==='paid'?`${N} paid ${A}`:st==='confirmed'?`${N} paid you ${A}`:`You asked ${N} for ${A}`):(st==='confirmed'?`You paid ${N} ${A}`:`${N} requested ${A}`);
-    return `<div class="frq frp st-${st}${acts||(st==='paid'&&!mine)?'':' done'}${rqPend(r)?' pend':''}" data-rq="${r.id}"><div class="frph">${avi(o)}<div class="frpt"><p>${line}</p><span class="frchip">${(RQST.pay||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div></div>
+    const line=mine?(st==='paid'?`${N} paid ${A}`:st==='confirmed'?`${N} paid you ${A}`:st==='declined'?`${N} declined ${A}`:`You asked ${N} for ${A}`):(st==='confirmed'?`You paid ${N} ${A}`:st==='declined'?`You declined ${N}’s ${A}`:`${N} requested ${A}`);
+    return `<div class="frq frp st-${st}${acts||(st==='paid'&&!mine)?'':' done'}${rqPend(r)?' pend':''}" data-rq="${r.id}"><div class="frph">${avi(o)}<div class="frpt"><p>${line}</p><span class="frchip">${(RQST.pay||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div>${!mine&&open?`<button type="button" class="frpx" onclick="rqDecline('${r.id}')" aria-label="Decline this request">${NTXI}</button>`:''}</div>
       ${d.note?`<p class="frpn">“${esc(d.note)}”</p>`:''}<div class="frpl">${sh.map(i=>`<div class="frpi"><span class="frlg" aria-hidden="true">${esc(String(i.m||'?').trim().charAt(0).toUpperCase())}</span><b>${esc(i.m)}</b><em>${rsF(i.amt)}</em></div>`).join('')}${its.length>5?`<div class="frpi more"><span class="frlg" aria-hidden="true">+</span><b>${its.length-5} more</b><em>${rsF(its.slice(5).reduce((x,i)=>x+(+i.amt||0),0))}</em></div>`:''}</div>${r.reply?`<span class="frrepl">“${esc(r.reply)}”</span>`:''}${acts}</div>`}
   const done=!acts&&!(r.kind==='pay'&&st==='paid'&&!mine);
   const pend=rqPend(r);return `<div class="frq st-${st}${done?' done':''}${pend?' pend':''}" data-rq="${r.id}"><div class="frqh">${c?`<div class="pp3d frc3${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" style="--cc:${glowOf(c)}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`:''}<div class="frqb"><span class="frtop">${top}</span><b class="framt">${rsF(d.amt)}${d.m?` <i>at ${esc(d.m)}</i>`:''}</b><span class="frsub">${esc(d.card||((d.items||[]).length?d.items.length+' spends':''))}${d.note?' · “'+esc(d.note)+'”':''}</span>${(d.items||[]).length?`<span class="frits">${d.items.slice(0,4).map(i=>`<i><span>${esc(i.m)}</span><b>${rsF(i.amt)}</b></i>`).join('')}${d.items.length>4?`<i class="more"><span>+${d.items.length-4} more</span></i>`:''}</span>`:''}${d.sug?`<span class="frsub">Suggested: <b>${esc(shortCard(d.sug.card))}</b></span>`:''}${r.reply?`<span class="frrepl">“${esc(r.reply)}”</span>`:''}<span class="frchip">${(RQST[r.kind]||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div></div>${acts}</div>`}
+function rqDecline(id){const r=FREQ.find(x=>x.id===id);if(!r)return;const o=frOther(r),d=r.data||{};const v=document.createElement('div');v.className='popbg';v.id='rdov';v.onclick=e=>{if(e.target===v)fxClose(v)};
+  v.innerHTML=`<div class="popbox paybox rqdbox" role="alertdialog" aria-modal="true" aria-labelledby="rdt"><div class="rqpw">${avi(o)}</div><h2 id="rdt" class="payh">Decline this request?</h2><p class="mu payc">${esc(fnm(o))} asked you for <b>${rsF(d.amt)}</b>. They’ll be told you declined.</p>
+    <div class="fambt" style="margin-top:16px"><button type="button" class="cdb" onclick="fxClose($('rdov'))">Keep it</button><button type="button" class="btn famgo rqdno" onclick="fxClose($('rdov'));reqDo('${r.id}','declined','Request declined.')">Decline</button></div></div>`;document.body.appendChild(v)}
 /* paying a money request: UPI ID and apps open in their own pop-up */
 function rqPayOpen(id){const r=FREQ.find(x=>x.id===id);if(!r)return;const d=r.data||{},o=frOther(r),q='pa='+encodeURIComponent(d.upi||'')+'&pn='+encodeURIComponent(o.name||'PiKa')+'&am='+Number(d.amt).toFixed(2)+'&cu=INR';
   const v=document.createElement('div');v.className='popbg';v.id='rpov';v.onclick=e=>{if(e.target===v)fxClose(v)};
@@ -3924,12 +3967,29 @@ function rqPayOpen(id){const r=FREQ.find(x=>x.id===id);if(!r)return;const d=r.da
 /* Family → Earlier requests: its own page, with search and a date filter */
 let FRP=null;
 const FRPF=[['all','All time'],['7','Last 7 days'],['m','This month'],['lm','Last month']];
-function frpOpen(){FRP={q:'',f:'all',so:0,fo:0};render();pageIn&&pageIn();window.scrollTo({top:0})}
+function frpOpen(){FRP={q:'',f:'all',so:0,fo:0,op:{}};render();pageIn&&pageIn();window.scrollTo({top:0})}
 function frpBack(){FRP=null;render();pageIn&&pageIn()}
 function frpList(){const q=FRP.q.trim().toLowerCase(),n=new Date(),m0=new Date(n.getFullYear(),n.getMonth(),1).getTime(),lm0=new Date(n.getFullYear(),n.getMonth()-1,1).getTime();
   return FREQ.filter(r=>!(r.status==='open'||r.status==='paid')).filter(r=>{const t=Date.parse(r.updated_at)||0,f=FRP.f;if(f==='7'&&t<Date.now()-7*864e5)return false;if(f==='m'&&t<m0)return false;if(f==='lm'&&(t<lm0||t>=m0))return false;
     if(!q)return true;const d=r.data||{},o=frOther(r);return [o.name,o.username,d.m,d.card,d.note,r.reply,String(d.amt||''),(RQST[r.kind]||{})[r.status],...(d.items||[]).map(i=>i.m)].some(x=>String(x||'').toLowerCase().includes(q))})}
-function frpListHTML(){const L=frpList();return L.length?L.map(reqCard).join(''):`<p class="mu frpe">${FRP.q||FRP.f!=='all'?'Nothing matches. Try another search or date.':'No earlier requests yet.'}</p>`}
+function frpRow(r){const d=r.data||{},o=frOther(r),mine=frMine(r),st=r.status,N=esc(fnm(o)),t=Date.parse(r.updated_at)||Date.now(),tm=new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?(am|pm)/i,m=>' '+m.trim().toLowerCase());
+  const its=(d.items||[]).length?d.items:null,op=!!FRP.op[r.id],ok=st==='confirmed'||st==='approved',bad=st==='declined';let ti,sub;
+  if(r.kind==='pay'){ti=mine?(st==='confirmed'?`${N} paid you`:st==='declined'?`${N} declined`:`You asked ${N}`):(st==='confirmed'?`You paid ${N}`:st==='declined'?`You declined ${N}`:`${N} asked you`);sub=its?its.length+(its.length>1?' spends':' spend'):shortCard(d.card||'')||'Money request'}
+  else{ti=mine?`You asked ${N}`:`${N} asked you`;sub=[d.m,shortCard(d.card||'')].filter(Boolean).join(' · ')}
+  const more=[];
+  if(d.note)more.push(`<p class="frpn">“${esc(d.note)}”</p>`);
+  if(its)more.push(`<div class="frpl">${its.map(i=>`<div class="frpi"><span class="frlg" aria-hidden="true">${esc(String(i.m||'?').trim().charAt(0).toUpperCase())}</span><b>${esc(i.m)}</b><em>${rsF(i.amt)}</em></div>`).join('')}</div>`);
+  else{const kv=[];if(d.m)kv.push(['Shop',d.m]);if(d.card)kv.push(['Card',shortCard(d.card)]);if(d.sug)kv.push(['Suggested',shortCard(d.sug.card)]);if(kv.length)more.push(`<div class="frkv">${kv.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`)}
+  if(r.reply)more.push(`<p class="frpn">Reply: “${esc(r.reply)}”</p>`);
+  more.push(`<p class="frpn frpd">${(RQST[r.kind]||{})[st]||st} · ${new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}, ${tm}</p>`);
+  return `<div class="frr${op?' open':''}" data-rq="${r.id}"><div class="str" role="button" tabindex="0" aria-expanded="${op}" onclick="frpTog('${r.id}',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();frpTog('${r.id}',this)}"><div class="stic frrav">${avi(o)}</div>
+    <div class="stx"><b>${ti}</b><span>${esc(sub)}${sub?' · ':''}${tm}</span></div>
+    <div class="str-r"><b>${rsF(d.amt)}</b><span class="stst ${ok?'ok':bad?'bad':''}">${(RQST[r.kind]||{})[st]||st}</span></div><span class="frrch" aria-hidden="true">${CHEVI}</span></div>
+    <div class="frrx"><div><div class="frrin">${more.join('')}</div></div></div></div>`}
+function frpTog(id,el){FRP.op[id]=!FRP.op[id];const w=el.closest('.frr');if(w)w.classList.toggle('open',!!FRP.op[id]);el.setAttribute('aria-expanded',!!FRP.op[id])}
+function frpListHTML(){const L=frpList();if(!L.length)return `<p class="mu frpe">${FRP.q||FRP.f!=='all'?'Nothing matches. Try another search or date.':'No earlier requests yet.'}</p>`;
+  const days={};L.forEach(r=>{const dk=new Date(Date.parse(r.updated_at)||Date.now()).toDateString();(days[dk]=days[dk]||[]).push(r)});
+  return Object.keys(days).map(dk=>`<div class="stday"><span>${stDay(dk)}</span><b>${days[dk].length} request${days[dk].length>1?'s':''}</b></div><div class="stl">${days[dk].map(frpRow).join('')}</div>`).join('')}
 function frpUpd(){const e=$('frpl');if(e)e.innerHTML=frpListHTML()}
 function frpSearch(){FRP.so=FRP.so?0:1;if(!FRP.so)FRP.q='';const w=$('frpsw');if(w)w.classList.toggle('open',!!FRP.so);const b=$('frpsb');if(b)b.classList.toggle('on',!!FRP.so);const i=$('frpq');if(i){i.value=FRP.q;if(FRP.so)setTimeout(()=>i.focus({preventScroll:true}),calm()?0:260)}frpUpd()}
 function frpFilt(){FRP.fo=FRP.fo?0:1;const w=$('frpfw');if(w)w.classList.toggle('open',!!FRP.fo)}
@@ -3940,7 +4000,7 @@ function frPageHTML(){const IS='<svg viewBox="0 0 24 24" width="20" height="20" 
     <button type="button" class="frpb${FRP.f!=='all'?' on':''}" id="frpfb" onclick="frpFilt()" aria-label="Filter by date">${IS}<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></header>
     <div class="frpw${FRP.so?' open':''}" id="frpsw"><div><input type="text" inputmode="search" enterkeyhint="search" id="frpq" placeholder="Search a person, shop or amount" autocomplete="off" value="${esc(FRP.q)}" oninput="FRP.q=this.value;frpUpd()" aria-label="Search earlier requests"></div></div>
     <div class="frpw${FRP.fo?' open':''}" id="frpfw"><div><div class="frpcs" role="radiogroup" aria-label="Filter by date">${FRPF.map(([k,l])=>`<button type="button" role="radio" class="frpc${FRP.f===k?' on':''}" aria-checked="${FRP.f===k}" onclick="frpSet('${k}',this)">${l}</button>`).join('')}</div></div></div>
-    <div class="box frbox" id="frpl">${frpListHTML()}</div>`}
+    <div class="frpls" id="frpl">${frpListHTML()}</div>`}
 function famReqHTML(){const todo=reqTodo(),ids=new Set(todo.map(r=>r.id)),rest=FREQ.filter(r=>!ids.has(r.id)),live=rest.filter(r=>r.status==='open'||r.status==='paid'),old=rest.filter(r=>!(r.status==='open'||r.status==='paid')).slice(0,S.frAll?30:4);
   let h='';if(isHead())h+=`<button type="button" class="btn famreqb" onclick="famPayReq()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Request money</button>`;
   if(todo.length)h+=`<h2 class="hs">Needs you <span class="frn">${todo.length}</span></h2><div class="box frbox">${todo.map(reqCard).join('')}</div>`;
@@ -3982,14 +4042,15 @@ function reqLive(){if(!SBU||!inFam()){SEEN=null;return}const first=!SEEN;SEEN=SE
   FREQ.forEach(r=>{const was=SEEN[r.id];SEEN[r.id]=r.status;if(was===r.status)return;
     if(WAIT&&WAIT.id===r.id){waitSet(r);if(!WAIT||!WAIT.min)return}
     const fresh=!first||(r.kind==='review'&&r.status==='open'&&reqLeft(r)>3000);if(!fresh)return;
-    const o=fnm(frOther(r)),d=r.data||{};
+    const o=fnm(frOther(r)),d=r.data||{},ni=(d.items||[]).length,lw=pre=>ni&&!d.card?`For ${ni} spend${ni>1?'s':''}`:pre+(shortCard(d.card)||'the card');
     if(r.kind==='review'&&r.status==='open'&&r.to_id===SBU.id){if(reqLeft(r)>2000){if(first)setTimeout(()=>reqPopQ(r),2200);else reqPopQ(r)}}
     else if(first)return;
     else if(r.kind==='review'&&r.from_id===SBU.id&&(r.status==='approved'||r.status==='declined'))liveBan(r.status==='approved'?`${rsF(d.amt)} at ${d.m||'the shop'} · Approved ✅`:`${rsF(d.amt)} at ${d.m||'the shop'} · Declined ❌`,shortCard(d.card)+(r.reply?' · '+o+': “'+r.reply+'”':''),r);
     else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='suggested')liveBan(`${rsF(d.amt)} at ${d.m||'the shop'} · Use ${shortCard((d.sug||{}).card)} 💳`,'Suggested by '+o+(r.reply?' · “'+r.reply+'”':''),r);
-    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='open')liveBan(`${o} requested ${rsF(d.amt)}`,'Pay to '+shortCard(d.card)+(d.note?' · “'+d.note+'”':''),r,'Pay');
-    else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='paid')liveBan(`${o} paid ${rsF(d.amt)}`,'To '+shortCard(d.card)+' · Tap to confirm',r,'Confirm');
-    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='confirmed')liveBan(`Payment confirmed: ${rsF(d.amt)}`,shortCard(d.card)+' · All settled',r);
+    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='open')liveBan(`${o} requested ${rsF(d.amt)} ‼️`,lw('Pay to ')+(d.note?' · “'+d.note+'”':''),r,'Pay');
+    else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='paid')liveBan(`${o} paid ${rsF(d.amt)} 💰`,'Tap to confirm it arrived',r,'Confirm');
+    else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='declined')liveBan(`${o} declined ${rsF(d.amt)} ❌`,lw(''),r);
+    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='confirmed')liveBan(`Payment confirmed: ${rsF(d.amt)} ✅`,'All settled',r);
     else if(r.kind==='review'&&r.to_id===SBU.id&&r.status==='cancelled'&&RPOP&&RPOP.r.id===r.id)reqPopEnd(`${o} cancelled the request.`)});
   appBadge();pendUpd()}
 /* a slim banner that drops in from the top, like an iPhone notification inside the app */
@@ -5076,6 +5137,7 @@ function profBody(m){return `<div class="pf"><button type="button" class="av avb
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   ${ON?`<h2 class="hi" style="margin-top:24px">${SI('key')}Account</h2><p class="mu" style="margin:0 0 10px">Signed in as <b>${esc(m.email||'')}</b></p><button class="btn ghost" style="margin-top:4px" onclick="sbResetMe()">Email me a password reset link</button>`:`<h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>`}
   <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
+  ${ON&&inFam()&&PUSHST==='on'?pushBox():''}
   ${ON?pinSecHTML():`<h2 class="hi" style="margin-top:24px">${SI('finger')}${esc(bioLabel())}</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="bsw" style="margin:0">Log in with ${esc(BIOK.l)}</label><input type="checkbox" role="switch" id="bsw" class="sw" ${m.bio?'checked':''} onchange="bioTog(this)"></div><p class="mu" style="margin-top:6px">Off by default. Works on this device only. Saved card numbers still ask for your password.${bioOK?'':' This browser did not confirm support, but you can still try.'}</p>`}
   ${!SH.on||SH.admin?`<h2 class="hi" style="margin-top:24px">${SI('db')}App data and backup</h2><button class="btn ghost" style="margin-top:0" onclick="S.editId='__data';S.dm=null;renderSide()">Export or import app data</button>`:''}
   <button class="btn ghost dngo" style="margin-top:28px" onclick="delOpen('me')">Delete my profile</button><button class="btn ghost dng" style="margin-top:12px" onclick="delOpen('all')">Delete everything on this phone</button><button class="btn ghost" style="margin-top:12px" onclick="closeProfTour()">Replay tour</button>`}
@@ -6951,7 +7013,7 @@ function homeTab(){const m=me(),due=histAll().filter(e=>e.pay==='due'&&e.amt>0),
   const t=(k,ic,ti,sub)=>`<button type="button" class="htile" onclick="${k}"><span class="lic">${ic}</span><b>${ti}</b><small class="mu">${sub}</small><i class="hqa" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></i></button>`;
   const all=histAll(),PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],cn=e=>{const c=entCard(e);return c?cname(c):(e.card||'Card')},nms=[...new Set(all.map(cn))].sort(),MD=monthDaily(all,cn,chartColFn(all,cn,nms));
   return `${homeHero(m,all,dueAmt)}
-  ${homeNotes()}${pendSlot()}${homeWheel()}<h2 class="whlh hqh ptools">Your PiKa Tools.</h2><div class="qgrid">${q("tab('travel')",'qt-tv','plane','Travel','Compare cards and booking sites for flights and hotels')}${q("tab('scan')",'qt-qr','qr','Scan a QR','Scan a shop’s QR to see which card to pay with')}${q("tab('pick')",'qt-pk','card','Picker','Find the best credit card for your spends')}${gvCards().length?q("tab('gv')",'qt-gv','gift','SmartBuy Tracker','Best card for each gift card, and bonus left'):''}${q("tab('ms')",'qt-ms','trophy','Milestones','Track spend targets for bonuses and fee waivers')}${q("tab('fam')",'qt-fm','fam','Family',ON&&inFam()?(isHead()&&reqTodo().length?reqTodo().length+' waiting for you':(FAM.members||[]).length+' member'+((FAM.members||[]).length===1?'':'s')+' · Share cards and approve spends'):'Share cards and approve spends together')}${q("tab('history')",'qt-pay','coin','To pay',due.length?`${inr2(dueAmt)} across ${due.length} spend${due.length>1?'s':''} still to pay off`:'Nothing left to pay off right now')}</div><div class="box hspend">${MD.tot?'<div class="mdz">'+MD.rd+MD.chart+'</div>':`<p class="mu" style="margin:0">Spent this month</p><b class="htot hnum" data-v="0">${inr2(0)}</b><p class="mu" style="margin:8px 0 0">Nothing tracked yet this month. Use Picker or scan a QR, then swipe once you’ve paid, and it shows up here.</p>`}
+  ${ON&&inFam()&&PUSHST!=='on'&&(pushOK()||iosNoPwa())?pushBox():''}${homeNotes()}${pendSlot()}${homeWheel()}<h2 class="whlh hqh ptools">Your PiKa Tools.</h2><div class="qgrid">${q("tab('travel')",'qt-tv','plane','Travel','Compare cards and booking sites for flights and hotels')}${q("tab('scan')",'qt-qr','qr','Scan a QR','Scan a shop’s QR to see which card to pay with')}${q("tab('pick')",'qt-pk','card','Picker','Find the best credit card for your spends')}${gvCards().length?q("tab('gv')",'qt-gv','gift','SmartBuy Tracker','Best card for each gift card, and bonus left'):''}${q("tab('ms')",'qt-ms','trophy','Milestones','Track spend targets for bonuses and fee waivers')}${q("tab('fam')",'qt-fm','fam','Family',ON&&inFam()?(isHead()&&reqTodo().length?reqTodo().length+' waiting for you':(FAM.members||[]).length+' member'+((FAM.members||[]).length===1?'':'s')+' · Share cards and approve spends'):'Share cards and approve spends together')}${q("tab('history')",'qt-pay','coin','To pay',due.length?`${inr2(dueAmt)} across ${due.length} spend${due.length>1?'s':''} still to pay off`:'Nothing left to pay off right now')}</div><div class="box hspend">${MD.tot?'<div class="mdz">'+MD.rd+MD.chart+'</div>':`<p class="mu" style="margin:0">Spent this month</p><b class="htot hnum" data-v="0">${inr2(0)}</b><p class="mu" style="margin:8px 0 0">Nothing tracked yet this month. Use Picker or scan a QR, then swipe once you’ve paid, and it shows up here.</p>`}
   ${MD.rows.length?MD.rows.map(x=>mdCardRow(x,MD.tot)).join(''):''}<button type="button" class="hmore" onclick="tab('history')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>See full history</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i></button></div>`}
 /* ---------- RuPay credit card on UPI: which merchants take it ----------
    Each person's own record (me().rp) wins; otherwise the shared list PiKa publishes (RPDB). */
@@ -7680,9 +7742,9 @@ function ntClose(){const d=$('ntov');if(d)d.remove();document.removeEventListene
 /* Admin: notifications */
 /* admin: phone-alert wording with a live iPhone preview */
 const PUSHT0={rv_open:['{name} wants to spend {amt} 🙋','{shop} · {card}{note}'],rv_ok:['{amt} at {shop} · Approved ✅','{card}{reply}'],rv_no:['{amt} at {shop} · Declined ❌','{card}{reply}'],rv_sug:['{amt} at {shop} · Use {sug} 💳','Suggested by {name}{reply}'],
-  pay_open:['{name} requested {amt} ‼️','{what}{note}'],pay_paid:['{name} paid {amt} 💰','Tap to confirm it arrived'],pay_ok:['Payment confirmed: {amt} ✅','All settled'],pay_back:['{name} hasn’t received {amt} ⚠️','Check your payment']};
+  pay_open:['{name} requested {amt} ‼️','{what}{note}'],pay_paid:['{name} paid {amt} 💰','Tap to confirm it arrived'],pay_ok:['Payment confirmed: {amt} ✅','All settled'],pay_back:['{name} hasn’t received {amt} ⚠️','Check your payment'],pay_no:['{name} declined {amt} ❌','{what}']};
 const PUSHL={rv_open:['Member asks before a spend','The manager gets this'],rv_ok:['Manager approves','The member gets this'],rv_no:['Manager declines','The member gets this'],rv_sug:['Manager suggests another card','The member gets this'],
-  pay_open:['Manager requests money','The member gets this'],pay_paid:['Member marks it paid','The manager gets this'],pay_ok:['Manager confirms the payment','The member gets this'],pay_back:['Manager says “Not received”','The member gets this']};
+  pay_open:['Manager requests money','The member gets this'],pay_paid:['Member marks it paid','The manager gets this'],pay_ok:['Manager confirms the payment','The member gets this'],pay_back:['Manager says “Not received”','The member gets this'],pay_no:['Someone declines a money request','The person who asked gets this']};
 let PUSHT={},ADMP=null;
 const pushTpl=k=>(ADMP||PUSHT)[k]||PUSHT0[k];
 function pushFill(t,k){const pay=k.startsWith('pay'),v={name:/^(rv_open|pay_paid)$/.test(k)?'Riya':'Parth',amt:pay?'₹1,200':'₹850',shop:'Swiggy',card:'HDFC Infinia',what:'For 3 spends',note:pay?' · “December spends”':' · “Team lunch”',reply:k==='rv_ok'?' · Parth: “Ok, go ahead”':k==='rv_no'?' · Parth: “Not this week”':k==='rv_sug'?' · “Better points here”':'',sug:'Regalia Gold'};
