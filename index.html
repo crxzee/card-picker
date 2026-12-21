@@ -3223,6 +3223,19 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 
 .rqdbox .fambt>*{flex:1}
 #prof .box.frpush{margin:18px 0 0}
+
+/* polish pass */
+.box.frbox{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible}
+.frbox>.frq{margin:0 0 10px!important}
+.frbox>.frq:last-child{margin-bottom:0!important}
+.wct small{white-space:normal!important;overflow:visible!important}
+.box.msbox{padding-top:16px}
+.msintro{margin:0 0 4px}
+.msart{display:inline-block;vertical-align:middle;width:48px;height:30px;border-radius:4px;overflow:hidden;margin-right:14px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.msart.v{width:19px;margin:0 28px 0 15px;height:30px}
+.msart svg,.msart img{display:block;width:100%;height:100%;object-fit:cover}
+html[data-theme=dark] h2.hi{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:0 2px 18px!important}
+html[data-theme=dark] h2.hi svg{display:none}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3839,7 +3852,7 @@ function famTab(){if(FRP&&ON&&inFam())return frPageHTML();let h=`<header class="
   h+=`<div class="box famleave"><button type="button" class="btn ghost" onclick="famLeave()">${hd?'Delete family':'Leave family'}</button>${hd&&(F.members||[]).length>1?'<p class="mu famnote">To delete the family, remove the other members first.</p>':''}</div>`;
   return h}
 /* card owner and name on card (the head sets it in Vault) */
-function ownTag(cid){if(!inFam())return'';const o=((me()||{}).own||{})[cid];if(!o||(!o.u&&!o.n))return S.tab==='details'?`<span class="owntag none">No owner set</span>`:'';const x=famMem(o.u);
+function ownTag(cid){if(!inFam())return'';const o=((me()||{}).own||{})[cid];if(!o||(!o.u&&!o.n))return'';const x=famMem(o.u);
   const mine=x&&x.user_id===(SBU&&SBU.id),diff=o.n&&(!x||String(o.n).trim().toLowerCase()!==String(x.name||'').trim().toLowerCase());
   return `<span class="ownwrap"><span class="ownp">${x?avi(x):''}<i>${x?(mine?'You':esc(fnm(x))):'Family'}</i></span>${diff?`<span class="ownn">Name on card: ${esc(o.n)}</span>`:''}</span>`}
 let FOE=null;
@@ -5934,12 +5947,12 @@ function gvRowAnim(cid,a,b,cap,cash){const row=document.querySelector(`.gvm2r[da
 function gvEdit(){const g=S.gv;g.cart=(g.items||[]).slice();g.b='';g.amt='';g.ed=1;render();gvStag('.gv .gvci,.gv .pkl,.gv .pkin,.gv .pkgo',45)}
 function gvReset(){S.gv={b:'',amt:'',run:false,sel:0,ed:false,md:null,cart:[],items:null};render();gvStag('.gv .pkl,.gv .pkin,.gv .pkgo',45)}
 function gvTab(){const cs=gvCards();if(!S.gv)S.gv={b:'',amt:'',run:false,sel:0};const g=S.gv;
-  let h=`<section class="pk2 gv"><header class="pkhd"><div><h1>SmartBuy Tracker</h1><p>Best HDFC card for every gift card.</p></div><button type="button" class="gvhow" onclick="gvHow()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>How it works</button></header>`;
+  let h=`<section class="pk2 gv"><header class="pkhd"><div><h1>SmartBuy Tracker</h1><p>Best HDFC card for every gift card.</p></div><button type="button" class="pkq" onclick="gvHow()" aria-label="How does this work?">?</button></header>`;
   if(!cs.length)return h+`<div class="box"><p style="margin-top:0"><b>No SmartBuy card yet</b></p><p class="mu">Add an HDFC Infinia, Diners Club Black, Regalia Gold, Diners Club Privilege, Millennia or MoneyBack+ card to Vault to use this.</p><button class="btn" onclick="tab('details')">Open Vault</button></div></section>`;
   const ok=g.run&&gvList().length;
   if(ok&&!g.ed)h+=`<div class="pksum"><span class="pksic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/></svg></span>${(()=>{const IT=gvItems(),tot=IT.reduce((t,i)=>t+(+i.amt),0);return IT.length>1?`<div><b>${IT.length} gift cards</b><span>${esc(inr2(tot))} · ${esc(IT.map(i=>i.b).join(', '))}</span></div>`:`<div><b>${esc(IT[0].b)} gift card</b><span>${esc(inr2(tot))} · HDFC SmartBuy</span></div>`})()}<button type="button" class="btn ghost pkedit" onclick="gvEdit()">Edit</button><button type="button" class="btn ghost pkrsi" aria-label="Reset" title="Reset" onclick="gvReset()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>`;
   else h+=`${(g.cart||[]).length?`<div class="gvcart">${g.cart.map((c,k)=>`<div class="gvci"><span class="gvic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/></svg></span><b>${esc(c.b)}</b><span>${inr2(c.amt)}</span><button type="button" class="gvx" aria-label="Remove ${esc(c.b)}" onclick="gvCartDel(${k})"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}</div>`:''}<div class="pkl"><label for="gvb">${(g.cart||[]).length?'Another gift card':'Gift card brand'}</label></div>
-  <div class="gvsel"><div class="pkin pkm"><span class="pkic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/></svg></span><input type="text" id="gvb" value="${esc(g.b)}" placeholder="Search a brand, e.g. Amazon Pay" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gvchips" oninput="S.gv.b=this.value;gvDD(1);err('','gverr');gvAddVis()" onfocus="gvDD(1)" onblur="setTimeout(()=>gvDD(0),120)" onkeydown="if(event.key==='Enter'){gvDD(0);gvGo()}else if(event.key==='Escape')gvDD(0)"></div>
+  <div class="gvsel"><div class="pkin pkm"><span class="pkic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/></svg></span><input type="text" id="gvb" value="${esc(g.b)}" placeholder="e.g. Amazon Pay" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gvchips" oninput="S.gv.b=this.value;gvDD(1);err('','gverr');gvAddVis()" onfocus="gvDD(1)" onblur="setTimeout(()=>gvDD(0),120)" onkeydown="if(event.key==='Enter'){gvDD(0);gvGo()}else if(event.key==='Escape')gvDD(0)"></div>
   <div class="gvdd" id="gvchips" role="listbox" hidden></div></div>
   <div class="pkl"><label for="gva">Amount</label></div>
   <div class="pkin pkamt"><span class="pkrs" aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" id="gva" value="${esc(fmtRaw(g.amt))}" placeholder="0" oninput="S.gv.amt=nf(this);err('','gverr');gvAddVis()" onkeydown="if(event.key==='Enter')gvGo()" aria-label="Amount in rupees"></div>
@@ -6419,8 +6432,8 @@ function msForm(){const e=S.mse,d=e.d,sy=unitSym(d.unit);
   <p class="err" id="msm"></p><button class="btn" onclick="msSave()">Save</button><button class="btn ghost" onclick="S.mse=null;render()">Cancel</button>${e.id?`<button class="btn ghost dng" onclick="msDel()">${e.del?'Tap again to delete':'Delete this milestone'}</button>`:''}</div>`}
 function msTab(){const cs=myCards().filter(c=>!c.addon);
   if(!cs.length)return '<div class="box"><p style="margin:0">No cards selected yet. Open the menu and tap Select new cards.</p></div>';
-  return `<div class="box" style="padding-top:6px"><p class="mu">Track a spend goal on each card, like a fee waiver. Update the progress yourself whenever you like. Use Sync milestones to link milestones on the same card that share the same spend.</p>${cs.map(c=>{const ts=msOf(c.id),ed=S.mse&&S.mse.card===c.id;
-    return acc('m'+c.id,esc(c.name),`${ts.map(t=>ed&&S.mse.id===t.id?msForm():trackerHTML(t)).join('')}${ed&&!S.mse.id?msForm():''}${ed?'':S.msy&&S.msy.card===c.id?msyHTML():`<button class="ed" style="width:100%;margin-top:8px" onclick="msyOpen('${c.id}')">Sync milestones</button><button class="ed" style="width:100%;margin-top:8px" onclick="msNew('${c.id}')">Add a milestone</button>`}`,ed||(S.msy&&S.msy.card===c.id),ts.length?ts.length+(ts.length>1?' trackers':' tracker'):'')}).join('')}</div>`}
+  return `<div class="box msbox"><p class="mu msintro">Set a spend goal on each card, like a fee waiver.</p>${cs.map(c=>{const ts=msOf(c.id),ed=S.mse&&S.mse.card===c.id;
+    return acc('m'+c.id,`<span class="msart${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" aria-hidden="true">${faceSVG(c)}</span>`+esc(c.name),`${ts.map(t=>ed&&S.mse.id===t.id?msForm():trackerHTML(t)).join('')}${ed&&!S.mse.id?msForm():''}${ed?'':S.msy&&S.msy.card===c.id?msyHTML():`<button class="ed" style="width:100%;margin-top:8px" onclick="msyOpen('${c.id}')">Sync milestones</button><button class="ed" style="width:100%;margin-top:8px" onclick="msNew('${c.id}')">Add a milestone</button>`}`,ed||(S.msy&&S.msy.card===c.id),ts.length?ts.length+(ts.length>1?' trackers':' tracker'):'')}).join('')}</div>`}
 function msTog(v){me().msOn=v;if(S.res&&S.auth){const k=S.res[S.sel]&&S.res[S.sel].c.id;S.res=recommend();const i=S.res.findIndex(x=>x.c.id===k);S.sel=i>=0?i:0}save();render()}
 function msNew(card){if(famGuard())return;S.msy=null;S.mse={id:null,card,d:{name:'',unit:'₹',cur:'',rw:'',track:false,show:true,per:'month',from:'',to:'',marks:[{l:'',t:''}]}};S.eo=S.eo||{};S.eo['m'+card]=true;render()}
 function msEdit(id){if(famGuard())return;const t=(me().ms||[]).find(x=>x.id===id);if(!t)return;S.msy=null;S.mse={id,card:t.card,d:{name:t.name==='Milestones'&&t.marks[0]&&t.marks[0].l?t.marks[0].l:t.name,unit:t.unit,cur:String(t.cur),rw:t.rw?String(t.rw):'',track:t.track!=null?!!t.track:!!(t.from||t.to||t.per),show:t.show!==false,per:t.per||'month',from:t.from||'',to:t.to||'',marks:t.marks.length?t.marks.map(k=>({l:k.l,t:String(k.t)})):[{l:'',t:''}]}};render()}
