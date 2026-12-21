@@ -2569,7 +2569,7 @@ html.rail .gnav .gb svg{width:24px!important;height:24px!important}html.rail .gc
 :root:not([data-theme=dark]) .frq .pp3di.adimg-in{box-shadow:-6px 10px 18px rgba(20,30,40,.18),0 0 0 1px rgba(0,0,0,.05),0 0 18px -2px color-mix(in srgb,var(--cc) 40%,transparent)!important}
 @media (max-width:380px){.frq .pp3d.frc3{width:72px}.frq .pp3d.frc3.v{width:40px;margin:0 16px 0 22px}}
 /* light mode: no light frame around the app: edge to edge on phones, black at the sides on wider screens */
-html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#000!important}
+html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#f4f4f6!important}
 /* bottom bar: big tabs, small Scan QR and Menu circles */
 .gnav{align-items:center!important}
 .gpill{padding:6px!important}
@@ -2583,37 +2583,37 @@ html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#000!imp
 @media (max-width:350px){.gcirc{width:48px!important;height:48px!important}.gnav .gpill .gb svg{width:24px!important;height:24px!important}}
 html.rail .gcirc{width:auto!important;height:auto!important}html.rail .gnav .gpill .gb svg{width:24px!important;height:24px!important}
 /* ================= video look (light mode) ================= */
-html:not([data-theme=dark]) #app.hzon{position:relative;isolation:isolate}
-html:not([data-theme=dark]) #app.hzon::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--hb,0px);background:#000;border-top-left-radius:inherit;border-top-right-radius:inherit;z-index:-1;pointer-events:none;transition:height .4s cubic-bezier(.2,.8,.2,1)}
-html:not([data-theme=dark]) #app.hzon::after{content:"";position:absolute;left:0;right:0;top:calc(var(--hb,0px) - 26px);height:26px;background:var(--bg);border-radius:26px 26px 0 0;z-index:-1;pointer-events:none;transition:top .4s cubic-bezier(.2,.8,.2,1)}
-html:not([data-theme=dark]) #app.hzon .hzlast{margin-bottom:46px!important}
-html:not([data-theme=dark]) #app.hzon .hzdup{display:none!important}
+html:not([data-theme=dark]) #app.hzoff{position:relative;isolation:isolate}
+html:not([data-theme=dark]) #app.hzoff::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--hb,0px);background:#000;border-top-left-radius:inherit;border-top-right-radius:inherit;z-index:-1;pointer-events:none;transition:height .4s cubic-bezier(.2,.8,.2,1)}
+html:not([data-theme=dark]) #app.hzoff::after{content:"";position:absolute;left:0;right:0;top:calc(var(--hb,0px) - 26px);height:26px;background:var(--bg);border-radius:26px 26px 0 0;z-index:-1;pointer-events:none;transition:top .4s cubic-bezier(.2,.8,.2,1)}
+html:not([data-theme=dark]) #app.hzoff .hzlast{margin-bottom:46px!important}
+html:not([data-theme=dark]) #app.hzoff .hzdup{display:none!important}
 /* text on the black band */
-html:not([data-theme=dark]) .hzon .hz,html:not([data-theme=dark]) .hzon .hz :is(h1,h2,h3,b,strong,label){color:#fff}
-html:not([data-theme=dark]) .hzon .hz :is(p,.mu,small){color:rgba(255,255,255,.58)!important}
+html:not([data-theme=dark]) .hzoff .hz,html:not([data-theme=dark]) .hzoff .hz :is(h1,h2,h3,b,strong,label){color:#fff}
+html:not([data-theme=dark]) .hzoff .hz :is(p,.mu,small){color:rgba(255,255,255,.58)!important}
 .hzt{margin:6px 0 0;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
-html:not([data-theme=dark]) .hzon .hgreet{color:rgba(255,255,255,.6)}html:not([data-theme=dark]) .hzon .hgreet b{color:#fff}
-html:not([data-theme=dark]) .hzon .hz.pkhd,html:not([data-theme=dark]) .hzon .hz.hi{background:none!important;border:0!important;box-shadow:none!important}
-html:not([data-theme=dark]) .hzon .hz.hi{font-size:32px;font-weight:800;letter-spacing:-.02em}
-html:not([data-theme=dark]) .hzon .hz.hi svg{display:none}
+html:not([data-theme=dark]) .hzoff .hgreet{color:rgba(255,255,255,.6)}html:not([data-theme=dark]) .hzoff .hgreet b{color:#fff}
+html:not([data-theme=dark]) .hzoff .hz.pkhd,html:not([data-theme=dark]) .hzoff .hz.hi{background:none!important;border:0!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzoff .hz.hi{font-size:32px;font-weight:800;letter-spacing:-.02em}
+html:not([data-theme=dark]) .hzoff .hz.hi svg{display:none}
 /* header buttons as dark glass */
-html:not([data-theme=dark]) .hzon .bar :is(.menu,.ntbell,.chipb,.gdbtn,.gdb){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
-html:not([data-theme=dark]) .hzon .bar .brandh{color:#fff}
-html:not([data-theme=dark]) .hzon .bar svg{color:#fff}
-html:not([data-theme=dark]) .hzon .hz :is(.pkq,.howb){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:none!important}
-html:not([data-theme=dark]) .hzon .hz .howb span{background:#fff!important;color:#000!important}
+html:not([data-theme=dark]) .hzoff .bar :is(.menu,.ntbell,.chipb,.gdbtn,.gdb){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzoff .bar .brandh{color:#fff}
+html:not([data-theme=dark]) .hzoff .bar svg{color:#fff}
+html:not([data-theme=dark]) .hzoff .hz :is(.pkq,.howb){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzoff .hz .howb span{background:#fff!important;color:#000!important}
 /* home: Your Cards sits on the black band */
-html:not([data-theme=dark]) .hzon .whlbox.hz{background:transparent!important;border-color:transparent!important;box-shadow:none!important;padding-left:0;padding-right:0}
-html:not([data-theme=dark]) .hzon .whlbox.hz .whlh{color:#fff}
-html:not([data-theme=dark]) .hzon .whlbox.hz .whl-cap{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
-html:not([data-theme=dark]) .hzon .whlbox.hz .whl-cap *{color:inherit}
+html:not([data-theme=dark]) .hzoff .whlbox.hz{background:transparent!important;border-color:transparent!important;box-shadow:none!important;padding-left:0;padding-right:0}
+html:not([data-theme=dark]) .hzoff .whlbox.hz .whlh{color:#fff}
+html:not([data-theme=dark]) .hzoff .whlbox.hz .whl-cap{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzoff .whlbox.hz .whl-cap *{color:inherit}
 /* the white sheet: clean white boxes with a thin line, like the video */
-html:not([data-theme=dark]) .hzon .box:not(.hz){background:#fff!important;border:1px solid #ececec!important;box-shadow:none!important;border-radius:22px}
-html:not([data-theme=dark]) .hzon .htile{background:#fff!important;border:1px solid #ececec!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzoff .box:not(.hz){background:#fff!important;border:1px solid #ececec!important;box-shadow:none!important;border-radius:22px}
+html:not([data-theme=dark]) .hzoff .htile{background:#fff!important;border:1px solid #ececec!important;box-shadow:none!important}
 /* round outlined icons (the video's action buttons) */
-html:not([data-theme=dark]) .hzon .htile .lic,html:not([data-theme=dark]) .hzon .hcico{width:48px!important;height:48px!important;border-radius:50%!important;background:#fff!important;border:1px solid #e4e4e4!important;color:#111!important;box-shadow:none!important}
-html:not([data-theme=dark]) .hzon .htile .lic svg{stroke:#111!important;color:#111}
-html:not([data-theme=dark]) .hzon .htile .hqa{background:#f4f4f4!important;color:#111}
+html:not([data-theme=dark]) .hzoff .htile .lic,html:not([data-theme=dark]) .hzoff .hcico{width:48px!important;height:48px!important;border-radius:50%!important;background:#fff!important;border:1px solid #e4e4e4!important;color:#111!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzoff .htile .lic svg{stroke:#111!important;color:#111}
+html:not([data-theme=dark]) .hzoff .htile .hqa{background:#f4f4f4!important;color:#111}
 /* ================= bottom bar: black pill with icons and names, white highlight on the open tab ================= */
 .gpill,.gcirc{background:#0b0b0b!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 10px 30px rgba(0,0,0,.28)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .gpill::before,.gpill::after,.gcirc::before,.gcirc::after{display:none!important}
@@ -2636,12 +2636,12 @@ html:not([data-theme=dark]) .hzon .htile .hqa{background:#f4f4f4!important;color
 html.rail .gcirc{width:auto!important;height:auto!important}
 /* header: room for the logo name when the guides ring is showing */
 .bar:has(.gdr) .brandh{font-size:clamp(15px,4.3vw,21px)!important;gap:6px!important}
-html:not([data-theme=dark]) .hzon .bar .gdr{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
-html:not([data-theme=dark]) .hzon .whlbox.hz .whlh{margin-left:2px!important}
-html:not([data-theme=dark]) .hzon .whlbox.hz .whl-cap>i{background:#fff!important;color:#000!important;box-shadow:none!important}
-html:not([data-theme=dark]) .hzon .hz:not(.bar):not(.whlbox) button{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:none!important}
-html:not([data-theme=dark]) .hzon .gt{background:#fff!important;border:1px solid #ececec!important;box-shadow:none!important}
-html:not([data-theme=dark]) .hzon .gt .gti{border-radius:50%!important;background:#fff!important;border:1px solid #e4e4e4!important;color:#111!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzoff .bar .gdr{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzoff .whlbox.hz .whlh{margin-left:2px!important}
+html:not([data-theme=dark]) .hzoff .whlbox.hz .whl-cap>i{background:#fff!important;color:#000!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzoff .hz:not(.bar):not(.whlbox) button{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzoff .gt{background:#fff!important;border:1px solid #ececec!important;box-shadow:none!important}
+html:not([data-theme=dark]) .hzoff .gt .gti{border-radius:50%!important;background:#fff!important;border:1px solid #e4e4e4!important;color:#111!important;box-shadow:none!important}
 /* pop-ups rise as bottom sheets with a grabber on phones */
 @media (max-width:559px){html:not([data-theme=dark]) .popbg>.popbox{border-radius:28px 28px 0 0!important;background-image:linear-gradient(#d6d6d6,#d6d6d6);background-size:38px 5px;background-repeat:no-repeat;background-position:center 9px}}
 html:not([data-theme=dark]) .gmic{border-radius:50%!important;background:#fff!important;border:1px solid #e4e4e4!important;color:#111!important;box-shadow:none!important;width:48px;height:48px}
@@ -3266,10 +3266,74 @@ html:not([data-theme=dark]):not(.rail) main#app:not(.adm-on){margin:0 auto!impor
 .pknext small{display:block;font-size:14px;color:var(--mu)}
 .pkflow:has(#on) .pkm{display:none}
 .pkflow:has(#on) #oth .rr{margin-top:0!important}
-html:not([data-theme=dark]) .hzon .pkflow{padding-top:16px}
+html:not([data-theme=dark]) .hzoff .pkflow{padding-top:16px}
 .pkflow[data-q="1"] .pkquick,.pkflow:not([data-s="1"]) :is(.pkquick,.pknext){display:none}
 .pkflow:not([data-s="1"]) .pkmiss:has(button+button){display:none}
 .pkflow #sug .sgr{min-height:52px;font-size:17px}
+
+/* ---------- profile and settings: grouped rows ---------- */
+.popbox.pfpop{background:var(--bg)!important;background-image:none!important}
+.pfx{display:flex;flex-direction:column;gap:12px;text-align:left}
+.pfc{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:4px 16px;margin:0}
+.pfc h3{margin:12px 0 2px;font-size:15px;font-weight:800;color:var(--tx)}
+.pfme{display:flex;align-items:center;gap:16px;padding:16px}
+.pfme b{display:block;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+.pfme span{font-size:14px;color:var(--mu)}
+.pfme .avb{flex:none}
+.pfr{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:9px 0;margin:0;border:0;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;list-style:none}
+div.pfr{cursor:default}
+summary.pfr::-webkit-details-marker{display:none}
+.pfc>*+.pfr,.pfc>.pfd,.pfc>.pfr~.pfr{border-top:1px solid var(--ln)}
+.pfc>h3+.pfr{border-top:0}
+.pfc>.err:empty{display:none}
+.pfi{flex:none;color:var(--tx)}
+.pft{flex:1;min-width:0;display:block;margin:0!important;font-size:16px!important;font-weight:600;line-height:1.3;color:var(--tx)!important;overflow-wrap:anywhere}
+.pft small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--mu)}
+.pfch{flex:none;color:var(--mu);transition:transform .25s}
+details[open]>summary .pfch{transform:rotate(90deg)}
+.pfdb{padding:0 0 14px}
+.pfname .pft label{display:block;margin:0;font-size:13px;font-weight:500;color:var(--mu)}
+.pfname input{width:100%;margin:0!important;padding:2px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:inherit;font-size:16px;font-weight:600;color:var(--tx);min-height:0!important}
+.pfname:focus-within{box-shadow:inset 0 -2px 0 var(--ac)}
+.pfb{flex:none;min-height:38px;padding:0 16px;border-radius:11px;border:1px solid var(--ln);background:none;color:var(--tx);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pfseg{flex:none;display:flex;gap:3px;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--tx) 7%,transparent)}
+.pfseg button{min-height:34px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--mu);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.pfseg button.on{background:var(--ac);color:var(--on)}
+.pfred,.pfred .pfi,.pfred .pft{color:#d93a40!important}
+.pfver{margin:2px 0 4px;text-align:center;font-size:12px;color:var(--mu)}
+.pfx .frpush{margin:0!important}
+.mgrp{background:var(--sf)!important;border:1px solid var(--ln);border-radius:18px!important;padding:2px 4px!important}
+.mgrp .mrow{min-height:54px;font-size:16px;border-radius:0}
+.mgrp .mrow+.mrow{border-top:1px solid var(--ln)}
+#side .mhd{margin:16px 6px 8px}
+#side{background:var(--bg)!important}
+
+/* ---------- light mode: flat, white cards with hairlines on soft grey ---------- */
+html:root:not([data-theme=dark]){--bg:#f4f4f6;--sf:#ffffff;--rs:#ffffff;--ln:#e8e8ec;--ln2:#dcdce1;--ring:#e8e8ec;--mu:#6b6b72;--tx:#151518;--ac:#151518;--hi:#151518;--gold:#151518;--ac2:#efeff2;--nav:#ffffff;--shade:rgba(0,0,0,.06)}
+:root:not([data-theme=dark]) :is(.box,.qt,.htile,.res,.frq,.frqc,.pksum,.gt,.stmt,.pfc,.popbox,.rmpill,.hmore,.whl-cap){box-shadow:none!important}
+:root:not([data-theme=dark]) :is(.box,.qt,.htile){background:#fff!important;border:1px solid var(--ln)!important}
+:root:not([data-theme=dark]) .qt{border-radius:16px}
+:root:not([data-theme=dark]) .btn{background:#151518!important;color:#fff!important;border:1px solid #151518!important;border-radius:14px!important;box-shadow:none!important;text-shadow:none!important}
+:root:not([data-theme=dark]) .btn::before,:root:not([data-theme=dark]) .btn::after{display:none!important}
+:root:not([data-theme=dark]) .btn.ghost{background:#fff!important;color:#151518!important;border-color:var(--ln2)!important}
+:root:not([data-theme=dark]) .btn.dng{color:#d93a40!important}
+:root:not([data-theme=dark]) :is(.cdb,.mpill,.pkq,.howb,.ed,.pfb){box-shadow:none!important}
+:root:not([data-theme=dark]) .bar :is(.menu,.ntbell,.chipb,.gdbtn,.gdb){background:#fff!important;border:1px solid var(--ln)!important;box-shadow:none!important;color:#151518!important}
+:root:not([data-theme=dark]) .pkflow .pkin,:root:not([data-theme=dark]) .pkquick button,:root:not([data-theme=dark]) .pkseg{background:#fff!important}
+:root:not([data-theme=dark]) .pknext{background:#eaeaee}
+:root:not([data-theme=dark]) .popbg>.popbox{background-color:#f4f4f6}
+/* bottom bar: white with a hairline */
+:root:not([data-theme=dark]) .gnav .gpill,:root:not([data-theme=dark]) .gnav .gcirc{background:#fff!important;border:1px solid var(--ln2)!important;box-shadow:0 6px 20px rgba(20,20,30,.08)!important}
+:root:not([data-theme=dark]) .gnav .gpill>.gb,:root:not([data-theme=dark]) .gnav .gpill>.gb.on,:root:not([data-theme=dark]) .gnav .gpill.lg-on>.gb,:root:not([data-theme=dark]) .gnav .gpill.lg-on>.gb.on,:root:not([data-theme=dark]) .gnav .gcirc .gb{color:#6b6b72!important;position:relative;z-index:1}
+:root:not([data-theme=dark]) .gnav .gpill>.gb.on,:root:not([data-theme=dark]) .gnav .gpill.lg-on>.gb.on{color:#151518!important}
+:root:not([data-theme=dark]) .gnav:not(.glens-in) .gpill>.gb.on{background:#ececf0!important}
+:root:not([data-theme=dark]) .gnav:not(.glens-in) .gpill.lg-on>.gb.on{background:transparent!important}
+:root:not([data-theme=dark]) .gnav .gpill>.lens,:root:not([data-theme=dark]) .gnav .gpill>.lens.mv{background:#ececf0!important;mix-blend-mode:normal!important;z-index:0!important}
+:root:not([data-theme=dark]) .gnav .gcirc.on{background:#151518!important}
+:root:not([data-theme=dark]) .gnav .gcirc.on .gb{color:#fff!important}
+
+html:root:not([data-theme=dark]) #app :is(.hzt,h2.hi){font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:6px 2px 18px;background:none!important;border:0!important}
+html:root:not([data-theme=dark]) #app h2.hi svg{display:none}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -5181,17 +5245,26 @@ function picDel(){delete me().pic;save();renderSide();render();toast('Profile pi
 /* online: the photo lives on the account (profiles.avatar_url), so every family member sees the change */
 async function picSync(u){if(!ON||!SB||!SBU)return;try{const {error}=await SB.from('profiles').update({avatar_url:u}).eq('id',SBU.id);if(error)throw error;if(SBP)SBP.avatar_url=u;
     const x=FAM&&(FAM.members||[]).find(y=>y.user_id===SBU.id);if(x)x.avatar=u;if(inFam()){await famLoad(me());render()}}catch(e){toast('Couldn’t save the photo online. Try again.')}}
-function profBody(m){return `<div class="pf"><button type="button" class="av avb" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${avIn(m)}<i aria-hidden="true">${CAMI}</i></button><div><b>${esc(m.name)}</b><div class="mu">${m.cards.length} card${m.cards.length===1?'':'s'} in your wallet</div><div class="avact"><button type="button" class="ed" onclick="picPick()">${m.pic?'Change photo':'Add photo'}</button>${m.pic?'<button type="button" class="ed" onclick="picDel()">Remove</button>':''}</div></div></div>
-  <label for="pn">Name</label><div style="display:flex;gap:8px"><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()" style="flex:1"><button type="button" class="cdb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
-  ${ON&&m.uname?`<div class="pkid"><div><span>Your PiKa ID</span><b>${esc(m.uname)}<i>#${esc(m.utag)}</i></b><small>Family heads use this to invite you.</small></div><button type="button" class="cdb" onclick="pkidCopy()">Copy</button></div>`:''}
-  <button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 189</p>
-  <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
-  ${ON?`<h2 class="hi" style="margin-top:24px">${SI('key')}Account</h2><p class="mu" style="margin:0 0 10px">Signed in as <b>${esc(m.email||'')}</b></p><button class="btn ghost" style="margin-top:4px" onclick="sbResetMe()">Email me a password reset link</button>`:`<h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>`}
-  <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
+const PFI={mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>',at:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 5-1 9 9 0 1 0-4 7.5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',card:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>',lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.500"/>',finger:'<path d="M6 11a6 6 0 0 1 12 0v2M9 11a3 3 0 0 1 6 0v3a7 7 0 0 1-1 4M12 11v3a9 9 0 0 1-2 6M6 15a9 9 0 0 1-1 3"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.500-6 3.500z"/>',data:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.700 3.100 3 7 3s7-1.300 7-3V6M5 12c0 1.700 3.100 3 7 3s7-1.300 7-3"/>',out:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'};
+const pfi=k=>`<svg class="pfi" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PFI[k]}</svg>`;
+const PFCH='<svg class="pfch" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const pfrow=(ic,t,sub,on,cls)=>`<button type="button" class="pfr ${cls||''}" onclick="${on}">${pfi(ic)}<span class="pft">${t}${sub?`<small>${sub}</small>`:''}</span>${PFCH}</button>`;
+const pfsw=(ic,t,sub,id,on,change)=>`<div class="pfr">${pfi(ic)}<label class="pft" for="${id}">${t}${sub?`<small>${sub}</small>`:''}</label><input type="checkbox" role="switch" id="${id}" class="sw" ${on?'checked':''} onchange="${change}"></div>`;
+const pfcard=(h,rows)=>`<section class="pfc">${h?`<h3>${h}</h3>`:''}${rows}</section>`;
+function profBody(m){const nc=m.cards.length,seg=['light','dark'].map(k=>`<button type="button" class="${themeCur()===k?'on':''}" aria-pressed="${themeCur()===k}" onclick="setTheme('${k}')">${k==='light'?'Light':'Dark'}</button>`).join('');
+  return `<div class="pfx"><div class="pfc pfme"><button type="button" class="av avb" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${avIn(m)}<i aria-hidden="true">${CAMI}</i></button><div><b>${esc(m.name)}</b><span>${nc} card${nc===1?'':'s'} in your wallet</span></div></div>
+  ${pfcard('Account',`<div class="pfr pfname">${pfi('user')}<span class="pft"><label for="pn">Name</label><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()"></span><button type="button" class="pfb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
+  ${ON&&m.uname?`<div class="pfr">${pfi('at')}<span class="pft">${esc(m.uname)}#${esc(m.utag)}<small>PiKa ID, for family invites</small></span><button type="button" class="pfb" onclick="pkidCopy()">Copy</button></div>`:''}
+  ${m.pic?pfrow('trash','Remove photo','','picDel()'):''}
+  ${ON?pfrow('mail','Reset password',esc(m.email||''),'sbResetMe()'):`<details class="pfd"><summary class="pfr">${pfi('lock')}<span class="pft">Change password</span>${PFCH}</summary><div class="pfdb"><label for="cp">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button type="button" class="btn ghost" onclick="chgPw()">Update password</button></div></details>`}`)}
+  ${pfcard('Preferences',`<div class="pfr">${pfi('moon')}<span class="pft">Appearance</span><span class="pfseg" role="group" aria-label="Theme">${seg}</span></div>
+  ${pfsw('card','Pay card later','Ask after you confirm a spend','plsw',m.payLater!==false,"me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')")}`)}
+  ${pfcard('Security',ON?pinSecHTML():pfsw('finger','Log in with '+esc(BIOK.l),'Works on this device only','bsw',m.bio,'bioTog(this)'))}
   ${ON&&inFam()&&PUSHST==='on'?pushBox():''}
-  ${ON?pinSecHTML():`<h2 class="hi" style="margin-top:24px">${SI('finger')}${esc(bioLabel())}</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="bsw" style="margin:0">Log in with ${esc(BIOK.l)}</label><input type="checkbox" role="switch" id="bsw" class="sw" ${m.bio?'checked':''} onchange="bioTog(this)"></div><p class="mu" style="margin-top:6px">Off by default. Works on this device only. Saved card numbers still ask for your password.${bioOK?'':' This browser did not confirm support, but you can still try.'}</p>`}
-  ${!SH.on||SH.admin?`<h2 class="hi" style="margin-top:24px">${SI('db')}App data and backup</h2><button class="btn ghost" style="margin-top:0" onclick="S.editId='__data';S.dm=null;renderSide()">Export or import app data</button>`:''}
-  <button class="btn ghost dngo" style="margin-top:28px" onclick="delOpen('me')">Delete my profile</button><button class="btn ghost dng" style="margin-top:12px" onclick="delOpen('all')">Delete everything on this phone</button><button class="btn ghost" style="margin-top:12px" onclick="closeProfTour()">Replay tour</button>`}
+  ${pfcard('App',pfrow('tour','Replay tour','','closeProfTour()')+(!SH.on||SH.admin?pfrow('data','Data and backup','Export or import',"S.editId='__data';S.dm=null;S.prof=false;S.side=true;renderSide()"):''))}
+  ${pfcard('',pfrow('out','Log out','','logout()'))}
+  ${pfcard('',pfrow('trash','Delete my profile','',"delOpen('me')",'pfred')+pfrow('trash','Delete everything on this phone','',"delOpen('all')",'pfred'))}
+  <p class="pfver">PiKa Miles · version 189</p></div>`}
 function saveName(){const m=me(),v=$('pn').value.trim().replace(/\s+/g,' ');if(!v)return err('Enter a name.','pnm');
   if(S.members.some(x=>x!==m&&x.name.toLowerCase()===v.toLowerCase()))return err('Someone else already uses that name.','pnm');
   if(v===m.name)return err('That is already your name.','pnm');
@@ -5200,7 +5273,7 @@ function closeProfTour(){profClose();S.side=false;renderSide();tourMain()}
 function openProf(){S.side=false;S.prof=true;S.editId=null;renderSide();render()}
 function profClose(){S.prof=false;const d=$('prof');if(d)d.remove();render()}
 function profRender(){let d=$('prof');if(!S.prof||!S.auth||!me()){if(d)d.remove();return}
-  const m=me(),h=`<div class="popbox" role="dialog" aria-modal="true" aria-label="Your profile"><div class="poph">${popBk('profClose()')}<b>Your profile</b>${popX('profClose()')}</div>${profBody(m)}</div>`;
+  const m=me(),h=`<div class="popbox pfpop" role="dialog" aria-modal="true" aria-label="Your profile"><div class="poph">${popBk('profClose()')}<b>Your profile</b>${popX('profClose()')}</div>${profBody(m)}</div>`;
   if(!d){d=document.createElement('div');d.id='prof';d.className='popbg';d.onclick=e=>{if(e.target===d)profClose()};document.body.appendChild(d)}
   const y=d.scrollTop;d.innerHTML=h;d.scrollTop=y}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.prof)profClose()});
@@ -5227,9 +5300,9 @@ function renderSide0(){
     sd.innerHTML=`<div class="mtop">${popBk('closeSide()','Close menu')}<button type="button" class="mpill" onclick="S.side=false;tab('contact')">${sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/>')}Support</button></div>
     <div class="mprof"><span class="mavw"><button type="button" class="mav" onclick="openProf()" aria-label="Open your profile">${avIn(m)}</button><button type="button" class="mcam" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${CAMI}</button></span><div class="mpn"><b>${esc(m.name)}</b><span>${since?shd+'Member since '+since:m.cards.length+' card'+(m.cards.length===1?'':'s')+' in your wallet'}</span></div><button type="button" class="mpen" onclick="openProf()" aria-label="Profile and settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
     <nav aria-label="Menu"><div class="mgrp">${li("sec('cards')",sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Cards',m.cards.length)}${li("S.side=false;tab('ms')",sv(NAVI.ms),'Milestones',null)}${ON?li("S.side=false;tab('fam')",sv('<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3.1"/>'),'Family',inFam()?(FAM.members||[]).length:null):''}</div>
-    <h3 class="mhd">Spending</h3>${li("S.side=false;tab('stats')",sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),'Stats',null)}${gvCards().length?li("S.side=false;tab('gv')",sv('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/>'),'SmartBuy Tracker',null):''}${li("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI shops',null)}
-    <h3 class="mhd">Help &amp; support</h3>${li("S.side=false;tab('help')",sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),'Help',null)}${li("S.side=false;tab('contact')",sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),'Contact us',null)}
-    <h3 class="mhd">Settings</h3>${li("sec('profile')",sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>'),'Profile &amp; settings',null)}${SH.admin&&SH.on?li("openAdmin()",sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),'Admin',null):''}</nav>`;return}
+    <h3 class="mhd">Spending</h3><div class="mgrp">${li("S.side=false;tab('stats')",sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),'Stats',null)}${gvCards().length?li("S.side=false;tab('gv')",sv('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/>'),'SmartBuy Tracker',null):''}${li("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI shops',null)}</div>
+    <h3 class="mhd">Help &amp; support</h3><div class="mgrp">${li("S.side=false;tab('help')",sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),'Help',null)}${li("S.side=false;tab('contact')",sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),'Contact us',null)}</div>
+    <h3 class="mhd">Settings</h3><div class="mgrp">${li("sec('profile')",sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>'),'Profile &amp; settings',null)}${SH.admin&&SH.on?li("openAdmin()",sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),'Admin',null):''}</div></nav>`;return}
   sd.innerHTML=`<div class="sh shi">${popBk("sec('')",'Back to menu')}<h2>${ttl}</h2>${popX('closeSide()')}</div>`
   +(S.sec==='upi'?upiSec():S.sec==='cards'?`<p class="mu" style="margin-top:0">Your selected cards. Use the switch to include a card in results, and the gear to change its limit, rewards, exclusions and details.</p>${selList()}${me().cards.length>1?prioSw():''}
   <button class="btn" onclick="openSel()">Select new cards</button><button class="btn ghost" onclick="newCard()">Create a custom card</button>`
@@ -5700,8 +5773,7 @@ async function pinBio(auto){const p=pinGet();if(!p||!p.b)return;try{const a=awai
 function pinForgot(){const b=document.querySelector('.pinforgot');if(b&&!b._arm){b._arm=1;b.textContent='Sign out and make a new PIN';$('pine').textContent='You’ll sign in again with your email or Google.';setTimeout(()=>{if(b.isConnected){b._arm=0;b.textContent='Forgot PIN?'}},5000);return}pinPut(null);pinClose();logout()}
 function pinChange(){pinShow('new',()=>{})}
 function pinSecHTML(){if(!ON)return'';const p=pinGet()||{};
-  return `<h2 class="hi" style="margin-top:24px">${SI('key')}App lock</h2><p class="mu" style="margin:0 0 10px">PiKa asks for your 4-digit PIN when you open it on this phone.</p><button type="button" class="btn ghost" style="width:100%" onclick="pinChange()">Change PIN</button>
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px"><label for="pbsw" style="margin:0">Unlock with ${esc(BIOK.l)}</label><input type="checkbox" role="switch" id="pbsw" class="sw" ${p.b?'checked':''} onchange="this.checked?pinBioOn():pinBioOff()"></div><p class="mu" style="margin-top:6px">Works on this phone only.${bioOK?'':' This browser didn’t confirm support, but you can still try.'}</p>`}
+  return pfrow('lock','Change PIN','Asked when you open PiKa','pinChange()')+pfsw('finger','Unlock with '+esc(BIOK.l),bioOK?'Works on this phone only':'May not work in this browser','pbsw',p.b,'this.checked?pinBioOn():pinBioOff()')}
 async function vkey(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function vlock(pw,o){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await vkey(pw,salt),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o)));return{s:b64(salt),i:b64(iv),c:b64(ct)}}
 async function vopen(pw,v){const key=await vkey(pw,ub(v.s)),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(v.i)},key,ub(v.c));return JSON.parse(new TextDecoder().decode(pt))}
