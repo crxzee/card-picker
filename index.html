@@ -2917,6 +2917,31 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 .qgrid>.qt:last-child:nth-child(even){grid-column:1/-1}
 .qgrid>.qt:nth-child(2){animation-delay:.05s}.qgrid>.qt:nth-child(3){animation-delay:.1s}.qgrid>.qt:nth-child(4){animation-delay:.15s}.qgrid>.qt:nth-child(5){animation-delay:.2s}.qgrid>.qt:nth-child(6){animation-delay:.25s}.qgrid>.qt:nth-child(7){animation-delay:.3s}
 @media (prefers-reduced-motion:reduce){.qt,.qt-tv .qti{animation:none}}
+
+/* small-phone fixes: nothing squeezed into one word per line */
+@media (max-width:420px){
+  .mdcard{gap:12px;padding:12px 12px 12px 12px}
+  .mdcard .pp3d.mdc3{width:64px!important}
+  .mdcard .pp3d.mdc3.v{width:38px!important;margin:0 13px 0 19px!important}
+  .mdct b{font-size:15px}
+  .mdct small{white-space:nowrap}
+  .mdcv b{font-size:17.5px}
+  .selrow.c3s .pp3d.c3p{width:50px}
+  .selrow.c3s .pp3d.c3p.v{width:28px;margin:0 11px 0 13px}
+  .selrow.c3s .selmain.c3m{gap:10px}
+}
+@media (max-width:360px){
+  .bar .brandh{font-size:16px!important;gap:6px!important}
+  .bar .brandh img{width:22px;height:22px}
+  .mdcard .pp3d.mdc3{width:52px!important}
+  .mdcard .pp3d.mdc3.v{width:32px!important;margin:0 10px 0 14px!important}
+  .mdct b{font-size:14px}.mdct small{font-size:11.5px}.mdcv b{font-size:16px}
+  .pkrow>.pp3d.tvcard{width:84px!important;margin:4px 8px 4px -6px!important}
+  .pkrow>.pp3d.tvcard.v{width:46px!important;margin:4px 20px!important}
+  .res .row.pkrow{column-gap:8px}
+  .vfl{gap:8px}.vfl select{font-size:12.5px;padding-left:8px;padding-right:16px}
+  .hsrow{flex-wrap:wrap;row-gap:8px}
+}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -5298,7 +5323,7 @@ const upiOf=cid=>((me()&&me().upi)||{})[cid]||'';
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const canLater=()=>me().payLater!==false;
 function entTs(x){if(x.ts)return x.ts;const y=new Date().getFullYear();let t=Date.parse(x.d+' '+y);if(isNaN(t))return Date.now();if(t>Date.now()+864e5)t=Date.parse(x.d+' '+(y-1));return t}
-const entDT=x=>(x.d||'')+(x.hasT?', '+new Date(x.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?(am|pm)/i,m=>' '+m.trim().toLowerCase()):'');
+const entDT=x=>[x.d||'',x.hasT?new Date(x.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?(am|pm)/i,m=>' '+m.trim().toLowerCase()):''].filter(Boolean).join(', ');
 function entCard(x){return CARDS.find(c=>c.id===x.cid)||(isAO(x.cid)?aoMake(x.cid):null)||CARDS.find(c=>c.name===x.card)}
 function swipeHTML(){const x=S.res[S.sel];return aoPickHTML(x.c)+`<div class="swp" id="swp"><span class="swl" id="swl">Swipe to confirm</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you used ${esc(x.c.name)}. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>`}
 /* ---------- SmartBuy gift cards: what an HDFC card earns on GyFTR / Woohoo brand vouchers, and what's left this month ----------
@@ -6282,7 +6307,7 @@ var AOX={},AOK=new Set();
 function aoBase(id){return String(id==null?'':id).split('~')[0]}
 function isAO(id){return String(id||'').indexOf('~')>0}
 function aoInfo(id){try{return ((me()||{}).addon||{})[id]||{}}catch(e){return{}}}
-function aoLabel(id){const a=aoInfo(id);if(a.k)return String(a.k);if(a.n)return String(a.n).trim().split(/\s+/)[0]+'’s add-on';let L=[];try{L=((me()||{}).cards||[]).filter(x=>isAO(x)&&aoBase(x)===aoBase(id))}catch(e){}return L.length>1?'Add-on '+(L.indexOf(id)+1):'Add-on'}
+function aoLabel(id){const a=aoInfo(id);if(a.k)return String(a.k);if(a.n)return String(a.n).trim().split(/\s+/)[0]+'’s add‑on';let L=[];try{L=((me()||{}).cards||[]).filter(x=>isAO(x)&&aoBase(x)===aoBase(id))}catch(e){}return L.length>1?'Add‑on '+(L.indexOf(id)+1):'Add‑on'}
 /* who holds the main card: the family owner if one is set, otherwise this profile */
 function aoPrim(cid){const m=me()||{},o=(m.own||{})[aoBase(cid)];let n=o&&o.n;if(!n&&o&&o.u&&typeof famMem==='function'){const x=famMem(o.u);n=x&&x.name}n=String(n||m.name||'You').trim();return n.split(/\s+/)[0]}
 function aoMake(id){if(!isAO(id))return null;const bid=aoBase(id),b=Array.prototype.find.call(CARDS,c=>c.id===bid);if(!b)return null;AOK.add(id);
