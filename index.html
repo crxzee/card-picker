@@ -3439,6 +3439,21 @@ input,textarea{font-kerning:none;font-variant-ligatures:none;text-rendering:geom
 :root:not([data-theme=dark]) .stseg>button.on{color:#fff}
 :root:not([data-theme=dark]) .stfc,:root:not([data-theme=dark]) .stseg{background:#fff}
 .hsrow.esec .hs.hsh{font-size:27px!important;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+/* History range and status chips */
+#app.same .duec{animation:none}
+.sbnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--mu)}
+.sbnav:empty{display:none}
+.sbr{display:flex;gap:6px;margin:14px 0}
+.sbr>button{flex:1;min-width:0;min-height:40px;margin:0;padding:0;border:1px solid transparent;border-radius:99px;background:transparent;color:var(--mu);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .15s}
+.sbr>button.on,.stchips>button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
+.sbr>button:active,.stchips>button:active{transform:scale(.95)}
+.stchips{display:flex;flex-wrap:wrap;gap:8px}
+.stchips>button{display:flex;align-items:center;gap:8px;min-height:42px;margin:0;padding:0 8px 0 16px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .15s}
+.stchips em{font-style:normal;font-size:12px;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;display:grid;place-items:center;border-radius:99px;background:color-mix(in srgb,var(--tx) 9%,transparent);color:var(--mu);font-variant-numeric:tabular-nums;transition:background .25s,color .25s}
+.stchips>button.on em{background:var(--ac);color:var(--on,#111)}
+:root:not([data-theme=dark]) .sbr>button.on,:root:not([data-theme=dark]) .stchips>button.on{background:#151518;border-color:#151518;color:#fff}
+:root:not([data-theme=dark]) .stchips>button:not(.on){background:#fff}
+:root:not([data-theme=dark]) .stchips>button.on em{background:#fff;color:#151518}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4518,15 +4533,20 @@ const STF=[['all','All'],['due','To pay'],['paid','Paid']];
 const STALL='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="16" height="12" rx="2.5"/><path d="M2.5 12.5h16M7 4.5h11.5a3 3 0 0 1 3 3V15"/></svg>';
 function stFilters(cards,fc,fs,list,cn){const art=n=>{const e=list.find(x=>cn(x)===n),c=e&&entCard(e);return c?gv3d(c):STALL},nm=n=>esc(shortCard(n));
   const opt=(v,l,ic)=>`<button type="button" role="option" class="stfo${v===fc?' on':''}" aria-selected="${v===fc}" data-c="${esc(v)}" onclick="stCard(this)"><span class="stfa">${ic}</span><span class="stfn">${l}</span><svg class="stfk" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`;
-  const i=Math.max(0,STF.findIndex(x=>x[0]===fs));
+  const num=v=>list.filter(e=>(!fc||cn(e)===fc)&&(v==='all'||(e.pp?v==='paid':v==='due'?e.pay==='due'&&e.amt>0:e.pay==='paid'))).length;
   return `<div class="stf"><div class="stfc"><button type="button" class="stfb" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter by card" onclick="stMenu(this)"><span class="stfa">${fc?art(fc):STALL}</span><span class="stfn">${fc?nm(fc):'All cards'}</span><svg class="stfv" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="stfm"><div><div class="stfl" role="listbox" aria-label="Card">${opt('','All cards',STALL)}${cards.map(n=>opt(n,nm(n),art(n))).join('')}</div></div></div></div>
-    <div class="stseg" role="group" aria-label="Filter by status" style="--i:${i}"><i aria-hidden="true"></i>${STF.map(([v,t])=>`<button type="button" class="${fs===v?'on':''}" aria-pressed="${fs===v}" onclick="stStatus('${v}')">${t}</button>`).join('')}</div></div>`}
+    <div class="stchips" role="group" aria-label="Filter by status">${STF.map(([v,t])=>`<button type="button" class="${fs===v?'on':''}" aria-pressed="${fs===v}" onclick="stStatus('${v}')">${t}<em>${num(v)}</em></button>`).join('')}</div></div>`}
 function stMenu(b){const w=b.parentNode,o=!w.classList.contains('open');w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
-function stSwap(){const l=document.querySelector('.stlist');if(l&&l.animate&&!calm())l.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'})}
-function stCard(b){const v=b.dataset.c,w=b.closest('.stfc');stMenu(w.firstElementChild);setTimeout(()=>{S.hc=v;render();stSwap()},calm()?0:200)}
-function stStatus(v){const at=k=>Math.max(0,STF.findIndex(x=>x[0]===k)),a=at(S.hs||'all');S.hs=v;render();const t=document.querySelector('.stseg>i');
-  if(t&&t.animate&&!calm()&&a!==at(v))t.animate([{transform:`translateX(${a*100}%)`},{transform:`translateX(${at(v)*100}%)`}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1)'});stSwap()}
+function stApply(){const l=document.querySelector('.stlist');if(!l){render();return}const f=histFresh(),nl=f.querySelector('.stlist'),r=l.getBoundingClientRect(),after=document.documentElement.scrollHeight-(r.bottom+scrollY);
+  /* hold enough height that a shorter list can't yank the page upwards */
+  l.style.minHeight=Math.max(0,innerHeight-r.top-after)+'px';l.innerHTML=nl.innerHTML;
+  const q=(x,n)=>[...x.querySelectorAll(n)];q(document,'.stchips>button').forEach((b,i)=>{const t=q(f,'.stchips>button')[i];b.className=t.className;b.setAttribute('aria-pressed',t.getAttribute('aria-pressed'));b.querySelector('em').textContent=t.querySelector('em').textContent});
+  q(document,'.stfo').forEach(o=>{const on=o.dataset.c===(S.hc||'');o.classList.toggle('on',on);o.setAttribute('aria-selected',on)});
+  const fb=document.querySelector('.stfb'),nb=f.querySelector('.stfb');if(fb&&nb&&fb.innerHTML!==nb.innerHTML)fb.innerHTML=nb.innerHTML;
+  if(!calm()&&l.animate)l.animate([{opacity:.45,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}
+function stCard(b){const v=b.dataset.c,w=b.closest('.stfc');stMenu(w.firstElementChild);if(v===(S.hc||''))return;S.hc=v;setTimeout(stApply,calm()?0:310)}
+function stStatus(v){if((S.hs||'all')===v)return;S.hs=v;hap&&hap();stApply()}
 function dueRow(e,cn){const c=entCard(e),o=famOf(e),u=e.__u&&!e.__mine?e.__u:'',lt=u?(me().later2||{})[u+'|'+e.id]:e.later,act=canAct(e)&&!RQS,rk=rqKey(e),ask=rqAsked(e);
   return `<div class="duec${lt&&lt<=Date.now()?' late':''}${RQS?' pick'+(RQS.ids[rk]?' on':''):''}"${RQS?` data-rk="${esc(rk)}" role="checkbox" tabindex="0" aria-checked="${!!RQS.ids[rk]}" onclick="rqsTog(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rqsTog(this)}"`:''}><div class="dutop">${RQS?'<span class="dupk" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':''}<span class="frlg dulg" aria-hidden="true">${esc(String(e.m||'?').trim().charAt(0).toUpperCase())}</span>
       <div class="dutx"><b class="dum">${esc(e.m)}</b><div class="dumeta">${o?`<span class="duwho">${avi(o)}<i>${esc(e.__mine?'You':fnm(o))}</i></span>`:''}<span class="dusub">${esc(entDT(e))}</span>${lt?`<span class="dulat">⏰ ${lt<=Date.now()?'Due now':'Pay '+laterLbl(lt).replace(/^T/,'t')}</span>`:''}${ask?`<span class="dulat durqd">Requested from ${esc(fnm(ask))}</span>`:''}</div></div>
@@ -5182,7 +5202,7 @@ function delAcct(){const b=$('delgo');if(!b||b.disabled)return;clearInterval(DEL
 /* ---------- main page ---------- */
 function render(){{const _a=document.getElementById('app');if(_a)_a.classList.remove('hzon')}
   syncFaceColours();
-  const a=$('app');if(a&&a.classList.contains('tabin')){a.classList.remove('tabin');clearTimeout(a._ti)} /* only a tab change plays the page-in animation; tab() adds it back right after */
+  const a=$('app');if(a){a.classList.toggle('same',a._tab===S.tab);a._tab=S.tab}if(a&&a.classList.contains('tabin')){a.classList.remove('tabin');clearTimeout(a._ti)} /* only a tab change plays the page-in animation; tab() adds it back right after */
   setTimeout(()=>{const m=S.auth&&me();if(m&&m.pkHint&&!m.det&&!m.setup&&!m.intro&&S.tab==='home'&&!$('pkh')&&!$('dwov'))pkHint()},600);
   if(a2hMust()){a.innerHTML='';a2hGate();return}
   if(!S.auth||!me()){a.classList.remove('adm-on');a.innerHTML=authView();renderSide();car3Init();return}
@@ -6463,7 +6483,7 @@ function monthLine(months,tot,sel,opt){const n=months.length,W=600,H=180,T=26,id
     <path d="${p}L${px[n-1].toFixed(1)} ${H}L${px[0].toFixed(1)} ${H}Z" fill="url(#${id}f)" class="lcf"/><path d="${p}" class="lcl" pathLength="1"/>
     ${si>=0?`<line x1="${px[si].toFixed(1)}" x2="${px[si].toFixed(1)}" y1="${T-10}" y2="${H}" class="hsel"/>`:''}
     ${months.map((k,i)=>i===si?`<circle cx="${px[i].toFixed(1)}" cy="${py[i].toFixed(1)}" r="6.5" class="lce"/>`:`<ellipse cx="${px[i].toFixed(1)}" cy="${py[i].toFixed(1)}" rx="4.6" ry="4.6" class="lcd"/>`).join('')}</svg>
-  <div class="mch" role="group" aria-label="Pick a month">${months.map((k,i)=>`<button type="button" class="mcol${k===sel?' on':''}" onclick="S.hm='${k}';render()" aria-pressed="${k===sel}" aria-label="${mLab(k,1)}: ${tot[i]?inr2(tot[i]):'no spend'}"><span class="mv">${tot[i]?kfmt(tot[i]):'–'}</span><span class="mt">${mLab(k)}</span></button>`).join('')}</div>`}
+  <div class="mch" role="group" aria-label="Pick a month">${months.map((k,i)=>`<button type="button" class="mcol${k===sel?' on':''}" onclick="sbMonth('${k}')" aria-pressed="${k===sel}" aria-label="${mLab(k,1)}: ${tot[i]?inr2(tot[i]):'no spend'}"><span class="mv">${tot[i]?kfmt(tot[i]):'–'}</span><span class="mt">${mLab(k)}</span></button>`).join('')}</div>`}
 let BCN=0;
 function barChart(o){const {ser,months,sel,opt,W,H,T,G,px,tot,top,Y,yst,x0,x1}=o,n=months.length,slot=n>1?(x1-x0)/(n-1):W-G,bw=Math.max(6,Math.min(30,slot*.7)),r=Math.min(bw/2,8),id='bc'+(++BCN),si=months.indexOf(sel),any=tot.some(v=>v>0);
   const mxI=tot.indexOf(Math.max(...tot)),avg=tot.reduce((a,b)=>a+b,0)/n,ay=Y(avg),hOf=i=>tot[i]>0?Math.max(9,H-Y(tot[i])):0;
@@ -6507,7 +6527,7 @@ function halftoneChart(ser,months,sel,mx,opt){opt=opt||{};const W=600,H=190,T=14
     ${opt.yax?(()=>{let o='';for(let v=yst;v<=top+.5;v+=yst){const y=Y(v).toFixed(1);o+=`<line x1="${G}" x2="${W}" y1="${y}" y2="${y}" class="hgl"/><text x="${G-8}" y="${(+y+5).toFixed(1)}" class="hyl">₹${kfmt(v)}</text>`}return o+`<text x="${G-8}" y="${H+5}" class="hyl">₹0</text>`})():[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${(T+(H-T)*f).toFixed(1)}" y2="${(T+(H-T)*f).toFixed(1)}" class="hgl"/>`).join('')}<line x1="${G}" x2="${W}" y1="${H}" y2="${H}" class="hgl b"/>
     ${bounds.map((b,k)=>`<path d="${dp(dots[k])}" fill="${b.x.col}" fill-opacity=".92"/><path d="${line(b.U)}" fill="none" stroke="${b.x.col}" stroke-width="1.6" stroke-linejoin="round"/>`).join('')}
     ${ok?`<line x1="${sx}" x2="${sx}" y1="${T-6}" y2="${H}" class="hsel"/>${bounds.map(b=>`<circle cx="${sx}" cy="${Y(b.up[si]).toFixed(1)}" r="4.5" fill="var(--bg)" stroke="${b.x.col}" stroke-width="2.2"${b.up[si]>0?'':' style="display:none"'}/>`).join('')}`:''}</svg>
-  ${opt.scrub?'</div>':''}${opt.ticks?`<div class="dax" aria-hidden="true">${opt.ticks.map(i=>`<span style="left:${(px[i]/W*100).toFixed(2)}%">${esc(opt.lab(months[i]))}</span>`).join('')}</div>`:`<div class="mch" role="group" aria-label="Pick a month">${months.map((k,i)=>`<button type="button" class="mcol${k===sel?' on':''}" onclick="S.hm='${k}';render()" aria-pressed="${k===sel}" aria-label="${mLab(k,1)}: ${tot[i]?inr2(tot[i]):'no spend'}"><span class="mv">${tot[i]?kfmt(tot[i]):'–'}</span><span class="mt">${mLab(k)}</span></button>`).join('')}</div>`}
+  ${opt.scrub?'</div>':''}${opt.ticks?`<div class="dax" aria-hidden="true">${opt.ticks.map(i=>`<span style="left:${(px[i]/W*100).toFixed(2)}%">${esc(opt.lab(months[i]))}</span>`).join('')}</div>`:`<div class="mch" role="group" aria-label="Pick a month">${months.map((k,i)=>`<button type="button" class="mcol${k===sel?' on':''}" onclick="sbMonth('${k}')" aria-pressed="${k===sel}" aria-label="${mLab(k,1)}: ${tot[i]?inr2(tot[i]):'no spend'}"><span class="mv">${tot[i]?kfmt(tot[i]):'–'}</span><span class="mt">${mLab(k)}</span></button>`).join('')}</div>`}
   <div class="leg">${ser.filter(x=>x.v.some(v=>v>0)).map(x=>`<span><i style="background:${x.col}"></i>${esc(x.n)}</span>`).join('')}</div>`}
 
 
@@ -6551,7 +6571,7 @@ function histEmptyChart(){const cs=myCards();if(!cs.length)return'';const n=new 
   const names=cs.map(cname),UC0=(me()||{}).ccol||{},cf0=chartColFn([],x=>x,names),colF=nm=>{const c=cs.find(k=>cname(k)===nm);return UC0[nm]||(c&&c.col?liftCol(c.col):cf0(nm))},ser=cs.map(c=>({n:cname(c),col:colF(cname(c)),v:days.map(()=>0)})),last=days.length-1,L=days.length,
     ticks=L<=8?days.map((_,i)=>i):[...new Set([0,Math.round(last/4),Math.round(last/2),Math.round(last*3/4),last])];
   const chart=halftoneChart(ser,days.map(String),String(days[last]),5000,{bars:1,yax:1,ticks,lab:k=>k+' '+mn,aria:'No spends yet this month.',empty:1});
-  return `<div class="hsrow esec"><h3 class="hs hsh">Spend by card</h3></div><div class="box" style="margin-top:0"><div class="mdtop"><p class="scrd"><span class="sdbig">${inr2(0)}</span><span class="sdsub">No spends yet this month</span></p></div>${chart}<div class="bhd"><b>${mLab(mKey(n.getTime()),1)} so far</b><span>${inr2(0)}</span></div>${cs.map(c=>mdCardRow({n:cname(c),col:colF(cname(c)),v:0,c},0)).join('')}</div>`}
+  return `<div class="hsrow esec"><h3 class="hs hsh">Spending by card</h3></div><div class="box" style="margin-top:0"><div class="mdtop"><p class="scrd"><span class="sdbig">${inr2(0)}</span><span class="sdsub">No spends yet this month</span></p></div>${chart}<div class="bhd"><b>${mLab(mKey(n.getTime()),1)} so far</b><span>${inr2(0)}</span></div>${cs.map(c=>mdCardRow({n:cname(c),col:colF(cname(c)),v:0,c},0)).join('')}</div>`}
 /* this month's cards, each in its own rounded box with the 3D card picture */
 function mdCardRow(x,tot){const c=x.c,pc=tot?Math.round(x.v/tot*100):0,v=c&&FACEIMG[c.id]&&FACEIMG[c.id].v;
   return `<div class="mdcard" style="--cc:${x.col}"${c?` role="button" tabindex="0" onclick="openPop('${c.id}')" onkeydown="if(event.key==='Enter'){openPop('${c.id}')}" aria-label="${esc(x.n)}: ${inr2(x.v)} this month. Open card details."`:''}>${c?`<div class="pp3d mdc3${v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`:`<span class="mdcdot" aria-hidden="true"></span>`}
@@ -6563,17 +6583,15 @@ function monthDaily(all,cn,col){MDA={all,cn,col};const n=new Date(),cur=mKey(n.g
     L=days.length,ticks=L<=5?days.map((_,i)=>i):L<=10?days.map((_,i)=>i).filter(i=>(last-i)%2===0):[...new Set([0,Math.round(last/4),Math.round(last/2),Math.round(last*3/4),last])];
   const rd=`<p class="scrd" aria-live="polite" data-day="${esc(JSON.stringify({d:days,mn,per,cards:ser.map(x=>({n:x.n,col:x.col,v:x.v}))}))}">${scrdTxt(days[last],mn,per[last],0,ser.map(x=>({n:x.n,col:x.col,v:x.v[last]})))}</p>`;
   const zb=(t,l,on,f)=>`<button type="button" class="mdzb" aria-label="${l}" ${on?'':'disabled'} onclick="${f}">${t}</button>`;
-  const lvs=MDZL.filter((v,i)=>i===0||v<td),zc=lvs.length>1?`<div class="mdzc" role="group" aria-label="Days shown">${Z.lv>0?zb('‹','Earlier days',Z.a>1,'mdPan(-1)'):''}<div class="mdseg"><i class="mdind" aria-hidden="true"></i>${lvs.map((v,i)=>`<button type="button" class="mdsb${i===Z.lv?' on':''}" aria-pressed="${i===Z.lv}" onclick="mdSet(${i})" aria-label="${v?'Last '+v+' days':'Whole month'}">${v?v+'D':'Month'}</button>`).join('')}</div>${Z.lv>0?zb('›','Later days',Z.b<td,'mdPan(1)'):''}</div>`:'';
+  const nav=Z.lv>0?`${zb('‹','Earlier days',Z.a>1,'mdPan(-1)')}<span>${days[0]} – ${days[last]} ${mn}</span>${zb('›','Later days',Z.b<td,'mdPan(1)')}`:'';
   const pk=mKey(new Date(n.getFullYear(),n.getMonth()-1,1).getTime()),pv=all.filter(e=>mKey(e.ts)===pk&&e.amt>0),pmn=new Date(n.getFullYear(),n.getMonth()-1,1).toLocaleString('en-IN',{month:'short'}),
     sumTo=(L,d)=>L.reduce((a,e)=>a+(new Date(e.ts).getDate()<=d?+e.amt:0),0),cumA=days.map(d=>sumTo(mine,d)),prevA=pv.length?days.map(d=>sumTo(pv,d)):null;
   const d0=sumTo(pv,td),pc=d0>0&&monthTot>0?Math.round((monthTot-d0)/d0*100):null;
-  return{rd:`<div class="mdtop mdh2"><b class="mdm hnum" data-v="${Math.round(monthTot)}">${inr2(monthTot)}</b><span class="mdml">Spent in ${esc(mn)}${pc!=null?` <em class="${pc>0?'up':''}">${pc>0?'↑':pc<0?'↓':''} ${Math.abs(pc)}% vs ${esc(pmn)}</em>`:''}</span>${rd}${zc}</div>`,days,ser,tot:monthTot,chart:lineChart({days,cum:cumA,prev:prevA,per,mn,pmn,ticks,scrub:1,aria:`Running total of spends this month: ${inr2(monthTot)} so far.`}),rows:ser.map(x=>({n:x.n,col:x.col,v:x.m,c:(mine.map(e=>cn(e)===x.n?entCard(e):null).find(Boolean))||null})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)}}
+  return{rd:`<div class="mdtop mdh2"><b class="mdm hnum" data-v="${Math.round(monthTot)}">${inr2(monthTot)}</b><span class="mdml">Spent in ${esc(mn)}${pc!=null?` <em class="${pc>0?'up':''}">${pc>0?'↑':pc<0?'↓':''} ${Math.abs(pc)}% vs ${esc(pmn)}</em>`:''}</span>${rd}</div>`,nav,days,ser,tot:monthTot,chart:lineChart({days,cum:cumA,prev:prevA,per,mn,pmn,ticks,scrub:1,aria:`Running total of spends this month: ${inr2(monthTot)} so far.`}),rows:ser.map(x=>({n:x.n,col:x.col,v:x.m,c:(mine.map(e=>cn(e)===x.n?entCard(e):null).find(Boolean))||null})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)}}
 /* chart zoom: whole month, or the last 14 / 7 / 3 days, slid with the arrows; pinch or ctrl+scroll zooms too */
 let MDA=null;const MDZL=[0,14,7,3];
 function mdZoom(td){const L=MDZL.filter((v,i)=>i===0||v<td),max=L.length-1;let lv=Math.min(Math.max(0,S.dz||0),max);S.dz=lv;const w=L[lv];
   if(!w)return{a:1,b:td,lv:0,max};let b=Math.min(td,Math.max(w,td-(S.dp||0)));S.dp=td-b;return{a:b-w+1,b,lv,max}}
-/* This month / 6 months: the gold pill slides across first, then the chart swaps */
-function hrSet(v,b){if(S.hr===v||(!S.hr&&v==='m'))return;const g=b.closest('.hrseg');g.classList.toggle('r',v==='6');g.querySelectorAll('.mdsb').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});S.hr=v;save();hap&&hap();setTimeout(render,calm()?0:240)}
 function mdSet(l){S.dz=l;S.dp=0;mdRefresh()}
 function mdZ(d){S.dz=Math.max(0,(S.dz||0)+d);S.dp=0;mdRefresh()}
 function mdPan(d){const td=new Date().getDate(),w=MDZL.filter((v,i)=>i===0||v<td)[S.dz||0]||0;S.dp=Math.max(0,(S.dp||0)-d*Math.max(1,Math.round(w/2)));mdRefresh(d)}
@@ -6581,10 +6599,38 @@ function mdPan(d){const td=new Date().getDate(),w=MDZL.filter((v,i)=>i===0||v<td
 function mdIndPos(z){const g=z&&z.querySelector('.mdseg'),b=g&&g.querySelector('.mdsb.on');if(!b)return null;return{l:b.offsetLeft,w:b.offsetWidth}}
 function mdInd(from){document.querySelectorAll('.mdz').forEach(z=>{const i=z.querySelector('.mdind'),to=mdIndPos(z);if(!i||!to)return;const put=p=>{i.style.width=p.w+'px';i.style.transform=`translateX(${p.l}px)`};
   if(from&&!calm()){i.style.transition='none';put(from);void i.offsetWidth;i.style.transition=''}else if(!i.dataset.ok)i.style.transition='none';put(to);i.dataset.ok=1;if(!from)requestAnimationFrame(()=>{i.style.transition=''})})}
-function mdRefresh(dir){const z=document.querySelector('.mdz');if(!z||!MDA){render();return}const from=mdIndPos(z),hadArr=!!z.querySelector('.mdzb'),MD=monthDaily(MDA.all,MDA.cn,MDA.col);
-  z.innerHTML=MD.rd+MD.chart;z.classList.remove('zin','zl','zr','zarr');void z.offsetWidth;if(!calm()){z.classList.add('zin');if(dir)z.classList.add(dir>0?'zr':'zl');if(!hadArr)z.classList.add('zarr')}scrubInit();mdInd(from)}
+/* History controls redraw only their own part, so the page never blinks */
+function histFresh(){const t=document.createElement('template');t.innerHTML=historyTab();return t.content}
+function sbChips(rng){const td=new Date().getDate(),L=MDZL.filter((v,i)=>i===0||v<td).map((v,i)=>[v?v+'D':'1M',v?'Last '+v+' days':'This month','m',i,rng==='m'&&(S.dz||0)===i]).reverse();L.push(['6M','Last 6 months','6',0,rng==='6']);
+  return L.map(([t,l,h,i,on])=>`<button type="button" class="${on?'on':''}" aria-pressed="${on}" aria-label="${l}" onclick="sbRange('${h}',${i})">${t}</button>`).join('')}
+function sbRange(h,i){if((S.hr==='6'?'6':'m')===h&&(h==='6'||(S.dz||0)===i))return;S.hr=h;if(h==='m'){S.dz=i;S.dp=0}save();hap&&hap();sbSwap()}
+function sbMonth(k){S.hm=k;sbSwap()}
+const SBE='cubic-bezier(.2,.8,.2,1)';
+function sbSwap(){const box=document.querySelector('.sbc');if(!box){render();return}
+  const move=!calm()&&!!box.animate,old=box.querySelector('.sbv'),was={};['lcl','lcf','lcp'].forEach(c=>{const e=old.querySelector('.'+c);if(e)was[c]=e.getAttribute('d')});
+  const oe=old.querySelector('.lce'),ey=oe?+oe.getAttribute('cy'):null,h0=box.offsetHeight,f=histFresh().querySelector('.sbc');if(!f){render();return}
+  ['.sbv','.sbnav','.sbl'].forEach(q=>box.querySelector(q).innerHTML=f.querySelector(q).innerHTML);
+  /* the range buttons stay put; only which one is lit changes */
+  const a=[...box.querySelectorAll('.sbr>button')],b=[...f.querySelectorAll('.sbr>button')];
+  if(a.length===b.length)a.forEach((x,i)=>{x.className=b[i].className;x.setAttribute('aria-pressed',b[i].getAttribute('aria-pressed'))});else box.querySelector('.sbr').innerHTML=f.querySelector('.sbr').innerHTML;
+  scrubInit();if(!move)return;
+  const v=box.querySelector('.sbv');if(was.lcl&&v.querySelector('.lcl'))sbMorph(v,was,ey);else v.animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:SBE});
+  const h1=box.offsetHeight;if(Math.abs(h1-h0)>1){box.style.overflow='hidden';box.animate([{height:h0+'px'},{height:h1+'px'}],{duration:300,easing:SBE}).onfinish=()=>box.style.overflow=''}}
+/* the line bends from its old shape into the new one */
+function sbMorph(v,was,ey){const re=/-?\d+(?:\.\d+)?/g,jobs=[];Object.keys(was).forEach(c=>{const e=v.querySelector('.'+c);if(!e)return;const to=e.getAttribute('d'),A=(was[c].match(re)||[]).map(Number),B=(to.match(re)||[]).map(Number);if(A.length===B.length)jobs.push({e,to,A,B})});
+  const ce=v.querySelector('.lce'),cy=ce?+ce.getAttribute('cy'):null,t0=performance.now();
+  const draw=k=>{const q=1-Math.pow(1-k,3);jobs.forEach(j=>{let i=0;j.e.setAttribute('d',k<1?j.to.replace(re,()=>{const n=j.A[i]+(j.B[i]-j.A[i])*q;i++;return n.toFixed(1)}):j.to)});if(ce&&ey!=null)ce.setAttribute('cy',(ey+(cy-ey)*q).toFixed(1))};
+  draw(0);const step=t=>{if(!v.isConnected||jobs[0]&&!jobs[0].e.isConnected)return;const k=Math.max(0,Math.min(1,(t-t0)/380));draw(k);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+  if(ce&&ey!=null)v.querySelectorAll('.lcpl.a,.lcpt.a').forEach(e=>e.animate([{transform:`translateY(${ey-cy}px)`},{transform:'translateY(0)'}],{duration:380,easing:SBE}));
+  v.querySelectorAll('.lcd').forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:200,delay:260,fill:'backwards'}))}
+function mdRefresh(){sbSwap()}
+function ccToggle(){S.hcs=!S.hcs;const sec=document.querySelector('[aria-labelledby=h-card]');if(!sec){render();return}
+  const g=sec.querySelector('.cgear');g.classList.toggle('on',!!S.hcs);g.setAttribute('aria-expanded',!!S.hcs);const move=!calm()&&!!sec.animate,x=$('ccset');
+  const grow=(n,open)=>{const h=n.offsetHeight+'px',z={height:'0px',opacity:0,paddingTop:'0px',paddingBottom:'0px',marginBottom:'0px'},full={height:h,opacity:1};n.style.overflow='hidden';return n.animate(open?[z,full]:[full,z],{duration:280,easing:SBE,fill:open?'none':'forwards'})};
+  if(S.hcs){if(x)x.remove();const n=histFresh().querySelector('#ccset');sec.querySelector('.sbc').before(n);if(move)grow(n,true).onfinish=()=>n.style.overflow=''}
+  else if(x){if(move)grow(x,false).onfinish=()=>x.remove();else x.remove()}}
 addEventListener('resize',()=>mdInd());
-function chartCol(n,v){const m=me();if(n==null){delete m.ccol}else{m.ccol=Object.assign({},m.ccol||{},{[n]:v})}save();render()}
+function chartCol(n,v){const m=me();if(n==null){delete m.ccol}else{m.ccol=Object.assign({},m.ccol||{},{[n]:v})}save();const c=$('ccset'),f=c&&histFresh().querySelector('#ccset');if(!f){render();return}c.innerHTML=f.innerHTML;sbSwap()}
 function statsTab(){const m=me(),all=histAll(),due=all.filter(e=>e.pay==='due'&&e.amt>0),dueAmt=due.reduce((a,e)=>a+(+e.amt||0),0);
   return `<header class="pkhd"><div><h1>Stats</h1><p>${ON&&inFam()?'Your family’s spending this month.':'How your cards are doing this month.'}</p></div></header>${homeHero(m,all,dueAmt,1)}`}
 const stDay=dk=>{const d=new Date(dk),t=new Date(),y=new Date(t);y.setDate(t.getDate()-1);return d.toDateString()===t.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})};
@@ -6617,9 +6663,9 @@ function historyTab(){const all=histAll(),months=histMonths(),cur=months[months.
   return `<h2 class="hi" style="margin-top:0">${SI('clock')}History</h2>
   ${histHero(all,due,dueT,spent,rew,cur,cn,Object.values(byM[cur]||{}))}
   <section class="hsec" aria-labelledby="h-due"><h3 class="hs hsh" id="h-due">To pay</h3>${dueH}</section>
-  <section class="hsec" aria-labelledby="h-card"><div class="hsrow hs2"><h3 class="hs hsh" id="h-card">Spend by card</h3><button type="button" class="cgear${S.hcs?' on':''}" aria-expanded="${!!S.hcs}" aria-controls="ccset" aria-label="Chart colours" title="Chart colours" onclick="S.hcs=!S.hcs;render()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div><div class="hrseg${rng==='6'?' r':''}" role="group" aria-label="Chart range"><i class="hrind" aria-hidden="true"></i>${[['m','This month'],['6','6 months']].map(([v,t])=>`<button type="button" class="mdsb${rng===v?' on':''}" aria-pressed="${rng===v}" onclick="hrSet('${v}',this)">${t}</button>`).join('')}</div>
-  ${S.hcs?`<div class="box ccset" id="ccset" style="margin-top:0"><div class="cchd"><b>Chart colours</b></div>${names.map(n=>`<label class="ccrow"><span class="sw2" style="background:${colN(n)}"></span><span class="bn">${esc(n)}</span><input type="color" value="${colN(n)}" data-n="${esc(n)}" aria-label="Colour for ${esc(n)}" onchange="chartCol(this.dataset.n,this.value)"></label>`).join('')}<div class="ccft">${Object.keys(UC).length?`<button type="button" class="btn ghost" onclick="chartCol(null)">Reset colours</button>`:''}<button type="button" class="btn" onclick="S.hcs=0;render()">Save</button></div></div>`:''}
-  <div class="box" style="margin-top:0">${MD&&MD.tot?'<div class="mdz">'+MD.rd+chart+'</div>':chart}${MD?`<div class="bhd"><b>${mLab(cur,1)} so far</b><span>${inr2(MD.tot)}</span></div>${MD.rows.map(x=>mdCardRow(x,MD.tot)).join('')||'<p class="mu" style="margin:6px 0 0">No spend recorded this month yet.</p>'}`:`<div class="bhd"><b>${mLab(sel,1)}</b><span>${inr2(selT)}</span></div>${brk}`}</div>
+  <section class="hsec" aria-labelledby="h-card"><div class="hsrow hs2"><h3 class="hs hsh" id="h-card">Spending by card</h3><button type="button" class="cgear${S.hcs?' on':''}" aria-expanded="${!!S.hcs}" aria-controls="ccset" aria-label="Chart colours" title="Chart colours" onclick="ccToggle()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+  ${S.hcs?`<div class="box ccset" id="ccset" style="margin-top:0"><div class="cchd"><b>Chart colours</b></div>${names.map(n=>`<label class="ccrow"><span class="sw2" style="background:${colN(n)}"></span><span class="bn">${esc(n)}</span><input type="color" value="${colN(n)}" data-n="${esc(n)}" aria-label="Colour for ${esc(n)}" onchange="chartCol(this.dataset.n,this.value)"></label>`).join('')}<div class="ccft">${Object.keys(UC).length?`<button type="button" class="btn ghost" onclick="chartCol(null)">Reset colours</button>`:''}<button type="button" class="btn" onclick="ccToggle()">Save</button></div></div>`:''}
+  <div class="box sbc" style="margin-top:0"><div class="sbv">${MD&&MD.tot?'<div class="mdz">'+MD.rd+chart+'</div>':chart}</div><div class="sbnav">${MD&&MD.tot?MD.nav:''}</div><div class="sbr" role="group" aria-label="Chart range">${sbChips(rng)}</div><div class="sbl">${MD?`<div class="bhd"><b>${mLab(cur,1)} so far</b><span>${inr2(MD.tot)}</span></div>${MD.rows.map(x=>mdCardRow(x,MD.tot)).join('')||'<p class="mu" style="margin:6px 0 0">No spend recorded this month yet.</p>'}`:`<div class="bhd"><b>${mLab(sel,1)}</b><span>${inr2(selT)}</span></div>${brk}`}</div></div>
   </section>
   <section class="hsec" aria-labelledby="h-st"><h3 class="hs hsh" id="h-st">Statement</h3>${stFilters(cards,fc,fs,[...all,...ppl],cn)}<div class="stlist">${stm}</div></section>`}
 
