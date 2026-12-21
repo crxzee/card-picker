@@ -3095,6 +3095,43 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 .paytk{position:absolute;right:-12px;bottom:-12px;width:40px;height:40px;border-radius:50%;background:#2fb86a;color:#fff;display:grid;place-items:center;border:3px solid var(--sf);box-shadow:0 4px 12px rgba(0,0,0,.35);animation:pop .45s cubic-bezier(.2,1.4,.4,1) .15s both}
 @media (max-width:380px){.payfc .pp3d.tvcard{width:150px!important}.payfc .pp3d.tvcard.v{width:90px!important}}
 @media (prefers-reduced-motion:reduce){.paytk{animation:none}}
+
+/* To pay → Request money */
+.duehd{align-items:center}
+.cdb.durq{display:inline-flex;align-items:center;gap:6px;margin:0 auto 0 4px!important;top:0!important;min-height:32px!important;padding:0 12px!important;border-radius:99px;font-size:13px;font-weight:700;color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 10%,transparent)!important;border:1px solid color-mix(in srgb,var(--ac) 40%,transparent)!important}
+:root:not([data-theme=dark]) .cdb.durq{color:var(--tx)!important;background:color-mix(in srgb,var(--tx) 6%,transparent)!important;border-color:color-mix(in srgb,var(--tx) 22%,transparent)!important}
+.duec.pick{cursor:pointer;transition:border-color .25s,box-shadow .25s,background .25s,padding .3s cubic-bezier(.2,.8,.2,1)}
+.duec.pick.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 8px 22px color-mix(in srgb,var(--ac) 16%,transparent)}
+.dupk{flex:none;align-self:center;width:24px;height:24px;border-radius:50%;border:2px solid color-mix(in srgb,var(--tx) 35%,transparent);display:grid;place-items:center;color:transparent;transition:background .2s,border-color .2s,color .2s,transform .3s cubic-bezier(.3,1.6,.5,1);animation:frin .3s both}
+.duec.on .dupk{background:var(--ac);border-color:var(--ac);color:var(--on,#111);transform:scale(1.1)}
+.durqd{background:color-mix(in srgb,var(--ac) 14%,transparent)!important;color:var(--ac)!important}
+:root:not([data-theme=dark]) .durqd{color:var(--tx)!important;background:color-mix(in srgb,var(--tx) 8%,transparent)!important}
+.rqsbar{position:sticky;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:12px;margin-top:4px;padding:10px 10px 10px 12px;border-radius:99px;background:var(--sf);border:1px solid var(--ac);box-shadow:0 10px 30px rgba(0,0,0,.45);animation:frin .35s cubic-bezier(.2,.8,.2,1) both}
+.rqsx{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid color-mix(in srgb,var(--tx) 18%,transparent);background:color-mix(in srgb,var(--tx) 7%,transparent);color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0}
+.rqsn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.rqsn b{font-size:16px;font-variant-numeric:tabular-nums}
+.rqsn span{font-size:12.5px;color:var(--mu)}
+.btn.rqsgo{flex:none;width:auto;margin:0!important;min-height:42px;padding:0 22px;border-radius:99px;font-size:15px;transition:opacity .2s}
+.btn.rqsgo:disabled{opacity:.4}
+.rqtot{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:2px 0 12px}
+.rqtot b{font-size:32px;font-weight:800;letter-spacing:-.01em}
+.rqtot span{color:var(--mu);font-size:14px}
+.rqits{max-height:168px;overflow-y:auto;border-radius:14px;border:1px solid var(--ln);background:color-mix(in srgb,var(--tx) 3%,transparent);padding:2px 12px;margin-bottom:6px}
+.rqit{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0}
+.rqit+.rqit{border-top:1px solid var(--ln)}
+.rqit span{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.rqit b{font-size:14.5px}
+.rqit i{font-style:normal;font-size:12.5px;color:var(--mu)}
+.rqit em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.rqwho{display:flex;flex-wrap:wrap;gap:8px}
+.rqp{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:99px;border:1px solid color-mix(in srgb,var(--tx) 18%,transparent);background:color-mix(in srgb,var(--tx) 5%,transparent);color:var(--tx);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.rqp .favi{width:30px;height:30px;font-size:14px}
+.rqp.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);box-shadow:0 0 0 1px var(--ac)}
+.frits{display:flex;flex-direction:column;gap:2px;margin:4px 0 2px;font-size:13px}
+.frits i{font-style:normal;display:flex;justify-content:space-between;gap:10px;color:var(--mu)}
+.frits i b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:380px){.cdb.durq{padding:0 10px!important;font-size:12.5px}.btn.rqsgo{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.dupk,.rqsbar{animation:none}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3746,11 +3783,11 @@ function reqNotes(){if(!inFam()||!SBU)return [];const out=[];FREQ.forEach(r=>{co
     else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='suggested')N('💳',`Use ${shortCard((d.sug||{}).card)} for ${rsF(d.amt)}`,`${o} suggested it${at?' for'+at:''}${rp}`,'See it',`${o} suggested a card`,'Use '+(shortCard(sg.card||'')||'another card'),rq,cardById(sg.cid)||null);
     else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='approved')N('✅',`${rsF(d.amt)}${at} · Approved`,`${cd}${rp}`,'See it',`${o} approved`,cd,rq);
     else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='declined')N('❌',`${rsF(d.amt)}${at} · Declined`,`${cd}${rp}`,'See it',`${o} declined`,cd,rq);
-    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='open')N('💸',`${o} requested ${rsF(d.amt)}`,`Pay to ${cd}${d.note?' · “'+d.note+'”':''}`,'Pay now',`${o} requested money`,'Pay to '+cd,d.note?'“'+d.note+'”':'');
+    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='open'){const n=(d.items||[]).length,pt=n&&!d.card?`For ${n} spend${n>1?'s':''}`:'Pay to '+cd;N('💸',`${o} requested ${rsF(d.amt)}`,`${pt}${d.note?' · “'+d.note+'”':''}`,'Pay now',`${o} requested money`,pt,d.note?'“'+d.note+'”':'')}
     else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='paid')N('💰',`${o} paid ${rsF(d.amt)}`,`To ${cd} · Check it arrived`,'Confirm',`${o} paid you`,'To '+cd,'Check it arrived');
     else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='confirmed')N('✅',`Payment confirmed · ${rsF(d.amt)}`,`${cd} · All settled`,'See it',`${o} confirmed your payment`,cd,'All settled')});return out}
 function reqPush(id){if(!SB||!id)return;try{SB.functions.invoke('push',{body:{op:'send',id}}).catch(()=>{})}catch(e){}}
-async function reqDo(id,st,okMsg){const rr=$('rr-'+id),reply=rr?(rr.value||'').trim():'';const r=await famCall('req_update',{p_id:id,p_status:st,p_reply:reply||null},okMsg);if(r){reqPush(id);await reqLoad();render()}}
+async function reqDo(id,st,okMsg){const rr=$('rr-'+id),reply=rr?(rr.value||'').trim():'';const q0=FREQ.find(x=>x.id===id);const r=await famCall('req_update',{p_id:id,p_status:st,p_reply:reply||null},okMsg);if(r){if(st==='confirmed'&&q0&&q0.kind==='pay'&&frMine(q0)){let ch=0;((q0.data||{}).items||[]).forEach(i=>{if(i.u)return;const e=S.hist.find(h=>h.id===i.id);if(e&&e.pay==='due'){e.pay='paid';e.paidAt=Date.now();ch=1}});if(ch)save()}reqPush(id);await reqLoad();render()}}
 /* spends: every member's history goes to family_tx so the head can see it */
 async function txSync(){if(!SB||!SBU||!inFam())return;const uid=SBU.id,fid=FAM.family.id;
   if(!TXS){const {data,error}=await SB.from('family_tx').select('id,data').eq('user_id',uid);if(error)return;TXS={};(data||[]).forEach(r=>TXS[r.id]=JSON.stringify(r.data));txMerge(data);TXPULL=Date.now()}
@@ -3821,7 +3858,7 @@ function reqCard(r){const d=r.data||{},o=frOther(r),mine=frMine(r),hd=isHead(),s
     else if(mine&&st==='paid')acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','open','Sent back. They’ll check the payment.')">Not received</button><button type="button" class="btn famgo" onclick="reqDo('${r.id}','confirmed','Confirmed.')">Confirm</button></div>`;
     else if(mine&&open)acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','cancelled','Request cancelled.')">Cancel</button></div>`}
   const done=!acts&&!(r.kind==='pay'&&st==='paid'&&!mine);
-  const pend=rqPend(r);return `<div class="frq st-${st}${done?' done':''}${pend?' pend':''}" data-rq="${r.id}"><div class="frqh">${c?`<div class="pp3d frc3${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" style="--cc:${glowOf(c)}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`:''}<div class="frqb"><span class="frtop">${top}</span><b class="framt">${rsF(d.amt)}${d.m?` <i>at ${esc(d.m)}</i>`:''}</b><span class="frsub">${esc(d.card||'')}${d.note?' · “'+esc(d.note)+'”':''}</span>${d.sug?`<span class="frsub">Suggested: <b>${esc(shortCard(d.sug.card))}</b></span>`:''}${r.reply?`<span class="frrepl">“${esc(r.reply)}”</span>`:''}<span class="frchip">${(RQST[r.kind]||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div></div>${acts}</div>`}
+  const pend=rqPend(r);return `<div class="frq st-${st}${done?' done':''}${pend?' pend':''}" data-rq="${r.id}"><div class="frqh">${c?`<div class="pp3d frc3${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" style="--cc:${glowOf(c)}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`:''}<div class="frqb"><span class="frtop">${top}</span><b class="framt">${rsF(d.amt)}${d.m?` <i>at ${esc(d.m)}</i>`:''}</b><span class="frsub">${esc(d.card||((d.items||[]).length?d.items.length+' spends':''))}${d.note?' · “'+esc(d.note)+'”':''}</span>${(d.items||[]).length?`<span class="frits">${d.items.slice(0,4).map(i=>`<i><span>${esc(i.m)}</span><b>${rsF(i.amt)}</b></i>`).join('')}${d.items.length>4?`<i class="more"><span>+${d.items.length-4} more</span></i>`:''}</span>`:''}${d.sug?`<span class="frsub">Suggested: <b>${esc(shortCard(d.sug.card))}</b></span>`:''}${r.reply?`<span class="frrepl">“${esc(r.reply)}”</span>`:''}<span class="frchip">${(RQST[r.kind]||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div></div>${acts}</div>`}
 function famReqHTML(){const todo=reqTodo(),ids=new Set(todo.map(r=>r.id)),rest=FREQ.filter(r=>!ids.has(r.id)),live=rest.filter(r=>r.status==='open'||r.status==='paid'),old=rest.filter(r=>!(r.status==='open'||r.status==='paid')).slice(0,S.frAll?30:4);
   let h='';if(isHead())h+=`<button type="button" class="btn famreqb" onclick="famPayReq()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Request money</button>`;
   if(todo.length)h+=`<h2 class="hs">Needs you <span class="frn">${todo.length}</span></h2><div class="box frbox">${todo.map(reqCard).join('')}</div>`;
@@ -4041,11 +4078,49 @@ function famPayOpen(u,id){if(u===SBU.id)return payOpen(id,'pay');PAY={id,stage:'
 let FHRT=0;function fhLive(){clearTimeout(FHRT);FHRT=setTimeout(async()=>{await fhLoad();const ch=await txPull();
   if((S.tab==='history'||S.tab==='home')&&!document.querySelector('.popbg,.wscr')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()},400)}
 /* To pay: one tidy row per spend, with whose spend it is */
-function dueRow(e,cn){const c=entCard(e),o=famOf(e),u=e.__u&&!e.__mine?e.__u:'',lt=u?(me().later2||{})[u+'|'+e.id]:e.later,act=canAct(e);
-  return `<div class="duec${lt&&lt<=Date.now()?' late':''}"><div class="ducard"><div class="ducin">${c?gv3d(c):''}</div></div>
+/* To pay → Request money: pick one or more spends and ask a family member to pay for them */
+let RQS=null;
+const RQSI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>';
+const canRq=()=>!!(inFam()&&SBU&&(FAM.members||[]).some(x=>x.user_id!==SBU.id));
+const rqKey=e=>(e.__u&&!e.__mine?e.__u:'')+'|'+e.id;
+const rqDue=()=>histAll().filter(e=>e.pay==='due'&&e.amt>0);
+const rqPicked=()=>RQS?rqDue().filter(e=>RQS.ids[rqKey(e)]):[];
+/* spends already in a request that is still open */
+function rqAsked(e){if(!inFam()||!SBU)return null;const k=rqKey(e);const r=FREQ.find(r=>r.kind==='pay'&&r.from_id===SBU.id&&(r.status==='open'||r.status==='paid')&&((r.data||{}).items||[]).some(i=>(i.u||'')+'|'+i.id===k));return r?famMem(r.to_id)||{name:'Someone'}:null}
+function rqsStart(){RQS={ids:{}};render()}
+function rqsStop(){RQS=null;render()}
+function rqsAll(){if(!RQS)return;const L=rqDue(),all=L.every(e=>RQS.ids[rqKey(e)]);RQS.ids={};if(!all)L.forEach(e=>RQS.ids[rqKey(e)]=1);document.querySelectorAll('.duec[data-rk]').forEach(el=>{const on=!!RQS.ids[el.dataset.rk];el.classList.toggle('on',on);el.setAttribute('aria-checked',on)});rqsBar()}
+function rqsTog(el){if(!RQS)return;const k=el.dataset.rk;if(RQS.ids[k])delete RQS.ids[k];else RQS.ids[k]=1;const on=!!RQS.ids[k];el.classList.toggle('on',on);el.setAttribute('aria-checked',on);hap&&hap();rqsBar()}
+function rqsBarHTML(){const L=rqPicked(),t=L.reduce((a,e)=>a+(+e.amt||0),0);
+  return `<div class="rqsbar" id="rqsbar"><button type="button" class="rqsx" onclick="rqsStop()" aria-label="Cancel">${NTXI}</button><div class="rqsn"><b>${L.length?inr2(t):'Pick spends'}</b><span>${L.length?L.length+(L.length>1?' spends':' spend')+' selected':'Tap the ones to ask for'}</span></div><button type="button" class="btn rqsgo" onclick="rqsOpen()"${L.length?'':' disabled'}>Request</button></div>`}
+function rqsBar(){const b=$('rqsbar');if(b)b.outerHTML=rqsBarHTML()}
+function rqsOpen(){const L=rqPicked();if(!L.length)return;const ms=(FAM.members||[]).filter(x=>x.user_id!==SBU.id),t=L.reduce((a,e)=>a+(+e.amt||0),0);
+  const us=[...new Set(L.map(e=>e.__u&&!e.__mine?e.__u:''))],to=us.length===1&&us[0]&&ms.some(x=>x.user_id===us[0])?us[0]:(ms.length===1?ms[0].user_id:'');
+  const cids=[...new Set(L.map(e=>{const c=entCard(e);return e.cid||(c&&c.id)||''}))],one=cids.length===1?cids[0]:'',m=me();
+  const upi=(one&&(upiOf(one)||((m.ppupi||{})[one])))||m.rqupi||'';RQS.to=to;
+  const d=document.createElement('div');d.className='popbg';d.id='rqov';d.onclick=e=>{if(e.target===d)fxClose(d)};
+  d.innerHTML=`<div class="popbox rqbox" role="dialog" aria-modal="true" aria-labelledby="rqt"><div class="poph"><span></span><b id="rqt">Request money</b>${popX("fxClose($('rqov'))")}</div>
+    <div class="rqtot"><b>${inr2(t)}</b><span>${L.length} spend${L.length>1?'s':''}</span></div>
+    <div class="rqits">${L.map(e=>{const c=entCard(e);return `<div class="rqit"><span><b>${esc(e.m)}</b><i>${esc(shortCard(c?cname(c):e.card||''))} · ${esc(e.d||'')}</i></span><em>${inr2(e.amt)}</em></div>`}).join('')}</div>
+    <label id="rqwl">Ask</label><div class="rqwho" role="radiogroup" aria-labelledby="rqwl">${ms.map(x=>`<button type="button" role="radio" class="rqp${x.user_id===to?' on':''}" aria-checked="${x.user_id===to}" data-u="${x.user_id}" onclick="rqsWho(this)">${avi(x)}<span>${esc(fnm(x))}</span></button>`).join('')}</div>
+    <label for="rqu">UPI ID they should pay to</label><input type="text" id="rqu" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. name@okhdfcbank" value="${esc(upi)}">
+    <label for="rqn">Note (optional)</label><input type="text" id="rqn" maxlength="80" placeholder="e.g. Groceries this week" autocomplete="off">
+    <p class="err" id="rqe" role="alert"></p><button type="button" class="btn" id="rqgo" style="margin-top:10px" onclick="rqsSend()">${rqsLbl()}</button></div>`;document.body.appendChild(d)}
+function rqsLbl(){const x=RQS&&RQS.to&&famMem(RQS.to);return x?'Send request to '+esc(fnm(x)):'Send request'}
+function rqsWho(b){RQS.to=b.dataset.u;document.querySelectorAll('#rqov .rqp').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});err('','rqe');const g=$('rqgo');if(g)g.innerHTML=rqsLbl()}
+async function rqsSend(){if(!RQS)return;const L=rqPicked(),uid=RQS.to,upi=($('rqu').value||'').trim();if(!L.length)return;
+  if(!uid)return err('Pick who to ask.','rqe');if(!/^[\w.\-]{2,}@[a-z][a-z0-9]{1,}$/i.test(upi))return err('Enter the UPI ID they should pay to, like name@bank.','rqe');
+  const cids=[...new Set(L.map(e=>{const c=entCard(e);return e.cid||(c&&c.id)||''}))],one=cids.length===1?cardById(cids[0])||entCard(L[0]):null,amt=Math.round(L.reduce((a,e)=>a+(+e.amt||0),0)*100)/100;
+  const items=L.slice(0,40).map(e=>{const c=entCard(e);return {id:e.id,u:e.__u&&!e.__mine?e.__u:'',m:String(e.m||'').slice(0,40),amt:+e.amt,card:shortCard(c?cname(c):e.card||'').slice(0,40)}});
+  const b=$('rqgo');b.disabled=true;b.textContent='Sending…';
+  const id=await famCall('req_pay',{p_user:uid,p_data:{amt,cid:one?one.id:'',card:one?cname(one):'',upi,note:($('rqn').value||'').trim().slice(0,80),items}});
+  if(!id){b.disabled=false;b.innerHTML='Try again';return}const m=me();m.rqupi=upi;save();
+  reqPush(id);fxClose($('rqov'));RQS=null;await reqLoad();render();toast('Request sent to '+fnm(famMem(uid))+'.')}
+function dueRow(e,cn){const c=entCard(e),o=famOf(e),u=e.__u&&!e.__mine?e.__u:'',lt=u?(me().later2||{})[u+'|'+e.id]:e.later,act=canAct(e)&&!RQS,rk=rqKey(e),ask=rqAsked(e);
+  return `<div class="duec${lt&&lt<=Date.now()?' late':''}${RQS?' pick'+(RQS.ids[rk]?' on':''):''}"${RQS?` data-rk="${esc(rk)}" role="checkbox" tabindex="0" aria-checked="${!!RQS.ids[rk]}" onclick="rqsTog(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rqsTog(this)}"`:''}>${RQS?'<span class="dupk" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':''}<div class="ducard"><div class="ducin">${c?gv3d(c):''}</div></div>
     <div class="dutx"><div class="dut"><b class="dum">${esc(e.m)}</b><b class="duamt">${inr2(e.amt)}</b></div>
       <div class="dumeta">${o?`<span class="duwho">${avi(o)}<i>${esc(e.__mine?'You':fnm(o))}</i></span>`:''}<span class="dusub">${esc(shortCard(cn(e)))} · ${esc(entDT(e))}</span></div>
-      ${lt?`<span class="dulat">⏰ ${lt<=Date.now()?'Due now':laterLbl(lt)}</span>`:''}
+      ${lt?`<span class="dulat">⏰ ${lt<=Date.now()?'Due now':laterLbl(lt)}</span>`:''}${ask?`<span class="dulat durqd">Requested from ${esc(fnm(ask))}</span>`:''}
       ${act?`<div class="duact"><button type="button" class="btn dupay" onclick="${u?`famPayOpen('${u}','${e.id}')`:`payOpen('${e.id}','pay')`}">Pay ${inr2(e.amt)}</button><button type="button" class="cdb duok" aria-label="Mark as paid" onclick="${u?`famMark('${u}','${e.id}',true)`:`markPaid('${e.id}',true)`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Paid</button></div>`:''}</div></div>`}
 
 /* serious confirm for leaving, deleting a family or removing someone: explains everything, 10-second countdown */
@@ -4799,7 +4874,7 @@ function pkStag(m){if(calm())return;const a=$('app'),sec=a&&a.querySelector('.pk
   L.push(...after);let k=0;
   L.forEach(e=>{if(!e.offsetHeight)return;e.style.setProperty('--sd',Math.min(k++,9)*70+'ms');e.classList.remove('stg');void e.offsetWidth;e.classList.add('stg')});
   clearTimeout(pkStag.t);pkStag.t=setTimeout(()=>document.querySelectorAll('#app .stg').forEach(e=>e.classList.remove('stg')),9*70+700)}
-function tab(t){if((t==='help'||t==='contact')&&S.tab!=='help'&&S.tab!=='contact')S.hpPrev=S.tab;if(t==='scan'&&S.tab==='scan'&&!S.scan&&!document.getElementById('stut')){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});if(!CAMS)camToggle();return}if(t==='scan'&&S.tab==='scan'&&S.scan){scanReset();setTimeout(()=>{if(!CAMS)camToggle()},250);return}clearCd();stopCam();if(t!=='pick')S.tryIt=0;if(t==='pick'&&S.tab!=='pick')PKST='in';S.tab=t;save();render();pageIn();if(MENUTABS.includes(t))setTimeout(pendSeen,450,t);if(t==='scan'&&!me().scanTut)setTimeout(stutOpen,250)}
+function tab(t){if((t==='help'||t==='contact')&&S.tab!=='help'&&S.tab!=='contact')S.hpPrev=S.tab;if(t==='scan'&&S.tab==='scan'&&!S.scan&&!document.getElementById('stut')){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});if(!CAMS)camToggle();return}if(t==='scan'&&S.tab==='scan'&&S.scan){scanReset();setTimeout(()=>{if(!CAMS)camToggle()},250);return}clearCd();stopCam();RQS=null;if(t!=='pick')S.tryIt=0;if(t==='pick'&&S.tab!=='pick')PKST='in';S.tab=t;save();render();pageIn();if(MENUTABS.includes(t))setTimeout(pendSeen,450,t);if(t==='scan'&&!me().scanTut)setTimeout(stutOpen,250)}
 function resetForm(){clearCd();S.ad=null;S.pur=null;S.q='';S.iq='';S.eff='';S.useOther=false;S.other={n:'',c:'',mcc:''};S.oerr='';S.amt='';S.amtUsed=0;S.res=null;S.note='';S.saved=false;S.sel=0;S.ipop=null;S.form={m:'Swiggy',ch:'online',c:'Food Delivery'};PKST='in';save();render();window.scrollTo({top:0});const q=$('mq');if(q)q.focus()}
 function setCh(v){clearCd();S.form.ch=v;S.res=null;save();render()}
 /* ---------- confidence: how sure Picker is about the code (MCC) the bank will see ----------
@@ -6103,7 +6178,7 @@ function historyTab(){const all=histAll(),months=histMonths(),cur=months[months.
   const rng=S.hr==='6'?'6':'m',MD=rng==='m'?monthDaily(all,cn,colN):null;
   const chart=MD?MD.chart:halftoneChart(names.map((n,i)=>({n,col:colN(n),v:months.map(k=>(byM[k][n]||{v:0}).v)})),months,sel,mx);
   const brk=selRows.length?selRows.map(x=>`<div class="brow"><span class="sw2" style="background:${x.col}"></span><span class="bn">${esc(x.n)}</span><span class="bv">${inr2(x.v)}</span><span class="bp mu">${Math.round(x.v/selT*100)}%</span></div>`).join(''):'<p class="mu" style="margin:6px 0 0">No spend recorded in '+mLab(sel,1)+'.</p>';
-  const dueH=due.length?`<div class="duehd"><h3 class="hs">To pay</h3><span class="duetot">${inr2(dueT)}</span></div><div class="duel">${due.map(e=>dueRow(e,cn)).join('')}</div>`:'';
+  if(RQS&&!canRq())RQS=null;const dueH=due.length?`<div class="duehd"><h3 class="hs">To pay</h3>${canRq()?`<button type="button" class="cdb durq" onclick="${RQS?'rqsAll()':'rqsStart()'}">${RQS?'Select all':RQSI+'Request money'}</button>`:''}<span class="duetot">${inr2(dueT)}</span></div><div class="duel${RQS?' rqson':''}">${due.map(e=>dueRow(e,cn)).join('')}${RQS?rqsBarHTML():''}</div>`:'';
   const cards=[...new Set([...all,...ppl].map(cn))],fc=S.hc&&cards.includes(S.hc)?S.hc:'',fs=S.hs||'all';
   let list=all.filter(e=>(!fc||cn(e)===fc)&&(fs==='all'||(fs==='due'?e.pay==='due'&&e.amt>0:e.pay==='paid')));
   if(fs!=='due')list=list.concat(ppl.filter(e=>!fc||cn(e)===fc)).sort((a,b)=>b.ts-a.ts);
