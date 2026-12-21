@@ -3132,6 +3132,30 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 .frits i b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
 @media (max-width:380px){.cdb.durq{padding:0 10px!important;font-size:12.5px}.btn.rqsgo{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){.dupk,.rqsbar{animation:none}}
+
+/* money requests on the Family page: reads like a normal notification */
+.frq.frp{padding:14px!important}
+.frph{display:flex;align-items:center;gap:12px}
+.frph .favi{flex:none;width:44px;height:44px;font-size:18px}
+.frpt{min-width:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.frpt p{margin:0;font-size:16px;line-height:1.3;color:var(--mu)}
+.frpt p b{color:var(--tx);font-weight:800}
+.frpt .frchip{margin:0}
+.frpn{margin:10px 0 0;font-size:13.5px;color:var(--mu)}
+.frpl{margin-top:12px;border-radius:14px;background:color-mix(in srgb,var(--tx) 4%,transparent);padding:2px 12px}
+.frpi{display:flex;align-items:center;gap:12px;padding:9px 0}
+.frpi+.frpi{border-top:1px solid var(--ln)}
+.frlg{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
+:root:not([data-theme=dark]) .frlg{color:var(--tx);background:color-mix(in srgb,var(--tx) 7%,transparent);border-color:color-mix(in srgb,var(--tx) 18%,transparent)}
+.frpi b{flex:1;min-width:0;font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.frpi em{flex:none;font-style:normal;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.frpi.more b,.frpi.more em{color:var(--mu);font-weight:600}
+.btn.frpay{margin:12px 0 0!important;min-height:46px}
+.frp .frrepl{display:block;margin-top:8px}
+.rqpw{display:flex;justify-content:center;margin:4px 0 2px}
+.rqpw .favi{width:56px;height:56px;font-size:22px}
+.rqpbox .frupi{text-align:left;margin-bottom:14px}
+.rqpbox .paywith{margin-bottom:8px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -3783,7 +3807,7 @@ function reqNotes(){if(!inFam()||!SBU)return [];const out=[];FREQ.forEach(r=>{co
     else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='suggested')N('💳',`Use ${shortCard((d.sug||{}).card)} for ${rsF(d.amt)}`,`${o} suggested it${at?' for'+at:''}${rp}`,'See it',`${o} suggested a card`,'Use '+(shortCard(sg.card||'')||'another card'),rq,cardById(sg.cid)||null);
     else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='approved')N('✅',`${rsF(d.amt)}${at} · Approved`,`${cd}${rp}`,'See it',`${o} approved`,cd,rq);
     else if(r.kind==='review'&&r.from_id===SBU.id&&r.status==='declined')N('❌',`${rsF(d.amt)}${at} · Declined`,`${cd}${rp}`,'See it',`${o} declined`,cd,rq);
-    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='open'){const n=(d.items||[]).length,pt=n&&!d.card?`For ${n} spend${n>1?'s':''}`:'Pay to '+cd;N('💸',`${o} requested ${rsF(d.amt)}`,`${pt}${d.note?' · “'+d.note+'”':''}`,'Pay now',`${o} requested money`,pt,d.note?'“'+d.note+'”':'')}
+    else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='open'){const n=(d.items||[]).length,pt=n&&!d.card?`For ${n} spend${n>1?'s':''}`:'Pay to '+cd;N('‼️',`${o} requested ${rsF(d.amt)}`,`${pt}${d.note?' · “'+d.note+'”':''}`,'Pay now',`${o} requested money`,pt,d.note?'“'+d.note+'”':'')}
     else if(r.kind==='pay'&&r.from_id===SBU.id&&r.status==='paid')N('💰',`${o} paid ${rsF(d.amt)}`,`To ${cd} · Check it arrived`,'Confirm',`${o} paid you`,'To '+cd,'Check it arrived');
     else if(r.kind==='pay'&&r.to_id===SBU.id&&r.status==='confirmed')N('✅',`Payment confirmed · ${rsF(d.amt)}`,`${cd} · All settled`,'See it',`${o} confirmed your payment`,cd,'All settled')});return out}
 function reqPush(id){if(!SB||!id)return;try{SB.functions.invoke('push',{body:{op:'send',id}}).catch(()=>{})}catch(e){}}
@@ -3852,13 +3876,23 @@ function reqCard(r){const d=r.data||{},o=frOther(r),mine=frMine(r),hd=isHead(),s
   if(r.kind==='review'){top=mine?`You asked ${esc(fnm(o))}`:`${esc(fnm(o))} is asking`;
     if(!mine&&open)acts=`<input type="text" class="frrep" id="rr-${r.id}" maxlength="200" placeholder="Reply (optional)" autocomplete="off"><div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','declined','Declined.')">Decline</button><button type="button" class="btn famgo" onclick="reqDo('${r.id}','approved','Approved.')">Approve</button></div>`;
     else if(mine&&open)acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','cancelled','Request cancelled.')">Cancel</button></div>`}
-  else{top=mine?`You asked ${esc(fnm(o))} for`:`${esc(fnm(o))} requested`;
-    if(!mine&&open){const q='pa='+encodeURIComponent(d.upi||'')+'&pn='+encodeURIComponent(d.card||'Card')+'&am='+Number(d.amt).toFixed(2)+'&cu=INR'+(d.note?'&tn='+encodeURIComponent(String(d.note).slice(0,40)):'');
-      acts=`<div class="frupi"><span>UPI ID</span><b>${esc(d.upi||'')}</b><button type="button" class="cdb" onclick="try{navigator.clipboard.writeText('${esc(d.upi||'')}');toast('UPI ID copied.')}catch(e){}">Copy</button></div>${upiApps(q)}<button type="button" class="btn" style="margin-top:10px" onclick="reqDo('${r.id}','paid','Marked as paid. ${esc(fnm(o))} will confirm.')">I’ve paid ${rsF(d.amt)}</button>`}
+  else{if(!mine&&open)acts=`<button type="button" class="btn frpay" onclick="rqPayOpen('${r.id}')">Pay ${rsF(d.amt)}</button>`;
     else if(mine&&st==='paid')acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','open','Sent back. They’ll check the payment.')">Not received</button><button type="button" class="btn famgo" onclick="reqDo('${r.id}','confirmed','Confirmed.')">Confirm</button></div>`;
-    else if(mine&&open)acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','cancelled','Request cancelled.')">Cancel</button></div>`}
+    else if(mine&&open)acts=`<div class="fambt"><button type="button" class="cdb" onclick="reqDo('${r.id}','cancelled','Request cancelled.')">Cancel</button></div>`;
+    const its=(d.items||[]).length?d.items:[{m:shortCard(d.card||'')||'Card bill',amt:d.amt}],sh=its.slice(0,5),A=`<b>${rsF(d.amt)}</b>`,N=`<b>${esc(fnm(o))}</b>`;
+    const line=mine?(st==='paid'?`${N} paid ${A}`:st==='confirmed'?`${N} paid you ${A}`:`You asked ${N} for ${A}`):(st==='confirmed'?`You paid ${N} ${A}`:`${N} requested ${A}`);
+    return `<div class="frq frp st-${st}${acts||(st==='paid'&&!mine)?'':' done'}${rqPend(r)?' pend':''}" data-rq="${r.id}"><div class="frph">${avi(o)}<div class="frpt"><p>${line}</p><span class="frchip">${(RQST.pay||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div></div>
+      ${d.note?`<p class="frpn">“${esc(d.note)}”</p>`:''}<div class="frpl">${sh.map(i=>`<div class="frpi"><span class="frlg" aria-hidden="true">${esc(String(i.m||'?').trim().charAt(0).toUpperCase())}</span><b>${esc(i.m)}</b><em>${rsF(i.amt)}</em></div>`).join('')}${its.length>5?`<div class="frpi more"><span class="frlg" aria-hidden="true">+</span><b>${its.length-5} more</b><em>${rsF(its.slice(5).reduce((x,i)=>x+(+i.amt||0),0))}</em></div>`:''}</div>${r.reply?`<span class="frrepl">“${esc(r.reply)}”</span>`:''}${acts}</div>`}
   const done=!acts&&!(r.kind==='pay'&&st==='paid'&&!mine);
   const pend=rqPend(r);return `<div class="frq st-${st}${done?' done':''}${pend?' pend':''}" data-rq="${r.id}"><div class="frqh">${c?`<div class="pp3d frc3${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" style="--cc:${glowOf(c)}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`:''}<div class="frqb"><span class="frtop">${top}</span><b class="framt">${rsF(d.amt)}${d.m?` <i>at ${esc(d.m)}</i>`:''}</b><span class="frsub">${esc(d.card||((d.items||[]).length?d.items.length+' spends':''))}${d.note?' · “'+esc(d.note)+'”':''}</span>${(d.items||[]).length?`<span class="frits">${d.items.slice(0,4).map(i=>`<i><span>${esc(i.m)}</span><b>${rsF(i.amt)}</b></i>`).join('')}${d.items.length>4?`<i class="more"><span>+${d.items.length-4} more</span></i>`:''}</span>`:''}${d.sug?`<span class="frsub">Suggested: <b>${esc(shortCard(d.sug.card))}</b></span>`:''}${r.reply?`<span class="frrepl">“${esc(r.reply)}”</span>`:''}<span class="frchip">${(RQST[r.kind]||{})[st]||st} · ${ntAgo(Date.parse(r.updated_at))}</span></div></div>${acts}</div>`}
+/* paying a money request: UPI ID and apps open in their own pop-up */
+function rqPayOpen(id){const r=FREQ.find(x=>x.id===id);if(!r)return;const d=r.data||{},o=frOther(r),q='pa='+encodeURIComponent(d.upi||'')+'&pn='+encodeURIComponent(o.name||'PiKa')+'&am='+Number(d.amt).toFixed(2)+'&cu=INR';
+  const v=document.createElement('div');v.className='popbg';v.id='rpov';v.onclick=e=>{if(e.target===v)fxClose(v)};
+  v.innerHTML=`<div class="popbox paybox rqpbox" role="dialog" aria-modal="true" aria-labelledby="rpt"><div class="poph"><span></span><b id="rpt">Pay ${esc(fnm(o))}</b>${popX("fxClose($('rpov'))")}</div>
+    <div class="rqpw">${avi(o)}</div><div class="payamt">${rsF(d.amt)}</div>
+    <div class="frupi"><span>UPI ID</span><b>${esc(d.upi||'')}</b><button type="button" class="cdb" onclick="try{navigator.clipboard.writeText('${esc(d.upi||'')}');toast('UPI ID copied.')}catch(e){}">Copy</button></div>
+    <div class="paywith">Pay with</div>${upiApps(q)}
+    <button type="button" class="btn" style="margin-top:14px" onclick="fxClose($('rpov'));reqDo('${r.id}','paid','Marked as paid. ${esc(fnm(o))} will confirm.')">I’ve paid ${rsF(d.amt)}</button></div>`;document.body.appendChild(v)}
 function famReqHTML(){const todo=reqTodo(),ids=new Set(todo.map(r=>r.id)),rest=FREQ.filter(r=>!ids.has(r.id)),live=rest.filter(r=>r.status==='open'||r.status==='paid'),old=rest.filter(r=>!(r.status==='open'||r.status==='paid')).slice(0,S.frAll?30:4);
   let h='';if(isHead())h+=`<button type="button" class="btn famreqb" onclick="famPayReq()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Request money</button>`;
   if(todo.length)h+=`<h2 class="hs">Needs you <span class="frn">${todo.length}</span></h2><div class="box frbox">${todo.map(reqCard).join('')}</div>`;
@@ -4993,7 +5027,7 @@ function profBody(m){return `<div class="pf"><button type="button" class="av avb
   <button class="btn" style="margin:0" onclick="logout()">Log out</button><p class="mu" style="text-align:center;font-size:12px;margin:12px 0 0">PiKa Miles · version 189</p>
   <h2 class="hi" style="margin-top:24px">${SI('palette')}Appearance</h2><div class="seg" role="group" aria-label="Theme"><button type="button" class="${themeCur()==='light'?'on':''}" aria-pressed="${themeCur()==='light'}" onclick="setTheme('light')">Light</button><button type="button" class="${themeCur()==='dark'?'on':''}" aria-pressed="${themeCur()==='dark'}" onclick="setTheme('dark')">Dark</button></div><p class="mu" style="margin-top:6px">Applies to this device.</p>
   ${ON?`<h2 class="hi" style="margin-top:24px">${SI('key')}Account</h2><p class="mu" style="margin:0 0 10px">Signed in as <b>${esc(m.email||'')}</b></p><button class="btn ghost" style="margin-top:4px" onclick="sbResetMe()">Email me a password reset link</button>`:`<h2 class="hi" style="margin-top:24px">${SI('key')}Change password</h2><label for="cp" style="margin-top:0">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button class="btn ghost" style="margin-top:4px" onclick="chgPw()">Update password</button>`}
-  <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px"><label for="nosw" class="tglab">Add a remark to<br>UPI payments<small class="mu" style="display:block;font-weight:400">When paying a card bill, fills in the date, time and spend details where the UPI app allows it</small></label><input type="checkbox" role="switch" id="nosw" class="sw" ${m.upiNote!==false?'checked':''} onchange="me().upiNote=this.checked;save();toast(this.checked?'UPI remarks are on.':'UPI remarks are off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
+  <h2 class="hi" style="margin-top:24px">${SI('card')}Repayment</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="plsw" class="tglab">Show "Pay card later"<br>after you confirm a spend</label><input type="checkbox" role="switch" id="plsw" class="sw" ${m.payLater!==false?'checked':''} onchange="me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')"></div><p class="mu" style="margin-top:6px">Set each card's UPI ID in the card's settings (gear icon in the menu).</p>
   ${ON?pinSecHTML():`<h2 class="hi" style="margin-top:24px">${SI('finger')}${esc(bioLabel())}</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><label for="bsw" style="margin:0">Log in with ${esc(BIOK.l)}</label><input type="checkbox" role="switch" id="bsw" class="sw" ${m.bio?'checked':''} onchange="bioTog(this)"></div><p class="mu" style="margin-top:6px">Off by default. Works on this device only. Saved card numbers still ask for your password.${bioOK?'':' This browser did not confirm support, but you can still try.'}</p>`}
   ${!SH.on||SH.admin?`<h2 class="hi" style="margin-top:24px">${SI('db')}App data and backup</h2><button class="btn ghost" style="margin-top:0" onclick="S.editId='__data';S.dm=null;renderSide()">Export or import app data</button>`:''}
   <button class="btn ghost dngo" style="margin-top:28px" onclick="delOpen('me')">Delete my profile</button><button class="btn ghost dng" style="margin-top:12px" onclick="delOpen('all')">Delete everything on this phone</button><button class="btn ghost" style="margin-top:12px" onclick="closeProfTour()">Replay tour</button>`}
@@ -5875,7 +5909,7 @@ function upiFb(a){const fb=a&&a.dataset.fb;if(!fb)return;if(UPIFB)clearTimeout(U
 const popBk=(js,lab)=>`<button type="button" class="popx popbk" onclick="${js}" aria-label="${lab||'Back'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>`;
 const popX=js=>`<button type="button" class="popx popbk" onclick="${js}" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
 function upiApps(q,on){return `<div class="upia" role="group" aria-label="Pay with a UPI app">${UPIAPPS().map(([n,u,g,tail,fb])=>`<a class="upit" href="${u}${q}${tail||''}"${fb?` data-fb="${fb}"`:''} target="_blank" rel="noopener" onclick="${on||''};upiFb(this)"><span class="upic" aria-hidden="true">${g==='+'?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>':g}</span><span>${esc(n)}</span></a>`).join('')}</div>`}
-function upiQuery(e){const c=entCard(e),pn=c?cname(c):e.card;return 'pa='+encodeURIComponent(upiOf(e.cid||(c&&c.id)))+'&pn='+encodeURIComponent(pn)+'&am='+Number(e.amt).toFixed(2)+'&cu=INR'+(noteOn()?'&tn='+encodeURIComponent(repayNote(e)):'')}
+function upiQuery(e){const c=entCard(e),pn=c?cname(c):e.card;return 'pa='+encodeURIComponent(upiOf(e.cid||(c&&c.id)))+'&pn='+encodeURIComponent(pn)+'&am='+Number(e.amt).toFixed(2)+'&cu=INR'}
 function payRender(){const e=payEnt();if(!e){payClose();return}const c=entCard(e),cid=e.cid||(c&&c.id)||'',nm=c?cname(c):e.card,upi=upiOf(cid);let body='',ttl='';
   const close=popX('payClose()'),upi0=upi,bk=PAY.stage==='ask'?popBk("PAY.stage='pay';payRender()"):(PAY.ed&&upi0?popBk('PAY.ed=false;payRender()'):popBk('payClose()'));
   if(PAY.stage==='done'){ttl='Card marked as used';
@@ -5891,7 +5925,7 @@ function payRender(){const e=payEnt();if(!e){payClose();return}const c=entCard(e
       ${ed?`<label for="pupi" style="margin-top:6px">UPI ID to pay to</label><div style="display:flex;gap:8px"><input type="text" id="pupi" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(upi)}" placeholder="e.g. name@okhdfcbank" style="flex:1;margin:0" onkeydown="if(event.key==='Enter')paySaveUpi()"><button type="button" class="cdb" onclick="paySaveUpi()">Save</button></div><p class="err" id="pupe"></p><p class="mu small">Saved in this card's settings. Use your spare account's UPI ID, or the card's own bill-payment UPI ID.</p>`
       :`<div class="upirow"><span class="mu">to</span><b class="upid">${esc(upi)}</b><button type="button" class="cdb" onclick="payCopy('${esc(upi)}','UPI ID')">Copy</button></div><button type="button" class="lnkb" onclick="PAY.ed=true;payRender()">Edit UPI ID</button>
       <div class="paywith">Pay with</div>${upiApps(upiQuery(e),'PAY.op=true')}
-      ${noteOn()?`<div class="paynote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span>${esc(repayNote(e))}</span></div>`:''}${matchMedia('(pointer:fine)').matches?`<p class="mu small payfine">On a computer? Copy the UPI ID and pay from your phone.</p>`:''}
+      ${matchMedia('(pointer:fine)').matches?`<p class="mu small payfine">On a computer? Copy the UPI ID and pay from your phone.</p>`:''}
       <div class="payask"><b>Back from your UPI app?</b><div class="two"><button type="button" class="btn" onclick="payDone(true)">Yes, I paid</button><button type="button" class="btn ghost" onclick="payLaterPick()">Pay later</button></div>${payLaterHTML()}</div>`}`}
   let d=$('payov');if(!d){d=document.createElement('div');d.id='payov';d.className='popbg payov';d.onclick=ev=>{if(ev.target===d)payClose()};document.body.appendChild(d)}
   d.innerHTML=`<div class="popbox paybox" role="dialog" aria-modal="true" aria-labelledby="payt">${body}</div>`;
@@ -7597,19 +7631,19 @@ function ntEsc(e){if(e.key==='Escape')ntClose()}
 function ntClose(){const d=$('ntov');if(d)d.remove();document.removeEventListener('keydown',ntEsc);const b=document.querySelector('.ntbell');if(b)b.outerHTML=ntBell()}
 /* Admin: notifications */
 /* admin: phone-alert wording with a live iPhone preview */
-const PUSHT0={rv_open:['{name} wants to spend {amt}','{shop} · {card}{note}'],rv_ok:['{amt} at {shop} · Approved ✅','{card}{reply}'],rv_no:['{amt} at {shop} · Declined ❌','{card}{reply}'],rv_sug:['{amt} at {shop} · Use {sug} 💳','Suggested by {name}{reply}'],
-  pay_open:['{name} requested {amt}','Pay to {card}{note}'],pay_paid:['{name} paid {amt}','To {card} · Tap to confirm'],pay_ok:['Payment confirmed: {amt}','{card} · All settled'],pay_back:['{name} hasn’t received {amt}','Check your payment to {card}']};
+const PUSHT0={rv_open:['🙋 {name} wants to spend {amt}','{shop} · {card}{note}'],rv_ok:['{amt} at {shop} · Approved ✅','{card}{reply}'],rv_no:['{amt} at {shop} · Declined ❌','{card}{reply}'],rv_sug:['{amt} at {shop} · Use {sug} 💳','Suggested by {name}{reply}'],
+  pay_open:['‼️ {name} requested {amt}','{what}{note}'],pay_paid:['💰 {name} paid {amt}','Tap to confirm it arrived'],pay_ok:['✅ Payment confirmed: {amt}','All settled'],pay_back:['⚠️ {name} hasn’t received {amt}','Check your payment']};
 const PUSHL={rv_open:['Member asks before a spend','The manager gets this'],rv_ok:['Manager approves','The member gets this'],rv_no:['Manager declines','The member gets this'],rv_sug:['Manager suggests another card','The member gets this'],
   pay_open:['Manager requests money','The member gets this'],pay_paid:['Member marks it paid','The manager gets this'],pay_ok:['Manager confirms the payment','The member gets this'],pay_back:['Manager says “Not received”','The member gets this']};
 let PUSHT={},ADMP=null;
 const pushTpl=k=>(ADMP||PUSHT)[k]||PUSHT0[k];
-function pushFill(t,k){const pay=k.startsWith('pay'),v={name:/^(rv_open|pay_paid)$/.test(k)?'Riya':'Parth',amt:pay?'₹1,200':'₹850',shop:'Swiggy',card:'HDFC Infinia',note:pay?' · “December spends”':' · “Team lunch”',reply:k==='rv_ok'?' · Parth: “Ok, go ahead”':k==='rv_no'?' · Parth: “Not this week”':k==='rv_sug'?' · “Better points here”':'',sug:'Regalia Gold'};
+function pushFill(t,k){const pay=k.startsWith('pay'),v={name:/^(rv_open|pay_paid)$/.test(k)?'Riya':'Parth',amt:pay?'₹1,200':'₹850',shop:'Swiggy',card:'HDFC Infinia',what:'For 3 spends',note:pay?' · “December spends”':' · “Team lunch”',reply:k==='rv_ok'?' · Parth: “Ok, go ahead”':k==='rv_no'?' · Parth: “Not this week”':k==='rv_sug'?' · “Better points here”':'',sug:'Regalia Gold'};
   return String(t||'').replace(/\{(\w+)\}/g,(m,x)=>x in v?v[x]:m)}
 function pushPrevHTML(){return Object.keys(PUSHT0).map((k,i)=>{const [t,b]=pushTpl(k);return `<div class="ipn" style="--i:${i}"><img src="${LOGO}" alt="" class="ipni"><div class="ipnb"><div class="ipnh"><b>${esc(pushFill(t,k))}</b><span>${i?i*3+'m ago':'now'}</span></div><p>${esc(pushFill(b,k))}</p></div></div>`}).join('')}
 function pushEd(k,j,v){if(!ADMP)ADMP=JSON.parse(JSON.stringify(Object.assign({},PUSHT0,PUSHT)));ADMP[k][j]=v;admTouch();const l=$('iplist');if(l){l.innerHTML=pushPrevHTML();l.classList.add('live')}}
 function pushReset(){ADMP=JSON.parse(JSON.stringify(PUSHT0));admTouch();renderAdm();toast('Back to the default wording. Save and publish to keep it.')}
 function admPush(){const d=new Date();return `<h2 class="hi" style="margin-top:28px">Phone alerts</h2>
-  <p class="mu">How family alerts look on an iPhone lock screen. Edit the wording below and the preview updates as you type. Words in braces are filled in for each alert: {name}, {amt}, {shop}, {card}, {sug} (the suggested card), {note} (the person’s note, if they wrote one) and {reply} (the head’s reply, if any).</p>
+  <p class="mu">How family alerts look on an iPhone lock screen. Edit the wording below and the preview updates as you type. Words in braces are filled in for each alert: {name}, {amt}, {shop}, {card}, {what} (what the money is for), {sug} (the suggested card), {note} (the person’s note, if they wrote one) and {reply} (the head’s reply, if any).</p>
   <div class="ipl" aria-label="iPhone lock screen preview"><div class="ipltop"><span class="ipld">${d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</span><span class="iplt">${d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:false})}</span></div><div id="iplist" class="iplist">${pushPrevHTML()}</div></div>
   ${Object.keys(PUSHT0).map(k=>{const [t,b]=pushTpl(k),[l,w]=PUSHL[k];return `<div class="box spadm pushed"><div class="sphd"><b>${l}</b><span class="mu">${w}</span></div>
     <label for="pt-${k}">Title</label><input type="text" id="pt-${k}" maxlength="60" value="${esc(t)}" oninput="pushEd('${k}',0,this.value)">
