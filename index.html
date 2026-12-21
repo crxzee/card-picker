@@ -2998,7 +2998,9 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 .mdh2 .scrd .scc{grid-area:cc;margin-top:10px!important;min-height:1.5em;font-size:12.5px;white-space:normal;overflow:visible}
 .mdseg{flex:1;display:flex;gap:6px;min-width:0}
 .mdsb{flex:1;min-width:0;min-height:36px;padding:0 8px;border-radius:999px;border:1.5px solid var(--ln2);background:transparent;color:var(--mu);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .15s}
-.mdsb:first-child{flex:1.7}
+.mdsb:first-of-type{flex:1.7}
+.mdzc:has(.mdzb) .mdsb{letter-spacing:.02em;padding:0 4px;font-size:12px}
+.mdzc:has(.mdzb){gap:6px}
 .mdsb:active{transform:scale(.96)}
 .mdsb.on{color:var(--tx)}
 .mdseg{position:relative}
@@ -5942,7 +5944,7 @@ function monthDaily(all,cn,col){MDA={all,cn,col};const n=new Date(),cur=mKey(n.g
   const mine=all.filter(e=>mKey(e.ts)===cur&&e.amt>0),names=[...new Set(mine.map(cn))].sort(),ser=names.map(nm=>({n:nm,col:col(nm),v:days.map(()=>0),m:0}));
   mine.forEach(e=>{const d=new Date(e.ts).getDate(),x=ser.find(q=>q.n===cn(e));if(!x)return;x.m+=+e.amt;const i=days.indexOf(d);if(i>=0)x.v[i]+=+e.amt});
   const per=days.map((_,i)=>ser.reduce((a,x)=>a+x.v[i],0)),last=days.length-1,mx=Math.max(1,...per),monthTot=ser.reduce((a,x)=>a+x.m,0),mn=n.toLocaleString('en-IN',{month:'short'}),
-    L=days.length,ticks=L<=8?days.map((_,i)=>i):[...new Set([0,Math.round(last/4),Math.round(last/2),Math.round(last*3/4),last])];
+    L=days.length,ticks=L<=5?days.map((_,i)=>i):L<=10?days.map((_,i)=>i).filter(i=>(last-i)%2===0):[...new Set([0,Math.round(last/4),Math.round(last/2),Math.round(last*3/4),last])];
   const rd=`<p class="scrd" aria-live="polite" data-day="${esc(JSON.stringify({d:days,mn,per,cards:ser.map(x=>({n:x.n,col:x.col,v:x.v}))}))}">${scrdTxt(days[last],mn,per[last],0,ser.map(x=>({n:x.n,col:x.col,v:x.v[last]})))}</p>`;
   const zb=(t,l,on,f)=>`<button type="button" class="mdzb" aria-label="${l}" ${on?'':'disabled'} onclick="${f}">${t}</button>`;
   const lvs=MDZL.filter((v,i)=>i===0||v<td),zc=lvs.length>1?`<div class="mdzc" role="group" aria-label="Days shown">${Z.lv>0?zb('‹','Earlier days',Z.a>1,'mdPan(-1)'):''}<div class="mdseg"><i class="mdind" aria-hidden="true"></i>${lvs.map((v,i)=>`<button type="button" class="mdsb${i===Z.lv?' on':''}" aria-pressed="${i===Z.lv}" onclick="mdSet(${i})" aria-label="${v?'Last '+v+' days':'Whole month'}">${v?v+'D':'Month'}</button>`).join('')}</div>${Z.lv>0?zb('›','Later days',Z.b<td,'mdPan(1)'):''}</div>`:'';
