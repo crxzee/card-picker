@@ -3033,6 +3033,16 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 .gnav .gbdot.gdot,.gmn.gdot{min-width:0;width:11px;height:11px;padding:0;font-size:0;line-height:0}
 .gnav .gbdot.gdot{top:7px;right:calc(50% - 17px)}
 .gmn.gdot{top:-3px;right:-3px;box-shadow:0 0 0 2px var(--sf)}
+
+/* History: heading with the gear, then a two-way switch with a sliding gold pill */
+.hsrow.hs2{flex-wrap:nowrap;justify-content:space-between;margin-bottom:10px}
+.hsrow.hs2 .hs{white-space:nowrap}
+.hrseg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px;padding:4px;border-radius:999px;border:1px solid var(--ln);background:var(--sf)}
+.hrseg .mdsb{border-color:transparent;min-height:38px;flex:none}
+.hrseg .mdsb:first-of-type{flex:none}
+.hrind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 7px);border-radius:999px;border:1.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--ac) 22%,transparent);transition:transform .38s cubic-bezier(.3,1.25,.4,1);pointer-events:none}
+.hrseg.r .hrind{transform:translateX(calc(100% + 6px))}
+@media (prefers-reduced-motion:reduce){.hrind{transition:none}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -5986,6 +5996,8 @@ function monthDaily(all,cn,col){MDA={all,cn,col};const n=new Date(),cur=mKey(n.g
 let MDA=null;const MDZL=[0,14,7,3];
 function mdZoom(td){const L=MDZL.filter((v,i)=>i===0||v<td),max=L.length-1;let lv=Math.min(Math.max(0,S.dz||0),max);S.dz=lv;const w=L[lv];
   if(!w)return{a:1,b:td,lv:0,max};let b=Math.min(td,Math.max(w,td-(S.dp||0)));S.dp=td-b;return{a:b-w+1,b,lv,max}}
+/* This month / 6 months: the gold pill slides across first, then the chart swaps */
+function hrSet(v,b){if(S.hr===v||(!S.hr&&v==='m'))return;const g=b.closest('.hrseg');g.classList.toggle('r',v==='6');g.querySelectorAll('.mdsb').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});S.hr=v;save();hap&&hap();setTimeout(render,calm()?0:240)}
 function mdSet(l){S.dz=l;S.dp=0;mdRefresh()}
 function mdZ(d){S.dz=Math.max(0,(S.dz||0)+d);S.dp=0;mdRefresh()}
 function mdPan(d){const td=new Date().getDate(),w=MDZL.filter((v,i)=>i===0||v<td)[S.dz||0]||0;S.dp=Math.max(0,(S.dp||0)-d*Math.max(1,Math.round(w/2)));mdRefresh(d)}
@@ -6028,7 +6040,7 @@ function historyTab(){const all=histAll(),months=histMonths(),cur=months[months.
   return `<h2 class="hi" style="margin-top:0">${SI('clock')}History</h2>
   ${histHero(all,due,dueT,spent,rew,cur,cn)}
   ${dueH}
-  <div class="hsrow"><h3 class="hs">${rng==='m'?'Spend by card':'Spend by card'}</h3><div class="seg rng" role="group" aria-label="Chart range">${[['m','This month'],['6','6 months']].map(([v,t])=>`<button type="button" class="${rng===v?'on':''}" aria-pressed="${rng===v}" onclick="S.hr='${v}';save();render()">${t}</button>`).join('')}</div><button type="button" class="cgear${S.hcs?' on':''}" aria-expanded="${!!S.hcs}" aria-controls="ccset" aria-label="Chart colours" title="Chart colours" onclick="S.hcs=!S.hcs;render()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+  <div class="hsrow hs2"><h3 class="hs">Spend by card</h3><button type="button" class="cgear${S.hcs?' on':''}" aria-expanded="${!!S.hcs}" aria-controls="ccset" aria-label="Chart colours" title="Chart colours" onclick="S.hcs=!S.hcs;render()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div><div class="hrseg${rng==='6'?' r':''}" role="group" aria-label="Chart range"><i class="hrind" aria-hidden="true"></i>${[['m','This month'],['6','6 months']].map(([v,t])=>`<button type="button" class="mdsb${rng===v?' on':''}" aria-pressed="${rng===v}" onclick="hrSet('${v}',this)">${t}</button>`).join('')}</div>
   ${S.hcs?`<div class="box ccset" id="ccset" style="margin-top:0"><div class="cchd"><b>Chart colours</b></div>${names.map(n=>`<label class="ccrow"><span class="sw2" style="background:${colN(n)}"></span><span class="bn">${esc(n)}</span><input type="color" value="${colN(n)}" data-n="${esc(n)}" aria-label="Colour for ${esc(n)}" onchange="chartCol(this.dataset.n,this.value)"></label>`).join('')}<div class="ccft">${Object.keys(UC).length?`<button type="button" class="btn ghost" onclick="chartCol(null)">Reset colours</button>`:''}<button type="button" class="btn" onclick="S.hcs=0;render()">Save</button></div></div>`:''}
   <div class="box" style="margin-top:0">${MD&&MD.tot?'<div class="mdz">'+MD.rd+chart+'</div>':chart}${MD?`<div class="bhd"><b>${mLab(cur,1)} so far</b><span>${inr2(MD.tot)}</span></div>${MD.rows.map(x=>mdCardRow(x,MD.tot)).join('')||'<p class="mu" style="margin:6px 0 0">No spend recorded this month yet.</p>'}`:`<div class="bhd"><b>${mLab(sel,1)}</b><span>${inr2(selT)}</span></div>${brk}`}</div>
   <h3 class="hs">Statement</h3><div class="fil"><select id="hfc" aria-label="Filter by card" onchange="S.hc=this.value;render()"><option value="">All cards</option>${cards.map(c=>`<option${c===fc?' selected':''}>${esc(c)}</option>`).join('')}</select><div class="seg" role="group" aria-label="Filter by status">${[['all','All'],['due','To pay'],['paid','Paid']].map(([v,t])=>`<button type="button" class="${fs===v?'on':''}" aria-pressed="${fs===v}" onclick="S.hs='${v}';render()">${t}</button>`).join('')}</div></div>${stm}`}
