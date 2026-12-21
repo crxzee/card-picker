@@ -4997,8 +4997,7 @@ let DELT=null;
 function delOpen(k){k=k==='me'?'me':'all';const n=S.members.length,m=me()||{},nm=esc(m.name||'');let d=$('delov');if(d)d.remove();d=document.createElement('div');d.id='delov';d.className='popbg';d.onclick=e=>{if(e.target===d)delClose()};
   const lab=k==='me'?'Delete my profile':'Delete everything';
   const body=k==='me'?`<h2 id="delh">Delete your profile?</h2><div id="delp"><p>This deletes <b>only ${nm}’s profile</b> on this phone. It <b>can’t be undone</b>.</p>
-   <ul><li>Your cards, custom cards, spend history, To pay and milestones will be erased</li><li>Your saved card details will be permanently deleted</li>${n>1?`<li>The ${n-1} other profile${n>2?'s':''} on this phone will <b>not</b> be touched</li>`:''}</ul>
-   <p>To get it back later, you’d need a backup from Profile → App data and backup.</p></div>`
+   <ul><li>Your cards, custom cards, spend history, To pay and milestones will be erased</li><li>Your saved card details will be permanently deleted</li>${n>1?`<li>The ${n-1} other profile${n>2?'s':''} on this phone will <b>not</b> be touched</li>`:''}</ul></div>`
    :`<h2 id="delh">Delete everything?</h2><div id="delp"><p>This <b>can’t be undone</b>. PiKa Miles will be <b>reset to new</b> on this phone:</p>
    <ul><li>${n>1?`<b>All ${n} profiles</b> on this phone will be deleted`:'Your profile will be deleted'}</li><li>All cards, custom cards, spend history, To pay, milestones and UPI shop lists will be erased</li><li>All saved card details will be permanently deleted</li></ul>
    <p>Only a backup from Profile → App data and backup can bring it back.</p></div>`;
@@ -5252,9 +5251,9 @@ function profBody(m){const nc=m.cards.length,seg=['light','dark'].map(k=>`<butto
   ${pfsw('card','Pay card later','Ask after you confirm a spend','plsw',m.payLater!==false,"me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')")}`)}
   ${pfcard('Security',ON?pinSecHTML():pfsw('finger','Log in with '+esc(BIOK.l),'Works on this device only','bsw',m.bio,'bioTog(this)'))}
   ${ON&&inFam()&&PUSHST==='on'?pushBox():''}
-  ${pfcard('App',pfrow('tour','Replay tour','','closeProfTour()')+(!SH.on||SH.admin?pfrow('data','Data and backup','Export or import',"S.editId='__data';S.dm=null;S.prof=false;S.side=true;renderSide()"):''))}
+  ${pfcard('App',pfrow('tour','Replay tour','','closeProfTour()'))}
   ${pfcard('',pfrow('out','Log out','','logout()'))}
-  ${pfcard('',pfrow('trash','Delete my profile','',"delOpen('me')",'pfred')+pfrow('trash','Delete everything on this phone','',"delOpen('all')",'pfred'))}
+  ${pfcard('',pfrow('trash','Delete my profile','',"delOpen('me')",'pfred'))}
   <p class="pfver">PiKa Miles · version 189</p></div>`}
 function saveName(){const m=me(),v=$('pn').value.trim().replace(/\s+/g,' ');if(!v)return err('Enter a name.','pnm');
   if(S.members.some(x=>x!==m&&x.name.toLowerCase()===v.toLowerCase()))return err('Someone else already uses that name.','pnm');
