@@ -3357,6 +3357,30 @@ html:root:not([data-theme=dark]) #app h2.hi svg{display:none}
 .dubot .duact{flex:none;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;margin:0}
 .dubot .duact>.btn.dupay{flex:none!important;width:auto!important;min-width:70px;height:36px;padding:0 16px;margin:0!important;justify-content:center}
 .dubot .duact>.cdb.duok{height:36px;padding:0 11px!important}
+/* To pay summary card */
+.duehd.tph{display:block;margin:22px 0 12px;padding:18px;border-radius:22px;border:1px solid color-mix(in srgb,#ff5c61 28%,var(--bd));background:linear-gradient(135deg,rgba(255,92,97,.13),transparent 65%),color-mix(in srgb,var(--tx) 3%,transparent)}
+.duehd.tph.none{border-color:var(--ln);background:color-mix(in srgb,var(--tx) 3%,transparent)}
+.tpt{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:12px}
+.tpl{grid-column:1/-1;font-size:15px;font-weight:700;color:var(--mu)}
+.tph .duetot{font-size:38px;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+.tph.none .duetot{color:var(--tx)}
+.tpn{justify-self:end;font-size:13.5px;font-weight:600;color:var(--mu)}
+.tpb{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tpb>button{flex:1 1 140px!important;width:auto!important;margin:0!important;min-height:48px!important;top:0!important;display:flex!important;align-items:center;justify-content:center;gap:8px;border-radius:99px!important;font-size:15px!important;font-weight:800;white-space:nowrap}
+.spdbox label{display:block;margin-top:12px}
+.spdbox input.spamt{font-size:30px;font-weight:800;text-align:center}
+.spdbox input[type=date]{width:100%;box-sizing:border-box;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;color-scheme:light}
+:root[data-theme=dark] .spdbox input[type=date]{color-scheme:dark}
+.spcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:230px;overflow-y:auto;padding:2px}
+.spc{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;margin:0;padding:10px 6px 8px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--tx) 14%,transparent);background:color-mix(in srgb,var(--tx) 3%,transparent);color:var(--tx);font:inherit;font-size:12px;font-weight:700;line-height:1.3;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.spc.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.spc:active{transform:scale(.97)}
+.spcart{display:block;height:44px;pointer-events:none}
+.spcart .pp3d.tvcard{width:64px!important}.spcart .pp3d.tvcard.v{width:28px!important}
+.spdbox>.btn{margin-top:10px}
+.sdbox .btn.sprm{margin-top:12px!important;color:#ff6b70!important;border-color:rgba(255,107,112,.45)!important}
+.duehd.tph .tpb>button.cdb.durq,.duehd.tph .tpb>button.btn.tpadd{box-sizing:border-box;height:48px!important;transform:none!important;margin:0!important;padding:0 14px!important;max-width:none!important;align-self:stretch}
+#sdov .sdbox button.btn.sprm{color:#e5484d!important;-webkit-text-fill-color:#e5484d}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4336,7 +4360,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gmp'))navMenuClo
 let FHIST=[],TXPULL=0;
 async function fhLoad(){if(!SB||!SBU||!inFam()){FHIST=[];return}
   try{const {data,error}=await SB.from('family_tx').select('user_id,id,ts,data').eq('family_id',FAM.family.id).neq('user_id',SBU.id).order('ts',{ascending:false}).limit(1000);
-    if(!error)FHIST=(data||[]).map(r=>({...(r.data||{}),id:r.id,__u:r.user_id,__o:famMem(r.user_id)||{name:'Member'},ts:Date.parse(r.ts)||(r.data||{}).ts,hasT:true}))}catch(e){}}
+    if(!error)FHIST=(data||[]).map(r=>({...(r.data||{}),id:r.id,__u:r.user_id,__o:famMem(r.user_id)||{name:'Member'},ts:Date.parse(r.ts)||(r.data||{}).ts,hasT:!(r.data||{}).noT}))}catch(e){}}
 /* a spend of mine that the head marked as paid comes back into my own history */
 function txMerge(rows){let ch=0;(rows||[]).forEach(r=>{const d=r.data||{},e=S.hist.find(h=>h.id===r.id);if(!e||!d.paidBy||d.paidBy===SBU.id)return;
     if(d.pay==='paid'&&e.pay!=='paid'){e.pay='paid';e.paidAt=d.paidAt||Date.now();e.paidBy=d.paidBy;ch=1}
@@ -4393,6 +4417,28 @@ async function rqsSend(){if(!RQS)return;const L=rqPicked(),uid=RQS.to,upi=($('rq
   const id=await famCall('req_pay',{p_user:uid,p_data:{amt,cid:one?one.id:'',card:one?cname(one):'',upi,note:($('rqn').value||'').trim().slice(0,80),items}});
   if(!id){b.disabled=false;b.innerHTML='Try again';return}const m=me();m.rqupi=upi;save();
   reqPush(id);fxClose($('rqov'));RQS=null;await reqLoad();render();toast('Request sent to '+fnm(famMem(uid))+'.')}
+/* spends added by hand: so anything paid outside Picker can be tracked and asked back from family */
+const SPPI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+let SPA=null;
+const spDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function spAddOpen(){const L=(me().cards||[]).map(cardById).filter(Boolean);if(!L.length)return toast('Add a card first, then you can add spends.');
+  SPA={cid:L.length===1?L[0].id:''};const d=document.createElement('div');d.className='popbg';d.id='spov';d.onclick=e=>{if(e.target===d)fxClose(d)};const today=spDay(new Date());
+  d.innerHTML=`<div class="popbox spdbox" role="dialog" aria-modal="true" aria-labelledby="spt"><div class="poph"><span></span><b id="spt">Add a spend</b>${popX("fxClose($('spov'))")}</div>
+    <label for="spa">Amount (₹)</label><input type="text" id="spa" class="spamt" inputmode="decimal" autocomplete="off" placeholder="0" oninput="nf(this);err('','spe')">
+    <label for="spm">What was it for?</label><input type="text" id="spm" maxlength="40" autocomplete="off" placeholder="e.g. Dinner, groceries, Uber" oninput="err('','spe')">
+    <label id="spcl">Which card?</label><div class="spcards" role="radiogroup" aria-labelledby="spcl">${L.map(c=>`<button type="button" role="radio" class="spc${c.id===SPA.cid?' on':''}" aria-checked="${c.id===SPA.cid}" data-c="${esc(c.id)}" onclick="spCard(this)"><span class="spcart">${gv3d(c)}</span><span class="spcn">${esc(shortCard(cname(c)))}</span></button>`).join('')}</div>
+    <label for="spd">Date</label><input type="date" id="spd" value="${today}" max="${today}">
+    <p class="err" id="spe" role="alert"></p>
+    <button type="button" class="btn" onclick="spAdd(false)">Add to To pay</button>${canRq()?`<button type="button" class="btn ghost" onclick="spAdd(true)">Add and request from family</button>`:''}</div>`;
+  document.body.appendChild(d)}
+function spCard(b){SPA.cid=b.dataset.c;err('','spe');document.querySelectorAll('#spov .spc').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});hap&&hap()}
+function spAdd(ask){if(!SPA)return;const amt=Math.round(parseFloat(String($('spa').value).replace(/,/g,''))*100)/100,m=String($('spm').value||'').trim(),c=SPA.cid&&cardById(SPA.cid),day=$('spd').value,now=new Date(),today=spDay(now);
+  if(!(amt>0))return err('Enter the amount.','spe');if(!m)return err('Say what it was for.','spe');if(!c)return err('Pick the card you used.','spe');if(!day||day>today)return err('Pick today or an earlier date.','spe');
+  const past=day!==today,p=day.split('-').map(Number),ts=past?new Date(p[0],p[1]-1,p[2],12).getTime():now.getTime();
+  const e={id:uid(),ts,cid:c.id,who:me().name,m,c:'Other',ch:'offline',card:c.name,amt,rw:0,d:new Date(ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'}),pay:'due',man:1};if(past)e.noT=1;
+  S.hist.push(e);SPA=null;save();fxClose($('spov'));
+  if(ask&&canRq()){RQS={ids:{['|'+e.id]:1}};render();rqsOpen()}else{render();toast('Spend added.')}}
+function spRemove(id){const e=S.hist.find(h=>h.id===id);if(!e||!e.man)return;S.hist=S.hist.filter(h=>h!==e);save();fxClose($('sdov'));render();toast('Spend removed.')}
 function dueRow(e,cn){const c=entCard(e),o=famOf(e),u=e.__u&&!e.__mine?e.__u:'',lt=u?(me().later2||{})[u+'|'+e.id]:e.later,act=canAct(e)&&!RQS,rk=rqKey(e),ask=rqAsked(e);
   return `<div class="duec${lt&&lt<=Date.now()?' late':''}${RQS?' pick'+(RQS.ids[rk]?' on':''):''}"${RQS?` data-rk="${esc(rk)}" role="checkbox" tabindex="0" aria-checked="${!!RQS.ids[rk]}" onclick="rqsTog(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rqsTog(this)}"`:''}><div class="dutop">${RQS?'<span class="dupk" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':''}<span class="frlg dulg" aria-hidden="true">${esc(String(e.m||'?').trim().charAt(0).toUpperCase())}</span>
       <div class="dutx"><b class="dum">${esc(e.m)}</b><div class="dumeta">${o?`<span class="duwho">${avi(o)}<i>${esc(e.__mine?'You':fnm(o))}</i></span>`:''}<span class="dusub">${esc(entDT(e))}</span>${lt?`<span class="dulat">⏰ ${lt<=Date.now()?'Due now':'Pay '+laterLbl(lt).replace(/^T/,'t')}</span>`:''}${ask?`<span class="dulat durqd">Requested from ${esc(fnm(ask))}</span>`:''}</div></div>
@@ -4443,15 +4489,16 @@ function stOpen(u,id){const e=stFind(u,id);if(!e)return;const c=entCard(e),o=fam
     <div class="sdg">
       ${tile('<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/>','When',esc(when),1)}
       ${tile('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>','Card',esc(c?shortCard(cname(c)):e.card||'Card'))}
-      ${tile(e.ch==='offline'?STRI.off:STRI.on,'Paid',e.ch==='offline'?'In-store':'Online')}
-      ${tile('<path d="M4 7h16M4 12h16M4 17h10"/>','MCC',mc?`<span class="sdmcc">${mc[0]}</span>${esc(mc[1])}${mc[2]?'<i class="mu"> · usual for '+esc(e.c||'this')+'</i>':''}`:esc(e.c||'Other'),1)}
+      ${e.man?tile('<path d="M4 20h4L19 9l-4-4L4 16z"/>','Added','By hand'):tile(e.ch==='offline'?STRI.off:STRI.on,'Paid',e.ch==='offline'?'In-store':'Online')}
+      ${e.man?'':tile('<path d="M4 7h16M4 12h16M4 17h10"/>','MCC',mc?`<span class="sdmcc">${mc[0]}</span>${esc(mc[1])}${mc[2]?'<i class="mu"> · usual for '+esc(e.c||'this')+'</i>':''}`:esc(e.c||'Other'),1)}
       ${e.rw?tile('<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.5 5.8 21l1.4-7L2 9.3l7-.8z"/>','Reward',`<span class="gd">${inr2(e.rw)}</span>${rate?' <i class="mu">· '+rate+'</i>':''}`):''}
       ${o?tile('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>','Spent by',`<span class="sdwho">${avi(o)}${esc(e.__mine?'You':fnm(o))}</span>`):''}
       ${paid&&e.paidAt?tile('<path d="M5 12.5l4.5 4.5L19 7.5"/>','Paid off',esc(new Date(e.paidAt).toLocaleDateString('en-IN',{day:'numeric',month:'short'}))):''}
     </div>
     ${act&&due?`<div class="sdbt"><button type="button" class="btn" onclick="fxClose($('sdov'));${U?`famPayOpen('${U}','${e.id}')`:`payOpen('${e.id}','pay')`}">Pay ${inr2(e.amt)}</button><button type="button" class="btn ghost" onclick="fxClose($('sdov'));${U?`famMark('${U}','${e.id}',true)`:`markPaid('${e.id}',true)`}">Mark as paid</button></div>`:''}
     ${act&&paid?`<button type="button" class="btn ghost" onclick="fxClose($('sdov'));${U?`famMark('${U}','${e.id}',false)`:`markPaid('${e.id}',false)`}">Move back to To pay</button>`:''}
-    <div class="sdrep" id="sdrep"><button type="button" class="sdrepb" onclick="stRepOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h11l-1 4h6v9h-9l1-4H4"/></svg>Wrong MCC? Report it</button></div></div>`;
+    ${e.man&&!U?`<button type="button" class="btn ghost sprm" onclick="spRemove('${e.id}')">Remove this spend</button>`:''}
+    <div class="sdrep" id="sdrep"${e.man?' hidden':''}><button type="button" class="sdrepb" onclick="stRepOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h11l-1 4h6v9h-9l1-4H4"/></svg>Wrong MCC? Report it</button></div></div>`;
   d._e=e;document.body.appendChild(d)}
 /* swap the report area's content while its height glides, so opening and closing never jump */
 function sdSwap(w,html,after){const h0=w.offsetHeight;w.style.height=h0+'px';w.style.overflow='hidden';const old=w.firstElementChild;
@@ -6295,7 +6342,7 @@ document.addEventListener('click',e=>{document.querySelectorAll('.ppiw.open').fo
 const mKey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const mLab=(k,long)=>{const [y,m]=k.split('-');return new Date(+y,+m-1,1).toLocaleDateString('en-IN',long?{month:'long',year:'numeric'}:{month:'short'})};
 const kfmt=n=>n>=1e5?(n/1e5).toFixed(n>=1e6?0:1).replace(/\.0$/,'')+'L':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1).replace(/\.0$/,'')+'k':String(Math.round(n));
-function histMine(){const nm=me().name;let ch=false;S.hist.forEach(h=>{if(!h.id){h.id=uid();ch=true}});if(ch)save();return S.hist.filter(x=>x.who===nm).map(x=>({...x,hasT:!!x.ts,ts:entTs(x)})).sort((a,b)=>b.ts-a.ts)}
+function histMine(){const nm=me().name;let ch=false;S.hist.forEach(h=>{if(!h.id){h.id=uid();ch=true}});if(ch)save();return S.hist.filter(x=>x.who===nm).map(x=>({...x,hasT:!!x.ts&&!x.noT,ts:entTs(x)})).sort((a,b)=>b.ts-a.ts)}
 function histMonths(){const out=[],n=new Date();for(let i=5;i>=0;i--)out.push(mKey(new Date(n.getFullYear(),n.getMonth()-i,1)));return out}
 /* halftone area chart: stacked smooth areas filled with a dot grid that fades away from each top edge */
 /* daily spend as glowing stacked bars: one rounded column per day, a track behind each, the average as a dashed line and the biggest day labelled */
@@ -6463,7 +6510,7 @@ function stRow(e,cn){const c=entCard(e),o=famOf(e),other=o&&!e.__mine,paid=e.pay
 function historyTab(){const all=histAll(),months=histMonths(),cur=months[months.length-1];if(!S.hm||!months.includes(S.hm))S.hm=cur;
   const ppl=(me().prepays||[]).map(p=>({...p,pp:true,m:'Pre-payment',hasT:true,d:p.d||new Date(p.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}));
   const cn=e=>{const c=entCard(e);return c?cname(c):(e.card||'Card')},PAL=['#f5c542','#39d98a','#4aa8ff','#ff6b8b','#b388ff','#ff9f4a','#2fd0c8','#c9d65a','#e07bd8','#8fb4ff'],names=[...new Set(all.map(cn))].sort(),UC=me().ccol||{},colN=chartColFn(all,cn,names),ccol=e=>colN(cn(e));
-  if(!all.length)return `<h2 class="hi" style="margin-top:0">${SI('clock')}History</h2>${histEmptyChart()}<div class="box"><p style="margin-top:0"><b>${ppl.length?'No spends yet.':'Nothing here yet.'}</b></p><p class="mu">Use Picker, then swipe to confirm you used it. Your statement, monthly spend per card and repayments show up here.</p><button class="btn" onclick="tab('pick')">Open Picker</button></div>${ppl.length?`<h3 class="hs">Statement</h3>${ppl.slice().sort((a,b)=>b.ts-a.ts).map(e=>ppRowHTML(e,cn)).join('')}`:''}`;
+  if(!all.length)return `<h2 class="hi" style="margin-top:0">${SI('clock')}History</h2>${histEmptyChart()}<div class="box"><p style="margin-top:0"><b>${ppl.length?'No spends yet.':'Nothing here yet.'}</b></p><p class="mu">Use Picker, then swipe to confirm you used it. Your statement, monthly spend per card and repayments show up here.</p><button class="btn" onclick="tab('pick')">Open Picker</button><button type="button" class="btn ghost" style="margin-top:8px" onclick="spAddOpen()">Add a spend yourself</button></div>${ppl.length?`<h3 class="hs">Statement</h3>${ppl.slice().sort((a,b)=>b.ts-a.ts).map(e=>ppRowHTML(e,cn)).join('')}`:''}`;
   const byM={};months.forEach(k=>byM[k]={});all.forEach(e=>{const k=mKey(e.ts);if(byM[k]&&e.amt>0){const n=cn(e);(byM[k][n]=byM[k][n]||{n,col:ccol(e),v:0}).v+=+e.amt}});
   const tot=k=>Object.values(byM[k]).reduce((a,x)=>a+x.v,0),mx=Math.max(1,...months.map(tot));
   const thisM=all.filter(e=>mKey(e.ts)===cur),spent=thisM.reduce((a,e)=>a+(+e.amt||0),0),rew=thisM.reduce((a,e)=>a+(+e.rw||0),0),due=all.filter(e=>e.pay==='due'&&e.amt>0),dueT=due.reduce((a,e)=>a+(+e.amt),0);
@@ -6471,7 +6518,8 @@ function historyTab(){const all=histAll(),months=histMonths(),cur=months[months.
   const rng=S.hr==='6'?'6':'m',MD=rng==='m'?monthDaily(all,cn,colN):null;
   const chart=MD?MD.chart:halftoneChart(names.map((n,i)=>({n,col:colN(n),v:months.map(k=>(byM[k][n]||{v:0}).v)})),months,sel,mx);
   const brk=selRows.length?selRows.map(x=>`<div class="brow"><span class="sw2" style="background:${x.col}"></span><span class="bn">${esc(x.n)}</span><span class="bv">${inr2(x.v)}</span><span class="bp mu">${Math.round(x.v/selT*100)}%</span></div>`).join(''):'<p class="mu" style="margin:6px 0 0">No spend recorded in '+mLab(sel,1)+'.</p>';
-  if(RQS&&!canRq())RQS=null;const dueH=due.length?`<div class="duehd"><h3 class="hs">To pay</h3>${canRq()?`<button type="button" class="cdb durq" onclick="${RQS?'rqsAll()':'rqsStart()'}">${RQS?'Select all':RQSI+'Request money'}</button>`:''}<span class="duetot">${inr2(dueT)}</span></div><div class="duel${RQS?' rqson':''}">${due.map(e=>dueRow(e,cn)).join('')}${RQS?rqsBarHTML():''}</div>`:'';
+  if(RQS&&!canRq())RQS=null;const dueH=`<div class="duehd tph${due.length?'':' none'}"><div class="tpt"><span class="tpl">To pay</span><b class="duetot">${due.length?inr2(dueT):'₹0'}</b><span class="tpn">${due.length?due.length+' spend'+(due.length>1?'s':''):'Nothing due'}</span></div>
+    <div class="tpb">${RQS?'':`<button type="button" class="btn tpadd" onclick="spAddOpen()">${SPPI}Add spend</button>`}${canRq()&&due.length?`<button type="button" class="cdb durq" onclick="${RQS?'rqsAll()':'rqsStart()'}">${RQS?'Select all':RQSI+'Request money'}</button>`:''}</div></div>${due.length?`<div class="duel${RQS?' rqson':''}">${due.map(e=>dueRow(e,cn)).join('')}${RQS?rqsBarHTML():''}</div>`:''}`;
   const cards=[...new Set([...all,...ppl].map(cn))],fc=S.hc&&cards.includes(S.hc)?S.hc:'',fs=S.hs||'all';
   let list=all.filter(e=>(!fc||cn(e)===fc)&&(fs==='all'||(fs==='due'?e.pay==='due'&&e.amt>0:e.pay==='paid')));
   if(fs!=='due')list=list.concat(ppl.filter(e=>!fc||cn(e)===fc)).sort((a,b)=>b.ts-a.ts);
@@ -7093,12 +7141,12 @@ function donutHero(rows,spent,cur,coach,foot){rows=rows.filter(x=>x.v>0).sort((a
   return `<section class="hero dnh" aria-label="Spent in ${mLab(cur)}: ${inr2(spent)}"><div class="hring dnr"><svg viewBox="0 0 200 200" role="img" aria-label="${rows.length?esc(rows.map((x,i)=>x.n+' '+pcs[i]+'%').join(', ')):'No spends yet'}"><circle class="dtr" cx="100" cy="100" r="${R}"/><g transform="rotate(-90 100 100)">${arcs}</g></svg><div class="hin"><span class="hlab">Spent in ${mLab(cur)}</span><span class="hval" style="font-size:${fs}px"><small>₹</small><b class="hnum" data-v="${Math.round(spent)}" data-f="inrn">${num}</b></span></div></div>
     ${rows.length?`<div class="dleg" role="list">${rows.map((x,i)=>`<div class="dli" role="listitem" style="--i:${i}"><i style="background:${x.col};box-shadow:0 0 8px ${x.col}"></i><b>${pcs[i]}%</b><span>${esc(shortCard(x.n)||x.n)}</span></div>`).join('')}</div>`:'<p class="hsub">Nothing spent yet this month</p>'}
     <p class="coach"><span class="cic">${COACHI}</span><span>${coach}</span></p>${foot||''}</section>`}
-function histHero(all,due,dueT,spent,rew,cur,cn,rows){const p=spent>0?rew/spent*100:0,pc=(Math.floor(p*100+1e-7)/100)+'%',mn=mLab(cur); /* cut after two decimals, never rounded up */
+function histHero(all,due,dueT,spent,rew,cur,cn,rows){const sp2=all.filter(e=>!e.man&&mKey(e.ts)===cur).reduce((a,e)=>a+(+e.amt||0),0),p=sp2>0?rew/sp2*100:0,pc=(Math.floor(p*100+1e-7)/100)+'%',mn=mLab(cur); /* cut after two decimals, never rounded up */
   return `<section class="hero hrw" aria-label="${esc(`${mn}: spent ${inr2(spent)}, rewards ${inr2(rew)}, ${pc} earned`)}"><div class="hrwp"><b>${pc}</b><span>earned back in ${esc(mn)}</span></div>
     <div class="hrws"><div><span>Spent</span><b>${inr2(spent)}</b></div><div class="g"><span>Rewards</span><b>${inr2(rew)}</b></div></div></section>`}
 const TVI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5 3 11l1.5-1.5 8 1L17 6c.8-.8 2.2-.8 3 0s.8 2.2 0 3l-4.5 4.5 1 8L15 23l-2.5-7.5L9 19v2.5L7.5 23l-1-3.5L3 18.5 4.5 17H7l3.5-3.5z"/></svg>';
 const CHEVI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
-function homeHero(m,all,dueAmt,stats){const now=new Date(),cur=mKey(now.getTime()),td=now.getDate(),th=all.filter(e=>mKey(e.ts)===cur&&e.amt>0),sp=th.reduce((a,e)=>a+(+e.amt||0),0),rw=Math.round(th.reduce((a,e)=>a+(+e.rw||0),0)),rate=sp?rw/sp:0;
+function homeHero(m,all,dueAmt,stats){const now=new Date(),cur=mKey(now.getTime()),td=now.getDate(),th=all.filter(e=>mKey(e.ts)===cur&&e.amt>0),sp=th.reduce((a,e)=>a+(+e.amt||0),0),rw=Math.round(th.reduce((a,e)=>a+(+e.rw||0),0)),sp2=th.reduce((a,e)=>a+(e.man?0:+e.amt||0),0),rate=sp2?rw/sp2:0;
   const by={};th.forEach(e=>{const c=entCard(e),n=c?cname(c):e.card;by[n]=(by[n]||0)+(+e.rw||0)});const top=Object.keys(by).sort((a,b)=>by[b]-by[a])[0];
   /* same point last month */
   const pm=new Date(now.getFullYear(),now.getMonth()-1,1),pk=mKey(pm.getTime()),pd=Math.min(td,new Date(now.getFullYear(),now.getMonth(),0).getDate()),pAll=all.filter(e=>mKey(e.ts)===pk&&e.amt>0),pSp=pAll.filter(e=>new Date(e.ts).getDate()<=pd).reduce((a,e)=>a+(+e.amt),0),pmn=pm.toLocaleString('en-IN',{month:'short'});
