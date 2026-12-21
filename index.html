@@ -3401,6 +3401,16 @@ html:root:not([data-theme=dark]) #app h2.hi svg{display:none}
 .amcur{width:3px;height:.9em;margin-left:3px;border-radius:2px;background:var(--ac);opacity:0}
 .amtw:focus-within .amcur{animation:amblink 1.05s steps(1) infinite}
 @keyframes amblink{0%{opacity:1}50%{opacity:0}}
+/* typing motion */
+input,textarea{font-kerning:none;font-variant-ligatures:none;text-rendering:geometricPrecision}
+.twov{text-rendering:geometricPrecision;position:fixed;z-index:2147483000;pointer-events:none;overflow:hidden;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;font-kerning:none;font-variant-ligatures:none;text-align:left}
+.twov>div{position:relative;flex:none;white-space:pre}
+.twov>div>span{display:inline-block}
+.twov>div>span.twg{position:absolute}
+.twov.area{display:block}
+.twov.area>div{white-space:pre-wrap;overflow-wrap:break-word}
+.twov.area>div>span{display:inline;position:relative}
+.twov.area>div>span.twg{position:absolute}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -8124,6 +8134,66 @@ function tvPtsInfo(b,kind,amt){const [base,fx,hx]=b.pts,bx=kind==='flight'?fx:hx
    Your card earns <b>${base} points</b> for every ₹150 you spend. Booking ${what} in the IDFC FIRST app adds <b>${bx} bonus points</b> per ₹150 (that’s what “${bx}X” means: ${bx} extra points, not ${bx}%). So you get <b>${tot} points per ₹150</b>.<br>
    ${b.pc?`On ${esc(b.pc)}, each point is worth <b>${b.pvx?esc(b.pvx):'₹'+b.pv.toFixed(2)}</b> when you use it to pay for flights or hotels in the IDFC FIRST app (up to 70% of a booking). Used for anything else, points are worth less.`:`Each point is worth about <b>₹${b.pv.toFixed(2)}</b>.`}<br>
    ${tot} × ${b.pvx?'₹1':'₹'+b.pv.toFixed(2)} = ₹${per.toFixed(2).replace(/\.00$/,'')} back per ₹150, about <b>${rr(b.r)}%</b>.${amt?` On ${inr2(amt)} that’s about <b>${pts.toLocaleString('en-IN')} points</b>.`:''}${base>=5&&/Ashva|Mayura/.test(b.pc||'')?' Spend ₹20,000+ in a month and the card’s own rate goes to 10 points per ₹150, so you earn a bit more.':''}</div>`}
+</script>
+<script>
+/* typing motion for every text field: letters rise in, fall away when deleted and glide when text shifts.
+   The real field keeps the caret, selection and keyboard; a copy of its text is drawn over it only while letters move. */
+(function(){
+const TW=window.TW={hold:380},OK=/^(text|search|email|tel|url|password|number)$/,IN='cubic-bezier(.2,1.45,.4,1)',GL='cubic-bezier(.2,.9,.3,1)';
+const COPY=['fontFamily','fontSize','fontWeight','fontStyle','fontStretch','letterSpacing','wordSpacing','textTransform','fontVariantNumeric','fontFeatureSettings','fontVariationSettings','lineHeight','textIndent','textShadow','direction'];
+const HIDE=['-webkit-text-fill-color','transition'];
+let A=null;
+const fits=el=>el&&!el.readOnly&&!el.disabled&&(el.tagName==='TEXTAREA'||el.tagName==='INPUT'&&OK.test(el.type))&&!el.classList.contains('spamt');
+const clear=c=>c==='transparent'||/,\s*0\)$/.test(c);
+/* for each new character, which old one it was (-1 = just typed). Numbers ignore commas so digits don't re-pop as commas move. */
+function same(o,n){const num=/^[\d,.]*$/.test(o+n),oi=[],ni=[],oc=[],nc=[];
+  for(let i=0;i<o.length;i++)(num&&o[i]===','?oc:oi).push(i);for(let i=0;i<n.length;i++)(num&&n[i]===','?nc:ni).push(i);
+  const L=Math.min(oi.length,ni.length),m=new Array(n.length).fill(-1);let p=0,s=0;
+  while(p<L&&o[oi[p]]===n[ni[p]])p++;while(s<L-p&&o[oi[oi.length-1-s]]===n[ni[ni.length-1-s]])s++;
+  for(let i=0;i<p;i++)m[ni[i]]=oi[i];for(let i=0;i<s;i++)m[ni[ni.length-1-i]]=oi[oi.length-1-i];
+  for(let i=0;i<Math.min(oc.length,nc.length);i++)m[nc[i]]=oc[i];return m}
+function stop(){if(!A)return;const a=A;A=null;cancelAnimationFrame(a.raf);clearTimeout(a.t);a.box.remove();
+  HIDE.forEach(p=>{const [v,pr]=a.save[p];if(v)a.el.style.setProperty(p,v,pr);else a.el.style.removeProperty(p)})}
+function place(){const a=A,el=a.el,cs=a.cs,r=el.getBoundingClientRect(),px=k=>parseFloat(cs[k])||0;
+  const bl=px('borderLeftWidth'),bt=px('borderTopWidth'),pl=px('paddingLeft'),pr=px('paddingRight'),W=Math.max(0,el.clientWidth-pl-pr),s=a.box.style;
+  s.left=(r.left+bl+pl)+'px';s.top=(r.top+bt)+'px';s.width=W+'px';s.height=el.clientHeight+'px';
+  /* phone keyboards can offset fixed layers: measure where the copy landed and correct it */
+  const q=a.box.getBoundingClientRect(),dx=r.left+bl+pl-q.left,dy=r.top+bt-q.top;if(Math.abs(dx)>.5)s.left=(r.left+bl+pl+dx)+'px';if(Math.abs(dy)>.5)s.top=(r.top+bt+dy)+'px';
+  if(a.area){a.line.style.width=W+'px';a.line.style.marginTop=-el.scrollTop+'px';return}
+  const w=a.line.getBoundingClientRect().width,al=cs.textAlign;
+  a.line.style.marginLeft=(w>W+.5?-el.scrollLeft:al==='center'?(W-w)/2:al==='right'||al==='end'?W-w:0)+'px'}
+function tick(){if(!A)return;if(!A.el.isConnected||document.activeElement!==A.el||A.el.value!==A.val)return stop();place();A.raf=requestAnimationFrame(tick)}
+function start(el,prev){const cs0=getComputedStyle(el),r=el.getBoundingClientRect();
+  if(r.width<24||+cs0.opacity<.1||cs0.visibility==='hidden'||clear(cs0.webkitTextFillColor))return false;
+  const snap={};for(const k of [...COPY,'webkitTextFillColor','webkitTextSecurity','textAlign','borderLeftWidth','borderTopWidth','paddingLeft','paddingRight','paddingTop','paddingBottom'])snap[k]=cs0[k];
+  const area=el.tagName==='TEXTAREA',box=document.createElement('div'),line=document.createElement('div');box.className='twov'+(area?' area':'');box.setAttribute('aria-hidden','true');
+  for(const k of COPY)box.style[k]=snap[k];box.style.color=snap.webkitTextFillColor;box.style.paddingTop=snap.paddingTop;box.style.paddingBottom=snap.paddingBottom;box.appendChild(line);document.body.appendChild(box);
+  const save={};HIDE.forEach(p=>save[p]=[el.style.getPropertyValue(p),el.style.getPropertyPriority(p)]);
+  A={el,box,line,save,cs:snap,area,sp:[],val:'',masked:el.type==='password'||!!snap.webkitTextSecurity&&snap.webkitTextSecurity!=='none'};
+  A.sp=[...prev].map(c=>span(c));A.sp.forEach(n=>line.appendChild(n));return true}
+/* hidden fields are only ever drawn as dots, so what was typed never reaches the page */
+function span(c){const n=document.createElement('span');n.textContent=A.masked?'•':c;return n}
+function draw(el,prev){const a=A,val=el.value,m=same(prev,val),old=a.sp,keep=new Set(m.filter(i=>i>=0));
+  const was=old.map(n=>({n,x:n.getBoundingClientRect().left,l:n.offsetLeft,t:n.offsetTop}));
+  a.sp=[...val].length===val.length?[...val].map((c,i)=>{const o=m[i]>=0&&old[m[i]];if(o){if(!a.masked&&o.textContent!==c)o.textContent=c;return o}const n=span(c);n._new=1;return n}):[...val].map(c=>span(c));
+  old.forEach((n,i)=>{if(a.sp.includes(n))n.remove()});old.forEach(n=>{if(n.parentNode===a.line&&!n._gone)n.remove()});
+  a.sp.forEach(n=>a.line.appendChild(n));a.val=val;place();
+  a.sp.forEach(n=>{if(n._new){n._new=0;n.animate(a.area?[{top:'.55em',opacity:0},{top:0,opacity:1}]:[{transform:'translateY(.55em) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:IN,fill:'backwards'})}});
+  if(!a.area)was.forEach(w=>{if(!a.sp.includes(w.n))return;const dx=w.x-w.n.getBoundingClientRect().left;if(Math.abs(dx)>.5)w.n.animate([{transform:`translateX(${dx}px)`},{transform:'translateX(0)'}],{duration:260,easing:GL,composite:'add'})});
+  was.forEach((w,i)=>{if(a.sp.includes(w.n)||keep.has(i))return;const g=w.n;g._gone=1;g.className='twg';g.style.left=w.l+'px';g.style.top=w.t+'px';a.line.appendChild(g);
+    g.animate([{transform:'none',opacity:1},{transform:'translateY(.6em) scale(.6)',opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'}).onfinish=()=>g.remove()})}
+document.addEventListener('beforeinput',e=>{if(fits(e.target))e.target._tw=e.target.value},true);
+document.addEventListener('input',e=>{let el=e.target;if(!fits(el))return;const prev=el._tw;if(prev==null)return;delete el._tw;
+  if(!el.isConnected){const n=el.id&&document.getElementById(el.id);if(!n||!fits(n))return stop();el=n}
+  const val=el.value;if((typeof calm==='function'&&calm())||!el.animate||val.length>400||prev===val)return stop();
+  if(A&&(A.el!==el||A.val!==prev))stop();if(!A&&!start(el,prev))return;
+  draw(el,prev);
+  /* nothing to hide once empty, and the placeholder should show straight away */
+  if(val){el.style.setProperty('transition','none','important');el.style.setProperty('-webkit-text-fill-color','transparent','important')}
+  else el.style.removeProperty('-webkit-text-fill-color');
+  cancelAnimationFrame(A.raf);clearTimeout(A.t);A.raf=requestAnimationFrame(tick);A.t=setTimeout(stop,TW.hold)});
+document.addEventListener('focusout',e=>{if(A&&e.target===A.el)stop()},true);
+})();
 </script>
 <form name="pika-reports" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="Summary"><input name="Report"><input name="Name"><input name="Email"><input name="Shop name"><input name="Shop UPI ID"><input name="Category"><input name="MCC"><input name="Message"><input name="Sent at"></form>
 <form name="pika-merchant" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden><input name="bot-field"><input name="subject"><input name="Summary"><input name="Shop name"><input name="MCC"><input name="Category"><input name="Message"><input name="Sent at"><input type="file" name="Photo"></form>
