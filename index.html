@@ -3243,6 +3243,33 @@ html:not([data-theme=dark]):not(.rail) main#app:not(.adm-on){margin:0 auto!impor
 /* light mode: tool icons in ink and white instead of gold and cream */
 :root:not([data-theme=dark]) .qt .qti{filter:grayscale(1) invert(.92) drop-shadow(0 5px 7px rgba(0,0,0,.14))}
 :root:not([data-theme=dark]) .qt .qti path[stroke-width="5"][stroke="#fff"]{stroke:#000}
+
+/* Picker: a three-step bar, one big question at a time, and a peek at what comes next */
+.pkrail{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:4px 0 26px;padding:0}
+.pkrail i{display:block;height:6px;border-radius:9px;background:color-mix(in srgb,var(--tx) 12%,transparent);transition:background .35s}
+.pkrail span{display:block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--mu);transition:color .35s}
+.pkflow[data-s="1"] li:nth-child(-n+1) i,.pkflow[data-s="2"] li:nth-child(-n+2) i,.pkflow[data-s="3"] li:nth-child(-n+3) i{background:var(--ac)}
+.pkflow[data-s="1"] li:nth-child(1) span,.pkflow[data-s="2"] li:nth-child(2) span,.pkflow[data-s="3"] li:nth-child(3) span{color:var(--tx)}
+.pkask{margin:0 0 12px}.pks .pkask{margin-top:28px}
+.pkask label{margin:0;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:var(--tx)}
+.pkflow .pkin{min-height:66px;border-radius:20px}
+.pkflow .pkin input{font-size:18px;text-overflow:ellipsis}
+.pkflow #amt{font-size:24px}
+.pkquick{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.pkquick button{min-height:46px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s,border-color .2s}
+.pkquick button:hover{border-color:var(--ac)}.pkquick button:active{transform:scale(.95)}
+.pkmiss{display:flex;gap:10px;margin:14px 0 0}
+.pkmiss button{flex:1;min-height:48px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--tx) 24%,transparent);background:none;color:var(--tx);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.pknext{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:16px;border-radius:20px;background:color-mix(in srgb,var(--tx) 4%,transparent)}
+.pknext>span{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--mu);border:1.5px solid color-mix(in srgb,var(--tx) 18%,transparent)}
+.pknext b{display:block;font-size:17px;color:var(--tx)}
+.pknext small{display:block;font-size:14px;color:var(--mu)}
+.pkflow:has(#on) .pkm{display:none}
+.pkflow:has(#on) #oth .rr{margin-top:0!important}
+html:not([data-theme=dark]) .hzon .pkflow{padding-top:16px}
+.pkflow[data-q="1"] .pkquick,.pkflow:not([data-s="1"]) :is(.pkquick,.pknext){display:none}
+.pkflow:not([data-s="1"]) .pkmiss:has(button+button){display:none}
+.pkflow #sug .sgr{min-height:52px;font-size:17px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4953,18 +4980,22 @@ function render(){{const _a=document.getElementById('app');if(_a)_a.classList.re
   if(S.tab==='pick'){
     h+=`<section class="pk2"><header class="pkhd"><div><h1>Find the best card</h1><p>Compare rewards across your cards.</p></div><button type="button" class="pkq" onclick="stutOpen(true,PTUT)" aria-label="How does this work?">?</button></header>${S.tryIt===1?TRYH():''}
     ${S.res&&!S.loading&&!S.pkEd?`<div class="pksum"><span class="pksic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><div><b>${esc(S.eff||S.q||'Your spend')}</b><span>${S.amtUsed?esc(inr2(S.amtUsed))+' · ':''}${S.form.ch==='offline'?'In-store':'Online'}${S.iq?' · '+esc(S.iq):''}</span></div><button type="button" class="btn ghost pkedit" onclick="const sn=pkSnap();S.pkEd=1;PKST='in';render();pkMorph(sn)">Edit</button><button type="button" class="btn ghost pkrsi" aria-label="Reset" title="Reset" onclick="resetForm()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>`:`
-    <div class="pkl"><label for="mq">Merchant</label>${S.useOther?`<button type="button" class="pkadd" onclick="S.useOther=false;S.oshow=false;render()">Back to list</button>`:`<button type="button" class="pkadd" onclick="pickOther()">+ Add custom</button>`}</div>
+    <div class="pkflow" data-s="${pkStage()}" data-q="${S.q?1:0}"><ol class="pkrail" aria-label="Steps">${['Shop','Amount','Best card'].map(x=>`<li><i aria-hidden="true"></i><span>${x}</span></li>`).join('')}</ol>
+    <div class="pkask"><label for="mq">Where are you paying?</label></div>
     <div class="pkin pkm"><span class="pkic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><input type="text" id="mq" value="${esc(S.q)}" placeholder="Search a shop, e.g. Blinkit" autocomplete="off" onkeydown="if(event.key==='Enter')go()"><button type="button" class="pkclr" aria-label="Clear merchant" onclick="S.q='';S.useOther=false;const q=$('mq');q.value='';upd();q.focus()"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="err" id="qerr"></p><div id="sug">${sugHTML()}</div><div id="oth">${othHTML()}</div>
+    <div class="pkquick" role="group" aria-label="Popular shops">${['Swiggy','Zomato','Blinkit','Zepto','Amazon','Flipkart','Myntra','Indian Oil'].map(x=>`<button type="button" onclick="pickM('${x}')">${x}</button>`).join('')}</div>
+    <div class="pkmiss" data-o="${S.useOther?1:0}">${pkMissHTML()}</div>
+    <div class="pknext" aria-hidden="true"><span>₹</span><div><b>Next: how much?</b><small>Opens once you choose a shop</small></div></div>
     <div class="pks${pkMOk()?' open done':''}" id="pksA"><div>
-    <div class="pkl"><label for="amt">Amount</label></div>
+    <div class="pkask"><label for="amt">How much?</label></div>
     <div class="pkin pkamt"><span class="pkrs" aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" id="amt" value="${esc(fmtRaw(S.amt))}" placeholder="0" oninput="S.amt=nf(this);pkSteps()" onkeydown="if(event.key==='Enter')go()" aria-label="Amount in rupees"></div>
     </div></div><div class="pks${pkMOk()&&+S.amt>0?' open done':''}" id="pksB"><div>
-    <div class="pkl"><label id="pml">Payment mode</label></div>
+    <div class="pkask"><label id="pml">How are you paying?</label></div>
     <div class="pkseg" role="group" aria-labelledby="pml"><button type="button" class="${S.form.ch==='online'?'on':''}" aria-pressed="${S.form.ch==='online'}" onclick="setCh('online')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Online</button><button type="button" class="${S.form.ch==='offline'?'on':''}" aria-pressed="${S.form.ch==='offline'}" onclick="setCh('offline')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M10 20v-5h4v5"/></svg>In-store</button></div>
     <div class="pkl"><label for="itq">What are you buying? <span class="pkopt">Optional</span></label><button type="button" class="pkinfo" aria-label="Why this matters" onclick="const h=$('ihelp');h.hidden=!h.hidden">i</button></div><div id="ihelp" class="ihelp" hidden><b>Example: a gold coin on Zepto</b><br>Zepto is a grocery app, so normally grocery offers apply. But a gold coin is coded as jewellery (MCC 5094), so grocery offers do not apply and many cards pay 0% on jewellery. Type "gold coin" here to see which card still earns on it.</div>
     <div class="pkin"><span class="pkic2" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><input type="text" id="itq" value="${esc(S.iq||'')}" placeholder="e.g. groceries, phone, gold coin" autocomplete="off" oninput="itemType(this.value)" onkeydown="if(event.key==='Enter')go()"></div><div id="isug" class="isug">${itemSug()}</div>
     <div class="pkgor"><button class="btn pkgo" onclick="go()"${S.loading?' disabled':''}>${S.loading?'Checking…':'Find best card <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}</button><button type="button" class="btn ghost pkrsi pkrs2" aria-label="Reset" title="Reset" onclick="resetForm()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
-    </div></div>`}${rmPill()}</section>`;
+    </div></div></div>`}</section>`;
     if(S.loading)h+='<div class="load" role="status"><span class="spin"></span><p>Checking your cards…</p></div>';
     else if(S.res&&!S.res.length)h+=me().cards.length?'<p>All your cards are turned off for results. Open the menu and switch at least one on.</p>':'<p>No cards in your wallet yet. Open the menu to add some.</p>';
     else if(S.res){
@@ -5547,10 +5578,12 @@ function sugHTML(){if(S.useOther)return'';const q=S.q.trim().toLowerCase(),L=MER
 function othHTML(){return S.useOther?`<div class="rr" style="margin-top:12px"><label style="margin:0 0 5px" for="on">Custom merchant name</label><input type="text" id="on" value="${esc(S.other.n)}" placeholder="e.g. Paws Pet Store" oninput="S.other.n=this.value;err('','qerr')"><p class="mu" style="margin:8px 0 0">Tell us what you are buying below and we will use its category.</p></div>`:''}
 /* Picker form opens one step at a time: merchant, then amount, then the rest */
 function pkMOk(){if(S.useOther)return true;const q=String(S.q||'').trim().toLowerCase();return !!q&&MERCH.some(x=>x.toLowerCase()===q)}
-function pkSteps(){const set=(id,on)=>{const e=$(id);if(!e||e.classList.contains('open')===on)return false;e.classList.toggle('open',on);e.classList.remove('done');clearTimeout(e._t);if(on)e._t=setTimeout(()=>e.classList.add('done'),calm()?0:460);return on};
+function pkStage(){return !pkMOk()?1:+S.amt>0?3:2}
+function pkMissHTML(){return S.useOther?`<button type="button" onclick="S.useOther=false;S.oshow=false;S.q='';render()">Back to the list</button>`:`<button type="button" onclick="pickOther()">Type my own</button><button type="button" onclick="rmOpen()">Suggest a shop</button>`}
+function pkSteps(){const f=document.querySelector('.pkflow');if(f){f.dataset.s=pkStage();f.dataset.q=S.q?1:0;const x=f.querySelector('.pkmiss'),o=S.useOther?'1':'0';if(x&&x.dataset.o!==o){x.dataset.o=o;x.innerHTML=pkMissHTML()}}const set=(id,on)=>{const e=$(id);if(!e||e.classList.contains('open')===on)return false;e.classList.toggle('open',on);e.classList.remove('done');clearTimeout(e._t);if(on)e._t=setTimeout(()=>e.classList.add('done'),calm()?0:460);return on};
   const m=pkMOk();set('pksA',m);set('pksB',m&&+S.amt>0)}
 function upd(){pkSteps();const s=$('sug');if(s)s.innerHTML=sugHTML();const c=isCustom();if(c!==S.oshow){S.oshow=c;const o=$('oth');if(o)o.innerHTML=othHTML()}}
-function pickOther(){S.useOther=true;S.q='Other';S.oshow=true;const i=$('mq');if(i)i.value='Other';err('','qerr');const s=$('sug');if(s)s.innerHTML='';const o=$('oth');if(o)o.innerHTML=othHTML();const n=$('on');if(n)n.focus();pkSteps()}
+function pickOther(){S.useOther=true;S.q='Other';S.oshow=true;const i=$('mq');if(i)i.value='Other';err('','qerr');const s=$('sug');if(s)s.innerHTML='';const o=$('oth');if(o)o.innerHTML=othHTML();pkSteps();const n=$('on');if(n)n.focus();pkSteps()}
 function pickM(n){S.useOther=false;S.q=n;S.form.m=n;const i=$('mq');if(i)i.value=n;err('','qerr');upd();if(!+S.amt)setTimeout(()=>{const a=$('amt');if(a)a.focus({preventScroll:true})},calm()?0:320)}
 
 /* ---------- credit limit ---------- */
@@ -7004,7 +7037,7 @@ function heroMark(){const a=$('app');if(!a)return;const on=!!(S.auth&&me()&&S.ta
     if(t==='scan'){const d=a.querySelector('.schd>h2');if(d)d.classList.add('hzdup')}}
   else{const x=a.querySelector(':scope>header.pkhd,:scope>section>header:first-child,:scope>h2.hi,:scope>.pgh');if(x)L.push(x)}
   L.forEach(e=>e&&e.classList.add('hz'));const last=L[L.length-1];if(last)last.classList.add('hzlast');heroFit()}
-function heroFit(){const a=$('app');if(!a||!a.classList.contains('hzon'))return;const l=a.querySelector('.hzlast');if(!l)return;const r=a.getBoundingClientRect(),b=l.getBoundingClientRect();a.style.setProperty('--hb',Math.round(b.bottom-r.top+44)+'px')}
+function heroFit(){const a=$('app');if(!a||!a.classList.contains('hzon'))return;const l=a.querySelector('.hzlast');if(!l)return;let y=l.offsetHeight,e=l;while(e&&e!==a){y+=e.offsetTop;e=e.offsetParent}if(!e){const r=a.getBoundingClientRect(),b=l.getBoundingClientRect();y=b.bottom-r.top}a.style.setProperty('--hb',Math.round(y+44)+'px')}
 try{new ResizeObserver(()=>heroFit()).observe(document.getElementById('app')||document.body)}catch(e){}
 addEventListener('resize',()=>heroFit());
 
