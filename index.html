@@ -3000,7 +3000,23 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 .mdsb{flex:1;min-width:0;min-height:36px;padding:0 8px;border-radius:999px;border:1.5px solid var(--ln2);background:transparent;color:var(--mu);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .15s}
 .mdsb:first-child{flex:1.7}
 .mdsb:active{transform:scale(.96)}
-.mdsb.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--tx)}
+.mdsb.on{color:var(--tx)}
+.mdseg{position:relative}
+.mdsb{position:relative;z-index:1}
+.mdind{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;border:1.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--ac) 22%,transparent);pointer-events:none;transition:transform .42s cubic-bezier(.3,1.25,.4,1),width .42s cubic-bezier(.3,1.25,.4,1)}
+/* chart redraw when the range changes */
+.mdz.zin .hta.lch{animation:zfade .35s ease backwards}
+.mdz.zin.zl .hta.lch{animation:zsl .45s cubic-bezier(.2,.8,.2,1) backwards}
+.mdz.zin.zr .hta.lch{animation:zsr .45s cubic-bezier(.2,.8,.2,1) backwards}
+.mdz.zin:not(.zl):not(.zr) .lcl{stroke-dasharray:1;stroke-dashoffset:1;animation:lcdraw .85s cubic-bezier(.4,.1,.2,1) .05s forwards}
+.mdz.zin:not(.zl):not(.zr) .lcf{animation:hbfade .6s ease .35s backwards}
+.mdz.zin:not(.zl):not(.zr) .lcd,.mdz.zin:not(.zl):not(.zr) .lce,.mdz.zin:not(.zl):not(.zr) .lcpl,.mdz.zin:not(.zl):not(.zr) .lcpt,.mdz.zin:not(.zl):not(.zr) .lcp{animation:hbfade .4s ease .6s backwards}
+.mdz.zin .dax span{animation:zup .4s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:.15s}
+.mdz.zin.zarr .mdzb{animation:pillpop .4s cubic-bezier(.2,1.2,.4,1) backwards}
+@keyframes zfade{from{opacity:0}}
+@keyframes zsl{from{opacity:0;transform:translateX(-26px)}}
+@keyframes zsr{from{opacity:0;transform:translateX(26px)}}
+@keyframes zup{from{opacity:0;translate:0 6px}}
 .mdsb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .mdh2 .mdzb{flex:none;width:36px;height:36px}
 @media (max-width:360px){.mdh2 .mdm{font-size:28px}.mdh2 .scrd .sdbig{font-size:20px!important}.mdsb{font-size:11px;letter-spacing:.03em;padding:0 4px}}
@@ -5886,7 +5902,7 @@ function sdRoll(rd,o){const el=rd.querySelector('.sdbig');if(!el)return;const v=
 function scrdTxt(d,mn,day,sofar,cards){const t=ordn(d)+' '+mn,cs=cards.filter(c=>c.v>0);
   return `<span class="sdbig" data-v="${Math.round(day)}">${inr2(Math.round(day))}</span><span class="sdsub">On ${esc(t)}</span><span class="scc">${cs.length?cs.map(c=>`<i style="background:${c.col}"></i>${esc(c.n)} ${inr2(c.v)}`).join(' · '):'Drag across the chart to see each day'}</span>`}
 /* drag or tap across a daily chart to see each day's spend; the line follows */
-function scrubInit(){document.querySelectorAll('.scrub').forEach(w=>{if(w.dataset.on)return;w.dataset.on=1;let D;try{D=JSON.parse(w.dataset.sc)}catch(e){return}
+function scrubInit(){mdInd();document.querySelectorAll('.scrub').forEach(w=>{if(w.dataset.on)return;w.dataset.on=1;let D;try{D=JSON.parse(w.dataset.sc)}catch(e){return}
   const svg=w.querySelector('svg'),ln=svg.querySelector('.hsel'),cs=[...svg.querySelectorAll('circle')],box=w.closest('.box'),rd=box&&box.querySelector('.scrd');let R=null;try{R=JSON.parse(rd.dataset.day)}catch(e){}
   const near=x=>{let i=0,b=1e9;D.px.forEach((p,j)=>{const dd=Math.abs(p-x);if(dd<b){b=dd;i=j}});return i};
   const xAt=ev=>{const r=svg.getBoundingClientRect();return (ev.clientX-r.left)/r.width*D.W};
@@ -5929,7 +5945,7 @@ function monthDaily(all,cn,col){MDA={all,cn,col};const n=new Date(),cur=mKey(n.g
     L=days.length,ticks=L<=8?days.map((_,i)=>i):[...new Set([0,Math.round(last/4),Math.round(last/2),Math.round(last*3/4),last])];
   const rd=`<p class="scrd" aria-live="polite" data-day="${esc(JSON.stringify({d:days,mn,per,cards:ser.map(x=>({n:x.n,col:x.col,v:x.v}))}))}">${scrdTxt(days[last],mn,per[last],0,ser.map(x=>({n:x.n,col:x.col,v:x.v[last]})))}</p>`;
   const zb=(t,l,on,f)=>`<button type="button" class="mdzb" aria-label="${l}" ${on?'':'disabled'} onclick="${f}">${t}</button>`;
-  const lvs=MDZL.filter((v,i)=>i===0||v<td),zc=lvs.length>1?`<div class="mdzc" role="group" aria-label="Days shown">${Z.lv>0?zb('‹','Earlier days',Z.a>1,'mdPan(-1)'):''}<div class="mdseg">${lvs.map((v,i)=>`<button type="button" class="mdsb${i===Z.lv?' on':''}" aria-pressed="${i===Z.lv}" onclick="mdSet(${i})" aria-label="${v?'Last '+v+' days':'Whole month'}">${v?v+'D':'Month'}</button>`).join('')}</div>${Z.lv>0?zb('›','Later days',Z.b<td,'mdPan(1)'):''}</div>`:'';
+  const lvs=MDZL.filter((v,i)=>i===0||v<td),zc=lvs.length>1?`<div class="mdzc" role="group" aria-label="Days shown">${Z.lv>0?zb('‹','Earlier days',Z.a>1,'mdPan(-1)'):''}<div class="mdseg"><i class="mdind" aria-hidden="true"></i>${lvs.map((v,i)=>`<button type="button" class="mdsb${i===Z.lv?' on':''}" aria-pressed="${i===Z.lv}" onclick="mdSet(${i})" aria-label="${v?'Last '+v+' days':'Whole month'}">${v?v+'D':'Month'}</button>`).join('')}</div>${Z.lv>0?zb('›','Later days',Z.b<td,'mdPan(1)'):''}</div>`:'';
   const pk=mKey(new Date(n.getFullYear(),n.getMonth()-1,1).getTime()),pv=all.filter(e=>mKey(e.ts)===pk&&e.amt>0),pmn=new Date(n.getFullYear(),n.getMonth()-1,1).toLocaleString('en-IN',{month:'short'}),
     sumTo=(L,d)=>L.reduce((a,e)=>a+(new Date(e.ts).getDate()<=d?+e.amt:0),0),cumA=days.map(d=>sumTo(mine,d)),prevA=pv.length?days.map(d=>sumTo(pv,d)):null;
   const d0=sumTo(pv,td),pc=d0>0&&monthTot>0?Math.round((monthTot-d0)/d0*100):null;
@@ -5940,8 +5956,14 @@ function mdZoom(td){const L=MDZL.filter((v,i)=>i===0||v<td),max=L.length-1;let l
   if(!w)return{a:1,b:td,lv:0,max};let b=Math.min(td,Math.max(w,td-(S.dp||0)));S.dp=td-b;return{a:b-w+1,b,lv,max}}
 function mdSet(l){S.dz=l;S.dp=0;mdRefresh()}
 function mdZ(d){S.dz=Math.max(0,(S.dz||0)+d);S.dp=0;mdRefresh()}
-function mdPan(d){const td=new Date().getDate(),w=MDZL.filter((v,i)=>i===0||v<td)[S.dz||0]||0;S.dp=Math.max(0,(S.dp||0)-d*Math.max(1,Math.round(w/2)));mdRefresh()}
-function mdRefresh(){const z=document.querySelector('.mdz');if(!z||!MDA){render();return}const MD=monthDaily(MDA.all,MDA.cn,MDA.col);z.innerHTML=MD.rd+MD.chart;scrubInit()}
+function mdPan(d){const td=new Date().getDate(),w=MDZL.filter((v,i)=>i===0||v<td)[S.dz||0]||0;S.dp=Math.max(0,(S.dp||0)-d*Math.max(1,Math.round(w/2)));mdRefresh(d)}
+/* the gold pill slides to the chosen range, and the chart redraws itself */
+function mdIndPos(z){const g=z&&z.querySelector('.mdseg'),b=g&&g.querySelector('.mdsb.on');if(!b)return null;return{l:b.offsetLeft,w:b.offsetWidth}}
+function mdInd(from){document.querySelectorAll('.mdz').forEach(z=>{const i=z.querySelector('.mdind'),to=mdIndPos(z);if(!i||!to)return;const put=p=>{i.style.width=p.w+'px';i.style.transform=`translateX(${p.l}px)`};
+  if(from&&!calm()){i.style.transition='none';put(from);void i.offsetWidth;i.style.transition=''}else if(!i.dataset.ok)i.style.transition='none';put(to);i.dataset.ok=1;if(!from)requestAnimationFrame(()=>{i.style.transition=''})})}
+function mdRefresh(dir){const z=document.querySelector('.mdz');if(!z||!MDA){render();return}const from=mdIndPos(z),hadArr=!!z.querySelector('.mdzb'),MD=monthDaily(MDA.all,MDA.cn,MDA.col);
+  z.innerHTML=MD.rd+MD.chart;z.classList.remove('zin','zl','zr','zarr');void z.offsetWidth;if(!calm()){z.classList.add('zin');if(dir)z.classList.add(dir>0?'zr':'zl');if(!hadArr)z.classList.add('zarr')}scrubInit();mdInd(from)}
+addEventListener('resize',()=>mdInd());
 function chartCol(n,v){const m=me();if(n==null){delete m.ccol}else{m.ccol=Object.assign({},m.ccol||{},{[n]:v})}save();render()}
 function statsTab(){const m=me(),all=histAll(),due=all.filter(e=>e.pay==='due'&&e.amt>0),dueAmt=due.reduce((a,e)=>a+(+e.amt||0),0);
   return `<header class="pkhd"><div><h1>Stats</h1><p>${ON&&inFam()?'Your family’s spending this month.':'How your cards are doing this month.'}</p></div></header>${homeHero(m,all,dueAmt,1)}`}
