@@ -3380,6 +3380,27 @@ html:root:not([data-theme=dark]) #app h2.hi svg{display:none}
 .sdbox .btn.sprm{margin-top:12px!important;color:#ff6b70!important;border-color:rgba(255,107,112,.45)!important}
 .duehd.tph .tpb>button.cdb.durq,.duehd.tph .tpb>button.btn.tpadd{box-sizing:border-box;height:48px!important;transform:none!important;margin:0!important;padding:0 14px!important;max-width:none!important;align-self:stretch}
 #sdov .sdbox button.btn.sprm{color:#e5484d!important;-webkit-text-fill-color:#e5484d}
+#spov .poph>b{display:flex;align-items:center;gap:8px;overflow:visible}
+.spi{flex:none;width:26px;height:26px;min-height:0!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1.5px solid color-mix(in srgb,var(--tx) 40%,transparent)!important;background:transparent!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx);font:italic 800 14px/1 Georgia,serif;display:grid;place-items:center;cursor:pointer;box-shadow:none!important;transition:background .25s,color .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.spi.on{background:var(--tx)!important;color:var(--sf)!important;-webkit-text-fill-color:var(--sf);transform:scale(1.08)}
+.spinfo{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.spinfo.open{grid-template-rows:1fr;opacity:1}
+.spinfo>div{overflow:hidden;min-height:0}
+.spinfo p{margin:0 0 4px;padding:11px 13px;border-radius:14px;background:color-mix(in srgb,var(--tx) 7%,transparent);font-size:13.5px;line-height:1.45}
+.amtw{position:relative;height:84px;border-radius:16px;border:1px solid var(--ln);background:var(--bg);transition:border-color .2s,box-shadow .2s;overflow:hidden}
+:root:not([data-theme=dark]) .amtw{background:#fff}
+.amtw:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.spdbox .amtw input.spamt{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0!important;background:transparent!important;box-shadow:none!important;outline:0;color:transparent!important;-webkit-text-fill-color:transparent;caret-color:transparent;font-size:30px;text-align:center}
+.amtv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:var(--amf,46px);font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:font-size .25s cubic-bezier(.2,.8,.2,1)}
+.amtc{font-size:.62em;margin-right:4px;opacity:.55;transition:opacity .2s}
+.amtd{position:relative;display:inline-flex}
+.amtd span{display:inline-block;white-space:pre}
+.amtd .amz{opacity:.3}
+.amtd .amg{position:absolute}
+.amtv.has .amtc{opacity:1}
+.amcur{width:3px;height:.9em;margin-left:3px;border-radius:2px;background:var(--ac);opacity:0}
+.amtw:focus-within .amcur{animation:amblink 1.05s steps(1) infinite}
+@keyframes amblink{0%{opacity:1}50%{opacity:0}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4422,14 +4443,30 @@ let SPA=null;
 const spDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function spAddOpen(){const L=(me().cards||[]).map(cardById).filter(Boolean);if(!L.length)return toast('Add a card first, then you can add spends.');
   SPA={cid:L.length===1?L[0].id:''};const d=document.createElement('div');d.className='popbg';d.id='spov';d.onclick=e=>{if(e.target===d)fxClose(d)};const today=spDay(new Date());
-  d.innerHTML=`<div class="popbox spdbox" role="dialog" aria-modal="true" aria-labelledby="spt"><div class="poph"><span></span><b id="spt">Add a spend</b>${popX("fxClose($('spov'))")}</div>
-    <label for="spa">Amount (₹)</label><input type="text" id="spa" class="spamt" inputmode="decimal" autocomplete="off" placeholder="0" oninput="nf(this);err('','spe')">
+  d.innerHTML=`<div class="popbox spdbox" role="dialog" aria-modal="true" aria-labelledby="spt"><div class="poph"><span></span><b id="spt">Add a spend<button type="button" class="spi" aria-label="What is this for?" aria-expanded="false" aria-controls="spinfo" onclick="spInfo(this)">i</button></b>${popX("fxClose($('spov'))")}</div>
+    <div class="spinfo" id="spinfo"><div><p>For anything you paid by card without using Picker. It goes to <b>To pay</b> so you remember to pay the card back${canRq()?', and you can ask family for the money':''}.</p></div></div>
+    <label for="spa">Amount</label><div class="amtw"><div class="amtv" id="spav" aria-hidden="true"><span class="amtc">₹</span><span class="amtd"><span class="amz">0</span></span><i class="amcur"></i></div><input type="text" id="spa" class="spamt" inputmode="decimal" autocomplete="off" oninput="spAmt(this)" onfocus="amtEnd(this)" onclick="amtEnd(this)"></div>
     <label for="spm">What was it for?</label><input type="text" id="spm" maxlength="40" autocomplete="off" placeholder="e.g. Dinner, groceries, Uber" oninput="err('','spe')">
     <label id="spcl">Which card?</label><div class="spcards" role="radiogroup" aria-labelledby="spcl">${L.map(c=>`<button type="button" role="radio" class="spc${c.id===SPA.cid?' on':''}" aria-checked="${c.id===SPA.cid}" data-c="${esc(c.id)}" onclick="spCard(this)"><span class="spcart">${gv3d(c)}</span><span class="spcn">${esc(shortCard(cname(c)))}</span></button>`).join('')}</div>
     <label for="spd">Date</label><input type="date" id="spd" value="${today}" max="${today}">
     <p class="err" id="spe" role="alert"></p>
     <button type="button" class="btn" onclick="spAdd(false)">Add to To pay</button>${canRq()?`<button type="button" class="btn ghost" onclick="spAdd(true)">Add and request from family</button>`:''}</div>`;
   document.body.appendChild(d)}
+function spInfo(b){const on=!$('spinfo').classList.contains('open');$('spinfo').classList.toggle('open',on);b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)}
+const amtEnd=el=>requestAnimationFrame(()=>{try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}});
+/* amount digits rise into place, fall away when deleted, and glide as commas appear */
+function spAmt(el){let v=el.value.replace(/[^\d.]/g,'').replace(/^0+(?=\d)/,'');const q=v.split('.');v=q[0].slice(0,8)+(q.length>1?'.'+q[1].slice(0,2):'');el.value=v;nf(el);amtEnd(el);err('','spe');amtDraw($('spav'),el.value)}
+function amtDraw(box,val){if(!box)return;const wrap=box.querySelector('.amtd'),move=!(typeof calm==='function'&&calm())&&!!box.animate,L=val?val.length:0;
+  const old={};[...wrap.children].forEach(n=>{if(!n.dataset.k)return;old[n.dataset.k]={n,x:n.getBoundingClientRect().left,y:n.offsetTop,l:n.offsetLeft,ch:n.textContent}});
+  const keys=[];let di=0,ci=0;for(const ch of val)keys.push(ch===','?'c'+(ci++):'d'+(di++));
+  wrap.textContent='';if(!L){const z=document.createElement('span');z.className='amz';z.textContent='0';wrap.appendChild(z)}
+  const now=[...val].map((ch,i)=>{const n=document.createElement('span');n.dataset.k=keys[i];n.textContent=ch;wrap.appendChild(n);return n});
+  box.classList.toggle('has',!!L);box.style.setProperty('--amf',L>9?'30px':L>7?'38px':'46px');
+  if(!move)return;
+  now.forEach(n=>{const o=old[n.dataset.k];if(o&&o.ch===n.textContent){const dx=o.x-n.getBoundingClientRect().left;if(Math.abs(dx)>.5)n.animate([{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'})}
+    else n.animate([{transform:'translateY(.55em) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,1.45,.4,1)'})});
+  Object.keys(old).forEach(k=>{if(keys.includes(k))return;const o=old[k],g=document.createElement('span');g.className='amg';g.textContent=o.ch;g.style.left=o.l+'px';g.style.top=o.y+'px';wrap.appendChild(g);
+    g.animate([{transform:'none',opacity:1},{transform:'translateY(.6em) scale(.6)',opacity:0}],{duration:200,easing:'ease-in'}).onfinish=()=>g.remove()})}
 function spCard(b){SPA.cid=b.dataset.c;err('','spe');document.querySelectorAll('#spov .spc').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});hap&&hap()}
 function spAdd(ask){if(!SPA)return;const amt=Math.round(parseFloat(String($('spa').value).replace(/,/g,''))*100)/100,m=String($('spm').value||'').trim(),c=SPA.cid&&cardById(SPA.cid),day=$('spd').value,now=new Date(),today=spDay(now);
   if(!(amt>0))return err('Enter the amount.','spe');if(!m)return err('Say what it was for.','spe');if(!c)return err('Pick the card you used.','spe');if(!day||day>today)return err('Pick today or an earlier date.','spe');
