@@ -2961,6 +2961,27 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 @keyframes hbup{from{transform:scaleY(0)}}
 @keyframes hbfade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){#app.tabin .hbg,#app.tabin .hbpk,#app.tabin .hbav,#app.tabin .hbavt{animation:none}}
+
+/* month line chart */
+.lcl{fill:none;stroke:var(--ac);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--ac) 45%,transparent))}
+.lcp{fill:none;stroke:var(--mu);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 7;opacity:.75}
+.lcd{fill:var(--sf);stroke:var(--ac);stroke-width:2.6}
+.lce{fill:var(--ac);stroke:var(--sf);stroke-width:2.5;filter:drop-shadow(0 0 7px var(--ac))}
+.lch .hbdot{fill:var(--sf)}
+.lcpl{fill:var(--sf);stroke-width:1.6}
+.lcpl.a{stroke:var(--ac)}.lcpl.b{stroke:var(--mu);stroke-dasharray:2 3}
+.lcpt{font-size:12.5px;font-weight:700;text-anchor:middle;fill:var(--tx)}
+.lcpt.b{fill:var(--mu)}
+.lch .hsel{opacity:.3}
+.lcmp{margin:10px 0 0;font-size:13.5px;color:var(--mu)}
+.lcmp b{color:var(--tx);font-weight:700}
+.lcmp.up b{color:var(--ac)}
+#app.tabin .hta.lch{animation:none}
+#app.tabin .lcl{stroke-dasharray:1;stroke-dashoffset:1;animation:lcdraw 1.3s cubic-bezier(.4,.1,.2,1) .2s forwards}
+#app.tabin .lcf{animation:hbfade .9s ease .7s backwards}
+#app.tabin .lcd,#app.tabin .lce,#app.tabin .lcpl,#app.tabin .lcpt,#app.tabin .lcp{animation:hbfade .5s ease 1.1s backwards}
+@keyframes lcdraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){#app.tabin .lcl{animation:none;stroke-dasharray:none}#app.tabin .lcf,#app.tabin .lcd,#app.tabin .lce,#app.tabin .lcpl,#app.tabin .lcpt,#app.tabin .lcp{animation:none}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -5770,6 +5791,26 @@ function histMine(){const nm=me().name;let ch=false;S.hist.forEach(h=>{if(!h.id)
 function histMonths(){const out=[],n=new Date();for(let i=5;i>=0;i--)out.push(mKey(new Date(n.getFullYear(),n.getMonth()-i,1)));return out}
 /* halftone area chart: stacked smooth areas filled with a dot grid that fades away from each top edge */
 /* daily spend as glowing stacked bars: one rounded column per day, a track behind each, the average as a dashed line and the biggest day labelled */
+/* running total for the month as one smooth gold line with a soft fill, last month dotted behind it for comparison */
+function lineChart(o){const {days,cum,prev,per,mn,pmn,ticks,scrub,aria}=o,n=days.length,W=600,H=210,T=22,GR=prev?62:14,x0=12,x1=W-GR,id='lc'+(++BCN);
+  const top=Math.max(1,cum[n-1],...(prev||[0]))*1.12,Y=v=>T+(H-T)*(1-v/top),px=days.map((_,i)=>n>1?x0+(x1-x0)*i/(n-1):x0),N=160;
+  const fn=(py)=>{const d=[],m=new Array(n).fill(0);for(let i=0;i<n-1;i++)d[i]=(py[i+1]-py[i])/(px[i+1]-px[i]);m[0]=d[0]||0;m[n-1]=d[n-2]||0;for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+    for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=0;m[i+1]=0}else{const a=m[i]/d[i],b=m[i+1]/d[i],h=Math.hypot(a,b);if(h>3){m[i]=3*a/h*d[i];m[i+1]=3*b/h*d[i]}}}
+    return x=>{let i=0;while(i<n-2&&x>px[i+1])i++;const h=px[i+1]-px[i]||1,t=(x-px[i])/h,t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*py[i]+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*py[i+1]+(t3-t2)*h*m[i+1]}};
+  const sm=a=>{const w=Math.max(2,Math.round(N/Math.max(n-1,1)*1.1));let b=a;for(let p=0;p<3;p++){const c=b.slice();for(let j=0;j<N;j++){let t=0,q=0;for(let k=-w;k<=w;k++){t+=b[Math.max(0,Math.min(N-1,j+k))];q++}c[j]=t/q}b=c}return b},
+    samp=vals=>{const f=fn(vals.map(Y)),a=[];for(let j=0;j<N;j++)a.push(f(x0+(x1-x0)*j/(N-1)));return sm(a)},at=(A,i)=>A[Math.round((px[i]-x0)/((x1-x0)||1)*(N-1))],path=a=>a.map((y,j)=>(j?'L':'M')+(x0+(x1-x0)*j/(N-1)).toFixed(1)+' '+y.toFixed(1)).join('');
+  const U=samp(cum),P=prev?samp(prev):null,ey=U[N-1],pe=prev?P[N-1]:0;
+  const sp=days.map((_,i)=>i).filter(i=>per[i]>0&&i<n-1),dots=sp.length<=14?sp.map(i=>`<ellipse cx="${px[i].toFixed(1)}" cy="${at(U,i).toFixed(1)}" rx="4.6" ry="4.6" class="lcd"/>`).join(''):'';
+  let ly=ey,lp=pe;if(prev&&Math.abs(ly-lp)<24){const mid=(ly+lp)/2,up=ly<=lp;ly=mid+(up?-12:12);lp=mid+(up?12:-12)}
+  const pill=(y,t,c)=>`<rect x="${x1+12}" y="${(y-11).toFixed(1)}" width="46" height="22" rx="11" class="lcpl ${c}"/><text x="${x1+35}" y="${(y+4.5).toFixed(1)}" class="lcpt ${c}">${esc(t)}</text>`;
+  const scd=scrub?esc(JSON.stringify({W,x0,x1:+x1.toFixed(1),px:px.map(v=>+v.toFixed(1)),ys:[cum.map((_,i)=>+at(U,i).toFixed(1))],cu:[U.map(v=>Math.round(v*10)/10)],on:[cum.map(()=>1)]})):'';
+  const d0=prev?prev[n-1]:0,pc=d0>0?Math.round((cum[n-1]-d0)/d0*100):null;
+  return `${pc!=null&&cum[n-1]>0?`<p class="lcmp ${pc>0?'up':'dn'}"><b>${pc>0?'↑':pc<0?'↓':''} ${Math.abs(pc)}%</b> ${pc===0?'same as':'vs'} ${esc(pmn)} by this day</p>`:''}${scrub?`<div class="scrub" data-sc="${scd}" data-scr="1">`:''}<svg class="hta lch" viewBox="0 0 ${W} ${H+4}" role="img" aria-label="${esc(aria)}"><defs><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:0"/></linearGradient></defs>
+    <path d="${path(U)}L${x1.toFixed(1)} ${H}L${x0} ${H}Z" fill="url(#${id}f)" class="lcf"/>
+    ${P?`<path d="${path(P)}" class="lcp"/>`:''}<path d="${path(U)}" class="lcl" pathLength="1"/>${dots}
+    <line x1="${px[n-1]}" x2="${px[n-1]}" y1="${T-8}" y2="${H}" class="hsel"/><circle cx="${px[n-1].toFixed(1)}" cy="${ey.toFixed(1)}" r="6.5" class="lce"/>
+    ${pill(ly,mn,'a')}${P?pill(lp,pmn,'b'):''}</svg>${scrub?'</div>':''}
+  <div class="dax" aria-hidden="true">${ticks.map(i=>`<span style="left:${(px[i]/W*100).toFixed(2)}%">${days[i]} ${esc(mn)}</span>`).join('')}</div>`}
 let BCN=0;
 function barChart(o){const {ser,months,sel,opt,W,H,T,G,px,tot,top,Y,yst,x0,x1}=o,n=months.length,slot=n>1?(x1-x0)/(n-1):W-G,bw=Math.max(6,Math.min(30,slot*.7)),r=Math.min(bw/2,8),id='bc'+(++BCN),si=months.indexOf(sel),any=tot.some(v=>v>0);
   const mxI=tot.indexOf(Math.max(...tot)),avg=tot.reduce((a,b)=>a+b,0)/n,ay=Y(avg),hOf=i=>tot[i]>0?Math.max(9,H-Y(tot[i])):0;
@@ -5867,7 +5908,9 @@ function monthDaily(all,cn,col){MDA={all,cn,col};const n=new Date(),cur=mKey(n.g
   const rd=`<p class="scrd" aria-live="polite" data-day="${esc(JSON.stringify({d:days,mn,per,cards:ser.map(x=>({n:x.n,col:x.col,v:x.v}))}))}">${scrdTxt(days[last],mn,per[last],0,ser.map(x=>({n:x.n,col:x.col,v:x.v[last]})))}</p>`;
   const zb=(t,l,on,f)=>`<button type="button" class="mdzb" aria-label="${l}" ${on?'':'disabled'} onclick="${f}">${t}</button>`;
   const zc=`<div class="mdzc" role="group" aria-label="Zoom the chart">${Z.lv>0?zb('‹','Earlier days',Z.a>1,'mdPan(-1)'):''}${zb('−','Zoom out',Z.lv>0,'mdZ(-1)')}<span class="mdzl">${Z.lv?L+' days':'Whole month'}</span>${zb('+','Zoom in',Z.lv<Z.max,'mdZ(1)')}${Z.lv>0?zb('›','Later days',Z.b<td,'mdPan(1)'):''}</div>`;
-  return{rd:`<div class="mdtop">${rd}${zc}</div>`,days,ser,tot:monthTot,chart:halftoneChart(ser,days.map(String),String(days[last]),mx,{bars:1,scrub:'1',yax:1,ticks,lab:k=>k+' '+mn,aria:`Spend each day this month by card: ${inr2(monthTot)} in total.`}),rows:ser.map(x=>({n:x.n,col:x.col,v:x.m,c:(mine.map(e=>cn(e)===x.n?entCard(e):null).find(Boolean))||null})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)}}
+  const pk=mKey(new Date(n.getFullYear(),n.getMonth()-1,1).getTime()),pv=all.filter(e=>mKey(e.ts)===pk&&e.amt>0),pmn=new Date(n.getFullYear(),n.getMonth()-1,1).toLocaleString('en-IN',{month:'short'}),
+    sumTo=(L,d)=>L.reduce((a,e)=>a+(new Date(e.ts).getDate()<=d?+e.amt:0),0),cumA=days.map(d=>sumTo(mine,d)),prevA=pv.length?days.map(d=>sumTo(pv,d)):null;
+  return{rd:`<div class="mdtop">${rd}${zc}</div>`,days,ser,tot:monthTot,chart:lineChart({days,cum:cumA,prev:prevA,per,mn,pmn,ticks,scrub:1,aria:`Running total of spends this month: ${inr2(monthTot)} so far.`}),rows:ser.map(x=>({n:x.n,col:x.col,v:x.m,c:(mine.map(e=>cn(e)===x.n?entCard(e):null).find(Boolean))||null})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)}}
 /* chart zoom: whole month, or the last 14 / 7 / 3 days, slid with the arrows; pinch or ctrl+scroll zooms too */
 let MDA=null;const MDZL=[0,14,7,3];
 function mdZoom(td){const L=MDZL.filter((v,i)=>i===0||v<td),max=L.length-1;let lv=Math.min(Math.max(0,S.dz||0),max);S.dz=lv;const w=L[lv];
