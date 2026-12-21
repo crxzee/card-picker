@@ -2568,8 +2568,8 @@ html.rail .gnav .gb svg{width:24px!important;height:24px!important}html.rail .gc
 .frq .pp3di.adimg-in{border-radius:6px;transform:rotateZ(-6deg) rotateY(-8deg) rotateX(4deg);animation:none;box-shadow:-8px 12px 20px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1),0 0 30px 5px color-mix(in srgb,var(--cc) 85%,transparent)}
 :root:not([data-theme=dark]) .frq .pp3di.adimg-in{box-shadow:-6px 10px 18px rgba(20,30,40,.18),0 0 0 1px rgba(0,0,0,.05),0 0 18px -2px color-mix(in srgb,var(--cc) 40%,transparent)!important}
 @media (max-width:380px){.frq .pp3d.frc3{width:72px}.frq .pp3d.frc3.v{width:40px;margin:0 16px 0 22px}}
-/* light mode: the area around the app is a soft grey, a little darker than the Your Cards box */
-html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#e6e6e9!important}
+/* light mode: no light frame around the app: edge to edge on phones, black at the sides on wider screens */
+html:not([data-theme=dark]),html:not([data-theme=dark]) body{background:#000!important}
 /* bottom bar: big tabs, small Scan QR and Menu circles */
 .gnav{align-items:center!important}
 .gpill{padding:6px!important}
@@ -3236,6 +3236,13 @@ html.rfsh body{opacity:0;transition:opacity .2s ease}
 .msart svg,.msart img{display:block;width:100%;height:100%;object-fit:cover}
 html[data-theme=dark] h2.hi{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:0 2px 18px!important}
 html[data-theme=dark] h2.hi svg{display:none}
+
+/* light mode: edge to edge, no ring or rounded frame */
+html:not([data-theme=dark]):not(.rail) main#app:not(.adm-on){margin:0 auto!important;border-radius:0!important;box-shadow:none!important;min-height:100vh;min-height:100dvh}
+@media (max-width:759px){html:not([data-theme=dark]):not(.rail) main#app:not(.adm-on){width:100%}}
+/* light mode: tool icons in ink and white instead of gold and cream */
+:root:not([data-theme=dark]) .qt .qti{filter:grayscale(1) invert(.92) drop-shadow(0 5px 7px rgba(0,0,0,.14))}
+:root:not([data-theme=dark]) .qt .qti path[stroke-width="5"][stroke="#fff"]{stroke:#000}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -6891,16 +6898,23 @@ function homeWheel(){const base=myCards().filter(c=>!(me().off||[]).includes(c.i
   <button type="button" class="whl-cap" id="whlcap" aria-live="polite" onclick="if(this.dataset.id)openPop(this.dataset.id)"></button></div>`}
 let WHL=null,WHC=[];
 function wheelInit(){const w=$('whl');if(!w){if(WHL){cancelAnimationFrame(WHL.raf);WHL=null}return}if(WHL&&WHL.el===w)return;if(WHL)cancelAnimationFrame(WHL.raf);
-  const cs=WHC.slice(),N=cs.length,step=360/WSL,cap=$('whlcap'),slots=[...w.querySelectorAll('.whl-c')],FACE_=cs.map(c=>faceSVG(c)),V=cs.map(c=>!!(FACEIMG[c.id]&&FACEIMG[c.id].v)),cur=slots.map(()=>-1),lv=slots.map(()=>-1),fl=slots.map(()=>null);
+  const cs=WHC.slice(),N=cs.length,step=360/WSL,cap=$('whlcap'),slots=[...w.querySelectorAll('.whl-c')],FACE_=cs.map(c=>faceSVG(c)),V=cs.map(c=>!!(FACEIMG[c.id]&&FACEIMG[c.id].v)),cur=slots.map(()=>-1),lv=slots.map(()=>-1);
   const SPD=-.05,md=(x,n)=>((x%n)+n)%n;
   const fit=()=>{const cw=w.clientWidth||w.parentElement.clientWidth||340,big=cw>520,R=big?Math.round((cw/2-Math.min(290,cw*.4)*.2)/.707):Math.max(150,Math.min(250,Math.round(cw*.5))),W=Math.round(Math.min(big?Math.min(290,cw*.4):150,2*R*Math.sin(Math.PI/WSL)-12)); /* same 360 ring; cards sized so neighbours never overlap */w.style.setProperty('--cw',W+'px');w.style.setProperty('--r',R+'px')};fit();requestAnimationFrame(fit);addEventListener('resize',fit);
   const st=WHL={el:w,rot:0,v:calm()?0:SPD,drag:false,last:0,lx:0,idle:0,raf:0,front:-1};
+  /* every card sits an equal gap from its neighbour, whether it is wide or upright */
+  const P=900,place=()=>{const cw=slots.reduce((m,c)=>c.classList.contains('v')?m:c.offsetWidth,0)||parseFloat(w.style.getPropertyValue('--cw'))||150,gap=Math.max(9,cw*.055);
+    const q=slots.map(c=>{const t=Math.floor((0+((+c.dataset.k)*step+st.rot)+180)/360),a=(+c.dataset.k)*step+st.rot-t*360,r=a*Math.PI/180,th=Math.max(-90,Math.min(90,a))*.42*Math.PI/180,z=-(1-Math.cos(r))*cw*.45,h=c.offsetWidth/2;return{c,a,th,z,h,co:h*Math.cos(th),si:h*Math.sin(th),half:h*Math.cos(th)*P/(P-z)}}).sort((m,n)=>m.a-n.a);
+    let l=0;while(l<q.length-1&&q[l+1].a<=0)l++;const r=Math.min(l+1,q.length-1),t=Math.max(0,Math.min(1,-q[l].a/step)),seam=q[l].half+gap/2-t*(q[l].half+q[r].half+gap);
+    let e=seam+gap/2;for(let i=r;i<q.length;i++){const o=q[i],x=e*(P-o.z-o.si)/P+o.co;o.x=x;e=P*(x+o.co)/(P-o.z+o.si)+gap}
+    e=seam-gap/2;for(let i=l;i>=0;i--){const o=q[i],x=e*(P-o.z+o.si)/P-o.co;o.x=x;e=P*(x-o.co)/(P-o.z-o.si)-gap}
+    q.forEach(o=>{o.c.style.transform=`translate3d(${o.x.toFixed(2)}px,0,${o.z.toFixed(2)}px) rotateY(${(o.th*180/Math.PI).toFixed(2)}deg)`;o.c.style.visibility=Math.abs(o.a)>158?'hidden':''})};
   const draw=()=>{let fk=0,fb=-2;
-    slots.forEach((c,k)=>{const u=k*step+st.rot,t=Math.floor((u+180)/360),a=u-t*360,idx=md(k-t*WSL,N),kc=Math.cos(a*Math.PI/180),L=Math.round((1-kc)/2*5),back=Math.abs(a)>90;
+    slots.forEach((c,k)=>{const u=k*step+st.rot,t=Math.floor((u+180)/360),a=u-t*360,idx=md(k-t*WSL,N),kc=Math.cos(a*Math.PI/180),L=Math.round((1-kc)/2*5);
       if(idx!==cur[k]){cur[k]=idx;c.firstElementChild.innerHTML=FACE_[idx];c.classList.toggle('v',V[idx]);c.style.setProperty('--glow',glowCSS(cs[idx]))}
       if(L!==lv[k]){lv[k]=L;c.style.setProperty('--dim',Math.min(.7,L*.17).toFixed(2))} /* no CSS filter/opacity here: iPhone Safari flattens and smears 3D cards that have them */
-      if(back!==fl[k]){fl[k]=back;c.firstElementChild.style.transform=back?'rotateY(180deg)':''}
       if(kc>fb){fb=kc;fk=k}});
+    place();
     const fi=cur[fk];if(fi!==st.front){st.front=fi;if(cap){{const t=c3top(cs[fi])[0];cap.innerHTML=`<span class="wct"><b>${esc(cname(cs[fi]))}</b><small>${t?esc(t[0])+' · '+esc(t[1]):'Tap for details'}</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i>`}cap.dataset.id=cs[fi].id;cap.setAttribute('aria-label','Open details for '+cname(cs[fi]))}slots.forEach((c,k)=>c.classList.toggle('front',k===fk))}
     w.style.setProperty('--rot',st.rot+'deg')};
   const loop=t=>{if(!document.body.contains(w)){WHL=null;return}const paused=!!S.pop;if(!st.drag&&!paused){st.v+=((calm()?0:SPD)-st.v)*.03;st.rot+=st.v}draw();st.raf=requestAnimationFrame(loop)};
