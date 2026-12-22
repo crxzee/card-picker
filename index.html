@@ -1717,7 +1717,7 @@ html.rail .airfab{bottom:24px}
 .pkgo{margin:26px 0 0!important;min-height:58px;font-size:18px!important;display:flex!important;align-items:center;justify-content:center;gap:10px}.pkgo svg{transition:transform .2s}.pkgo:hover svg{transform:translateX(3px)}
 .pkreset{display:block;width:100%;margin:12px 0 0!important;min-height:52px}
 .pkrh{font-size:20px;margin:24px 0 10px}
-.pk2 #sug:not(:empty){margin-top:8px}.pk2 .err:empty{display:none}
+.pk2 .err:empty{display:none}
 .car3 .lgsc{position:relative;width:100%;height:150px;perspective:1000px;display:grid;place-items:center;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 .lgring{position:relative;width:150px;height:95px;transform-style:preserve-3d;transform:translateZ(-250px) rotateX(-6deg);transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
 .lgc{position:absolute;inset:0;border-radius:10px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 28px rgba(0,0,0,.55);filter:brightness(.55);transition:filter .6s}
@@ -3255,21 +3255,7 @@ html:not([data-theme=dark]):not(.rail) main#app:not(.adm-on){margin:0 auto!impor
 .pkflow .pkin{min-height:66px;border-radius:20px}
 .pkflow .pkin input{font-size:18px;text-overflow:ellipsis}
 .pkflow #amt{font-size:24px}
-.pkquick{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
-.pkquick button{min-height:46px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s,border-color .2s}
-.pkquick button:hover{border-color:var(--ac)}.pkquick button:active{transform:scale(.95)}
-.pkmiss{display:flex;gap:10px;margin:14px 0 0}
-.pkmiss button{flex:1;min-height:48px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--tx) 24%,transparent);background:none;color:var(--tx);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.pknext{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:16px;border-radius:20px;background:color-mix(in srgb,var(--tx) 4%,transparent)}
-.pknext>span{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--mu);border:1.5px solid color-mix(in srgb,var(--tx) 18%,transparent)}
-.pknext b{display:block;font-size:17px;color:var(--tx)}
-.pknext small{display:block;font-size:14px;color:var(--mu)}
-.pkflow:has(#on) .pkm{display:none}
-.pkflow:has(#on) #oth .rr{margin-top:0!important}
 html:not([data-theme=dark]) .hzoff .pkflow{padding-top:16px}
-.pkflow[data-q="1"] .pkquick,.pkflow:not([data-s="1"]) :is(.pkquick,.pknext){display:none}
-.pkflow:not([data-s="1"]) .pkmiss:has(button+button){display:none}
-.pkflow #sug .sgr{min-height:52px;font-size:17px}
 
 /* ---------- profile and settings: grouped rows ---------- */
 .popbox.pfpop{background:var(--bg)!important;background-image:none!important}
@@ -3319,8 +3305,7 @@ html:root:not([data-theme=dark]){--bg:#f4f4f6;--sf:#ffffff;--rs:#ffffff;--ln:#e8
 :root:not([data-theme=dark]) .btn.dng{color:#d93a40!important}
 :root:not([data-theme=dark]) :is(.cdb,.mpill,.pkq,.howb,.ed,.pfb){box-shadow:none!important}
 :root:not([data-theme=dark]) .bar :is(.menu,.ntbell,.chipb,.gdbtn,.gdb){background:#fff!important;border:1px solid var(--ln)!important;box-shadow:none!important;color:#151518!important}
-:root:not([data-theme=dark]) .pkflow .pkin,:root:not([data-theme=dark]) .pkquick button,:root:not([data-theme=dark]) .pkseg{background:#fff!important}
-:root:not([data-theme=dark]) .pknext{background:#eaeaee}
+:root:not([data-theme=dark]) .pkflow .pkin,:root:not([data-theme=dark]) .pkseg{background:#fff!important}
 :root:not([data-theme=dark]) .popbg>.popbox{background-color:#f4f4f6}
 
 html:root:not([data-theme=dark]) #app :is(.hzt,h2.hi){font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:6px 2px 18px;background:none!important;border:0!important}
@@ -3496,6 +3481,14 @@ input,textarea{font-kerning:none;font-variant-ligatures:none;text-rendering:geom
 :root:not([data-theme=dark]) .spsl{background:#fff}
 /* bottom bar keeps its own lettering in dark mode */
 :root[data-theme=dark] .gnav{font-family:'DM Sans','Figtree',system-ui,sans-serif}
+/* Picker: just the search box, with the shops inside it */
+.pksel .pkm{gap:14px;padding:0 18px;cursor:text}
+.pkmg{flex:none;color:var(--mu);transition:color .2s}.pkm:focus-within .pkmg{color:var(--ac)}
+.pksel .spsl{max-height:min(46vh,380px)}
+.pksel .stfo{min-height:50px;font-size:16.5px}
+.pkgrp{margin:8px 14px 4px;font-size:13.5px;font-weight:700;color:var(--mu)}
+.pksel .stfo.pkown{color:var(--mu)}
+.pknote{margin:10px 2px 0;font-size:14.5px;color:var(--mu)}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -5292,10 +5285,7 @@ function render(){{const _a=document.getElementById('app');if(_a)_a.classList.re
     ${S.res&&!S.loading&&!S.pkEd?`<div class="pksum"><span class="pksic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><div><b>${esc(S.eff||S.q||'Your spend')}</b><span>${S.amtUsed?esc(inr2(S.amtUsed))+' · ':''}${S.form.ch==='offline'?'In-store':'Online'}${S.iq?' · '+esc(S.iq):''}</span></div><button type="button" class="btn ghost pkedit" onclick="const sn=pkSnap();S.pkEd=1;PKST='in';render();pkMorph(sn)">Edit</button><button type="button" class="btn ghost pkrsi" aria-label="Reset" title="Reset" onclick="resetForm()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>`:`
     <div class="pkflow" data-s="${pkStage()}" data-q="${S.q?1:0}"><ol class="pkrail" aria-label="Steps">${['Shop','Amount','Best card'].map(x=>`<li><i aria-hidden="true"></i><span>${x}</span></li>`).join('')}</ol>
     <div class="pkask"><label for="mq">Where are you paying?</label></div>
-    <div class="pkin pkm"><span class="pkic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><input type="text" id="mq" value="${esc(S.q)}" placeholder="Search a shop, e.g. Blinkit" autocomplete="off" onkeydown="if(event.key==='Enter')go()"><button type="button" class="pkclr" aria-label="Clear merchant" onclick="S.q='';S.useOther=false;const q=$('mq');q.value='';upd();q.focus()"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="err" id="qerr"></p><div id="sug">${sugHTML()}</div><div id="oth">${othHTML()}</div>
-    <div class="pkquick" role="group" aria-label="Popular shops">${['Swiggy','Zomato','Blinkit','Zepto','Amazon','Flipkart','Myntra','Indian Oil'].map(x=>`<button type="button" onclick="pickM('${x}')">${x}</button>`).join('')}</div>
-    <div class="pkmiss" data-o="${S.useOther?1:0}">${pkMissHTML()}</div>
-    <div class="pknext" aria-hidden="true"><span>₹</span><div><b>Next: how much?</b><small>Opens once you choose a shop</small></div></div>
+    <div class="spsel pksel" id="pksel"><div class="pkin pkm"><svg class="pkmg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21"/></svg><input type="text" id="mq" value="${esc(S.useOther?S.other.n:S.q)}" placeholder="Search a shop" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" onclick="pkDrop(true)" onkeydown="pkKey(event)"><button type="button" class="pkclr" aria-label="Clear shop" onclick="pkClear()"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="spsm"><div><div class="spsl" id="sug" role="listbox" aria-label="Shops"></div></div></div></div><p class="err" id="qerr"></p><div id="oth">${othHTML()}</div>
     <div class="pks${pkMOk()?' open done':''}" id="pksA"><div>
     <div class="pkask"><label for="amt">How much?</label></div>
     <div class="pkin pkamt"><span class="pkrs" aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" id="amt" value="${esc(fmtRaw(S.amt))}" placeholder="0" oninput="S.amt=nf(this);pkSteps()" onkeydown="if(event.key==='Enter')go()" aria-label="Amount in rupees"></div>
@@ -5328,7 +5318,7 @@ function render(){{const _a=document.getElementById('app');if(_a)_a.classList.re
   if(S.tab==='gv')h+=gvTab();
   if(S.tab==='scan')h+=scanTab();
   h+=navHTML();a.innerHTML=h;segSync();try{heroMark()}catch(e){}
-  const mq=$('mq');if(mq)mq.oninput=()=>{S.q=mq.value;S.useOther=false;err('','qerr');upd()};
+  const mq=$('mq');if(mq)mq.oninput=()=>{S.q=mq.value;S.useOther=false;err('','qerr');upd();const l=$('sug');l.innerHTML=sugHTML();l.scrollTop=0;pkDrop(true)};
   const cc=$('c');if(cc)cc.onchange=()=>S.form.c=cc.value;
   swInit();S.fresh=false;if(PKST){const m=PKST;PKST=0;if(S.tab==='pick')pkStag(m)}renderSide();scrubInit();wheelInit();adFit();requestAnimationFrame(adFit);
 }
@@ -5453,8 +5443,8 @@ function localGuess(n,h){const t=(n+' '+h).toLowerCase(),hit=CATS.find(x=>h&&(x.
   const R=[[/petrol|fuel|diesel|gas station/,'Fuel'],[/grocer|mart|kirana|supermarket|vegetable|fruit/,'Grocery'],[/restaurant|cafe|biryani|pizza|dine|dining|bar\b/,'Dining'],[/jewel|gold|diamond/,'Jewellery'],[/pharma|medic|hospital|clinic|doctor/,'Health'],[/\brent\b/,'Rent'],[/school|college|tuition|course|fees/,'Education'],[/insur/,'Insurance'],[/hotel|flight|travel|cab|train|airline|taxi/,'Travel'],[/movie|cinema|game|ott|concert/,'Entertainment'],[/electric|recharge|broadband|bill|water|dth/,'Utilities & Bills'],[/phone|laptop|electronic|gadget/,'Electronics'],[/toll/,'Tolls'],[/wallet/,'Wallet Load'],[/shop|store|fashion|cloth/,'Shopping']];
   for(const[re,c]of R)if(re.test(t)&&CATS.includes(c))return c;return'Other'}
 async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';
-  if(S.useOther){q=S.other.n.trim();hint=S.other.c.trim();if(!q)return err('Enter the custom merchant name.','qerr')}
-  else{if(!q)return err('Type a merchant name first.','qerr');let k=MERCH.find(x=>x!=='Other'&&x.toLowerCase()===q.toLowerCase());if(!k){k=fzRank(MERCH.filter(x=>x!=='Other'),q)[0];if(k){S.q=k;const mi=$('mq');if(mi)mi.value=k;const sg=$('sug');if(sg)sg.innerHTML=''}}if(!k)return err('Pick a merchant from the list, or choose Other.','qerr');q=k}
+  if(S.useOther){q=S.other.n.trim();hint=S.other.c.trim();if(!q)return err('Enter the shop name.','qerr')}
+  else{if(!q)return err('Type a merchant name first.','qerr');let k=MERCH.find(x=>x!=='Other'&&x.toLowerCase()===q.toLowerCase());if(!k){k=fzRank(MERCH.filter(x=>x!=='Other'),q)[0];if(k){S.q=k;const mi=$('mq');if(mi)mi.value=k;pkDrop(false)}}if(!k)return err('Choose a shop from the list.','qerr');q=k}
   if(S.tryIt===1)S.tryIt=2;me().tried=1;S.pkEd=0;S.loading=true;S.res=null;S.resAll=0;S.pur=null;S.saved=false;S.note='';S.sel=0;S.amtUsed=Math.max(0,parseFloat(S.amt)||0);{const b=document.querySelector('.pkgo');if(b){b.disabled=true;b.classList.add('busy');b.innerHTML='<span class="spin sm" aria-hidden="true"></span>Checking your cards…'}else render()}
   const wait=new Promise(r=>setTimeout(r,280));
   const[r]=await Promise.all([guessCat(q,hint),wait]);if(S.useOther&&/^\d{4}$/.test(S.other.mcc||'')&&CATS.includes(hint))r.c=hint;S.form.m=r.m||'Other';S.eff=r.m||q;S.form.c=r.c;let NM='';if(!S.form.i&&String(S.iq||'').trim()){const f=itemFind(S.iq)[0];if(f)S.form.i=f;else NM=`No item matched "${S.iq.trim()}", so this was treated as a regular purchase. `}let IT=ITEMS[S.form.i],IT0=IT,AL=null,PU=null;const nt=x=>String(x||'').toLowerCase().trim();if(r.m&&MM[r.m]){const x=MM[r.m].find((e,k)=>k&&((e.i&&e.i===S.form.i)||(nt(e.t)&&(nt(e.t)===nt(IT&&IT.t)||nt(e.t)===nt(S.iq)))));if(x){AL=x;PU=x;if(!IT0)NM=''}if(AL&&AL.c===r.c){AL=null;IT=null}}let GN=null;if(!AL&&IT0&&r.m&&MM[r.m]&&MM[r.m][0]&&MM[r.m][0].g){GN=IT0;IT=null}
@@ -5888,22 +5878,29 @@ const fzCut=a=>{const b=a.length?a[0][1]:0;return b>=3?a.filter(x=>x[1]<=b+1):a.
 const fzRank=(list,q,f=x=>x)=>fzCut(list.map(x=>[x,fz(q,f(x)),String(f(x)).length]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]||a[2]-b[2])).map(x=>x[0]);
 /* ---------- merchant typeahead ---------- */
 const isCustom=()=>!!S.useOther;
-function sugHTML(){if(S.useOther)return'';const q=S.q.trim().toLowerCase(),L=MERCH.filter(x=>x!=='Other');
-  const oth=`<button type="button" class="sg" onclick="pickOther()">Other (custom merchant)</button>`,othr=`<button type="button" role="option" class="sgr" onclick="pickOther()"><b>Other</b> <span class="mu">custom merchant</span></button>`;
-  if(!q)return'';
-  if(L.some(x=>x.toLowerCase()===q))return'';
-  const m=fzRank(L,q).slice(0,6);
-  return `<div class="sugl" role="listbox">${m.map(x=>`<button type="button" role="option" class="sgr" onclick="pickM(this.dataset.m)" data-m="${esc(x)}">${esc(x)}</button>`).join('')}${othr}${m.length?'':`<button type="button" role="option" class="sgr" onclick="rmOpen()"><b>Suggest it</b> <span class="mu">help us add this merchant</span></button>`}</div>`}
-function othHTML(){return S.useOther?`<div class="rr" style="margin-top:12px"><label style="margin:0 0 5px" for="on">Custom merchant name</label><input type="text" id="on" value="${esc(S.other.n)}" placeholder="e.g. Paws Pet Store" oninput="S.other.n=this.value;err('','qerr')"><p class="mu" style="margin:8px 0 0">Tell us what you are buying below and we will use its category.</p></div>`:''}
+/* Picker's shop box: one search field. Tapping it lists recent shops, then all of them; typing narrows the list. */
+function sugHTML(){const v=S.useOther?'':S.q.trim(),q=v.toLowerCase(),L=MERCH.filter(x=>x!=='Other').sort((a,b)=>a.localeCompare(b)),hit=L.find(x=>x.toLowerCase()===q),typed=q&&!hit;
+  const row=x=>`<button type="button" role="option" class="stfo${x===hit?' on':''}" aria-selected="${x===hit}" data-m="${esc(x)}" onclick="pickM(this.dataset.m)"><span class="stfn">${esc(x)}</span>${SPTK}</button>`;
+  if(typed)return fzRank(L,q).slice(0,6).map(row).join('')+`<button type="button" class="stfo pkown" onclick="pkOwn()"><span class="stfn">Use “${esc(v)}”</span></button><button type="button" class="stfo pkown" onclick="rmOpen()"><span class="stfn">Suggest adding this shop</span></button>`;
+  const rec=[];for(let i=S.hist.length-1;i>=0&&rec.length<3;i--){const h=S.hist[i],m=h&&(!h.who||h.who===me().name)&&L.find(x=>x===h.m);if(m&&!rec.includes(m))rec.push(m)}
+  return (rec.length&&!hit?`<p class="pkgrp">Recent</p>${rec.map(row).join('')}<p class="pkgrp">All shops</p>`:'')+L.map(row).join('')}
+function pkDrop(open){const w=$('pksel');if(!w)return;const was=w.classList.contains('open');if(open&&!was){const l=$('sug');l.innerHTML=sugHTML();const o=l.querySelector('.on');l.scrollTop=o?Math.max(0,o.offsetTop-90):0}
+  w.classList.toggle('open',open);$('mq').setAttribute('aria-expanded',open);
+  if(open&&!was)setTimeout(()=>{if(!w.isConnected||!w.classList.contains('open'))return;const r=w.getBoundingClientRect(),vh=window.visualViewport?visualViewport.height:innerHeight;if(r.bottom>vh-12)window.scrollBy({top:Math.min(r.bottom-vh+100,r.top-84),behavior:calm()?'auto':'smooth'})},330)}
+function pkClear(){S.q='';S.useOther=false;S.other={n:'',c:'',mcc:''};const q=$('mq');q.value='';err('','qerr');pkDrop(false);upd();pkDrop(true);q.focus({preventScroll:true})}
+function pkKey(e){const w=$('pksel'),o=w.classList.contains('open');if(e.key==='Escape'&&o)pkDrop(false);else if(e.key==='Tab')pkDrop(false);else if(e.key==='ArrowDown'){e.preventDefault();pkDrop(true);const f=$('sug').querySelector('.stfo');f&&f.focus()}
+  else if(e.key==='Enter'){e.preventDefault();const v=S.q.trim();if(!v||pkMOk())return pkMOk()?(pkDrop(false),+S.amt>0?go():$('amt').focus()):pkDrop(true);const m=fzRank(MERCH.filter(x=>x!=='Other'),v.toLowerCase())[0];m?pickM(m):pkOwn()}}
+document.addEventListener('click',e=>{const w=$('pksel');if(w&&w.classList.contains('open')&&e.target.isConnected&&!w.contains(e.target))pkDrop(false)});
+function othHTML(){return S.useOther?'<p class="pknote">Not in our list yet. Say what you’re buying below for a better match.</p>':''}
 /* Picker form opens one step at a time: merchant, then amount, then the rest */
-function pkMOk(){if(S.useOther)return true;const q=String(S.q||'').trim().toLowerCase();return !!q&&MERCH.some(x=>x.toLowerCase()===q)}
+function pkMOk(){if(S.useOther)return !!String(S.other.n||'').trim();const q=String(S.q||'').trim().toLowerCase();return !!q&&MERCH.some(x=>x.toLowerCase()===q)}
 function pkStage(){return !pkMOk()?1:+S.amt>0?3:2}
-function pkMissHTML(){return S.useOther?`<button type="button" onclick="S.useOther=false;S.oshow=false;S.q='';render()">Back to the list</button>`:`<button type="button" onclick="pickOther()">Type my own</button><button type="button" onclick="rmOpen()">Suggest a shop</button>`}
-function pkSteps(){const f=document.querySelector('.pkflow');if(f){f.dataset.s=pkStage();f.dataset.q=S.q?1:0;const x=f.querySelector('.pkmiss'),o=S.useOther?'1':'0';if(x&&x.dataset.o!==o){x.dataset.o=o;x.innerHTML=pkMissHTML()}}const set=(id,on)=>{const e=$(id);if(!e||e.classList.contains('open')===on)return false;e.classList.toggle('open',on);e.classList.remove('done');clearTimeout(e._t);if(on)e._t=setTimeout(()=>e.classList.add('done'),calm()?0:460);return on};
+function pkSteps(){const f=document.querySelector('.pkflow');if(f){f.dataset.s=pkStage();f.dataset.q=S.q?1:0}const set=(id,on)=>{const e=$(id);if(!e||e.classList.contains('open')===on)return false;e.classList.toggle('open',on);e.classList.remove('done');clearTimeout(e._t);if(on)e._t=setTimeout(()=>e.classList.add('done'),calm()?0:460);return on};
   const m=pkMOk();set('pksA',m);set('pksB',m&&+S.amt>0)}
-function upd(){pkSteps();const s=$('sug');if(s)s.innerHTML=sugHTML();const c=isCustom();if(c!==S.oshow){S.oshow=c;const o=$('oth');if(o)o.innerHTML=othHTML()}}
-function pickOther(){S.useOther=true;S.q='Other';S.oshow=true;const i=$('mq');if(i)i.value='Other';err('','qerr');const s=$('sug');if(s)s.innerHTML='';const o=$('oth');if(o)o.innerHTML=othHTML();pkSteps();const n=$('on');if(n)n.focus();pkSteps()}
-function pickM(n){S.useOther=false;S.q=n;S.form.m=n;const i=$('mq');if(i)i.value=n;err('','qerr');upd();if(!+S.amt)setTimeout(()=>{const a=$('amt');if(a)a.focus({preventScroll:true})},calm()?0:320)}
+function upd(){pkSteps();const c=isCustom();if(c!==S.oshow){S.oshow=c;const o=$('oth');if(o)o.innerHTML=othHTML()}}
+const pkAmtFocus=()=>{if(!+S.amt)setTimeout(()=>{const a=$('amt');if(a)a.focus({preventScroll:true})},calm()?0:320)};
+function pkOwn(){const n=S.q.trim().slice(0,60);if(!n)return;S.useOther=true;S.q='Other';S.other={n,c:'',mcc:''};err('','qerr');pkDrop(false);upd();pkAmtFocus()}
+function pickM(n){S.useOther=false;S.q=n;S.form.m=n;const i=$('mq');if(i)i.value=n;err('','qerr');pkDrop(false);upd();pkAmtFocus()}
 
 /* ---------- credit limit ---------- */
 const lim=id=>(me()&&me().limits&&me().limits[aoBase(id)])||null;
@@ -7029,7 +7026,7 @@ const SETUP_STEPS=[
 {sel:'#pcust',t:'Can\'t find your card?',d:'Create your own custom card here, with its own reward rates. You can make as many as you need.'},
 {sel:'#pfin',t:'Done? Tap Continue',d:'You can add or remove cards any time from the menu, so it does not have to be perfect now.'}];
 const MAIN_STEPS=[
-{sel:'#mq',t:'Where are you paying?',d:'Type the shop or app, like Blinkit or Indian Oil, and pick it from the suggestions so the app knows its category.'},
+{sel:'#mq',t:'Where are you paying?',d:'Tap the box and choose your shop, or start typing its name.'},
 {sel:'#itq',t:'What are you buying? (optional)',d:'Some things, like gold coins or phones, are coded differently by the shop\'s bank. Add the item and the app uses the right category for it.'},
 {sel:()=>{const b=document.querySelector("button[onclick=\"setCh('online')\"]");return b&&b.parentElement},t:'Online or in a shop',d:'Some cards pay more online than offline, so tell the app how you are paying.'},
 {sel:'#amt',t:'Add the amount',d:'With an amount you see the rewards in rupees, limits are checked, and you can track paying the card back later.'},
