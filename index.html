@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=386</script>
+<script>window.PIKA_V=387</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -435,7 +435,6 @@ html{scroll-behavior:smooth}
 #app.tabin>*:not(.gnav):not(.gsp){animation:rise .42s cubic-bezier(.2,.8,.2,1) backwards}
 #app.tabin>*:nth-child(3){animation-delay:.05s}#app.tabin>*:nth-child(4){animation-delay:.1s}#app.tabin>*:nth-child(5){animation-delay:.15s}#app.tabin>*:nth-child(n+6){animation-delay:.2s}
 .res.rin{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,1)*70ms)}
-.pur.rin{animation:pillpop .45s cubic-bezier(.2,1.2,.4,1) backwards}
 .popbg.in{animation:fadein .22s ease backwards}.popbg.in>.popbox{animation:sheetup .34s cubic-bezier(.2,.9,.3,1) backwards}
 details[open]>:not(summary){animation:expand .26s ease backwards}
 #app.tabin .hta{animation:reveal 1.1s cubic-bezier(.3,.7,.2,1) .15s backwards}
@@ -448,8 +447,7 @@ details[open]>:not(summary){animation:expand .26s ease backwards}
 .ihd{display:grid;grid-template-columns:minmax(120px,1.3fr) 110px minmax(100px,1fr) 34px;gap:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin:0 0 4px}.ihd3{grid-template-columns:minmax(140px,1.4fr) 100px minmax(100px,1fr);max-width:700px}
 .ac{position:relative;min-width:0}.acl{position:absolute;left:0;top:100%;z-index:30;margin-top:4px;min-width:min(280px,86vw);max-height:260px;overflow:auto;background:var(--rs,var(--bg));box-shadow:0 10px 28px rgba(0,0,0,.45)}.acl[hidden]{display:none}.acn{cursor:default;font-size:12px;min-height:0;pointer-events:none}.acm{min-width:min(380px,calc(100vw - 48px))}.acl .sgr b{margin-right:4px}.acl .sgr{white-space:normal;line-height:1.3}.irow .mc input,.irow2 .mc input{width:100%}.irow2 .ac input{width:100%}
 .irow2{display:grid;grid-template-columns:minmax(120px,1.3fr) 110px minmax(100px,1fr) 34px;gap:8px;align-items:center;margin-bottom:8px}.irow2 input{margin:0;min-width:0}
-.sub{color:var(--mu);font-size:14px}
-.pur{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 8px;margin:16px 0 8px;padding:8px 16px;border:1.5px solid var(--ac);border-radius:26px;font-size:14px;line-height:1.35;text-align:center;color:var(--tx)}.pur b{font-size:15px}.pur .dot{font-style:normal;font-weight:800;color:var(--ac);font-size:20px;line-height:1}.sub.none{font-size:12px;opacity:.7;font-style:italic}
+.sub{color:var(--mu);font-size:14px}.sub.none{font-size:12px;opacity:.7;font-style:italic}
 .calcrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
 .irow{grid-template-columns:minmax(140px,1.4fr) 100px minmax(100px,1fr)!important;max-width:700px}
 @media (max-width:560px){.ihd{display:none}.irow2{grid-template-columns:1fr 1fr 34px;grid-template-areas:"t t x" "m s s"}.irow2 .ac:not(.mc){grid-area:t}.irow2 .mc{grid-area:m}.irow2 .sub{grid-area:s}.irow2 .ed{grid-area:x}.irow{grid-template-columns:1fr 90px!important}.irow b{grid-column:1/-1}.irow .sub{grid-column:2}}
@@ -1254,7 +1252,7 @@ input.ckb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 :root[data-skin=royal] .bkav{box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 0 0 3px rgba(253,233,163,.18)}
 :root[data-skin=royal] .menu,:root[data-skin=royal] .chipb{background:rgba(255,255,255,.06);border-color:var(--ln2)}
 :root[data-skin=royal] .av2{background:#fde9a3;color:#13294b}
-:root[data-skin=royal] .swp,:root[data-skin=royal] .pur,:root[data-skin=royal] .hist,:root[data-skin=royal] .selrow,:root[data-skin=royal] .rr{background:var(--rs)!important}
+:root[data-skin=royal] .swp,:root[data-skin=royal] .hist,:root[data-skin=royal] .selrow,:root[data-skin=royal] .rr{background:var(--rs)!important}
 
 /* Profile header: more room between avatar, name, count and photo buttons */
 #prof .pf,#side .pf{gap:16px;margin:8px 0 24px;align-items:center}
@@ -1711,7 +1709,7 @@ html.rail .airfab{bottom:24px}
 .pkin:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
 .pkin input{flex:1;min-width:0;border:0!important;background:none!important;box-shadow:none!important;outline:none;padding:16px 0!important;margin:0!important;font:inherit;font-size:17px;font-weight:700;color:var(--tx)}
 .pkin input::placeholder{font-weight:500;color:var(--mu)}
-.pkic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--ac);color:var(--on);display:grid;place-items:center}.pkic2{flex:none;color:var(--mu);display:grid;place-items:center}
+.pkic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--ac);color:var(--on);display:grid;place-items:center}
 .pkclr{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:var(--ln2);color:var(--tx);display:grid;place-items:center;cursor:pointer}.pkm:has(input:placeholder-shown) .pkclr{display:none}
 .pkamt .pkrs{font-size:26px;font-weight:800;color:var(--tx)}.pkamt input{font-size:28px;font-weight:800;padding:12px 0!important}
 .pkseg{display:flex;border:1.5px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--sf)}.pkseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:0;background:none;color:var(--tx);font:inherit;font-size:16px;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
@@ -2744,14 +2742,7 @@ html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((1
 .ntsee{flex:none;width:36px;height:36px;border-radius:50%;padding:0;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);cursor:pointer}
 .ntsee svg{width:16px;height:16px}
 .ntsee:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.ntrq .ntemo{background:var(--bg);box-shadow:0 0 0 2px var(--bg)}
-
-/* Picker confidence meter */
-.cfrow{display:flex;justify-content:center;margin:8px 0 0}
-.cfm{--cf:var(--mu);display:inline-flex;align-items:center;gap:8px;flex:none;max-width:100%;min-height:36px;padding:0 12px 0 16px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);color:var(--tx);font:inherit;font-size:13px;line-height:1;cursor:pointer;transition:transform .15s ease,border-color .2s ease}
-.cfm:hover{border-color:var(--ln2)}
-.cfm:active{transform:scale(.96)}
-.cfm:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ntrq .ntemo{background:var(--bg);box-shadow:0 0 0 2px var(--bg)}/* Picker confidence meter */
 .cfd{display:inline-flex;gap:4px;flex:none}
 .cfd i{display:block;width:14px;height:6px;border-radius:3px;background:var(--ln2);opacity:.5;transform-origin:left center}
 .cfd i.on{background:var(--cf);opacity:1}
@@ -2761,9 +2752,7 @@ html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((1
 .cft b{color:var(--cf);font-weight:700}
 .cfch{width:15px;height:15px;flex:none;fill:none;stroke:var(--mu);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cl1{--cf:var(--bad)}.cl2{--cf:#dd6a1b}.cl3{--cf:var(--warn)}.cl4{--cf:#4f9a2c}.cl5{--cf:var(--good)}
-:root[data-theme=dark] .cl2{--cf:#ff9447}:root[data-theme=dark] .cl4{--cf:#a7d95f}
-.cfm.rin{animation:pillpop .45s cubic-bezier(.2,1.2,.4,1) backwards}
-.cfm.rin .cfd i.on,.cfbox .cfhero .cfd i.on{animation:cfin .4s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--d) * 75ms + 120ms)}
+:root[data-theme=dark] .cl2{--cf:#ff9447}:root[data-theme=dark] .cl4{--cf:#a7d95f}.cfbox .cfhero .cfd i.on{animation:cfin .4s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--d) * 75ms + 120ms)}
 @keyframes cfin{from{transform:scaleX(.15);opacity:0}}
 .cfbox{max-width:440px}
 .cfhero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 2px;text-align:center}
@@ -2782,7 +2771,7 @@ html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((1
 .cfact .btn{flex:1 1 120px;margin:0;white-space:nowrap}
 .cflr .cfd{gap:2px}.cflr .cfd i{width:10px;height:5px}
 @media (max-width:360px){.cfact .btn{flex-basis:100%}}
-@media (prefers-reduced-motion:reduce){.cfm.rin,.cfm.rin .cfd i.on,.cfbox .cfhero .cfd i.on{animation:none}}
+@media (prefers-reduced-motion:reduce){.cfbox .cfhero .cfd i.on{animation:none}}
 /* admin: main MCC code row */
 .mmcr .mmc{flex:1;min-width:0;position:relative}
 .mmcr input{margin:0;width:100%}
@@ -2799,7 +2788,6 @@ html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((1
 .pkft>.cdbtn{margin:0;grid-column:2;grid-row:1;align-self:start}
 .pkft>:not(.about):not(.cdbtn){grid-column:1/-1}
 .pkft:not(:has(.about)) .cdbtn{grid-column:1/-1;justify-self:end}
-.cfrow{margin:8px 0 0}
 .pkft .cdb{white-space:nowrap}
 .pkft:has(.about[open])>.about{grid-column:1/-1}
 .pkft:has(.about[open])>.cdbtn{grid-column:1/-1;grid-row:2;justify-self:end;margin-top:8px}
@@ -2808,17 +2796,9 @@ html:not(.rail) .gnav{padding-left:max(8px,env(safe-area-inset-left,0px),calc((1
 /* Picker: divider between the purchase and the cards, and sections coming in one by one */
 .pkdiv{height:2px;border-radius:2px;margin:24px 0 0;background:linear-gradient(90deg,transparent,var(--ac) 14%,var(--ac) 86%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--ac) 45%,transparent)}
 .pkdiv+.pkrh{margin-top:24px}
-.pks{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-6px);transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1),opacity .35s ease .05s,transform .42s cubic-bezier(.2,.8,.2,1)}
-.pks>div{min-height:0;overflow:hidden}
-.pks.open{grid-template-rows:1fr;opacity:1;transform:none}
-.pks.done>div{overflow:visible}
-.pks:not(.open){pointer-events:none}
 .pkgor{display:flex;align-items:stretch;gap:8px;margin:24px 0 0}
 .pkgor .pkgo{flex:1;margin:0!important}
-.pkgor .pkrs2{flex:none;align-self:center;width:58px;height:58px;min-height:58px;padding:0;margin:0!important;border-radius:50%;display:grid;place-items:center}
-.pkrs2 svg{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.pkrs2:active svg{transform:rotate(-180deg)}
-@media (prefers-reduced-motion:reduce){.pks{transition:none}}
+@media (prefers-reduced-motion:reduce){}
 #app .stg{animation:stgin .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--sd,0ms)}
 @keyframes stgin{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){#app .stg{animation:none}}
@@ -3240,20 +3220,7 @@ html:not([data-theme=dark]):not(.rail) main#app:not(.adm-on){margin:0 auto!impor
 @media (max-width:759px){html:not([data-theme=dark]):not(.rail) main#app:not(.adm-on){width:100%}}
 /* light mode: tool icons in ink and white instead of gold and cream */
 :root:not([data-theme=dark]) .qt .qti{filter:grayscale(1) invert(.92) drop-shadow(0 5px 7px rgba(0,0,0,.14))}
-:root:not([data-theme=dark]) .qt .qti path[stroke-width="5"][stroke="#fff"]{stroke:#000}
-
-/* Picker: a three-step bar, one big question at a time, and a peek at what comes next */
-.pkrail{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:4px 0 24px;padding:0}
-.pkrail i{display:block;height:6px;border-radius:9px;background:color-mix(in srgb,var(--tx) 12%,transparent);transition:background .35s}
-.pkrail span{display:block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--mu);transition:color .35s}
-.pkflow[data-s="1"] li:nth-child(-n+1) i,.pkflow[data-s="2"] li:nth-child(-n+2) i,.pkflow[data-s="3"] li:nth-child(-n+3) i{background:var(--ac)}
-.pkflow[data-s="1"] li:nth-child(1) span,.pkflow[data-s="2"] li:nth-child(2) span,.pkflow[data-s="3"] li:nth-child(3) span{color:var(--tx)}
-.pkask{margin:0 0 12px}.pks .pkask{margin-top:32px}
-.pkask label{margin:0;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:var(--tx)}
-.pkflow .pkin{min-height:66px;border-radius:20px}
-.pkflow .pkin input{font-size:18px;text-overflow:ellipsis}
-.pkflow #amt{font-size:24px}
-html:not([data-theme=dark]) .hzoff .pkflow{padding-top:16px}
+:root:not([data-theme=dark]) .qt .qti path[stroke-width="5"][stroke="#fff"]{stroke:#000}/* Picker: a three-step bar, one big question at a time, and a peek at what comes next */
 
 /* ---------- profile and settings: grouped rows ---------- */
 .popbox.pfpop{background:var(--bg)!important;background-image:none!important}
@@ -3302,8 +3269,7 @@ html:root:not([data-theme=dark]){--bg:#f4f4f6;--sf:#ffffff;--rs:#ffffff;--ln:#e8
 :root:not([data-theme=dark]) .btn.ghost{background:#fff!important;color:#151518!important;border-color:var(--ln2)!important}
 :root:not([data-theme=dark]) .btn.dng{color:#d93a40!important}
 :root:not([data-theme=dark]) :is(.cdb,.mpill,.pkq,.howb,.ed,.pfb){box-shadow:none!important}
-:root:not([data-theme=dark]) .bar :is(.menu,.ntbell,.chipb,.gdbtn,.gdb){background:#fff!important;border:1px solid var(--ln)!important;box-shadow:none!important;color:#151518!important}
-:root:not([data-theme=dark]) .pkflow .pkin,:root:not([data-theme=dark]) .pkseg{background:#fff!important}
+:root:not([data-theme=dark]) .bar :is(.menu,.ntbell,.chipb,.gdbtn,.gdb){background:#fff!important;border:1px solid var(--ln)!important;box-shadow:none!important;color:#151518!important}:root:not([data-theme=dark]) .pkseg{background:#fff!important}
 :root:not([data-theme=dark]) .popbg>.popbox{background-color:#f4f4f6}
 
 html:root:not([data-theme=dark]) #app :is(.hzt,h2.hi){font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:6px 2px 18px;background:none!important;border:0!important}
@@ -3547,6 +3513,115 @@ input,textarea{font-kerning:none;font-variant-ligatures:none;text-rendering:geom
 
 /* Menu icons: round in dark mode too, same size as light */
 .gmp .gmic{border-radius:50%;width:48px;height:48px}
+
+/* ---- Picker: one search box (shop, amount, how, item). It folds into a receipt card with the answer. ---- */
+.pkh2{margin:8px 0 24px;align-items:center}.pkh2 h1{margin:0}
+.pkbx,.pkrc{position:relative;border-radius:24px;background:var(--sf)}
+.pkbx{border:1.5px solid color-mix(in srgb,var(--ac) 45%,var(--ln));transition:border-color .25s ease,box-shadow .25s ease}
+.pkbx:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)}
+:root:not([data-theme=dark]) .pkbx{border-color:var(--ln2);background:#fff}
+:root:not([data-theme=dark]) .pkbx:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px rgba(21,21,24,.06)}
+.pkln{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;margin:0;padding:0 16px;box-sizing:border-box;cursor:text}
+.pkbx .pkl-s{min-height:72px}
+.pkci{flex:none;width:32px;height:32px;display:grid;place-items:center;color:var(--mu);transition:color .2s ease}
+.pkln:focus-within>.pkci{color:var(--ac)}
+.pkbx[data-s="1"] .pkl-s>.pkci{color:var(--ac)}
+.pkrest .pkln::before{content:'';position:absolute;left:60px;right:16px;top:0;height:1px;background:var(--ln)}
+.pkbx .pkln input{flex:1;width:auto;min-width:0;min-height:0;height:48px;margin:0!important;padding:0!important;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;outline:none;color:var(--tx);font:inherit;font-weight:700;caret-color:var(--ac);text-overflow:ellipsis}
+.pkbx #mq{font-size:20px;letter-spacing:-.01em}
+.pkbx #mq.ln{font-size:17px}.pkbx #mq::placeholder{color:var(--tx);opacity:1;font-weight:700;transition:color .2s ease}
+.pkbx #mq:focus::placeholder{color:var(--mu)}
+.pkbx .pkci.pkrs{font-size:22px;font-weight:700;line-height:1}
+.pkbx #amt{font-size:26px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.pkbx .pkph{position:absolute;left:60px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;font-size:17px;font-weight:500;color:var(--mu);transition:opacity .16s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+.pkbx #amt:not(:placeholder-shown)~.pkph{opacity:0;transform:translateX(10px)}
+.pkbx #itq{font-size:17px}
+.pkbx #itq::placeholder{color:var(--mu);opacity:1;font-weight:500}
+.pkbx .pkopt{flex:none;transition:opacity .2s ease}
+.pkbx .pkl-i:has(input:not(:placeholder-shown)) .pkopt{display:none}
+.pkbx .pkinfo{position:relative;flex:none;transition:color .2s ease,border-color .2s ease}
+.pkbx .pkinfo::after{content:'';position:absolute;inset:-12px}
+.pkbx .pkinfo[aria-expanded=true]{color:var(--ac);border-color:var(--ac)}
+/* online or in-store: both sit in the row, the one in use is lit */
+.pkbx .pkl-c{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0 16px;cursor:default}
+.pkbx .pkl-c button{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--mu);font:inherit;font-size:17px;font-weight:500;text-align:left;cursor:pointer;transition:color .25s ease}
+.pkbx .pkl-c button.on{color:var(--tx);font-weight:700}
+.pkbx .pkl-c button.on .pkci{color:var(--ac)}
+.pkbx[data-s="1"] .pkl-c button.on{color:var(--mu)}
+.pkbx[data-s="1"] .pkl-c button.on .pkci{color:var(--mu)}
+/* everything under the shop folds away while the shop list is open */
+.pkrest{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .22s ease}
+.pkrest>div{min-height:0;overflow:hidden;border-radius:0 0 22px 22px}
+.pkbx.find .pkrest{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .14s ease,visibility 0s .32s}
+.pkbx .spsm{border-radius:0 0 22px 22px;overflow:hidden}
+.pkbx .spsl{margin:0;padding:8px;border:0;border-radius:0;background:none;max-height:var(--lh,min(52vh,420px))}
+:root:not([data-theme=dark]) .pkbx .spsl{background:none}
+.pkbx .spsel.open .pkl-s::after{content:'';position:absolute;left:60px;right:16px;bottom:0;height:1px;background:var(--ln)}
+.pkbx .stfo{padding:8px;gap:12px}
+.pkbx .pkgrp{margin:8px 8px 4px}
+.pkbx .err{margin:0 16px 12px 60px}.pkbx .err:empty{display:none}
+.pkbx .pknote{margin:-8px 16px 16px 60px;font-size:14px;line-height:1.4}
+.pkbx .ihelp{margin:0 16px 12px;border:0;background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.pkbx .isug{margin:0}.pkbx .isug .sugl{margin:0;padding:0 8px 8px;border:0;border-radius:0;background:none}
+.pkbx .isug .sgr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:8px 8px 8px 52px;border:0;border-radius:12px;background:none;color:var(--tx);font-size:16px;font-weight:700;line-height:1.25;transition:background .2s ease}
+.pkbx .isug .sgr .mu{flex:none;max-width:45%;font-size:14px;font-weight:500;text-align:right}
+.pkbx .isug .sgr:is(:hover,:focus-visible){background:color-mix(in srgb,var(--tx) 7%,transparent);color:var(--tx)}
+.pkbx .pkgr{margin-top:4px}.pkbx .pkgr .pkgrp{margin:8px 8px 4px}
+:root .pkbx .pkgr .cdb{min-height:32px;margin:0;padding:0 12px;font-size:13px;line-height:1}
+.pkbx .pkgor{display:flex;align-items:center;gap:0;margin:0;padding:8px 16px 16px}
+.pkbx .pkgo{position:relative;flex:1;min-width:0;width:auto;margin:0!important;transition:background-color .3s ease,color .3s ease,opacity .3s ease,transform .18s ease}
+:root .pkbx .btn.pkgo.off:not(:disabled),:root:not([data-theme=dark]) .pkbx .btn.pkgo.off{background:color-mix(in srgb,var(--tx) 7%,transparent)!important;color:var(--mu)!important;border-color:transparent!important;box-shadow:none!important;filter:none!important}
+:root .pkbx .btn.pkgo::before{transition:opacity .3s ease}:root .pkbx .btn.pkgo.off::before{opacity:0}
+.pkbx .pkrz{flex:none;width:0;height:58px;margin:0 0 0 -2px;padding:0;border-radius:50%;display:grid;place-items:center;overflow:hidden;opacity:0;visibility:hidden;transform:scale(.5) rotate(-90deg);transition:width .32s cubic-bezier(.2,.8,.2,1),margin .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease,transform .36s cubic-bezier(.2,1.2,.4,1),visibility 0s .3s}
+.pkbx.used .pkrz{width:58px;margin-left:8px;opacity:1;visibility:visible;transform:none;transition-delay:0s}
+/* round icon buttons */
+.pkib{flex:none;box-sizing:border-box;width:40px;height:40px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln2);background:color-mix(in srgb,var(--tx) 5%,transparent);color:var(--tx);cursor:pointer;transition:background .2s ease,transform .15s ease}
+.pkib:hover{background:color-mix(in srgb,var(--tx) 10%,transparent)}
+.pkib:active,.pkbx .pkrz:active{transform:scale(.92)}
+.pkib svg,.pkrz svg{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pkrb:active svg,.pkrz:active svg{transform:rotate(-180deg)}
+:is(.pkib,.pkrz,.pkcf,.pkl-c button):focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* receipt card */
+.pkrc{border:1px solid var(--ln)}
+.pkrt{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:16px}
+.pkrt .shl{width:48px;height:48px;margin-right:4px;border-radius:14px;font-size:20px;transform-origin:0 0}
+.pkrn{flex:1;min-width:0}
+.pkrn>b{display:block;font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+.pkrn>b.lg{font-size:17px}
+.pkrn>span{display:block;margin-top:4px;font-size:15px;line-height:1.35;color:var(--mu)}
+.pkrn em{font-style:normal;font-weight:700;color:var(--tx)}
+.pkcf{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px 16px 16px;border:0;border-radius:0 0 22px 22px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:background .2s ease}
+div.pkcf{cursor:default}
+.pkcf::before{content:'';position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--ln)}
+button.pkcf:active{background:color-mix(in srgb,var(--tx) 5%,transparent)}
+.pkct{flex:1;min-width:0;display:grid;gap:8px}
+.pkct>b{font-size:16px;line-height:1.35;font-weight:700}
+.pkcl{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.2;color:var(--mu)}
+.pkcl b{color:var(--cf);font-weight:700}
+.pkcf .cfch{width:18px;height:18px}
+.pkcf.rin .cfd i.on{animation:cfin .4s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--d)*75ms + 200ms)}
+/* the box folds into the card and back */
+.fly{border-color:transparent!important;background:none!important;box-shadow:none!important;transition:none!important}
+.pkgh{position:absolute;left:-1px;right:-1px;top:-1px;box-sizing:border-box;border-radius:24px;border:1px solid var(--ln);background:var(--sf);pointer-events:none}
+.fly>*:not(.pkgh){position:relative;z-index:1}
+/* the hand of cards being compared: fills the space under the box, and steps aside when there is none */
+.pk2.pk0{display:flex;flex-direction:column}.pk2.pk0>.pkh2{margin-top:0}
+.pkfan{flex:1 1 0;min-height:0;container-type:size;transition:opacity .3s ease .12s}
+.pkbx.find+.pkfan{opacity:0;transition:opacity .1s ease}
+.pkfw{display:none}
+@container (min-height:132px){.pkfw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;height:100%;--fw:clamp(92px,calc((100cqh - 60px)/var(--h)),156px)}}
+.pkfc{position:relative;width:100%;height:calc(var(--fw)*var(--h))}
+.pkfc .pp3d.tvcard{position:absolute;left:50%;top:calc(var(--fw)*.06);width:var(--fw)!important;margin:0 0 0 calc(var(--fw)/-2)!important;perspective:none;transform:rotate(var(--a));transform-origin:50% calc(var(--fw)*1.7);animation:pkdeal .62s cubic-bezier(.2,1.1,.35,1) backwards;animation-delay:calc(var(--i)*55ms + 160ms)}
+.pkfc .pp3d.tvcard.v{width:calc(var(--fw)*.5)!important;margin-left:calc(var(--fw)*-.25)!important;top:0}
+.pkfc .pp3d.tvcard .pp3di.adimg-in{transform:none;animation:none;border-radius:calc(var(--fw)*.055);box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.09)}
+.pkfc .adshine{display:none}
+.pkfw p{margin:0;font-size:15px;line-height:1.3;color:var(--mu);text-align:center;animation:fadein .5s ease .4s backwards}
+@keyframes pkdeal{from{transform:translateY(calc(var(--fw)*.45)) rotate(0deg) scale(.86);opacity:0}}
+.pkoff{position:fixed;margin:0;z-index:5;pointer-events:none}.pkoff *{animation:none!important}
+.pkwin{position:fixed!important;margin:0!important;z-index:60;pointer-events:none}
+@media (max-width:384px){.pkbx .pkl-i .pkopt{margin-left:-8px}.pkbx .pkinfo{margin-left:-4px}.pkbx #itq{font-size:16px}}
+@media (max-width:350px){.pkh2 h1{font-size:27px}.pkrt .shl{width:40px;height:40px;border-radius:12px}.pkrt .pkib{width:36px;height:36px}.pkbx .pkl-i .pkopt{display:none}.pkbx .pkl-c button{gap:8px;font-size:16px}.pkbx #mq{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.pkfc .pp3d.tvcard,.pkfw p{animation:none!important}.pkrest,.pkbx .pkrz,.pkbx .pkph,.pkbx .pkgo{transition:none!important}.pkcf.rin .cfd i.on{animation:none}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -5343,25 +5418,11 @@ function render(){{const _a=document.getElementById('app');if(_a)_a.classList.re
   let h=`<div class="bar"><div class="hd"><button class="menu" onclick="openSide()" aria-label="Open menu">☰</button><h1 class="brandh" style="gap:4px"><img src="${LOGO}" width="30" height="30" style="vertical-align:middle;border-radius:8px" alt="">PiKa Miles</h1></div>${gdBtn()}${ntBell()}<button type="button" class="mu chipb" onclick="openProf()" aria-label="Open your profile, ${esc(m.name)}"><span class="av2${m.pic?' pic':''}" aria-hidden="true">${avIn(m)}</span><span class="nm">${esc(m.name)}</span></button></div>
 `;
   if(S.tab==='pick'){
-    h+=`<section class="pk2"><header class="pkhd"><div><h1>Find the best card</h1><p>Compare rewards across your cards.</p></div><button type="button" class="pkq" onclick="stutOpen(true,PTUT)" aria-label="How does this work?">?</button></header>${S.tryIt===1?TRYH():''}
-    ${S.res&&!S.loading&&!S.pkEd?`<div class="pksum"><span class="pksic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><div><b>${esc(S.eff||S.q||'Your spend')}</b><span>${S.amtUsed?esc(inr2(S.amtUsed))+' · ':''}${S.form.ch==='offline'?'In-store':'Online'}${S.iq?' · '+esc(S.iq):''}</span></div><button type="button" class="btn ghost pkedit" onclick="const sn=pkSnap();S.pkEd=1;PKST='in';render();pkMorph(sn)">Edit</button><button type="button" class="btn ghost pkrsi" aria-label="Reset" title="Reset" onclick="resetForm()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>`:`
-    <div class="pkflow" data-s="${pkStage()}" data-q="${S.q?1:0}"><ol class="pkrail" aria-label="Steps">${['Shop','Amount','Best card'].map(x=>`<li><i aria-hidden="true"></i><span>${x}</span></li>`).join('')}</ol>
-    <div class="pkask"><label for="mq">Where are you paying?</label></div>
-    <div class="spsel pksel" id="pksel"><div class="pkin pkm"><svg class="pkmg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21"/></svg><input type="text" id="mq" value="${esc(S.useOther?S.other.n:S.q)}" placeholder="Search a shop" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" onclick="pkDrop(true)" onkeydown="pkKey(event)"><button type="button" class="pkclr" aria-label="Clear shop" onclick="pkClear()"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="spsm"><div><div class="spsl" id="sug" role="listbox" aria-label="Shops"></div></div></div></div><p class="err" id="qerr"></p><div id="oth">${othHTML()}</div>
-    <div class="pks${pkMOk()?' open done':''}" id="pksA"><div>
-    <div class="pkask"><label for="amt">How much?</label></div>
-    <div class="pkin pkamt"><span class="pkrs" aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" id="amt" value="${esc(fmtRaw(S.amt))}" placeholder="0" oninput="S.amt=nf(this);pkSteps()" onkeydown="if(event.key==='Enter')go()" aria-label="Amount in rupees"></div>
-    </div></div><div class="pks${pkMOk()&&+S.amt>0?' open done':''}" id="pksB"><div>
-    <div class="pkask"><label id="pml">How are you paying?</label></div>
-    <div class="pkseg" role="group" aria-labelledby="pml"><button type="button" class="${S.form.ch==='online'?'on':''}" aria-pressed="${S.form.ch==='online'}" onclick="setCh('online')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Online</button><button type="button" class="${S.form.ch==='offline'?'on':''}" aria-pressed="${S.form.ch==='offline'}" onclick="setCh('offline')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M10 20v-5h4v5"/></svg>In-store</button></div>
-    <div class="pkl"><label for="itq">What are you buying? <span class="pkopt">Optional</span></label><button type="button" class="pkinfo" aria-label="Why this matters" onclick="const h=$('ihelp');h.hidden=!h.hidden">i</button></div><div id="ihelp" class="ihelp" hidden><b>Example: a gold coin on Zepto</b><br>Zepto is a grocery app, so normally grocery offers apply. But a gold coin is coded as jewellery (MCC 5094), so grocery offers do not apply and many cards pay 0% on jewellery. Type "gold coin" here to see which card still earns on it.</div>
-    <div class="pkin"><span class="pkic2" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><input type="text" id="itq" value="${esc(S.iq||'')}" placeholder="e.g. groceries, phone, gold coin" autocomplete="off" oninput="itemType(this.value)" onkeydown="if(event.key==='Enter')go()"></div><div id="isug" class="isug">${itemSug()}</div>
-    <div class="pkgor"><button class="btn pkgo" onclick="go()"${S.loading?' disabled':''}>${S.loading?'Checking…':'Find best card <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}</button><button type="button" class="btn ghost pkrsi pkrs2" aria-label="Reset" title="Reset" onclick="resetForm()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
-    </div></div></div>`}</section>`;
+    h+=`<section class="pk2${S.res&&!S.loading&&!S.pkEd?'':' pk0'}"><header class="pkhd pkh2"><h1>Find the best card</h1><button type="button" class="pkq" onclick="stutOpen(true,PTUT)" aria-label="How does this work?">?</button></header>${S.tryIt===1?TRYH():''}
+    ${S.res&&!S.loading&&!S.pkEd?pkSumHTML():pkFormHTML()}</section>`;
     if(S.loading)h+='<div class="load" role="status"><span class="spin"></span><p>Checking your cards…</p></div>';
-    else if(S.res&&!S.res.length)h+=me().cards.length?'<p>All your cards are turned off for results. Open the menu and switch at least one on.</p>':'<p>No cards in your wallet yet. Open the menu to add some.</p>';
-    else if(S.res){
-      if(S.pur){const P=S.pur,pt=[`<b>${esc(P.t)}</b>`,esc(P.c)];{const lc=String(P.c).toLowerCase(),tm=(MCCT[P.m]||[''])[0],sb=P.s&&P.s.toLowerCase()!==lc?P.s:(tm&&tm.toLowerCase()!==lc?tm:'');if(sb)pt.push(esc(sb))}if(P.m)pt.push('MCC '+esc(P.m));h+=`<p class="pur${S.fresh?' rin':''}" aria-label="Purchase: ${esc(pt.join(', ').replace(/<[^>]+>/g,''))}">${pt.join('<i class="dot" aria-hidden="true">·</i>')}</p>`}h+=confHTML();
+    else if(S.res&&!S.res.length&&!S.pkEd)h+=me().cards.length?'<p>All your cards are turned off for results. Open the menu and switch at least one on.</p>':'<p>No cards in your wallet yet. Open the menu to add some.</p>';
+    else if(S.res&&!S.pkEd){
       const le=S.saved&&S.hist.find(q=>q.id===S.lastId),SWX=S.saved?`<p class="mu">Marked as used. ${le&&le.amt?`<button type="button" class="lnkb inl" onclick="payOpen('${le.id}','pay')">Pay now</button> or `:''}<button type="button" class="lnkb inl" onclick="tab('history')">see History</button>.</p>`:swipeHTML()+famAskBtn();
       if(S.tryIt===2)h+=TRYD();h+='<div class="pkdiv" aria-hidden="true"></div><div class="pkrw"><h2 class="pkrh">Best match</h2><button type="button" class="cdb shb" onclick="shareOpen()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500L12 3l4.500 4.500M5 12v7.500h14V12"/></svg>Share</button></div>';
       h+=S.res.slice(0,resLim()).map((x,i)=>`<div class="res${i===S.sel?' sel':''}${S.fresh?' rin':''}" data-ri="${i}" style="--i:${i+1}" role="button" tabindex="0" aria-pressed="${i===S.sel}" onclick="selCard(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selCard(${i})}"><div class="band" style="background:${x.c.col}"></div><div class="in">
@@ -5382,7 +5443,7 @@ function render(){{const _a=document.getElementById('app');if(_a)_a.classList.re
   h+=navHTML();a.innerHTML=h;segSync();try{heroMark()}catch(e){}
   const mq=$('mq');if(mq)mq.oninput=()=>{S.q=mq.value;S.useOther=false;err('','qerr');upd();const l=$('sug');l.innerHTML=sugHTML();l.scrollTop=0;pkDrop(true)};
   const cc=$('c');if(cc)cc.onchange=()=>S.form.c=cc.value;
-  swInit();S.fresh=false;if(PKST){const m=PKST;PKST=0;if(S.tab==='pick')pkStag(m)}renderSide();scrubInit();wheelInit();adFit();requestAnimationFrame(adFit);
+  if(S.tab==='pick')pkRoom();swInit();S.fresh=false;if(PKST){const m=PKST;PKST=0;if(S.tab==='pick')pkStag(m)}renderSide();scrubInit();wheelInit();adFit();requestAnimationFrame(adFit);
 }
 const NAVI={travel:'<path d="M10.5 13.5 3 11l1.5-1.5 8 1L17 6c.8-.8 2.2-.8 3 0s.8 2.2 0 3l-4.5 4.5 1 8L15 23l-2.5-7.5L9 19v2.5L7.5 23l-1-3.5L3 18.5 4.5 17H7l3.5-3.5z"/>',home:'<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',history:'<path d="M12 7.5V12l3 1.8"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8"/>',pick:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',fam:'<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3.1"/>',details:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16.4c.6-1.5 1.8-2.2 3.2-2.2s2.6.7 3.2 2.2M14.5 9.5h3.5M14.5 13.5h2.5"/>',ms:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3" rx=".5"/><rect x="13" y="8" width="3" height="3" rx=".5"/><rect x="8" y="13" width="3" height="3" rx=".5"/><path d="M13 13h3v3"/>'};
 function navHTML(){const it=(k,l)=>`<button type="button" class="gb${S.tab===k?' on':''}" onclick="tab('${k}')" aria-label="${l}"${S.tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAVI[k]}</svg><span class="nl">${l}</span><span class="ns" aria-hidden="true">${({home:'Home',pick:'Picker',travel:'Travel',details:'Vault',history:'History',ms:'Goals',scan:'Scan',fam:'Family'})[k]||l}</span></button>`;
@@ -5425,14 +5486,16 @@ document.addEventListener('animationend',e=>{if(e.animationName==='mrev')e.targe
 /* Picker: each section slides in one after another */
 let PKST=0;
 function pkStag(m){if(calm())return;const a=$('app'),sec=a&&a.querySelector('.pk2');if(!sec)return;
-  const L=[],kids=[...a.children],end=kids.findIndex(e=>e.classList.contains('gsp')),after=kids.slice(kids.indexOf(sec)+1,end<0?undefined:end);
-  if(m==='res'){L.push(...[...sec.children].filter(e=>!e.matches('.pkhd')))}else{a.classList.remove('tabin');L.push(...sec.children)}
-  L.push(...after);let k=0;
+  let k0=0;const L=[],kids=[...a.children],end=kids.findIndex(e=>e.classList.contains('gsp')),after=kids.slice(kids.indexOf(sec)+1,end<0?undefined:end);
+  if(m==='res'){L.push(...[...sec.children].filter(e=>!e.matches('.pkhd,.pkrc')));k0=3}else{a.classList.remove('tabin');L.push(...sec.children)}
+  L.push(...after);let k=k0;
   L.forEach(e=>{if(!e.offsetHeight)return;e.style.setProperty('--sd',Math.min(k++,9)*70+'ms');e.classList.remove('stg');void e.offsetWidth;e.classList.add('stg')});
   clearTimeout(pkStag.t);pkStag.t=setTimeout(()=>document.querySelectorAll('#app .stg').forEach(e=>e.classList.remove('stg')),9*70+700)}
 function tab(t){if((t==='help'||t==='contact')&&S.tab!=='help'&&S.tab!=='contact')S.hpPrev=S.tab;if(t==='scan'&&S.tab==='scan'&&!S.scan&&!document.getElementById('stut')){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});if(!CAMS)camToggle();return}if(t==='scan'&&S.tab==='scan'&&S.scan){scanReset();setTimeout(()=>{if(!CAMS)camToggle()},250);return}clearCd();stopCam();RQS=null;FRP=null;if(t!=='pick')S.tryIt=0;if(t==='pick'&&S.tab!=='pick')PKST='in';S.tab=t;save();render();pageIn();if(MENUTABS.includes(t))setTimeout(pendSeen,450,t);if(t==='scan'&&!me().scanTut)setTimeout(stutOpen,250)}
-function resetForm(){clearCd();S.ad=null;S.pur=null;S.q='';S.iq='';S.eff='';S.useOther=false;S.other={n:'',c:'',mcc:''};S.oerr='';S.amt='';S.amtUsed=0;S.res=null;S.note='';S.saved=false;S.sel=0;S.ipop=null;S.form={m:'Swiggy',ch:'online',c:'Food Delivery'};PKST='in';save();render();window.scrollTo({top:0});const q=$('mq');if(q)q.focus()}
-function setCh(v){clearCd();S.form.ch=v;S.res=null;save();render()}
+function resetForm(){clearCd();S.ad=null;S.pur=null;S.q='';S.iq='';S.eff='';S.useOther=false;S.other={n:'',c:'',mcc:''};S.oerr='';S.amt='';S.amtUsed=0;S.res=null;S.note='';S.saved=false;S.sel=0;S.ipop=null;S.form={m:'Swiggy',ch:'online',c:'Food Delivery'};S.pkEd=0;const g=pkGrab(),bx=$('pkbx');save();if(bx&&!document.querySelector('.tryit')){pkWipe();return}render();pkFly(g);window.scrollTo({top:0,behavior:calm()?'auto':'smooth'})}
+function pkWipe(){pkDrop(false);$('mq').value='';$('amt').value='';$('itq').value='';$('isug').innerHTML='';$('ihelp').hidden=true;err('','qerr');setCh('online');upd()}
+function setCh(v){clearCd();S.form.ch=v;S.res=null;save();const g=$('pkch');if(!g)return render();
+  g.querySelectorAll('button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
 /* ---------- confidence: how sure Picker is about the code (MCC) the bank will see ----------
    5 Very high: we saved the code for this merchant (and this thing), or it came from the shop's QR
    4 High:      we know the merchant's usual category; what's bought fits it, or the merchant codes everything the same
@@ -5479,7 +5542,6 @@ function confWhy(f){const ls=f.m==='Local shop',M=ls?'this shop':esc(f.m||'this 
     case 'item':return `We don’t know ${Ms} category yet, so we went by what you’re buying: ${C}.`;
     default:return ls?`We don’t know what kind of shop this is, so this uses each card’s regular rate.`:`We don’t know what kind of shop ${M} is yet, so this uses each card’s regular rate.`}}
 const cfDash=(l,c)=>`<span class="cfd${c||''}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<=l?' class="on"':''} style="--d:${i}"></i>`).join('')}</span>`;
-function confHTML(){const f=S.conf;if(!f||!f.l)return'';return `<div class="cfrow"><button type="button" class="cfm cl${f.l}${!calm()&&Date.now()-(f.t||0)<1500?' rin':''}" onclick="confOpen()" aria-label="Confidence: ${CFL[f.l]}. Tap to see why.">${cfDash(f.l)}<span class="cft"><b>${CFL[f.l]}</b><span class="cfw"> confidence</span></span><svg class="cfch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>`}
 const CFUNK=['pick','ai','guess','item','none'];
 function confOpen(){const f=S.conf;if(!f)return;let d=$('cfov');if(d)d.remove();d=document.createElement('div');d.id='cfov';d.className='popbg';d.onclick=e=>{if(e.target===d)confClose()};
   const unk=CFUNK.includes(f.k),top=f.l>=5;
@@ -5506,7 +5568,7 @@ function localGuess(n,h){const t=(n+' '+h).toLowerCase(),hit=CATS.find(x=>h&&(x.
   for(const[re,c]of R)if(re.test(t)&&CATS.includes(c))return c;return'Other'}
 function rcAdd(n){const m=me();n=String(n||'').trim();if(!m||!n||n==='Other')return;m.rcs=[n,...(m.rcs||[]).filter(x=>x.toLowerCase()!==n.toLowerCase())].slice(0,5)}
 function rcClear(){const m=me();m.rcs=[];m.rcx=Date.now();save();$('sug').innerHTML=sugHTML()}
-async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';
+async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';if(!S.useOther&&!q&&$('mq')){$('mq').focus({preventScroll:true});setTimeout(()=>pkDrop(true));return}
   if(S.useOther){q=S.other.n.trim();hint=S.other.c.trim();if(!q)return err('Enter the shop name.','qerr')}
   else{if(!q)return err('Type a merchant name first.','qerr');let k=MERCH.find(x=>x!=='Other'&&x.toLowerCase()===q.toLowerCase());if(!k){k=fzRank(MERCH.filter(x=>x!=='Other'),q)[0];if(k){S.q=k;const mi=$('mq');if(mi)mi.value=k;pkDrop(false)}}if(!k)return err('Choose a shop from the list.','qerr');q=k}
   if(S.tryIt===1)S.tryIt=2;me().tried=1;S.pkEd=0;S.loading=true;S.res=null;S.resAll=0;S.pur=null;S.saved=false;S.note='';S.sel=0;S.amtUsed=Math.max(0,parseFloat(S.amt)||0);{const b=document.querySelector('.pkgo');if(b){b.disabled=true;b.classList.add('busy');b.innerHTML='<span class="spin sm" aria-hidden="true"></span>Checking your cards…'}else render()}
@@ -5514,7 +5576,7 @@ async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';
   const[r]=await Promise.all([guessCat(q,hint),wait]);if(S.useOther&&/^\d{4}$/.test(S.other.mcc||'')&&CATS.includes(hint))r.c=hint;S.form.m=r.m||'Other';S.eff=r.m||q;S.form.c=r.c;let NM='';if(!S.form.i&&String(S.iq||'').trim()){const f=itemFind(S.iq)[0];if(f)S.form.i=f;else NM=`No item matched "${S.iq.trim()}", so this was treated as a regular purchase. `}let IT=ITEMS[S.form.i],IT0=IT,AL=null,PU=null;const nt=x=>String(x||'').toLowerCase().trim();if(r.m&&MM[r.m]){const x=MM[r.m].find((e,k)=>k&&((e.i&&e.i===S.form.i)||(nt(e.t)&&(nt(e.t)===nt(IT&&IT.t)||nt(e.t)===nt(S.iq)))));if(x){AL=x;PU=x;if(!IT0)NM=''}if(AL&&AL.c===r.c){AL=null;IT=null}}let GN=null;if(!AL&&IT0&&r.m&&MM[r.m]&&MM[r.m][0]&&MM[r.m][0].g){GN=IT0;IT=null}
   if(IT&&!AL&&(IT.c===r.c||(IT.c==='Dining'&&r.c==='Food Delivery')))IT=null;S.form.ov=!!(IT||AL);S.form.ova=!!AL;S.form.itc=!!(IT&&!AL);if(AL)S.form.c=CATS.includes(AL.c)?AL.c:'Other';else if(IT)S.form.c=IT.c;const AT=AL&&AL.t||(IT0&&IT0.t);{let dm=(S.useOther&&S.other.mcc)||mccs((MM[r.m]||[])[0])[0]||'';if(GN&&!dm)dm=String((MCCL.find(x=>x[2]===r.c)||[''])[0]);const it=PU?{t:PU.t,s:PU.s||PU.c,m:mccs(PU)[0]}:IT0&&!GN?{t:IT0.t,s:IT0.s||IT0.c,m:IT0.mcc}:{t:S.eff||q,s:(MCCT[dm]||[''])[0],m:dm};S.pur={...it,c:S.form.c}}
   S.note=NM+(AL?`${S.eff} codes ${AT.toLowerCase()} as ${S.form.c}${mccs(AL)[0]?' (MCC '+mccs(AL)[0]+')':''}, so ${S.eff} offers are not applied. This is how the merchant is set up in the app. Your bank may code it differently.`:IT?`${IT.c==='Gift Cards'?'Gift cards have their own category code, separate from wallet top-ups':IT.t+' usually counts as '+IT.c+(IT.mcc?' (MCC '+IT.mcc+')':'')+' whatever the store'}, so card offers for ${S.eff||q} still apply, except on cards that exclude ${IT.c}. This is a general rule. Your bank may code it differently.`:GN?'':r.m?'':(S.useOther&&S.other.mcc)?`${q} was treated as ${r.c} (MCC ${S.other.mcc} from the scanned QR code).`:r.hint?`${q} was treated as ${r.c}.`:`${q} was treated as ${r.c}${r.ai?' (AI guess)':' (best estimate)'}.`);S.conf=confCalc({r,q:S.eff||q,it0:IT0,it:IT,pu:PU,gn:GN,nm:!!NM,mcc:S.useOther?S.other.mcc:'',src:S.other.src,c:S.form.c});S.conf.t=Date.now();S.other.mcc='';S.other.src='';
-  S.loading=false;if(S.auth&&me()){rcAdd(S.useOther?S.other.n:S.q);S.res=recommend();adPick()}PKST='res';const snap=pkSnap();S.fresh=!snap;save();render();pkMorph(snap)}
+  S.loading=false;if(S.auth&&me()){rcAdd(S.useOther?S.other.n:S.q);S.res=recommend();adPick()}PKST='res';const g=pkGrab(),h=S.res&&S.res[0]?pkHand(S.res[0].c.id):null;S.fresh=!g;save();render();pkFly(g);pkDeal(h);if(scrollY>0)window.scrollTo({top:0,behavior:calm()?'auto':'smooth'})}
 const inr2=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const resLim=()=>S.res?S.res.length:0;
 function selCard(i){if(!S.res||!S.res[i])return;if(S.sel!==i)clearCd();S.sel=i;if(S.saved){S.saved=false;render();return}
@@ -5971,8 +6033,11 @@ function sugHTML(){const v=S.useOther?'':S.q.trim(),q=v.toLowerCase(),L=MERCH.fi
   const M=me(),rec=(M.rcs||[]).slice(0,5),cl=+M.rcx||0;for(let i=S.hist.length-1;i>=0&&rec.length<3;i--){const h=S.hist[i],m=h&&+h.ts>cl&&(!h.who||h.who===M.name)&&L.find(x=>x===h.m);if(m&&!rec.includes(m))rec.push(m)}const rrow=x=>L.includes(x)?row(x):`<button type="button" role="option" class="stfo" data-m="${esc(x)}" onclick="S.q=this.dataset.m;$('mq').value=S.q;pkOwn()">${shLogo(x)}<span class="stfn">${esc(x)}</span></button>`;
   return (rec.length&&!hit?`<div class="pkgr"><p class="pkgrp">Recent</p><button type="button" class="cdb" onclick="rcClear()">Clear</button></div>${rec.map(rrow).join('')}<p class="pkgrp">All shops</p>`:'')+L.map(row).join('')}
 function pkDrop(open){const w=$('pksel');if(!w)return;const was=w.classList.contains('open');if(open&&!was){const l=$('sug');l.innerHTML=sugHTML();const o=l.querySelector('.on');l.scrollTop=o?Math.max(0,o.offsetTop-90):0}
-  w.classList.toggle('open',open);$('mq').setAttribute('aria-expanded',open);
+  w.classList.toggle('open',open);const bx=$('pkbx');if(bx){bx.classList.toggle('find',open);if(open)pkFit()}$('mq').setAttribute('aria-expanded',open);
   if(open&&!was)setTimeout(()=>{if(!w.isConnected||!w.classList.contains('open'))return;const r=w.getBoundingClientRect(),vh=window.visualViewport?visualViewport.height:innerHeight;if(r.bottom>vh-12)window.scrollBy({top:Math.min(r.bottom-vh+100,r.top-84),behavior:calm()?'auto':'smooth'})},330)}
+/* the list is as tall as the space left on screen, keyboard included */
+function pkFit(){const b=$('pkbx'),l=$('sug');if(!b||!l||!b.classList.contains('find'))return;const v=window.visualViewport,h=v?v.height:innerHeight,t=l.getBoundingClientRect().top-(v?v.offsetTop:0),bar=h>innerHeight-120?96:12;b.style.setProperty('--lh',Math.round(Math.max(140,Math.min(460,h-t-bar)))+'px')}
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>pkFit());
 function pkClear(){S.q='';S.useOther=false;S.other={n:'',c:'',mcc:''};const q=$('mq');q.value='';err('','qerr');pkDrop(false);upd();pkDrop(true);q.focus({preventScroll:true})}
 function pkKey(e){const w=$('pksel'),o=w.classList.contains('open');if(e.key==='Escape'&&o)pkDrop(false);else if(e.key==='Tab')pkDrop(false);else if(e.key==='ArrowDown'){e.preventDefault();pkDrop(true);const f=$('sug').querySelector('.stfo');f&&f.focus()}
   else if(e.key==='Enter'){e.preventDefault();const v=S.q.trim();if(!v||pkMOk())return pkMOk()?(pkDrop(false),+S.amt>0?go():$('amt').focus()):pkDrop(true);const m=fzRank(MERCH.filter(x=>x!=='Other'),v.toLowerCase())[0];m?pickM(m):pkOwn()}}
@@ -5981,10 +6046,65 @@ function othHTML(){return S.useOther?'<p class="pknote">Not in our list yet. Say
 /* Picker form opens one step at a time: merchant, then amount, then the rest */
 function pkMOk(){if(S.useOther)return !!String(S.other.n||'').trim();const q=String(S.q||'').trim().toLowerCase();return !!q&&MERCH.some(x=>x.toLowerCase()===q)}
 function pkStage(){return !pkMOk()?1:+S.amt>0?3:2}
-function pkSteps(){const f=document.querySelector('.pkflow');if(f){f.dataset.s=pkStage();f.dataset.q=S.q?1:0}const set=(id,on)=>{const e=$(id);if(!e||e.classList.contains('open')===on)return false;e.classList.toggle('open',on);e.classList.remove('done');clearTimeout(e._t);if(on)e._t=setTimeout(()=>e.classList.add('done'),calm()?0:460);return on};
-  const m=pkMOk();set('pksA',m);set('pksB',m&&+S.amt>0)}
+const PKI={mag:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.200 16.200L21 21"/></svg>',
+  web:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.700 3.800 5.700 3.800 9s-1.300 6.300-3.800 9c-2.500-2.700-3.800-5.700-3.800-9S9.500 5.700 12 3z"/></svg>',
+  shop:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.500-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0 2.700 2.700 0 0 0 5.300 0"/><path d="M10 20v-5h4v5"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16v4z"/><path d="M13.500 6.500l4 4"/></svg>',
+  rst:(n)=>`<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700"/><path d="M3 4v5h5"/></svg>`,
+  go:'Find best card <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
+/* the shop as it will be searched: a saved shop, one typed in by hand, or nothing yet */
+function pkShop(){if(S.useOther)return String(S.other.n||'').trim();const q=String(S.q||'').trim().toLowerCase();return q&&MERCH.find(x=>x!=='Other'&&x.toLowerCase()===q)||''}
+function pkFormHTML(){const n=pkShop(),ch=(v,ic,t)=>`<button type="button" role="radio" data-v="${v}" class="${S.form.ch===v?'on':''}" aria-checked="${S.form.ch===v}" onclick="setCh('${v}')"><span class="pkci" aria-hidden="true">${ic}</span>${t}</button>`;
+  return `<div class="pkbx${S.q||S.amt||S.iq?' used':''}" id="pkbx" data-s="${pkStage()}">
+    <div class="spsel pksel" id="pksel"><div class="pkln pkl-s pkm" onclick="if(!event.target.closest('input,button')){$('mq').focus({preventScroll:true});pkDrop(true)}"><span class="pkci" id="pksi" data-n="${esc(n)}" aria-hidden="true">${n?shLogo(n):PKI.mag}</span><input type="text" id="mq" class="${n.length>20?'ln':''}" value="${esc(S.useOther?S.other.n:S.q)}" placeholder="Where are you paying?" aria-label="Where are you paying?" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" onclick="pkDrop(true)" onkeydown="pkKey(event)"><button type="button" class="pkclr" aria-label="Clear shop" onclick="pkClear()"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="spsm"><div><div class="spsl" id="sug" role="listbox" aria-label="Shops" onmousedown="event.preventDefault()"></div></div></div></div>
+    <p class="err" id="qerr"></p><div id="oth">${othHTML()}</div>
+    <div class="pkrest"><div>
+    <div class="pkln pkl-a" onclick="$('amt').focus()"><span class="pkci pkrs" aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" id="amt" value="${esc(fmtRaw(S.amt))}" placeholder=" " oninput="S.amt=nf(this);pkSteps()" onkeydown="if(event.key==='Enter')go()" aria-label="How much? Amount in rupees"><span class="pkph" aria-hidden="true">How much?</span></div>
+    <div class="pkln pkl-c" id="pkch" role="radiogroup" aria-label="How are you paying?">${ch('online',PKI.web,'Online')}${ch('offline',PKI.shop,'In-store')}</div>
+    <div class="pkln pkl-i"><span class="pkci" aria-hidden="true">${PKI.bag}</span><input type="text" id="itq" value="${esc(S.iq||'')}" placeholder="What are you buying?" aria-label="What are you buying? Optional" autocomplete="off" oninput="itemType(this.value);pkSteps()" onkeydown="if(event.key==='Enter')go()"><span class="pkopt" aria-hidden="true">Optional</span><button type="button" class="pkinfo" aria-label="Why this matters" aria-expanded="false" onclick="const h=$('ihelp');h.hidden=!h.hidden;this.setAttribute('aria-expanded',!h.hidden)">i</button></div>
+    <div id="ihelp" class="ihelp" hidden><b>Example: a gold coin on Zepto</b><br>Zepto is a grocery app, so normally grocery offers apply. But a gold coin is coded as jewellery (MCC 5094), so grocery offers do not apply and many cards pay 0% on jewellery. Type "gold coin" here to see which card still earns on it.</div><div id="isug" class="isug">${itemSug()}</div>
+    <div class="pkgor"><button class="btn pkgo${n?'':' off'}" onclick="go()"${S.loading?' disabled':''}>${S.loading?'Checking…':PKI.go}</button><button type="button" class="btn ghost pkrz" aria-label="Start again" title="Start again" onclick="resetForm()">${PKI.rst(22)}</button></div>
+    </div></div></div>${S.loading?'':pkFanHTML()}`}
+/* the cards being compared, held like a hand. Only cards switched on for results are counted. */
+function pkIds(){const m=me();return aoUniq((m.cards||[]).filter(id=>!(m.off||[]).includes(id))).filter(id=>CARDS.some(c=>c.id===id))}
+function pkFanHTML(){const L=pkIds(),n=L.length,F=L.slice(0,5),k=F.length;if(n<2)return'';const st=k<3?15:k<4?13:k<5?12:11;
+  return `<div class="pkfan"><div class="pkfw" style="--h:${k<4?.9:k<5?.98:1.04}"><div class="pkfc" aria-hidden="true">${F.map((id,i)=>{const c=CARDS.find(x=>x.id===id);return `<div class="pp3d tvcard${FACEIMG[id]&&FACEIMG[id].v?' v':''}" data-c="${esc(id)}" style="--i:${i};--a:${((i-(k-1)/2)*st).toFixed(1)}deg"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`}).join('')}</div><p>Comparing your ${n} cards</p></div></div>`}
+/* the best card is dealt out of the hand and lands in its row; the rest of the hand drops away */
+function pkHand(id){const f=document.querySelector('.pkfan'),w=f&&f.querySelector('.pkfw');if(!w||calm()||!w.offsetHeight||!w.animate)return null;const c=[...f.querySelectorAll('.pp3d')],i=c.findIndex(e=>e.dataset.c===id),e=c[i<0?c.length-1:i],r=e.getBoundingClientRect();
+  return{r:f.getBoundingClientRect(),el:f.cloneNode(true),i:i<0?-1:i,x:r.left+r.width/2,y:r.top+r.height/2,w:e.offsetWidth,a:parseFloat(e.style.getPropertyValue('--a'))||0}}
+function pkDeal(h){const t=document.querySelector('.res[data-ri="0"] .pp3d.tvcard');if(!h)return;
+  const o=h.el;o.classList.add('pkoff');o.style.cssText=`left:${h.r.left}px;top:${h.r.top}px;width:${h.r.width}px;height:${h.r.height}px`;if(h.i>=0&&t)o.querySelectorAll('.pp3d')[h.i].style.visibility='hidden';document.body.appendChild(o);
+  o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(36px)'}],{duration:260,easing:'ease-in',fill:'forwards'}).onfinish=()=>o.remove();
+  if(!t||!t.offsetWidth)return;let x=0,y=0,e=t;while(e){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}y-=scrollY;const w=t.offsetWidth,H=t.offsetHeight,g=t.cloneNode(true);
+  g.classList.add('pkwin');g.style.cssText=`left:${x}px;top:${y}px;width:${w}px!important;height:${H}px`;document.body.appendChild(g);t.style.visibility='hidden';
+  const an=g.animate([{transform:`translate(${h.x-x-w/2}px,${h.y-y-H/2}px) rotate(${h.a}deg) scale(${h.w/w})`},{transform:`translate(${(h.x-x-w/2)*.35}px,${(h.y-y-H/2)*.42-18}px) rotate(${h.a*.3}deg) scale(${1+(h.w/w-1)*.7})`,offset:.5},{transform:'none'}],{duration:780,easing:'cubic-bezier(.4,.1,.2,1)'});
+  an.onfinish=an.oncancel=()=>{t.style.visibility='';g.remove()}}
+/* receipt card: what was searched on top, what PiKa treats it as and how sure it is below */
+function pkSumHTML(){const n=S.eff||S.q||'Your spend',P=S.pur,f=S.conf,pt=[];
+  if(P){const lc=String(P.c).toLowerCase(),tm=(MCCT[P.m]||[''])[0],sb=P.s&&P.s.toLowerCase()!==lc?P.s:(tm&&tm.toLowerCase()!==lc?tm:'');if(P.t&&P.t!==n)pt.push(P.t);pt.push(P.c);if(sb)pt.push(sb);if(P.m)pt.push('MCC '+P.m)}
+  const cat=esc(pt.join(' · ')),ok=f&&f.l,in1=S.fresh||(ok&&!calm()&&Date.now()-(f.t||0)<1500)?' rin':'';
+  return `<div class="pkrc"><div class="pkrt">${shLogo(n)}<div class="pkrn"><b class="${n.length>22?'lg':''}">${esc(n)}</b><span>${S.amtUsed?`<em>${esc(inr2(S.amtUsed))}</em> · `:''}${S.form.ch==='offline'?'In-store':'Online'}</span></div><button type="button" class="pkib pkeb" aria-label="Edit" title="Edit" onclick="pkEdit()">${PKI.pen}</button><button type="button" class="pkib pkrb" aria-label="Start again" title="Start again" onclick="resetForm()">${PKI.rst(18)}</button></div>${
+    ok?`<button type="button" class="pkcf cl${f.l}${in1}" onclick="confOpen()" aria-label="${cat}. Confidence: ${CFL[f.l]}. Tap to see why."><span class="pkct"><b>${cat}</b><span class="pkcl">${cfDash(f.l)}<span><b>${CFL[f.l]}</b> confidence</span></span></span><svg class="cfch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`:cat?`<div class="pkcf"><span class="pkct"><b>${cat}</b></span></div>`:''}</div>`}
+/* keep the box in step with what has been filled in, without redrawing it */
+function pkSteps(){const f=$('pkbx');if(!f)return;const n=pkShop(),i=$('pksi'),b=f.querySelector('.pkgo');f.dataset.s=pkStage();$('mq').classList.toggle('ln',n.length>20);f.classList.toggle('used',!!(S.q||S.amt||S.iq));if(b)b.classList.toggle('off',!n);
+  if(i&&i.dataset.n!==n){i.dataset.n=n;i.innerHTML=n?shLogo(n):PKI.mag;const g=i.firstElementChild;if(g&&g.animate&&!calm())g.animate([{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.2,1.45,.4,1)'})}}
+/* the search screen is exactly as tall as the phone, so it never scrolls for nothing */
+function pkRoom(){const e=document.querySelector('.pk2.pk0');if(!e)return;const H=innerHeight;e.style.minHeight=H+'px';const r=e.getBoundingClientRect(),z=document.documentElement.getBoundingClientRect();e.style.minHeight=Math.max(0,Math.floor(H-(r.top-z.top)-(z.bottom-r.bottom)))+'px';
+  /* the hand may use the free strip above the bottom bar */
+  const f=e.querySelector('.pkfan'),n=document.querySelector('.gnav .gpill');if(f){f.style.marginBottom='';const t=n?n.getBoundingClientRect():null,lim=t&&t.width>t.height&&t.top>H/2?t.top-8:H-24;f.style.marginBottom=-Math.max(0,Math.floor(lim-(f.getBoundingClientRect().bottom+scrollY)))+'px'}}
+addEventListener('resize',()=>pkRoom());
+/* the box folds into the receipt card, and opens back out of it: one outline changes height while the logo travels */
+function pkGrab(){const b=document.querySelector('.pkbx,.pkrc');if(!b||calm()||!b.animate)return null;const l=b.querySelector('.shl');return{b:b.getBoundingClientRect(),l:l&&l.getBoundingClientRect(),c:getComputedStyle(b).borderTopColor}}
+function pkFly(p){const b=document.querySelector('.pkbx,.pkrc');if(!p||!b)return;const r=b.getBoundingClientRect(),E='cubic-bezier(.2,.8,.2,1)',D=460,c=getComputedStyle(b).borderTopColor,g=document.createElement('i'),l=b.querySelector('.shl');
+  g.className='pkgh';g.setAttribute('aria-hidden','true');b.prepend(g);b.classList.add('fly');
+  const done=()=>{g.remove();b.classList.remove('fly')},a=g.animate([{height:p.b.height+2+'px',borderColor:p.c},{height:r.height+2+'px',borderColor:c}],{duration:D,easing:E,fill:'forwards'});a.onfinish=a.oncancel=done;
+  if(l&&p.l){const q=l.getBoundingClientRect(),k=p.l.width/q.width;l.style.transformOrigin='0 0';l.animate([{transform:`translate(${p.l.left-q.left}px,${p.l.top-q.top}px) scale(${k})`},{transform:'none'}],{duration:D,easing:E})}
+  const R=b.classList.contains('pkrc')?b.querySelectorAll('.pkrn,.pkib,.pkcf'):b.querySelectorAll('#mq,.pkclr,.pkrest>div>.pkln,.pkgor');
+  R.forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:340,delay:60+Math.min(i,6)*45,easing:E,fill:'backwards'}))}
+function pkEdit(){const p=pkGrab();S.pkEd=1;render();pkFly(p);window.scrollTo({top:0,behavior:calm()?'auto':'smooth'})}
 function upd(){pkSteps();const c=isCustom();if(c!==S.oshow){S.oshow=c;const o=$('oth');if(o)o.innerHTML=othHTML()}}
-const pkAmtFocus=()=>{if(!+S.amt)setTimeout(()=>{const a=$('amt');if(a)a.focus({preventScroll:true})},calm()?0:320)};
+const pkAmtFocus=()=>{const a=$('amt');if(a&&!+S.amt){a.focus({preventScroll:true});if(document.activeElement!==a)setTimeout(()=>{if($('amt')===a)a.focus({preventScroll:true})},30)}else if(document.activeElement===$('mq'))$('mq').blur()};
 function pkOwn(){const n=S.q.trim().slice(0,60);if(!n)return;S.useOther=true;S.q='Other';S.other={n,c:'',mcc:''};err('','qerr');pkDrop(false);upd();pkAmtFocus()}
 function pickM(n){S.useOther=false;S.q=n;S.form.m=n;const i=$('mq');if(i)i.value=n;err('','qerr');pkDrop(false);upd();pkAmtFocus()}
 
@@ -7115,10 +7235,10 @@ const SETUP_STEPS=[
 {sel:'#pcust',t:'Can\'t find your card?',d:'Create your own custom card here, with its own reward rates. You can make as many as you need.'},
 {sel:'#pfin',t:'Done? Tap Continue',d:'You can add or remove cards any time from the menu, so it does not have to be perfect now.'}];
 const MAIN_STEPS=[
-{sel:'#mq',t:'Where are you paying?',d:'Tap the box and choose your shop, or start typing its name.'},
-{sel:'#itq',t:'What are you buying? (optional)',d:'Some things, like gold coins or phones, are coded differently by the shop\'s bank. Add the item and the app uses the right category for it.'},
+{sel:'.pkl-s',t:'Where are you paying?',d:'Tap here and choose your shop, or start typing its name.'},
+{sel:'.pkl-a',t:'Add the amount',d:'With an amount you see the rewards in rupees, limits are checked, and you can track paying the card back later.'},
 {sel:()=>{const b=document.querySelector("button[onclick=\"setCh('online')\"]");return b&&b.parentElement},t:'Online or in a shop',d:'Some cards pay more online than offline, so tell the app how you are paying.'},
-{sel:'#amt',t:'Add the amount',d:'With an amount you see the rewards in rupees, limits are checked, and you can track paying the card back later.'},
+{sel:'.pkl-i',t:'What are you buying? (optional)',d:'Some things, like gold coins or phones, are coded differently by the shop\'s bank. Add the item and the app uses the right category for it.'},
 {sel:'button.btn[onclick="go()"]',t:'Find best card',d:'Your cards are ranked by what they earn on this purchase. Swipe the bar under the winner once you have paid with it.'},
 {sel:'.gpill',t:'Your tabs',d:'Home is your start page. Vault keeps card numbers and limits. Picker finds the best card for a spend. Family is where you share cards. History has your statement, charts and To pay.'},
 {sel:'.gmc',t:'Menu',d:'Travel, the SmartBuy Tracker, Milestones and more.'},
@@ -7659,7 +7779,7 @@ const STUT=[
 
 /* ---------- Picker: animated how-it-works (opened from the How does this work? button) ---------- */
 const PTUT=[
- {t:'Type where you’re paying',d:'Start typing the shop or app, like Blinkit or Indian Oil, and tap it in the suggestions. That tells PiKa what kind of shop it is, which decides your rewards. Then pick Online or Offline, since some cards pay extra online.',v:`<svg viewBox="0 0 300 220" font-family="inherit"><rect width="300" height="220" style="fill:var(--sf)"/>
+ {t:'Type where you’re paying',d:'Start typing the shop or app, like Blinkit or Indian Oil, and tap it in the suggestions. That tells PiKa what kind of shop it is, which decides your rewards. Then pick Online or In-store, since some cards pay extra online.',v:`<svg viewBox="0 0 300 220" font-family="inherit"><rect width="300" height="220" style="fill:var(--sf)"/>
   <text x="30" y="32" font-size="11" font-weight="800" style="fill:var(--tx)">Merchant</text><rect x="30" y="40" width="240" height="38" rx="10" style="fill:var(--rs);stroke:var(--ln2)"/><g class="q1t"><text x="44" y="64" font-size="14" font-weight="700" style="fill:var(--tx)">Blinkit</text></g><rect class="q1c" x="44" y="50" width="2" height="18" style="fill:var(--ac)"/>
   <g class="q1s"><rect x="30" y="84" width="240" height="96" rx="12" style="fill:var(--bg);stroke:var(--ln2)"/><rect class="q1h" x="34" y="88" width="232" height="40" rx="9" style="fill:var(--ac)" fill-opacity=".18"/>
    <text x="46" y="105" font-size="13" font-weight="800" style="fill:var(--tx)">Blinkit</text><text x="46" y="120" font-size="10.5" style="fill:var(--mu)">Grocery</text>
