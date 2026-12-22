@@ -1,4 +1,4 @@
-const V='pika-v381';const SHELL=['./','./index.html','./catalog.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const V='pika-v382';const SHELL=['./','./index.html','./catalog.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='pika-photos').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
@@ -14,4 +14,4 @@ self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){d={title:
   if(d.n!=null&&self.navigator&&self.navigator.setAppBadge)jobs.push((d.n>0?self.navigator.setAppBadge(d.n):self.navigator.clearAppBadge()).catch(()=>{}));
   e.waitUntil(Promise.all(jobs))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const dt=e.notification.data||{},u=new URL(dt.url||'./',self.registration.scope).href;
-  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c){c.postMessage({t:'req',id:dt.id});return c.focus()}}return clients.openWindow(u)}))});
+  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c){c.postMessage(/[?&](go|shop)=/.test(u)?{t:'go',url:u}:{t:'req',id:dt.id});return c.focus()}}return clients.openWindow(u)}))});
