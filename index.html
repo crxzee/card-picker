@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=382</script>
+<script>window.PIKA_V=383</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -3514,6 +3514,17 @@ input,textarea{font-kerning:none;font-variant-ligatures:none;text-rendering:geom
 .rtry{margin:0 0 12px}.mnver{margin:18px 0 6px;text-align:center;font-size:13px;color:var(--mu)}
 .tsr{flex-wrap:wrap}.tsl{flex:1 1 100%;display:flex;align-items:center;gap:12px}.tsl i{font-style:normal;font-size:14px;font-weight:700}.tsl b{font-size:22px;font-weight:700}.tsl input{flex:1;min-width:0;height:32px;margin:0;accent-color:var(--ac)}
 @media (prefers-reduced-motion:reduce){#offb,.undo,.shpv img{transition:none;animation:none}}
+/* primary card holder pop-up: room between the card, the people and the note */
+#foov .gvcaph{gap:18px;margin:8px 0 22px}#foov .gvcaph h3{font-size:19px;line-height:1.25}#foov .gvcaph h3+span{display:block;margin-top:3px;font-size:14.5px}
+#foov .aoch{gap:10px}#foov .aochip{min-height:44px;padding-right:16px}#foov .aooth.open{margin-top:14px}#foov .aoothi label{display:block;margin:0 0 6px}
+#foov .aoch~p.mu{margin:18px 0 20px!important;line-height:1.45}#foov .two{gap:10px}#foov .two .btn{margin-top:0}
+/* PIN screen in light mode */
+:root:not([data-theme=dark]) #pinov{background:#f4f4f6;color:#121214}
+:root:not([data-theme=dark]) #pinov h1{color:#121214}:root:not([data-theme=dark]) .pinsub{color:#66666d!important}
+:root:not([data-theme=dark]) .pindots i{border-color:#a2a2aa}:root:not([data-theme=dark]) .pindots i.on{background:#121214;border-color:#121214}
+:root:not([data-theme=dark]) #pinov .pk{background:#fff;color:#121214;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 2px 6px rgba(0,0,0,.05)}:root:not([data-theme=dark]) #pinov .pk:active{background:#dedee3}
+:root:not([data-theme=dark]) #pinov :is(.pkx,.pkb){background:none;box-shadow:none}
+:root:not([data-theme=dark]) .pinerr{color:#c4281f}:root:not([data-theme=dark]) .pinforgot{color:#45454b}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4207,7 +4218,7 @@ async function famAskGo(){const x=S.res&&S.res[S.sel];if(!x)return;const a=parse
   if(!id){b.disabled=false;b.textContent='Try again';return}reqPush(id);fxClose($('faov'));await reqLoad();const r=FREQ.find(x=>x.id===id);if(r){SEEN=SEEN||{};SEEN[id]=r.status;waitShow(r)}else toast('Sent to '+fnm(famHead())+'.')}
 /* head: ask a member to repay, to a card's UPI ID */
 function famPayReq(uid){if(!isHead())return;const ms=(FAM.members||[]).filter(x=>x.role!=='head');if(!ms.length){toast('Invite someone to the family first.');return}
-  const cs=myCards(),c0=cs[0];const d=document.createElement('div');d.className='popbg';d.id='fpov';d.onclick=e=>{if(e.target===d)fxClose(d)};
+  const cs=mainCards(),c0=cs[0];const d=document.createElement('div');d.className='popbg';d.id='fpov';d.onclick=e=>{if(e.target===d)fxClose(d)};
   d.innerHTML=`<div class="popbox" role="dialog" aria-modal="true" aria-labelledby="fpt"><div class="poph"><span></span><b id="fpt">Request money</b>${popX("fxClose($('fpov'))")}</div>
     <label for="fpu">From</label><select id="fpu" onchange="fpHint()">${ms.map(x=>`<option value="${x.user_id}"${x.user_id===uid?' selected':''}>${esc(x.name||x.username)}</option>`).join('')}</select>
     <label for="fpc">Pay to card</label><select id="fpc" onchange="fpCard()">${cs.map(c=>`<option value="${c.id}">${esc(cname(c))}</option>`).join('')}</select>
@@ -4554,7 +4565,7 @@ async function rqsSend(){if(!RQS)return;const L=rqPicked(),uid=RQS.to,upi=($('rq
 const SPPI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 let SPA=null;
 const spDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function spAddOpen(){const L=(me().cards||[]).map(cardById).filter(Boolean);if(!L.length)return toast('Add a card first, then you can add spends.');
+function spAddOpen(){const L=mainCards();if(!L.length)return toast('Add a card first, then you can add spends.');
   SPA={cid:L.length===1?L[0].id:''};const d=document.createElement('div');d.className='popbg';d.id='spov';d.onclick=e=>{if(e.target===d)fxClose(d)};const today=spDay(new Date());
   d.innerHTML=`<div class="popbox spdbox" role="dialog" aria-modal="true" aria-labelledby="spt"><div class="poph"><span></span><b id="spt">Add a spend<button type="button" class="spi" aria-label="What is this for?" aria-expanded="false" aria-controls="spinfo" onclick="spInfo(this)">i</button></b>${popX("fxClose($('spov'))")}</div>
     <div class="spinfo" id="spinfo"><div><p>For anything you paid by card without using Picker. It goes to <b>To pay</b> so you remember to pay the card back${canRq()?', and you can ask family for the money':''}.</p></div></div>
@@ -5486,7 +5497,7 @@ const inr2=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const resLim=()=>S.res?S.res.length:0;
 function selCard(i){if(!S.res||!S.res[i])return;if(S.sel!==i)clearCd();S.sel=i;if(S.saved){S.saved=false;render();return}
   document.querySelectorAll('.res[data-ri]').forEach(e=>{const j=+e.dataset.ri;e.classList.toggle('sel',j===i);e.setAttribute('aria-pressed',j===i)});
-  const l=$('swl');if(l)l.textContent='Swipe to confirm';const t=$('swt');if(t)t.setAttribute('aria-label','Swipe right to confirm you used '+S.res[i].c.name+'. Press Enter to confirm.');const sw=$('swp'),dd=$('cdd'+i);if(sw&&dd)dd.after(sw);document.querySelectorAll('.aopick').forEach(x=>x.remove());if(sw)sw.insertAdjacentHTML('beforebegin',aoPickHTML(S.res[i].c));cdFill()}
+  const l=$('swl');if(l)l.textContent='Swipe to confirm';const t=$('swt');if(t)t.setAttribute('aria-label','Swipe right to confirm you used '+S.res[i].c.name+'. Press Enter to confirm.');const sw=$('swp'),dd=$('cdd'+i);if(sw&&dd)dd.after(sw);cdFill()}
 function logIt(){usedIt()}
 
 /* ---------- sidebar ---------- */
@@ -5518,7 +5529,7 @@ const PFCH='<svg class="pfch" viewBox="0 0 24 24" width="18" height="18" fill="n
 const pfrow=(ic,t,sub,on,cls)=>`<button type="button" class="pfr ${cls||''}" onclick="${on}">${pfi(ic)}<span class="pft">${t}${sub?`<small>${sub}</small>`:''}</span>${PFCH}</button>`;
 const pfsw=(ic,t,sub,id,on,change)=>`<div class="pfr">${pfi(ic)}<label class="pft" for="${id}">${t}${sub?`<small>${sub}</small>`:''}</label><input type="checkbox" role="switch" id="${id}" class="sw" ${on?'checked':''} onchange="${change}"></div>`;
 const pfcard=(h,rows)=>`<section class="pfc">${h?`<h3>${h}</h3>`:''}${rows}</section>`;
-function profBody(m){const nc=m.cards.length,seg=['light','dark'].map(k=>`<button type="button" class="${themeCur()===k?'on':''}" aria-pressed="${themeCur()===k}" onclick="setTheme('${k}')">${k==='light'?'Light':'Dark'}</button>`).join('');
+function profBody(m){const nc=aoUniq(m.cards).length,seg=['light','dark'].map(k=>`<button type="button" class="${themeCur()===k?'on':''}" aria-pressed="${themeCur()===k}" onclick="setTheme('${k}')">${k==='light'?'Light':'Dark'}</button>`).join('');
   return `<div class="pfx"><div class="pfc pfme"><button type="button" class="av avb" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${avIn(m)}<i aria-hidden="true">${CAMI}</i></button><div><b>${esc(m.name)}</b><span>${nc} card${nc===1?'':'s'} in your wallet</span></div></div>
   ${pfcard('Account',`<div class="pfr pfname">${pfi('user')}<span class="pft"><label for="pn">Name</label><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()"></span><button type="button" class="pfb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
   ${ON&&m.uname?`<div class="pfr">${pfi('at')}<span class="pft">${esc(m.uname)}#${esc(m.utag)}<small>PiKa ID, for family invites</small></span><button type="button" class="pfb" onclick="pkidCopy()">Copy</button></div>`:''}
@@ -5566,8 +5577,8 @@ function renderSide0(){
     const promo=ppc?`<div class="mpromo"><span class="mpi">${cardArt(ppc)}</span><p>Pre-pay your ${esc(ppc.name)} on UPI</p><button type="button" onclick="closeSide();ppOpen('${ppc.id}')">Pay now</button></div>`
       :`<div class="mpromo"><span class="mpi mpi2">${sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>')}</span><p>Add every card you carry</p><button type="button" onclick="sec('cards')">Add cards</button></div>`;
     sd.innerHTML=`<div class="mtop">${popBk('closeSide()','Close menu')}<button type="button" class="mpill" onclick="S.side=false;tab('contact')">${sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/>')}Support</button></div>
-    <div class="mprof"><span class="mavw"><button type="button" class="mav" onclick="openProf()" aria-label="Open your profile">${avIn(m)}</button><button type="button" class="mcam" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${CAMI}</button></span><div class="mpn"><b>${esc(m.name)}</b><span>${since?shd+'Member since '+since:m.cards.length+' card'+(m.cards.length===1?'':'s')+' in your wallet'}</span></div><button type="button" class="mpen" onclick="openProf()" aria-label="Profile and settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
-    <nav aria-label="Menu"><div class="mgrp">${li("sec('cards')",sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Cards',m.cards.length)}${li("S.side=false;tab('ms')",sv(NAVI.ms),'Milestones',null)}${ON?li("S.side=false;tab('fam')",sv('<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3.1"/>'),'Family',inFam()?(FAM.members||[]).length:null):''}</div>
+    <div class="mprof"><span class="mavw"><button type="button" class="mav" onclick="openProf()" aria-label="Open your profile">${avIn(m)}</button><button type="button" class="mcam" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${CAMI}</button></span><div class="mpn"><b>${esc(m.name)}</b><span>${since?shd+'Member since '+since:aoUniq(m.cards).length+' card'+(aoUniq(m.cards).length===1?'':'s')+' in your wallet'}</span></div><button type="button" class="mpen" onclick="openProf()" aria-label="Profile and settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+    <nav aria-label="Menu"><div class="mgrp">${li("sec('cards')",sv('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),'Cards',aoUniq(m.cards).length)}${li("S.side=false;tab('ms')",sv(NAVI.ms),'Milestones',null)}${ON?li("S.side=false;tab('fam')",sv('<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6.5-3.1"/>'),'Family',inFam()?(FAM.members||[]).length:null):''}</div>
     <h3 class="mhd">Spending</h3><div class="mgrp">${li("S.side=false;tab('stats')",sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'),'Stats',null)}${gvCards().length?li("S.side=false;tab('gv')",sv('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S9.5 8 12 8zM12 8c2-3 6-3 6-.5S14.5 8 12 8z"/>'),'SmartBuy Tracker',null):''}${li("sec('upi')",sv('<path d="M8 5l5 7-5 7"/><path d="M13 5l5 7-5 7"/>'),'UPI shops',null)}</div>
     <h3 class="mhd">Help &amp; support</h3><div class="mgrp">${li("S.side=false;tab('help')",sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),'Help',null)}${li("S.side=false;tab('contact')",sv('<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),'Contact us',null)}</div>
     <h3 class="mhd">Settings</h3><div class="mgrp">${li("sec('profile')",sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>'),'Profile &amp; settings',null)}${SH.admin&&SH.on?li("openAdmin()",sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'),'Admin',null):''}</div><p class="mnver">Version ${window.PIKA_V||'test'}</p></nav>`;return}
@@ -6132,8 +6143,8 @@ const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='M
 const canLater=()=>me().payLater!==false;
 function entTs(x){if(x.ts)return x.ts;const y=new Date().getFullYear();let t=Date.parse(x.d+' '+y);if(isNaN(t))return Date.now();if(t>Date.now()+864e5)t=Date.parse(x.d+' '+(y-1));return t}
 const entDT=x=>[x.d||'',x.hasT?new Date(x.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?(am|pm)/i,m=>' '+m.trim().toLowerCase()):''].filter(Boolean).join(', ');
-function entCard(x){return CARDS.find(c=>c.id===x.cid)||(isAO(x.cid)?aoMake(x.cid):null)||CARDS.find(c=>c.name===x.card)}
-function swipeHTML(){const x=S.res[S.sel];return aoPickHTML(x.c)+`<div class="swp" id="swp"><span class="swl" id="swl">Swipe to confirm</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you used ${esc(x.c.name)}. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>`}
+function entCard(x){if(isAO(x.cid)){const b=CARDS.find(c=>c.id===aoBase(x.cid));if(b)return b}return CARDS.find(c=>c.id===x.cid)||(isAO(x.cid)?aoMake(x.cid):null)||CARDS.find(c=>c.name===x.card)}
+function swipeHTML(){const x=S.res[S.sel];return `<div class="swp" id="swp"><span class="swl" id="swl">Swipe to confirm</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Swipe right to confirm you used ${esc(x.c.name)}. Press Enter to confirm." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>`}
 /* ---------- SmartBuy gift cards: what an HDFC card earns on GyFTR / Woohoo brand vouchers, and what's left this month ----------
    Rules checked Dec 2026 (HDFC SmartBuy & GyFTR terms, reported by LiveFromALounge, CardAdvisor, Gizbot):
    m = reward multiplier on vouchers, vc = monthly bonus-point cap for vouchers (since 1 Jul 2026), oc = overall SmartBuy monthly bonus cap, dc = daily bonus cap.
@@ -6393,7 +6404,7 @@ function swInit(){const t=$('swt'),p=$('swp');if(!t||!p)return;let sx=0,dx=0,max
   t.onpointerup=end;t.onpointercancel=end}
 function swDone(){{const p0=$('swp');if(p0&&p0.dataset.act==='gv'&&!p0.classList.contains('done')){p0.classList.add('done');p0.style.setProperty('--f','1');const t0=$('swt');if(t0)t0.style.transform='translateX('+(p0.clientWidth-t0.offsetWidth-8)+'px)';hap();burst(t0||p0);setTimeout(gvConfirm,260);return}}{const p0=$('swp');if(p0&&p0.dataset.act==='scantap'&&!p0.classList.contains('done')){p0.classList.add('done');p0.style.setProperty('--f','1');const t0=$('swt');if(t0)t0.style.transform='translateX('+(p0.clientWidth-t0.offsetWidth-8)+'px)';hap();setTimeout(scanTapUsed,220);return}}{const p0=$('swp');if(p0&&p0.dataset.act==='scan'&&!p0.classList.contains('done')){p0.classList.add('done');p0.style.setProperty('--f','1');const t0=$('swt');if(t0)t0.style.transform='translateX('+(p0.clientWidth-t0.offsetWidth-8)+'px)';try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}setTimeout(scanSwiped,220);return}}const p=$('swp'),t=$('swt');if(!p||p.classList.contains('done'))return;p.classList.add('done');p.style.setProperty('--f','1');if(t)t.style.transform='translateX('+(p.clientWidth-t.offsetWidth-8)+'px)';try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}burst(t||p);setTimeout(usedIt,200)}
 function usedIt(){if(S.saved||!S.res||!S.res[S.sel])return;const m=me(),x=S.res[S.sel],amt=S.amtUsed>0?S.amtUsed:0;
-  const cc=aoChosen(x.c);const e={id:uid(),ts:Date.now(),cid:cc.id,who:m.name,m:S.eff||S.form.m,c:S.form.c,ch:S.form.ch,card:cc.name,amt,rw:amt?(x.v!=null?x.v:earn(x.c,x.r,amt).v):0,d:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),pay:amt?'due':''};
+  const cc=x.c;const e={id:uid(),ts:Date.now(),cid:cc.id,who:m.name,m:S.eff||S.form.m,c:S.form.c,ch:S.form.ch,card:cc.name,amt,rw:amt?(x.v!=null?x.v:earn(x.c,x.r,amt).v):0,d:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),pay:amt?'due':''};
   const fe=document.querySelector('.res.sel .pp3d.tvcard'),fr=fe&&fe.getBoundingClientRect(),src=fr&&fr.width&&fr.bottom>0&&fr.top<innerHeight?{r:fr,el:fe.cloneNode(true)}:null;
   S.hist.push(e);S.saved=true;S.lastId=e.id;save();render();payOpen(e.id,'done',src)}
 /* the used card lifts out of its row and lands at the top of the "Card marked as used" pop-up, which then opens around it */
@@ -6795,7 +6806,9 @@ function histBody(){const m=me(),mine=S.hist.filter(x=>x.who===m.name);
 
 /* ---------- card details tab ---------- */
 function myCards(){return me().cards.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean)}
-function dRows(){let cs=myCards();const q=(S.dq||'').trim().toLowerCase(),bk=S.dbank||'',so=S.dsort||'';
+/* add-ons spend on the main card's account, so lists show the main card only; its pop-up lists the add-ons under Card holders */
+function mainCards(){return aoUniqC(myCards())}
+function dRows(){let cs=mainCards();const q=(S.dq||'').trim().toLowerCase(),bk=S.dbank||'',so=S.dsort||'';
   if(bk)cs=cs.filter(c=>c.bank===bk);if(q)cs=cs.filter(c=>fz(q,c.bank+' '+c.name)>=0||fz(q,c.name+' '+c.bank)>=0);
   const la=c=>{const l=lim(c.id);return l?+l.a:null};
   if(so==='hi'||so==='lo')cs=[...cs].sort((a,b)=>{const x=la(a),y=la(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return so==='hi'?y-x:x-y});
@@ -6810,7 +6823,7 @@ function dRowHTML(c){const v=(me().vault||{})[c.id],l=lim(c.id),ed=S.dlim===c.id
   ${ed?`<div class="dlr"><div class="rup" style="flex:1"><span aria-hidden="true">₹</span><input type="text" id="dl-${c.id}" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(l?l.a:''))}" placeholder="Credit limit" aria-label="Credit limit for ${esc(c.name)}" oninput="nf(this)" onkeydown="if(event.key==='Enter')dSave('${c.id}')"></div><button type="button" class="cdb" onclick="dSave('${c.id}')">Save</button><button type="button" class="cdb" onclick="dLim(null)">Cancel</button></div>`
   :`<div class="dlr"><span class="mu dlim">${l&&+l.a>0&&+l.u>0?(pc=>ringMini(pc,limTone(pc),pc+'% of the limit used'))(Math.min(100,Math.round(+l.u/+l.a*100))):''}<span>Credit limit ${l?'<b style="color:var(--tx)">'+inr(l.a)+'</b>':'not set'}</span></span><span class="dlb">${ppOk(c)?`<button type="button" class="cdb" onclick="ppOpen('${c.id}')">Pre-pay card</button>`:''}<button type="button" class="cdb cdgold" onclick="dLim('${c.id}')">${l?'Update limit':'Add limit'}</button></span></div>`}
   </div><div class="dtd cddrop" data-id="${c.id}">${cdDrop(c.id)}</div>`}
-function dListHTML(){const all=myCards().length,cs=dRows();
+function dListHTML(){const all=mainCards().length,cs=dRows();
   return `${covHTML(cs)}<p class="mu" style="margin:10px 0 8px">${cs.length===all?all+(all===1?' card':' cards'):cs.length+' of '+all+' cards'}</p>${cs.length?cs.map(dRowHTML).join(''):'<p>No cards match. Clear the search or choose All banks.</p>'}`}
 function dRefresh(){const l=$('dlist');if(l){l.innerHTML=dListHTML();cdFill()}}
 function dLim(id){if(famGuard())return;S.dlim=S.dlim===id?null:id;dRefresh();if(S.dlim){const i=$('dl-'+id);if(i){i.focus();i.select()}}}
@@ -6820,7 +6833,7 @@ const vtip=(html,label)=>`<span class="vtip"><button type="button" class="vib" a
 function vtipTog(b,on){const t=b.closest('.vtip'),o=on==null?!t.classList.contains('open'):on;document.querySelectorAll('.vtip.open').forEach(x=>{if(x!==t){x.classList.remove('open');x.querySelector('.vib').setAttribute('aria-expanded','false')}});t.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
 document.addEventListener('click',e=>{if(!e.target.closest('.vtip'))document.querySelectorAll('.vtip.open').forEach(x=>{x.classList.remove('open');x.querySelector('.vib').setAttribute('aria-expanded','false')})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.vtip.open').forEach(x=>x.classList.remove('open'))});
-function detailsTab(){const cs=myCards();
+function detailsTab(){const cs=mainCards();
   if(!cs.length)return '<div class="box"><p style="margin:0">No cards selected yet. Open the menu and tap Select new cards.</p></div>';
   const banks=[...new Set(cs.map(c=>c.bank))].sort((a,b)=>a.localeCompare(b));if(S.dbank&&!banks.includes(S.dbank))S.dbank='';
   const so=S.dsort||'';
@@ -7245,9 +7258,6 @@ Object.defineProperty(CARDS,'find',{configurable:true,writable:true,value:functi
 function aoUniq(ids){const p={};ids.forEach(id=>{const b=aoBase(id);if(p[b]===undefined||id===b)p[b]=id});return ids.filter(id=>p[aoBase(id)]===id)}
 function aoUniqC(cs){const ids=aoUniq(cs.map(c=>c.id));return cs.filter(c=>ids.includes(c.id))}
 function aoCopies(id){const m=me(),b=aoBase(id);return (m.cards||[]).filter(x=>aoBase(x)===b&&!(m.off||[]).includes(x))}
-function aoChosen(c){const L=aoCopies(c.id),s=(S.aoSel||{})[aoBase(c.id)];return cardById(L.includes(s)?s:L.includes(c.id)?c.id:L[0]||c.id)||c}
-function aoPickHTML(c){const L=aoCopies(c.id);if(L.length<2)return'';const cur=aoChosen(c).id;
-  return `<div class="aopick" role="radiogroup" aria-label="Which copy did you use?"><span class="mu">Which card did you use?</span><div class="aopl">${L.map(id=>`<button type="button" role="radio" aria-checked="${id===cur}" class="aoc${id===cur?' on':''}" onclick="S.aoSel=Object.assign(S.aoSel||{},{'${aoBase(id)}':'${id}'});document.querySelectorAll('.aoc').forEach(b=>{const on=b===this;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})"><b>${esc(isAO(id)?(aoInfo(id).n?String(aoInfo(id).n).trim().split(/\s+/)[0]:aoLabel(id)):aoPrim(id))}</b><small>${isAO(id)?'Add-on':'Primary'}</small></button>`).join('')}</div></div>`}
 function aoNew(bid,list){let n=2;while(list.includes(bid+'~'+n))n++;return bid+'~'+n}
 function aoStep(bid,d){const L=S.pick||[];if(d>0){if(!L.includes(bid)&&!L.some(x=>aoBase(x)===bid))L.push(bid);const id=aoNew(bid,[...L,...(me().cards||[])]);let at=-1;L.forEach((x,i)=>{if(aoBase(x)===bid)at=i});L.splice(at+1,0,id)}
   else{const a=L.filter(x=>aoBase(x)===bid&&isAO(x)).pop();if(a){L.splice(L.indexOf(a),1)}}S.pick=L;hap&&hap();if($('plist'))psList();else renderSide()}
@@ -7331,7 +7341,7 @@ function scpNoRupay(){if(!SCP)return;rpSet(SCP.r,false);scpClose();toast('Noted.
 /* ---------- Home: 3D wheel of the person's cards (drag to spin, turns slowly by itself) ----------
    8 slots go round a full circle; a slot gets the next card while it passes behind, so any number of cards fits. */
 const WSL=8;
-function homeWheel(){const base=myCards().filter(c=>!(me().off||[]).includes(c.id));if(!base.length)return'';WHC=base;
+function homeWheel(){const base=mainCards().filter(c=>!(me().off||[]).includes(c.id));if(!base.length)return'';WHC=base;
   return `<div class="box whlbox"><h2 class="whlh">Your Cards.</h2><div class="whl" id="whl" role="group" aria-label="Your cards. Drag to spin, tap a card for its details.">${Array.from({length:WSL},(_,k)=>`<div class="whl-c" data-k="${k}" style="--a:${k*360/WSL}deg"><div class="whl-f"></div></div>`).join('')}</div>
   <button type="button" class="whl-cap" id="whlcap" aria-live="polite" onclick="if(this.dataset.id)openPop(this.dataset.id)"></button></div>`}
 let WHL=null,WHC=[];
@@ -7383,9 +7393,9 @@ function resHero(){const R=S.res,x=R&&R[0];if(!x)return'';const nm=cname(x.c),a=
   coach=`Use <b>${esc(nm)}</b>${n2&&+n2.r<+x.r?`, it beats ${esc(cname(n2.c))} by ${rr(x.r-n2.r)}%`:''}. Add an amount to see the rupees you earn.`;
   return `<div class="${S.fresh?'rin':''}" style="--i:0">`+heroHTML({lab:'Best rate',v:rr(x.r),fmt:'pct',tone,frac:+x.r/5,sub:esc(nm),coach,cls:'hres'})+'</div>'}
 const limTone=pc=>toneOf(pc,30,70,true);
-function cardsHero(){const cs=myCards(),off=cs.filter(c=>(me().off||[]).includes(c.id)).length,on=cs.length-off,n=cs.length;
+function cardsHero(){const cs=mainCards(),off=cs.filter(c=>(me().off||[]).includes(c.id)).length,on=cs.length-off,n=cs.length;
   return heroHTML({lab:n===1?'Card in your wallet':'Cards in your wallet',v:n,fmt:'n',tone:n?'good':'none',frac:n?on/n:0,sub:n?(off?`${on} switched on · ${off} off`:'All switched on'):'No cards added yet',coach:!n?'Add the cards you carry from <b>Menu → Cards</b> and PiKa compares them on every purchase.':off?`PiKa compares your ${on} switched-on card${on===1?'':'s'} on every purchase. Cards that are off are skipped in Picker.`:`PiKa compares ${n===1?'this card':`all ${n} cards`} on every purchase, so you always know which one to use.`})}
-function cardsHeroLim(){const cs=myCards(),L=cs.map(c=>({c,l:lim(c.id)})).filter(x=>x.l&&+x.l.a>0),A=L.reduce((a,x)=>a+(+x.l.a),0),U=L.reduce((a,x)=>a+Math.min(+x.l.u||0,+x.l.a),0);
+function cardsHeroLim(){const cs=mainCards(),L=cs.map(c=>({c,l:lim(c.id)})).filter(x=>x.l&&+x.l.a>0),A=L.reduce((a,x)=>a+(+x.l.a),0),U=L.reduce((a,x)=>a+Math.min(+x.l.u||0,+x.l.a),0);
   if(!L.length)return heroHTML({lab:'Cards in your wallet',v:cs.length,fmt:'n',tone:'none',frac:0,sub:'No credit limits added yet',coach:'Add your credit limits to see how much of your credit you’re using. Lenders like it under 30%.'});
   if(!U)return heroHTML({lab:'Credit used',v:0,fmt:'pct',tone:'none',frac:0,sub:`of ${inr(A)} total limit`,coach:'Add how much you’ve used on each card (tap a card, then <b>Edit limit and used</b>) and this tracks your usage.'});
   const pc=Math.round(U/A*100),tone=limTone(pc),w=L.slice().sort((a,b)=>(b.l.u/b.l.a)-(a.l.u/a.l.a))[0];
@@ -7412,7 +7422,7 @@ function homeHero(m,all,dueAmt,stats){const now=new Date(),cur=mKey(now.getTime(
   /* same point last month */
   const pm=new Date(now.getFullYear(),now.getMonth()-1,1),pk=mKey(pm.getTime()),pd=Math.min(td,new Date(now.getFullYear(),now.getMonth(),0).getDate()),pAll=all.filter(e=>mKey(e.ts)===pk&&e.amt>0),pSp=pAll.filter(e=>new Date(e.ts).getDate()<=pd).reduce((a,e)=>a+(+e.amt),0),pmn=pm.toLocaleString('en-IN',{month:'short'});
   const due=all.filter(e=>e.pay==='due'&&e.amt>0);
-  const L=myCards().map(c=>lim(c.id)).filter(l=>l&&+l.a>0),la=L.reduce((a,l)=>a+(+l.a),0),lu=L.reduce((a,l)=>a+Math.min(+l.u||0,+l.a),0),left=la-lu,lpc=la?Math.round(lu/la*100):0;
+  const L=mainCards().map(c=>lim(c.id)).filter(l=>l&&+l.a>0),la=L.reduce((a,l)=>a+(+l.a),0),lu=L.reduce((a,l)=>a+Math.min(+l.u||0,+l.a),0),left=la-lu,lpc=la?Math.round(lu/la*100):0;
   const tone=!sp?'none':toneOf(rate,.025,.01),per=rr(rate*100);
   const diff=sp-pSp,cmp=pAll.length&&sp?`<span class="gtd ${diff>0?'up':'dn'}">${diff>0?'▲':'▼'} ${inr2(Math.abs(Math.round(diff)))}</span> vs ${pmn}`:th.length?`${th.length} spend${th.length>1?'s':''}`:'Nothing yet';
   const I=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
