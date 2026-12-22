@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=385</script>
+<script>window.PIKA_V=386</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -3544,6 +3544,9 @@ input,textarea{font-kerning:none;font-variant-ligatures:none;text-rendering:geom
 
 /* Menu panel: four items sit 2 by 2, three sit in one row, so no empty corner */
 .gmp:has(.gmi:nth-child(4):last-child){grid-template-columns:repeat(2,1fr);width:min(224px,calc(100% - 28px))}
+
+/* Menu icons: round in dark mode too, same size as light */
+.gmp .gmic{border-radius:50%;width:48px;height:48px}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
