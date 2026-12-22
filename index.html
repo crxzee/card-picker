@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=389</script>
+<script>window.PIKA_V=390</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -3908,7 +3908,9 @@ button.pkcf:active{background:color-mix(in srgb,var(--tx) 5%,transparent)}
 .hxbx .stfc.open .bxv{transform:rotate(180deg);color:var(--ac)}
 .hxbx .stfl{border-top:0;padding:0 8px 8px;max-height:320px;overflow-y:auto;overscroll-behavior:contain}
 .stchips>button{height:40px;min-height:0;font-weight:600}.stchips em{font-weight:600}
-.hxm{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:24px 0 8px;font-size:16px}.hxm b{font-weight:600}.hxm span{color:var(--mu);font-size:15px;font-variant-numeric:tabular-nums}.stf+.stlist>.hxm:first-child{margin-top:20px}
+.hxm{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 0 0;font-size:18px}.hxm b{font-weight:700}.hxm span{color:var(--mu);font-size:15px;font-variant-numeric:tabular-nums}.stf+.stlist>.hxm:first-child{margin-top:24px}
+/* one card per day, with the day and its total above it */
+.hxdy{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:20px 0 8px;font-size:15px;line-height:1.3;color:var(--mu);font-variant-numeric:tabular-nums}.hxdy b{font-weight:600}.hxm+.hxg>.hxdy{margin-top:12px}
 .hxadd{display:flex;justify-content:center;margin:16px 0}.hxadd .bxpill{height:44px;padding:0 16px;gap:8px;font-size:15px}
 .hxpf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px 16px 76px;font-size:14.5px;line-height:1.4;color:var(--mu)}
 .hxno{display:flex;align-items:center;gap:12px;margin-top:16px;padding:16px;font-size:16px;color:var(--mu)}.hxno span:nth-child(2){flex:1}
@@ -3923,6 +3925,9 @@ button.pkcf:active{background:color-mix(in srgb,var(--tx) 5%,transparent)}
 #app :is(.stg,.rvin) .lcf{animation:hbfade .8s ease .6s backwards}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1}.rvin,.rvin *,.ccset{animation:none!important}}
 @media (max-width:374px){.dur .duact{padding:0 12px 12px}.dur::before{left:12px;right:12px}.bxl>.hxr+.hxr::before{right:12px}}
+
+/* if a line still has to wrap (very narrow phones), split it evenly instead of leaving one word behind */
+.stlist .hxx>span{text-wrap:balance}
 
 /* Stats */
 .sxp>.pkrc+.bxl,.sxp>.bxempty+.bxl{margin-top:16px}
@@ -4027,10 +4032,10 @@ button.pkcf:active{background:color-mix(in srgb,var(--tx) 5%,transparent)}
 :root .popx{width:44px;height:44px;min-width:44px;min-height:44px}
 :is(.popbox,#side) label:not(.pkln):not(.swr):not(.ccrow):not(.chk):not(.exr *):not(.selrow *):not(.rmup):not(.sdup):not([class*=tog]){font-weight:500;color:var(--mu)}
 :is(.popbox,#side)>label:not(.pkln):not(.rmup):not(.swr){display:block;margin:16px 0 8px;font-size:15px}
-:is(.popbox,#side) :is(input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],select):not(:is(.bxin,.pkln,.pkin,.pwf,.spsl) *):not(#spa){min-height:52px;padding:0 16px;border-radius:16px;border:1.5px solid var(--ln2);background:var(--bg);font-size:17px;font-weight:600}
+:is(.popbox,#side) :is(input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],select):not(:is(.bxin,.pkln,.pkin,.pwf,.spsl,.pfname) *):not(#spa){min-height:52px;padding:0 16px;border-radius:16px;border:1.5px solid var(--ln2);background:var(--bg);font-size:17px;font-weight:600}
 :is(.popbox,#side) textarea{padding:14px 16px;border-radius:16px;border:1.5px solid var(--ln2);background:var(--bg);font-size:17px;font-weight:600;line-height:1.4;resize:none}
 :is(.popbox,#side) :is(input,textarea)::placeholder{color:var(--mu);opacity:.75;font-weight:500}
-:is(.popbox,#side) :is(input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],select,textarea):not(:is(.bxin,.pkln,.pkin,.pwf,.spsl) *):not(#spa):focus{border-color:var(--ac)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)!important}
+:is(.popbox,#side) :is(input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],select,textarea):not(:is(.bxin,.pkln,.pkin,.pwf,.spsl,.pfname) *):not(#spa):focus{border-color:var(--ac)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)!important}
 :root:not([data-theme=dark]) :is(.popbox,#side) :is(input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],select,textarea):not(:is(.bxin,.pkln,.pkin,.pwf) *){background:#fff}
 :root:not([data-theme=dark]) .popbox .bxin{background:#fff}
 .popbox .btn{min-height:54px;font-size:17px}.popbox .btn.ghost{min-height:52px}
@@ -4137,6 +4142,19 @@ button.pkcf:active{background:color-mix(in srgb,var(--tx) 5%,transparent)}
 .rpl:has(.rprow){border:1px solid var(--ln);border-radius:24px;background:var(--sf);overflow:hidden;padding:0 16px}.rpl .rprow{margin:0;border:0;border-radius:0;background:none;padding:12px 0}.rpl .rprow+.rprow{border-top:1px solid var(--ln)}
 #side input[type=color]{flex:none;min-height:48px!important;max-height:48px}
 #side .swr label{font-size:16px;font-weight:600;color:var(--tx)}
+
+/* the bottom bar fades out while someone types and comes back once the keyboard is gone */
+.gnav{transition:opacity .26s ease}
+html.kbd .gnav{opacity:0!important;visibility:hidden;transition:opacity .14s ease,visibility 0s linear .14s}
+@media (prefers-reduced-motion:reduce){.gnav,html.kbd .gnav{transition:none}}
+/* Edit turns gold when it becomes Save */
+.pnb{min-width:76px;transition:background .22s ease,color .22s ease,border-color .22s ease}.pnb span{display:block}
+:root .pnb.on{background:var(--gold,var(--ac));border-color:transparent;color:var(--on);font-weight:700}
+/* top bar: "PiKa Miles" is never cut and the menu button is never squashed. When room is short the name beside the photo goes, as it already does on smaller phones */
+.bar .menu{flex:none}
+@media (min-width:441px) and (max-width:479px){.bar .chipb .nm{display:none}.bar>.chipb{width:44px!important;height:44px!important;max-width:44px!important;padding:4px!important;gap:0!important;justify-content:center;border-radius:50%!important}.bar>.chipb .av2{width:36px;height:36px}}
+@media (min-width:480px) and (max-width:640px){.bar:has(.gdr) .chipb .nm{display:none}.bar:has(.gdr)>.chipb{width:44px!important;height:44px!important;max-width:44px!important;padding:4px!important;gap:0!important;justify-content:center;border-radius:50%!important}.bar:has(.gdr)>.chipb .av2{width:36px;height:36px}}
+@media (max-width:345px){.bar:has(.gdr) .brandh img{display:none}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -5245,7 +5263,13 @@ const HXN=40;
 const hxHit=(e,cn)=>{const q=String(S.hq||'').trim().toLowerCase();if(!q)return true;const o=famOf(e),t=[e.m,e.c,cn(e),o&&fnm(o),e.pp?'pre-payment':'',e.amt].join(' ').toLowerCase(),n=q.replace(/[₹,\s]/g,'');return t.includes(q)||(/^\d+$/.test(n)&&String(Math.round(+e.amt||0)).startsWith(n))};
 function hxFind(v){S.hq=v;S.hn=0;clearTimeout(hxFind.t);hxFind.t=setTimeout(stApply,120)}
 function hxAll(){S.hq='';S.hc='';S.hs='all';S.hn=0;const i=$('hq');if(i)i.value='';stApply()}
-function hxMore(){S.hn=(S.hn||HXN)+60;const l=document.querySelector('.stlist'),n=l?l.querySelectorAll('.hxr').length:0,f=histFresh().querySelector('.stlist');if(!l||!f)return render();l.innerHTML=f.innerHTML;if(!calm())[...l.querySelectorAll('.hxr')].slice(n,n+10).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*40,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
+/* who paid and with which card, on one line. If a name is too long to sit beside the amounts in this list, the bank's name is left out */
+let hxRoom=999;const hxPen=document.createElement('canvas').getContext('2d'),hxWide=(t,f)=>{hxPen.font=f+' Figtree,sans-serif';return hxPen.measureText(t).width};
+function hxFit(L){const big=L.reduce((a,e)=>{const t=inr2(e.amt||0);return t.length>a.length?t:a},''),a=$('app'),c=getComputedStyle(a);hxRoom=a.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-108-Math.max(48,hxWide(big,'700 17px'))}
+function hxWho(e,cn,who){const p=who?who+' · ':'',c=entCard(e),t=p+shortCard(cn(e));return c&&hxWide(t,'400 14.5px')>hxRoom?p+shortCard(c.name):t}
+/* a month's spends, day by day, newest first */
+function hxDays(L,dk){const o=[];L.forEach(e=>{const k=dk(e),g=o[o.length-1];if(g&&g[0]===k)g[1].push(e);else o.push([k,[e]])});return o}
+function hxMore(){S.hn=(S.hn||HXN)+60;const l=document.querySelector('.stlist'),n=l?l.querySelectorAll('.hxg').length:0,f=histFresh().querySelector('.stlist');if(!l||!f)return render();l.innerHTML=f.innerHTML;if(!calm())[...l.querySelectorAll('.hxg')].slice(n,n+10).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*40,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
 function stMenu(b){const w=b.parentNode,o=!w.classList.contains('open');w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
 function stApply(){const l=document.querySelector('.stlist');if(!l){render();return}const f=histFresh(),nl=f.querySelector('.stlist'),r=l.getBoundingClientRect(),after=document.documentElement.scrollHeight-(r.bottom+scrollY);
   /* hold enough height that a shorter list can't yank the page upwards */
@@ -6121,7 +6145,7 @@ const pfsw=(ic,t,sub,id,on,change)=>`<div class="pfr">${pfi(ic)}<label class="pf
 const pfcard=(h,rows)=>`<section class="pfc">${h?`<h3>${h}</h3>`:''}${rows}</section>`;
 function profBody(m){const nc=aoUniq(m.cards).length,seg=['light','dark'].map(k=>`<button type="button" class="${themeCur()===k?'on':''}" aria-pressed="${themeCur()===k}" onclick="setTheme('${k}')">${k==='light'?'Light':'Dark'}</button>`).join('');
   return `<div class="pfx"><div class="pfc pfme"><button type="button" class="av avb" onclick="picPick()" aria-label="${m.pic?'Change':'Add'} profile picture">${avIn(m)}<i aria-hidden="true">${CAMI}</i></button><div><b>${esc(m.name)}</b><span>${nc} card${nc===1?'':'s'} in your wallet</span></div></div>
-  ${pfcard('Account',`<div class="pfr pfname">${pfi('user')}<span class="pft"><label for="pn">Name</label><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" onkeydown="if(event.key==='Enter')saveName()"></span><button type="button" class="pfb" onclick="saveName()">Save</button></div><p class="err" id="pnm"></p>
+  ${pfcard('Account',`<div class="pfr pfname">${pfi('user')}<span class="pft"><label for="pn">Name</label><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" oninput="pnBtn()" onkeydown="if(event.key==='Enter'){if(pnNew())saveName();else this.blur()}"></span><button type="button" class="pfb pnb" id="pnb" aria-label="Edit name" onclick="pnGo()"><span>Edit</span></button></div><p class="err" id="pnm" role="alert"></p>
   ${ON&&m.uname?`<div class="pfr">${pfi('at')}<span class="pft">${esc(m.uname)}#${esc(m.utag)}<small>PiKa ID, for family invites</small></span><button type="button" class="pfb" onclick="pkidCopy()">Copy</button></div>`:''}
   ${m.pic?pfrow('trash','Remove photo','','picDel()'):''}
   ${ON?pfrow('mail','Reset password',esc(m.email||''),'sbResetMe()'):`<details class="pfd"><summary class="pfr">${pfi('lock')}<span class="pft">Change password</span>${PFCH}</summary><div class="pfdb"><label for="cp">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button type="button" class="btn ghost" onclick="chgPw()">Update password</button></div></details>`}`)}
@@ -6587,6 +6611,10 @@ const FMX={id:BXS('<circle cx="12" cy="8" r="3.600"/><path d="M5 20c1-3.800 3.70
 const fmId=()=>(me().uname||'')+'#'+(me().utag||'');
 function fmCopy(){try{navigator.clipboard.writeText(fmId());hap&&hap();toast('Your PiKa ID is copied.')}catch(e){toast(fmId())}}
 const fmLine=(ic,t,on,o={})=>`<button type="button" class="pkln bxb${o.cls?' '+o.cls:''}" onclick="${on}"><span class="pkci" aria-hidden="true">${ic}</span><span class="bxt">${t}</span>${o.v?`<span class="mu fmn">${o.v}</span>`:''}${o.go?`<span class="bxv" aria-hidden="true">${BXI.chev}</span>`:''}</button>`;
+/* the name in the profile: the button says Edit until something new is typed, then Save */
+const pnNew=()=>{const i=$('pn');return !!i&&i.value.trim().replace(/\s+/g,' ')!==String(me().name||'')};
+function pnBtn(){const b=$('pnb');if(!b)return;const on=pnNew(),t=on?'Save':'Edit',s=b.firstElementChild;err('','pnm');if(s.textContent===t)return;s.textContent=t;b.classList.toggle('on',on);b.setAttribute('aria-label',t+' name');if(!calm()&&s.animate)s.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}
+function pnGo(){if(pnNew())return saveName();const i=$('pn'),n=i.value.length;i.focus();try{i.setSelectionRange(n,n)}catch(e){}}
 
 /* Picker's shop box: one search field. Tapping it lists recent shops, then all of them; typing narrows the list. */
 function sugHTML(){const v=S.useOther?'':S.q.trim(),q=v.toLowerCase(),L=MERCH.filter(x=>x!=='Other').sort((a,b)=>a.localeCompare(b)),hit=L.find(x=>x.toLowerCase()===q),typed=q&&!hit;
@@ -6654,7 +6682,7 @@ function pkSteps(){const f=$('pkbx');if(!f)return;const n=pkShop(),i=$('pksi'),b
 function pkRoom(){const e=document.querySelector('.pk2.pk0');if(!e)return;const H=innerHeight;e.style.minHeight=H+'px';const r=e.getBoundingClientRect(),z=document.documentElement.getBoundingClientRect();e.style.minHeight=Math.max(0,Math.floor(H-(r.top-z.top)-(z.bottom-r.bottom)))+'px';
   /* the hand may use the free strip above the bottom bar */
   const f=e.querySelector('.pkfan'),n=document.querySelector('.gnav .gpill');if(f){f.style.marginBottom='';const t=n?n.getBoundingClientRect():null,lim=t&&t.width>t.height&&t.top>H/2?t.top-8:H-24;f.style.marginBottom=-Math.max(0,Math.floor(lim-(f.getBoundingClientRect().bottom+scrollY)))+'px'}}
-addEventListener('resize',()=>pkRoom());
+addEventListener('resize',()=>{if(!document.documentElement.classList.contains('kbd'))pkRoom()});
 /* the box folds into the receipt card, and opens back out of it: one outline changes height while the logo travels */
 function pkGrab(){const b=document.querySelector('.pkbx,.pkrc');if(!b||calm()||!b.animate)return null;const l=b.querySelector('.shl');return{b:b.getBoundingClientRect(),l:l&&l.getBoundingClientRect(),c:getComputedStyle(b).borderTopColor}}
 function pkFly(p){const b=document.querySelector('.pkbx,.pkrc');if(!p||!b)return;const r=b.getBoundingClientRect(),E='cubic-bezier(.2,.8,.2,1)',D=460,c=getComputedStyle(b).borderTopColor,g=document.createElement('i'),l=b.querySelector('.shl');
@@ -7283,7 +7311,7 @@ function ppDone(yes){if(!PP)return;const a=ppAmt(),id=PP.id,upi=PP.u,c=cardById(
   if(a>0){m.prepays=m.prepays||[];m.prepays.push({id:uid(),ts:Date.now(),cid:id,card:c?cname(c):'',amt:a,upi,lu})}
   save();confetti();toast(lu?'Pre-payment saved in History. Available limit updated.':'Pre-payment saved in your History statement.');if(S.tab==='details')dRefresh();if(S.tab==='history')render()}
 function ppDel(pid){const m=me(),i=(m.prepays||[]).findIndex(p=>p.id===pid);if(i<0)return;const p=m.prepays[i],l=lim(p.cid);if(l&&p.lu){l.u=Math.min(+l.a||Infinity,(+l.u||0)+p.lu);l.t=Date.now()}m.prepays.splice(i,1);save();render();toast('Pre-payment removed.')}
-function ppRowHTML(e,cn){return `<div class="bxa hxp1"><button type="button" class="hxr" aria-expanded="false" onclick="bxTog(this)"><span class="hxl">${bxTile(BXI.card)}</span><span class="hxx"><b>Pre-payment</b><span>${esc(shortCard(cn(e)))} · ${esc(hxDay(e))}</span></span><span class="hxv"><b class="hxa">${inr2(e.amt)}</b><small>Not a spend</small></span></button><div class="bxfold"><div><div class="hxpf"><span>Paid to your card, so it isn’t added to your spends.</span><button type="button" class="bxpill sm" onclick="ppDel('${e.id}')">Remove</button></div></div></div></div>`}
+function ppRowHTML(e,cn,day){return `<div class="bxa hxp1"><button type="button" class="hxr" aria-expanded="false" onclick="bxTog(this)"><span class="hxl">${bxTile(BXI.card)}</span><span class="hxx"><b>Pre-payment</b><span>${esc(shortCard(cn(e)))}${day?'':' · '+esc(hxDay(e))}</span></span><span class="hxv"><b class="hxa">${inr2(e.amt)}</b><small>Not a spend</small></span></button><div class="bxfold"><div><div class="hxpf"><span>Paid to your card, so it isn’t added to your spends.</span><button type="button" class="bxpill sm" onclick="ppDel('${e.id}')">Remove</button></div></div></div></div>`}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PP&&PP.stage==='pay'&&PP.step==='apps'&&PP.op){PP.op=false;PP.stage='ask';ppRender()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PP)ppClose()});
 document.addEventListener('click',e=>{document.querySelectorAll('.ppiw.open').forEach(w=>{if(!w.contains(e.target)){w.classList.remove('open');const b=w.querySelector('.info');if(b)b.setAttribute('aria-expanded','false')}})});
@@ -7492,7 +7520,7 @@ const stDay=dk=>{const d=new Date(dk),t=new Date(),y=new Date(t);y.setDate(t.get
 const STRI={on:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',off:'<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 1.9A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1.1A3 3 0 0 1 4 11z"/><path d="M5 13v7h14v-7"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',due:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'};
 const svI=(p,c)=>`<svg viewBox="0 0 24 24" class="${c||''}" aria-hidden="true">${p}</svg>`;
 function stRow(e,cn){const o=famOf(e),other=o&&e.__u&&!e.__mine,paid=e.pay==='paid',due=e.pay==='due'&&e.amt>0,open=`stOpen('${e.__u&&!e.__mine?e.__u:'me'}','${e.id}')`;
-  return `<div class="hxr hxs1"${e.__u&&!e.__mine?'':` data-sw="${esc(e.id)}"`} role="button" tabindex="0" onclick="${open}" onkeydown="if(event.key==='Enter'){${open}}">${hxLogo(e,o,other)}<span class="hxx"><b>${esc(e.m)}</b><span>${other?esc(fnm(o))+' · ':''}${esc(shortCard(cn(e)))} · ${esc(hxDay(e))}</span></span>
+  return `<div class="hxr hxs1"${e.__u&&!e.__mine?'':` data-sw="${esc(e.id)}"`} role="button" tabindex="0" onclick="${open}" onkeydown="if(event.key==='Enter'){${open}}">${hxLogo(e,o,other)}<span class="hxx"><b>${esc(e.m)}</b><span>${esc(hxWho(e,cn,other?fnm(o):''))}</span></span>
     <span class="hxv"><b class="hxa">${e.amt?inr2(e.amt):'—'}</b><small class="${due?'due':e.rw?'ok':''}">${due?'To pay':e.rw?'+'+inr2(e.rw):paid?'Paid':''}</small></span></div>`}
 function historyTab(){const all=histAll(),months=histMonths(),cur=months[months.length-1];if(!S.hm||!months.includes(S.hm))S.hm=cur;
   const ppl=(me().prepays||[]).map(p=>({...p,pp:true,m:'Pre-payment',hasT:true,d:p.d||new Date(p.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}));
@@ -7509,9 +7537,9 @@ function historyTab(){const all=histAll(),months=histMonths(),cur=months[months.
     ${RQS&&!rq?'':`<div class="hxdb">${RQS?'':`<button type="button" class="bxpill hxbt" onclick="spAddOpen()">${BXI.plus}Add spend</button>`}${rq?`<button type="button" class="bxpill hxbt" onclick="${RQS?'rqsAll()':'rqsStart()'}">${RQS?'Select all':RQSI+'Request money'}</button>`:''}</div>`}</div>${due.map(e=>dueRow(e,cn)).join('')}</div>${RQS?rqsBarHTML():''}`;
   const cards=[...new Set([...all,...ppl].map(cn))],fc=S.hc&&cards.includes(S.hc)?S.hc:'',fs=S.hs||'all';
   let list=all.filter(e=>(!fc||cn(e)===fc)&&hxHit(e,cn)&&(fs==='all'||(fs==='due'?e.pay==='due'&&e.amt>0:e.pay==='paid')));
-  if(fs!=='due')list=list.concat(ppl.filter(e=>(!fc||cn(e)===fc)&&hxHit(e,cn))).sort((a,b)=>b.ts-a.ts);const msum={};list.forEach(e=>{const k=mKey(e.ts);msum[k]=(msum[k]||0)+(e.pp?0:+e.amt||0)});const hmax=S.hn||HXN,more=list.length>hmax;list=list.slice(0,hmax);
+  if(fs!=='due')list=list.concat(ppl.filter(e=>(!fc||cn(e)===fc)&&hxHit(e,cn))).sort((a,b)=>b.ts-a.ts);hxFit(list);const msum={},dsum={},dk=e=>new Date(e.ts).toDateString();list.forEach(e=>{const k=mKey(e.ts),j=dk(e),v=e.pp?0:+e.amt||0;msum[k]=(msum[k]||0)+v;dsum[j]=(dsum[j]||0)+v});let cut=Math.min(S.hn||HXN,list.length);while(cut&&cut<list.length&&dk(list[cut])===dk(list[cut-1]))cut++;const more=list.length>cut;list=list.slice(0,cut);
   const grp={};list.forEach(e=>{(grp[mKey(e.ts)]=grp[mKey(e.ts)]||[]).push(e)});
-  const stm=Object.keys(grp).sort().reverse().map(k=>`<div class="hxm"><b>${mLab(k,1)}</b><span>${msum[k]?inr2(msum[k]):''}</span></div><div class="bxl">${grp[k].map(e=>e.pp?ppRowHTML(e,cn):stRow(e,cn)).join('')}</div>`).join('')+(more?`<div class="hxadd"><button type="button" class="bxpill" onclick="hxMore()">Show older spends${BXI.down}</button></div>`:'')||`<div class="bxl hxno"><span class="pkci" aria-hidden="true">${PKI.mag}</span><span>No spends match.</span><button type="button" class="bxpill sm" onclick="hxAll()">Show all</button></div>`;
+  const stm=Object.keys(grp).sort().reverse().map(k=>`<div class="hxm"><b>${mLab(k,1)}</b><span>${msum[k]?inr2(msum[k]):''}</span></div>${hxDays(grp[k],dk).map(([j,L])=>`<div class="hxg"><div class="hxdy"><b>${stDay(j)}</b><span>${dsum[j]?inr2(dsum[j]):''}</span></div><div class="bxl">${L.map(e=>e.pp?ppRowHTML(e,cn,1):stRow(e,cn)).join('')}</div></div>`).join('')}`).join('')+(more?`<div class="hxadd"><button type="button" class="bxpill" onclick="hxMore()">Show older spends${BXI.down}</button></div>`:'')||`<div class="bxl hxno"><span class="pkci" aria-hidden="true">${PKI.mag}</span><span>No spends match.</span><button type="button" class="bxpill sm" onclick="hxAll()">Show all</button></div>`;
   return `<section class="pk2 hxp">${bxHead('History')}
   ${histHero(all,due,dueT,spent,rew,cur,cn,Object.values(byM[cur]||{}))}
   <section class="hsec" aria-labelledby="h-due"><div class="pkrw bxhr"><h2 class="pkrh" id="h-due">To pay</h2><span class="mu">${due.length?due.length+' spend'+(due.length>1?'s':''):''}</span></div>${dueH}</section>
@@ -8596,7 +8624,21 @@ async function camToggle(){if(CAMS){stopCam();return}
   v.ontouchmove=e=>{if(e.touches.length===2&&pd){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoomSet(pz*d/pd)}};v.ontouchend=()=>{pd=0}}
 bankNorm();if(ON){S.auth=false;S.members=[];S.hist=[];S.sbst='load';if(document.readyState==='complete')setTimeout(sbBoot,0);else addEventListener('load',()=>sbBoot())}render();
 initShared();
-</script><script>(function(){const vv=window.visualViewport;function fix(){const n=document.querySelector('.gnav');if(!n)return;let off=0;if(vv){off=window.innerHeight-vv.height-vv.offsetTop;if(off<0||off>window.innerHeight*.6)off=0}n.style.transform=off?`translateY(${-off}px)`:'';const mx=document.documentElement.scrollHeight-window.innerHeight;if(window.scrollY>mx+2)window.scrollTo(0,Math.max(0,mx))}let t=0;function q(){cancelAnimationFrame(t);t=requestAnimationFrame(fix)}if(vv){vv.addEventListener('resize',q);vv.addEventListener('scroll',q)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('focusout',()=>setTimeout(()=>{fix();window.scrollBy(0,0)},120));new MutationObserver(q).observe(document.body,{childList:true,subtree:false})})()
+</script><script>(function(){const vv=window.visualViewport,R=document.documentElement,TALL=130;
+/* While someone types, the bottom bar steps aside. A keyboard takes far more room than a browser's toolbar (TALL), so the two are told apart by height. */
+const touch=()=>navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches,
+  field=e=>!!e&&!!e.matches&&!e.readOnly&&!e.disabled&&(e.matches('textarea,[contenteditable=""],[contenteditable=true]')||e.matches('input')&&!/^(button|submit|reset|checkbox|radio|range|color|file|image|date|month|week|time|datetime-local)$/.test(e.type)),
+  seen=()=>vv?vv.height*(vv.scale||1):innerHeight;
+let w0=innerWidth,h0=seen(),wait=0,left=0,hard=false;
+const up=()=>Math.max(h0,innerHeight)-seen()>TALL;
+function typing(){const on=field(document.activeElement),was=R.classList.contains('kbd');
+  /* the phone was turned: measure again, and if someone was typing the keyboard is still up */
+  if(innerWidth!==w0){w0=innerWidth;h0=was&&on?seen()+TALL+1:0}h0=Math.max(h0,seen());const open=up();if(on&&open)hard=false;
+  const now=touch()&&!R.classList.contains('rail')&&(on?open||!!wait:open&&Date.now()-left<700);if(now===was)return;R.classList.toggle('kbd',now);if(!now&&typeof pkRoom==='function')pkRoom()}
+/* it goes as soon as a box is tapped, before the keyboard is even up. If no keyboard comes (a real one is connected), it returns and stays next time */
+addEventListener('focusin',e=>{if(!touch()||!field(e.target))return;if(!hard){clearTimeout(wait);wait=setTimeout(()=>{wait=0;if(!up())hard=true;typing()},900)}typing()});
+addEventListener('focusout',()=>{left=Date.now();setTimeout(typing,60);setTimeout(typing,720);setTimeout(()=>{if(!field(document.activeElement))h0=seen()},1300)});
+function fix(){typing();const n=document.querySelector('.gnav');if(!n)return;let off=0;if(vv&&!R.classList.contains('kbd')&&!R.classList.contains('rail')){off=window.innerHeight-vv.height-vv.offsetTop;if(off<0||off>((vv.scale||1)>1.01?window.innerHeight*.6:TALL))off=0}n.style.transform=off?`translateY(${-off}px)`:'';const mx=document.documentElement.scrollHeight-window.innerHeight;if(window.scrollY>mx+2)window.scrollTo(0,Math.max(0,mx))}let t=0;function q(){cancelAnimationFrame(t);t=requestAnimationFrame(fix)}if(vv){vv.addEventListener('resize',q);vv.addEventListener('scroll',q)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('focusout',()=>setTimeout(()=>{fix();window.scrollBy(0,0)},120));new MutationObserver(q).observe(document.body,{childList:true,subtree:false})})()
 /* Liquid glass pull: hold a button and drag; it follows a little way through a rubber band, stretches along the pull and springs back. */
 ;(()=>{const SEL='.btn,.popx,.mpill,.mpen,.mpromo button,.cdb';let el=null,x0=0,y0=0,r=null,small=false;
   const band=(d,m)=>m*Math.tanh(d/(m*2.2));
