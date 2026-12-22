@@ -3454,6 +3454,41 @@ input,textarea{font-kerning:none;font-variant-ligatures:none;text-rendering:geom
 :root:not([data-theme=dark]) .sbr>button.on,:root:not([data-theme=dark]) .stchips>button.on{background:#151518;border-color:#151518;color:#fff}
 :root:not([data-theme=dark]) .stchips>button:not(.on){background:#fff}
 :root:not([data-theme=dark]) .stchips>button.on em{background:#fff;color:#151518}
+/* Add a spend: shop chips and calendar */
+#spq[hidden]{display:none}
+.spq{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.spq>button{min-height:38px;margin:0;padding:0 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--tx) 15%,transparent);background:color-mix(in srgb,var(--tx) 4%,transparent);color:var(--tx);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.spq>button:active,.spdq>button:active{transform:scale(.95)}
+.spq>button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}
+.spq.all{max-height:234px;overflow-y:auto;overscroll-behavior:contain}
+.spq.all>button{flex:1 0 auto}
+.spq>button.spmore{background:transparent;color:var(--mu);border-style:dashed}
+.spdbox #spsug .sugl{margin-top:8px}
+.spdq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.spdq>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;margin:0;padding:6px 4px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--tx) 14%,transparent);background:color-mix(in srgb,var(--tx) 3%,transparent);color:var(--tx);font:inherit;font-size:14.5px;font-weight:800;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.spdq small{font-size:12px;font-weight:600;color:var(--mu)}
+.spdq>button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.spcw{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.spcw.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1)}
+.spcw>div{overflow:hidden;min-height:0}
+.spcal{margin-top:10px;padding:10px;border-radius:18px;border:1px solid var(--ln);background:color-mix(in srgb,var(--tx) 3%,transparent)}
+.spch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}
+.spcn2{display:grid;place-items:center;width:40px;height:40px;min-height:0;margin:0;padding:0;border-radius:50%;border:1px solid var(--ln);background:transparent;color:var(--tx);cursor:pointer}
+.spcn2:disabled{opacity:.25;cursor:default}
+.spwd,.spg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;row-gap:4px}
+.spwd{margin-bottom:4px;font-size:12px;font-weight:700;color:var(--mu)}
+.spg>span{height:38px}
+.spg>button{width:38px;max-width:100%;height:38px;min-height:0;margin:0;padding:0;border:1.5px solid transparent;border-radius:50%;background:transparent;color:var(--tx);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.spg>button.now{border-color:color-mix(in srgb,var(--ac) 60%,transparent)}
+.spg>button.on{border-color:var(--ac);background:var(--ac);color:var(--on,#111)}
+:root:not([data-theme=dark]) .spg>button.on{color:#fff}
+.spg>button:disabled{opacity:.25;cursor:default}
+/* small card pictures: flat, with the same corners as the Vault */
+.spcart .pp3d.tvcard .pp3di.adimg-in,.stfa .pp3d.tvcard .pp3di.adimg-in,.dubot .pp3d.tvcard .pp3di.adimg-in,.stic .pp3d.tvcard .pp3di.adimg-in{transform:none!important;animation:none!important;border-radius:5.5% / 8.7%!important;box-shadow:0 4px 10px rgba(0,0,0,.4)!important}
+.spcart .pp3d.tvcard.v .pp3di.adimg-in,.stfa .pp3d.tvcard.v .pp3di.adimg-in,.dubot .pp3d.tvcard.v .pp3di.adimg-in,.stic .pp3d.tvcard.v .pp3di.adimg-in{border-radius:8.7% / 5.5%!important}
+.spcart .pp3di>svg,.stfa .pp3di>svg,.dubot .pp3di>svg,.stic .pp3di>svg{border-radius:inherit!important}
+.spcart .adshine,.stfa .adshine,.dubot .adshine,.stic .adshine{display:none}
+:root:not([data-theme=dark]) .spcart .pp3d.tvcard .pp3di.adimg-in,:root:not([data-theme=dark]) .dubot .pp3d.tvcard .pp3di.adimg-in,:root:not([data-theme=dark]) .stic .pp3d.tvcard .pp3di.adimg-in,:root:not([data-theme=dark]) .stfa .pp3d.tvcard .pp3di.adimg-in{box-shadow:0 3px 8px rgba(20,30,40,.18)!important}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4499,9 +4534,9 @@ function spAddOpen(){const L=(me().cards||[]).map(cardById).filter(Boolean);if(!
   d.innerHTML=`<div class="popbox spdbox" role="dialog" aria-modal="true" aria-labelledby="spt"><div class="poph"><span></span><b id="spt">Add a spend<button type="button" class="spi" aria-label="What is this for?" aria-expanded="false" aria-controls="spinfo" onclick="spInfo(this)">i</button></b>${popX("fxClose($('spov'))")}</div>
     <div class="spinfo" id="spinfo"><div><p>For anything you paid by card without using Picker. It goes to <b>To pay</b> so you remember to pay the card back${canRq()?', and you can ask family for the money':''}.</p></div></div>
     <label for="spa">Amount</label><div class="amtw"><div class="amtv" id="spav" aria-hidden="true"><span class="amtc">₹</span><span class="amtd"><span class="amz">0</span></span><i class="amcur"></i></div><input type="text" id="spa" class="spamt" inputmode="decimal" autocomplete="off" oninput="spAmt(this)" onfocus="amtEnd(this)" onclick="amtEnd(this)"></div>
-    <label for="spm">What was it for?</label><input type="text" id="spm" maxlength="40" autocomplete="off" placeholder="e.g. Dinner, groceries, Uber" oninput="err('','spe')">
+    <label for="spm">What was it for?</label><input type="text" id="spm" maxlength="40" autocomplete="off" placeholder="Search a shop or type your own" oninput="err('','spe');spSug()"><div id="spsug"></div><div class="spq" id="spq" role="group" aria-label="Shops">${spChips('')}</div>
     <label id="spcl">Which card?</label><div class="spcards" role="radiogroup" aria-labelledby="spcl">${L.map(c=>`<button type="button" role="radio" class="spc${c.id===SPA.cid?' on':''}" aria-checked="${c.id===SPA.cid}" data-c="${esc(c.id)}" onclick="spCard(this)"><span class="spcart">${gv3d(c)}</span><span class="spcn">${esc(shortCard(cname(c)))}</span></button>`).join('')}</div>
-    <label for="spd">Date</label><input type="date" id="spd" value="${today}" max="${today}">
+    <label id="spdl">Date</label><input type="hidden" id="spd" value="${today}"><div class="spdt" role="group" aria-labelledby="spdl"><div class="spdq" id="spdq">${spDays(today)}</div><div class="spcw" id="spcw"><div><div class="spcal" id="spcal"></div></div></div></div>
     <p class="err" id="spe" role="alert"></p>
     <button type="button" class="btn" onclick="spAdd(false)">Add to To pay</button>${canRq()?`<button type="button" class="btn ghost" onclick="spAdd(true)">Add and request from family</button>`:''}</div>`;
   document.body.appendChild(d)}
@@ -4520,11 +4555,35 @@ function amtDraw(box,val){if(!box)return;const wrap=box.querySelector('.amtd'),m
     else n.animate([{transform:'translateY(.55em) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,1.45,.4,1)'})});
   Object.keys(old).forEach(k=>{if(keys.includes(k))return;const o=old[k],g=document.createElement('span');g.className='amg';g.textContent=o.ch;g.style.left=o.l+'px';g.style.top=o.y+'px';wrap.appendChild(g);
     g.animate([{transform:'none',opacity:1},{transform:'translateY(.6em) scale(.6)',opacity:0}],{duration:200,easing:'ease-in'}).onfinish=()=>g.remove()})}
+const SPPOP=['Swiggy','Zomato','Blinkit','Zepto','Amazon','Flipkart','Myntra','Indian Oil'];
+const spShops=()=>MERCH.filter(x=>x!=='Other'&&x!=='Local shop'),spShop=m=>spShops().find(x=>x.toLowerCase()===String(m||'').trim().toLowerCase())||'';
+function spChips(v){const on=spShop(v),all=SPA&&SPA.all,L=all?spShops().sort((a,b)=>a.localeCompare(b)):SPPOP.concat(on&&!SPPOP.includes(on)?[on]:[]);
+  const more=`<button type="button" class="spmore" aria-expanded="${!!all}" onclick="spAll()">${all?'Show less':'All shops'}</button>`,h=L.map(x=>`<button type="button" class="${x===on?'on':''}" aria-pressed="${x===on}" data-m="${esc(x)}" onclick="spMerch(this.dataset.m)">${esc(x)}</button>`).join('');
+  return all?more+h:h+more}
+function spAll(){SPA.all=!SPA.all;const q=$('spq'),h0=q.offsetHeight;q.innerHTML=spChips($('spm').value);q.classList.toggle('all',SPA.all);q.scrollTop=0;if(!calm()&&q.animate){q.style.overflow='hidden';q.animate([{height:h0+'px'},{height:q.offsetHeight+'px'}],{duration:280,easing:SBE}).onfinish=()=>q.style.overflow=''}}
+function spMerch(n){const i=$('spm');i.value=spShop(i.value)===n?'':n;err('','spe');spSug();hap&&hap()}
+function spSug(){const v=$('spm').value,q=v.trim().toLowerCase(),m=q&&!spShop(v)?fzRank(spShops(),q).slice(0,4):[];
+  $('spq').hidden=!!m.length;$('spsug').innerHTML=m.length?`<div class="sugl" role="listbox">${m.map(x=>`<button type="button" role="option" class="sgr" data-m="${esc(x)}" onclick="spMerch(this.dataset.m)">${esc(x)}</button>`).join('')}</div>`:'';$('spq').innerHTML=spChips(v)}
+const spDay0=v=>{const p=v.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12)};
+const spShort=v=>spDay0(v).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+function spDays(v){const n=new Date(),t=spDay(n),y=spDay(new Date(n.getFullYear(),n.getMonth(),n.getDate()-1)),other=v!==t&&v!==y;
+  const b=(on,f,a,sm,x='')=>`<button type="button" class="${on?'on':''}" aria-pressed="${on}" onclick="${f}"${x}>${a}<small>${sm}</small></button>`;
+  return b(v===t,`spSetDay('${t}')`,'Today',spShort(t))+b(v===y,`spSetDay('${y}')`,'Yesterday',spShort(y))+b(other,'spCalOpen()','Other day',other?spShort(v)+(v.slice(0,4)!==t.slice(0,4)?' '+v.slice(0,4):''):'Calendar',' aria-haspopup="true"')}
+function spSetDay(v){$('spd').value=v;$('spdq').innerHTML=spDays(v);$('spcw').classList.remove('open');err('','spe');hap&&hap()}
+function spCalOpen(){const w=$('spcw');if(w.classList.contains('open'))return w.classList.remove('open');const d=spDay0($('spd').value);SPA.mon=new Date(d.getFullYear(),d.getMonth(),1,12);spCal();w.classList.add('open');setTimeout(()=>w.isConnected&&w.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'}),320)}
+function spCal(dir){const M=SPA.mon,y=M.getFullYear(),m=M.getMonth(),n=new Date(),t=spDay(n),sel=$('spd').value,lead=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate();
+  const nav=(k,off,l,d)=>`<button type="button" class="spcn2" aria-label="${l}"${off?' disabled':''} onclick="spMon(${k})"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
+  let g='';for(let i=0;i<lead;i++)g+='<span></span>';
+  for(let k=1;k<=len;k++){const v=spDay(new Date(y,m,k,12));g+=`<button type="button" class="${v===sel?'on':''}${v===t?' now':''}"${v>t?' disabled':''} aria-label="${spShort(v)}" aria-pressed="${v===sel}" onclick="spSetDay('${v}')">${k}</button>`}
+  for(let i=(lead+len)%7;i&&i<7;i++)g+='<span></span>';
+  const c=$('spcal');c.innerHTML=`<div class="spch">${nav(-1,false,'Previous month','M15 6l-6 6 6 6')}<b aria-live="polite">${M.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</b>${nav(1,y===n.getFullYear()&&m===n.getMonth(),'Next month','M9 6l6 6-6 6')}</div><div class="spwd" aria-hidden="true">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}</div><div class="spg">${g}</div>`;
+  if(dir&&!calm()&&c.animate)c.querySelector('.spg').animate([{opacity:0,transform:`translateX(${dir*24}px)`},{opacity:1,transform:'none'}],{duration:240,easing:SBE})}
+function spMon(k){SPA.mon=new Date(SPA.mon.getFullYear(),SPA.mon.getMonth()+k,1,12);spCal(k)}
 function spCard(b){SPA.cid=b.dataset.c;err('','spe');document.querySelectorAll('#spov .spc').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});hap&&hap()}
 function spAdd(ask){if(!SPA)return;const amt=Math.round(parseFloat(String($('spa').value).replace(/,/g,''))*100)/100,m=String($('spm').value||'').trim(),c=SPA.cid&&cardById(SPA.cid),day=$('spd').value,now=new Date(),today=spDay(now);
   if(!(amt>0))return err('Enter the amount.','spe');if(!m)return err('Say what it was for.','spe');if(!c)return err('Pick the card you used.','spe');if(!day||day>today)return err('Pick today or an earlier date.','spe');
   const past=day!==today,p=day.split('-').map(Number),ts=past?new Date(p[0],p[1]-1,p[2],12).getTime():now.getTime();
-  const e={id:uid(),ts,cid:c.id,who:me().name,m,c:'Other',ch:'offline',card:c.name,amt,rw:0,d:new Date(ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'}),pay:'due',man:1};if(past)e.noT=1;
+  const e={id:uid(),ts,cid:c.id,who:me().name,m,c:MCAT[spShop(m)]||'Other',ch:'offline',card:c.name,amt,rw:0,d:new Date(ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'}),pay:'due',man:1};if(past)e.noT=1;
   S.hist.push(e);SPA=null;save();fxClose($('spov'));
   if(ask&&canRq()){RQS={ids:{['|'+e.id]:1}};render();rqsOpen()}else{render();toast('Spend added.')}}
 function spRemove(id){const e=S.hist.find(h=>h.id===id);if(!e||!e.man)return;S.hist=S.hist.filter(h=>h!==e);save();fxClose($('sdov'));render();toast('Spend removed.')}
