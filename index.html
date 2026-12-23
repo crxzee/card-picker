@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=390</script>
+<script>window.PIKA_V=391</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -3623,6 +3623,8 @@ button.pkcf:active{background:color-mix(in srgb,var(--tx) 5%,transparent)}
 @media (max-width:350px){.pkh2 h1{font-size:27px}.pkrt .shl{width:40px;height:40px;border-radius:12px}.pkrt .pkib{width:36px;height:36px}.pkbx .pkl-i .pkopt{display:none}.pkbx .pkl-c button{gap:8px;font-size:16px}.pkbx #mq{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.pkfc .pp3d.tvcard,.pkfw p{animation:none!important}.pkrest,.pkrest *,.pkbx .pkrz,.pkbx .pkph,.pkbx .pkgo{transition:none!important}.pkcf.rin .cfd i.on{animation:none}}
 
+.bkav{overflow:hidden}.bkav img{width:72%;height:72%;object-fit:contain;display:block}
+
 /* ================= Whole-app makeover: one look for boxes, lines, cards and motion ================= */
 .pkbx>.bxln .pkln::before,.bxl .bxa+.bxa>.pkln::before,.bxl>.pkln+.pkln::before{content:'';position:absolute;left:60px;right:16px;top:0;height:1px;background:var(--ln)}
 .pkbx .pkln .pkm input,.pkbx .bxsel .pkln input{font-size:20px;letter-spacing:-.01em}
@@ -4550,6 +4552,31 @@ const MCCD=`5411|Grocery stores and supermarkets|Supermarkets|Grocery
 8931|Accounting, auditing and bookkeeping|Accounting|Other
 8999|Professional services (not elsewhere classified)|Professional services|Other
 9950|Intra-company purchases|Intra-company|Other`.split('\n').map(l=>l.split('|'));
+/* ---------- lists the owner edits on the admin website ----------
+   The app's own lists are the starting point. Each update starts again from them, so anything the owner takes back returns to normal.
+   CREN / BREN: old name -> new name, so rules, codes and older spends that still say the old name keep working. */
+let CREN={},BREN={},BKS=[],OWN0=null;
+const crn=c=>Object.prototype.hasOwnProperty.call(CREN,c)?CREN[c]:c,brn=b=>Object.prototype.hasOwnProperty.call(BREN,b)?BREN[b]:b;
+const bkO=b=>BKS.find(x=>x.n===b),bk0=b=>Object.keys(BREN).find(k=>BREN[k]===b)||b,bkI=b=>{const i=BKS.findIndex(x=>x.n===b);return i<0?999:i},bkCmp=(a,b)=>bkI(a)-bkI(b);
+function ownBase(){if(!OWN0)OWN0=JSON.parse(JSON.stringify({it:Object.fromEntries(ITEM_ROWS.map(r=>[r[0],{t:r[1],c:r[2],mcc:r[3],kw:r[4]||''}])),mc:Object.fromEntries(MCCD.map(r=>[r[0],r[3]])),mm:[...MCCM].map(([k,v])=>[k,v[1]]),pop:POPC,gvb:GVB,gvo:GVO,gvr:GVR,trv:TRV,faq:FAQ}));return OWN0}
+const lsSet=(a,b)=>a.splice(0,a.length,...b),obSet=(a,b)=>{Object.keys(a).forEach(k=>delete a[k]);Object.assign(a,JSON.parse(JSON.stringify(b)))};
+function ownItems(im,itx){const B=ownBase().it,put=(k,v)=>{IBASE[k]={c:v.c,mcc:v.mcc||'',s:v.s||v.c};ITEMS[k]={t:v.t,kw:(v.t+' '+(v.kw||'')).toLowerCase(),...IBASE[k]}};
+  Object.keys(ITEMS).forEach(k=>{delete ITEMS[k];delete IBASE[k]});Object.keys(IM).forEach(k=>delete IM[k]);const X=itx||{};
+  Object.keys(B).forEach(k=>{const x=X[k]||{},o=(im||{})[k];if(x.off)return;put(k,{t:x.t||B[k].t,kw:x.kw!==undefined?x.kw:B[k].kw,c:crn(B[k].c),mcc:B[k].mcc});if(o&&o.c){IM[k]={c:crn(o.c),mcc:o.mcc||'',s:o.s||o.c};Object.assign(ITEMS[k],IM[k])}});
+  Object.keys(X).forEach(k=>{const x=X[k];if(!B[k]&&x&&!x.off&&String(x.t||'').trim()&&/^[\w-]+$/.test(k))put(k,{t:String(x.t).trim(),kw:x.kw,c:crn(x.c||'Other'),mcc:x.mcc,s:x.s})})}
+function crnOwn(){if(!Object.keys(CREN).length&&!Object.keys(BREN).length)return;CARDS.forEach(c=>{if(!c.own)return;c.bank=brn(c.bank);(c.rules||[]).forEach(r=>{if(r.c)r.c=crn(r.c)});const e=EXCL[c.id];if(!e)return;if(e.z)e.z=[...new Set(e.z.map(crn))];for(const k of ['o','oc'])if(e[k])e[k]=Object.fromEntries(Object.entries(e[k]).map(([a,b])=>[crn(a),b]))})}
+function applyOwner(x){const B=ownBase(),has=v=>v&&typeof v==='object';CREN=has(x.cren)?x.cren:{};BREN=has(x.bren)?x.bren:{};BKS=Array.isArray(x.banks)?x.banks.filter(b=>b&&b.n):[];
+  ownItems(x.im,x.itx);
+  const cu=new Set(MCCX.map(r=>r.m));MCCD.forEach(r=>{r[3]=crn(!cu.has(r[0])&&B.mc[r[0]]||r[3]);MCCT[r[0]]=[r[2],r[3]]});const mm=new Map(B.mm);MCCM.forEach((v,k)=>{v[1]=crn(!cu.has(String(k))&&mm.get(k)||v[1])});
+  Object.entries(BREN).forEach(([a,b])=>{if(PPB[a]&&!PPB[b])PPB[b]=PPB[a];if(BL[a]&&!BL[b])BL[b]=[String(b).toUpperCase(),BL[a][1]]});BKS.forEach(b=>{if(/^#[0-9a-f]{6}$/i.test(b.c||''))BCOL[b.n]=b.c});crnOwn();if(S.form)S.form.c=crn(S.form.c);
+  lsSet(POPC,Array.isArray(x.popc)&&x.popc.length?x.popc:B.pop);
+  const g=has(x.gv)?x.gv:null;lsSet(GVB,g&&Array.isArray(g.b)?g.b.map(b=>[b.n,+b.cap||0]):B.gvb);obSet(GVO,g&&Array.isArray(g.b)?Object.fromEntries(g.b.map(b=>[String(b.n).trim().toLowerCase(),{x:b.x?1:0,d:+b.d||0,f:+b.f||0}])):B.gvo);obSet(GVR,g&&has(g.r)?g.r:B.gvr);
+  obSet(TRV,has(x.trv)&&Array.isArray(x.trv.portals)?{...B.trv,...x.trv}:B.trv);lsSet(FAQ,Array.isArray(x.faq)&&x.faq.length?x.faq:B.faq)}
+/* tells the owner's admin page that someone has the app open: the screen's name, phone or computer, and the app version. Never what is on the screen. */
+let LVT=0,LVP='';
+function livePing(off){if(!ON||!SB||!SBU||!S.auth||window.claude)return;const t=Date.now(),pg=off?'away':String(S.tab||'home');if(!off&&(document.hidden||t-LVT<4000||(pg===LVP&&t-LVT<45000)))return;LVT=t;LVP=pg;
+  const w=Math.min(screen.width,screen.height),dv=!matchMedia('(pointer:coarse)').matches?'computer':w>=600?'tablet':'phone';try{SB.rpc('live_ping',{p_page:pg,p_device:dv,p_ver:+window.PIKA_V||0}).then(()=>{},()=>{})}catch(e){}}
+setInterval(livePing,5000);document.addEventListener('visibilitychange',()=>livePing(document.hidden));
 const MCCT={};MCCD.forEach(r=>MCCT[r[0]]=[r[2],r[3]]);
 const MCCDESC={};MCCD.forEach(r=>MCCDESC[r[0]]=r[1]);
 const okCat=c=>CATS.includes(c)||c==='Gift Cards';
@@ -4645,7 +4672,7 @@ const BCOL={};
 const BANKN={Axis:'Axis Bank',HDFC:'HDFC Bank',ICICI:'ICICI Bank',RBL:'RBL Bank',AU:'AU Bank',Kotak:'Kotak Bank','IDFC FIRST':'IDFC FIRST Bank',IndusInd:'IndusInd Bank',Federal:'Federal Bank',SBI:'SBI Card'};
 const bshort=b=>String(b||'').replace(/\s+(Bank|Card)$/i,'');
 function cname(c){if(!c)return'';const b=c.bank;if(!b||b==='Other')return c.name;return String(c.name).toLowerCase().includes(bshort(b).toLowerCase())?c.name:b+' '+c.name}
-function bankNorm(){CARDS.forEach(c=>{if(BANKN[c.bank])c.bank=BANKN[c.bank]});Object.keys(BANKN).forEach(k=>{if(BCOL[k]&&!BCOL[BANKN[k]])BCOL[BANKN[k]]=BCOL[k]})}
+function bankNorm(){CARDS.forEach(c=>{if(BANKN[c.bank]&&!bkO(c.bank))c.bank=BANKN[c.bank]});Object.keys(BANKN).forEach(k=>{if(BCOL[k]&&!BCOL[BANKN[k]])BCOL[BANKN[k]]=BCOL[k]})}
 const TYPES={atlas:'miles',magnus:'miles',burgundy:'miles',c1795443162442:'miles',sbicb:'cashback',amzicici:'cashback',flipaxis:'cashback',swiggy:'cashback',millennia:'cashback',airtel:'cashback',ace:'cashback'};
 const typeOf=c=>c.type!==undefined?c.type:(TYPES[c.id]||'');
 const PLANE='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
@@ -5341,7 +5368,7 @@ function sdSwap(w,html,after){const h0=w.offsetHeight;w.style.height=h0+'px';w.s
   if(old&&!calm()&&old.animate)old.animate([{opacity:1},{opacity:0}],{duration:140,fill:'forwards'}).onfinish=go;else go()}
 let SDPH='';
 function stRepOpen(){const d=$('sdov');if(!d)return;const e=d._e,w=$('sdrep');SDPH='';
-  sdSwap(w,`<div class="sdform"><div class="sdfh"><b>What did your bank show?</b><button type="button" class="sdfx" aria-label="Close report" onclick="stRepClose()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><p class="mu">We showed <b>${(m=>m?'MCC '+m[0]+' · '+esc(m[1]):esc(e.c||'Other'))(mccOf(e))}</b> for ${esc(e.m)}. Tell us what your statement or SMS says and we’ll fix it for everyone.</p>
+  sdSwap(w,`<div class="sdform"><div class="sdfh"><b>What did your bank show?</b><button type="button" class="sdfx" aria-label="Close report" onclick="stRepClose()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><p class="mu">We showed <b>${(m=>m?'MCC '+m[0]+' · '+esc(m[1]):esc(crn(e.c)||'Other'))(mccOf(e))}</b> for ${esc(e.m)}. Tell us what your statement or SMS says and we’ll fix it for everyone.</p>
     <label for="sdmc">MCC on your statement</label><input type="text" id="sdmc" inputmode="numeric" maxlength="4" placeholder="e.g. 5411" autocomplete="off" oninput="sdMcIn(this)"><small class="sdmcn" id="sdmcn"></small>
     <label for="sdc">Category it should be</label><select id="sdc"><option value="" disabled selected>Pick a category</option>${CATS.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
     <label for="sdn">Anything else? <span class="mu">(optional)</span></label><input type="text" id="sdn" maxlength="140" placeholder="e.g. statement said Grocery store" autocomplete="off">
@@ -5415,7 +5442,7 @@ const pvU=c=>{if(!c)return 0;const u=+((me()||{}).pv||{})[c.id];if(u>0)return u;
 const pk=c=>{if(!c||typeOf(c)==='cashback')return 1;const a=pv0(c),b=pvU(c);return a>0&&b>0?b/a:1};
 function score(card,f){const x=score0(card,f),k=pk(card);if(k===1)return x;const y={...x,r:(+x.r||0)*k};if(x.cp>0)y.cp=x.cp*k;return y}
 function score0(card,f){
-  const e=EXCL[card.id]||{z:[],o:{}},xc=f.c,ex=e.z.includes(xc),mn=String(f.m).toLowerCase();let best=null,mb=null;
+  f=crn(f.c)===f.c?f:{...f,c:crn(f.c)};const e=EXCL[card.id]||{z:[],o:{}},xc=f.c,ex=e.z.includes(xc),mn=String(f.m).toLowerCase();let best=null,mb=null;
   for(const k of card.rules){
     if(k.sd&&!salaryDay())continue;
     if(k.ch&&k.ch!==f.ch)continue;
@@ -5476,9 +5503,9 @@ const BL={'HDFC Bank':['HDFC BANK','#004c8f'],'Axis Bank':['AXIS BANK','#97144d'
 const fg=h=>{const n=parseInt(String(h).slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(.299*r+.587*g+.114*b)>150?'#111':'#fff'};
 const logo=b=>{const[t,c0]=BL[b]||[String(b).toUpperCase(),'#5b6b69'],c=BCOL[b]||c0;return `<span class="logo" style="background:${c};color:${fg(c)}">${esc(t)}</span>`};
 function cardPicker(sel,ed,q,noOther){q=(q||'').trim().toLowerCase();const mt=c=>!q||fz(q,c.bank+' '+c.name)>=0||fz(q,c.name+' '+c.bank)>=0;
-  const ok=c=>vis(c)&&mt(c)&&c.id!=='any';const out=[...new Set(CARDS.filter(ok).map(c=>c.bank))].map(b=>{const cs=CARDS.filter(c=>ok(c)&&c.bank===b),n=cs.filter(c=>sel.includes(c.id)).length,op=!!(S.open[b]||q);
-  const[t0,c0]=BL[b]||[String(b),'#5b6b69'],bc=BCOL[b]||c0,ini=String(t0).replace(/\b(BANK|CARD|CARDS|SMALL FINANCE|FINANCE)\b/gi,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()||String(b)[0];
-  return `<details class="bank bk2"${op?' open':''} ontoggle="if(!this.dataset.q)S.open[this.dataset.b]=this.open;if(this.open&&!this.dataset.l)psList()" data-q="${q?1:''}" data-b="${esc(b)}"${op?' data-l="1"':''}><summary aria-label="${esc(b)}, ${cs.length} card${cs.length>1?'s':''}${n?', '+n+' selected':''}"><span class="bkav" style="background:${bc};color:${fg(bc)}" aria-hidden="true">${esc(ini)}</span><span class="bkt"><b>${esc(b)}</b><small>${cs.length} card${cs.length>1?'s':''}</small></span>${n?`<span class="bksel">${n} selected</span>`:''}<span class="bkchev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="bkcl">${cs.map(c=>{const ee=EXCL[c.id]||{z:[],o:{}},z=ee.z.filter(k=>!(+(ee.o||{})[k]>0)),rd=ee.z.filter(k=>+(ee.o||{})[k]>0),fv=FACEIMG[c.id]&&FACEIMG[c.id].v;
+  const ok=c=>vis(c)&&mt(c)&&c.id!=='any';const out=[...new Set(CARDS.filter(ok).map(c=>c.bank))].sort(bkCmp).map(b=>{const cs=CARDS.filter(c=>ok(c)&&c.bank===b),n=cs.filter(c=>sel.includes(c.id)).length,op=!!(S.open[b]||q);
+  const[t0,c0]=BL[b]||[String(b),'#5b6b69'],bc=BCOL[b]||c0,bkx=bkO(b)||{},ini=bkx.s||String(t0).replace(/\b(BANK|CARD|CARDS|SMALL FINANCE|FINANCE)\b/gi,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()||String(b)[0];
+  return `<details class="bank bk2"${op?' open':''} ontoggle="if(!this.dataset.q)S.open[this.dataset.b]=this.open;if(this.open&&!this.dataset.l)psList()" data-q="${q?1:''}" data-b="${esc(b)}"${op?' data-l="1"':''}><summary aria-label="${esc(b)}, ${cs.length} card${cs.length>1?'s':''}${n?', '+n+' selected':''}"><span class="bkav" style="background:${bkx.l?'#fff':bc};color:${fg(bc)}" aria-hidden="true">${bkx.l?`<img src="${esc(bkx.l)}" alt="">`:esc(ini)}</span><span class="bkt"><b>${esc(b)}</b><small>${cs.length} card${cs.length>1?'s':''}</small></span>${n?`<span class="bksel">${n} selected</span>`:''}<span class="bkchev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="bkcl">${cs.map(c=>{const ee=EXCL[c.id]||{z:[],o:{}},z=ee.z.filter(k=>!(+(ee.o||{})[k]>0)),rd=ee.z.filter(k=>+(ee.o||{})[k]>0),fv=FACEIMG[c.id]&&FACEIMG[c.id].v;
   return `<div class="crow cr2"><label class="chk ck2"><span class="ckart${fv?' v':''}" aria-hidden="true">${op?faceSVG(c):''}</span><span class="ckt"><b>${esc(c.name)}${c.own?' <em>Custom</em>':''}</b><small>Base ${bt(c)}${z.length?` · No rewards on ${esc(z.join(', '))}`:''}${rd.length?` · Reduced on ${esc(rd.join(', '))}`:''}</small></span><input type="checkbox" class="ckb" value="${c.id}"${sel.includes(c.id)?' checked':''} aria-label="${esc(c.name)}"></label>${(()=>{const na=sel.filter(x=>isAO(x)&&aoBase(x)===c.id).length;return sel.includes(c.id)||na?`<div class="aost"><span>Add-on cards</span><button type="button" onclick="aoStep('${c.id}',-1)" aria-label="One less add-on ${esc(c.name)}"${na?'':' disabled'}>−</button><b aria-live="polite">${na}</b><button type="button" onclick="aoStep('${c.id}',1)" aria-label="Add an add-on ${esc(c.name)}">+</button></div>`:''})()}${ed?`<button class="ed" onclick="limCard('${c.id}')" aria-label="Set credit limit for ${esc(c.name)}">Limit</button>`:''}${ed&&canEd(c)?`<button class="ed" onclick="editCard('${c.id}')" aria-label="Edit ${esc(c.name)}">Edit</button>`:''}</div>`}).join('')}</div></details>`}).join('');
   return out||''
 }
@@ -6095,7 +6122,7 @@ async function guessCat(n,h){
   return{c:localGuess(n,h),ai:false}}
 function localGuess(n,h){const t=(n+' '+h).toLowerCase(),hit=CATS.find(x=>h&&(x.toLowerCase()===h.toLowerCase()||h.toLowerCase().includes(x.toLowerCase())));if(hit)return hit;
   const R=[[/petrol|fuel|diesel|gas station/,'Fuel'],[/grocer|mart|kirana|supermarket|vegetable|fruit/,'Grocery'],[/restaurant|cafe|biryani|pizza|dine|dining|bar\b/,'Dining'],[/jewel|gold|diamond/,'Jewellery'],[/pharma|medic|hospital|clinic|doctor/,'Health'],[/\brent\b/,'Rent'],[/school|college|tuition|course|fees/,'Education'],[/insur/,'Insurance'],[/hotel|flight|travel|cab|train|airline|taxi/,'Travel'],[/movie|cinema|game|ott|concert/,'Entertainment'],[/electric|recharge|broadband|bill|water|dth/,'Utilities & Bills'],[/phone|laptop|electronic|gadget/,'Electronics'],[/toll/,'Tolls'],[/wallet/,'Wallet Load'],[/shop|store|fashion|cloth/,'Shopping']];
-  for(const[re,c]of R)if(re.test(t)&&CATS.includes(c))return c;return'Other'}
+  for(const[re,c0]of R){const c=crn(c0);if(re.test(t)&&CATS.includes(c))return c}return'Other'}
 function rcAdd(n){const m=me();n=String(n||'').trim();if(!m||!n||n==='Other')return;m.rcs=[n,...(m.rcs||[]).filter(x=>x.toLowerCase()!==n.toLowerCase())].slice(0,5)}
 function rcClear(){const m=me();m.rcs=[];m.rcx=Date.now();save();$('sug').innerHTML=sugHTML()}
 async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';if(!S.useOther&&!q&&$('mq')){$('mq').focus({preventScroll:true});setTimeout(()=>pkDrop(true));return}
@@ -6104,8 +6131,8 @@ async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';if(!S
   if(S.tryIt===1)S.tryIt=2;me().tried=1;S.pkEd=0;S.loading=true;S.res=null;S.resAll=0;S.pur=null;S.saved=false;S.note='';S.sel=0;S.amtUsed=Math.max(0,parseFloat(S.amt)||0);{const b=document.querySelector('.pkgo');if(b){b.disabled=true;b.classList.add('busy');b.innerHTML='<span class="spin sm" aria-hidden="true"></span>Checking your cards…'}else render()}
   const wait=new Promise(r=>setTimeout(r,280));
   const[r]=await Promise.all([guessCat(q,hint),wait]);if(S.useOther&&/^\d{4}$/.test(S.other.mcc||'')&&CATS.includes(hint))r.c=hint;S.form.m=r.m||'Other';S.eff=r.m||q;S.form.c=r.c;let NM='';if(!S.form.i&&String(S.iq||'').trim()){const f=itemFind(S.iq)[0];if(f)S.form.i=f;else NM=`No item matched "${S.iq.trim()}", so this was treated as a regular purchase. `}let IT=ITEMS[S.form.i],IT0=IT,AL=null,PU=null;const nt=x=>String(x||'').toLowerCase().trim();if(r.m&&MM[r.m]){const x=MM[r.m].find((e,k)=>k&&((e.i&&e.i===S.form.i)||(nt(e.t)&&(nt(e.t)===nt(IT&&IT.t)||nt(e.t)===nt(S.iq)))));if(x){AL=x;PU=x;if(!IT0)NM=''}if(AL&&AL.c===r.c){AL=null;IT=null}}let GN=null;if(!AL&&IT0&&r.m&&MM[r.m]&&MM[r.m][0]&&MM[r.m][0].g){GN=IT0;IT=null}
-  if(IT&&!AL&&(IT.c===r.c||(IT.c==='Dining'&&r.c==='Food Delivery')))IT=null;S.form.ov=!!(IT||AL);S.form.ova=!!AL;S.form.itc=!!(IT&&!AL);if(AL)S.form.c=CATS.includes(AL.c)?AL.c:'Other';else if(IT)S.form.c=IT.c;const AT=AL&&AL.t||(IT0&&IT0.t);{let dm=(S.useOther&&S.other.mcc)||mccs((MM[r.m]||[])[0])[0]||'';if(GN&&!dm)dm=String((MCCL.find(x=>x[2]===r.c)||[''])[0]);const it=PU?{t:PU.t,s:PU.s||PU.c,m:mccs(PU)[0]}:IT0&&!GN?{t:IT0.t,s:IT0.s||IT0.c,m:IT0.mcc}:{t:S.eff||q,s:(MCCT[dm]||[''])[0],m:dm};S.pur={...it,c:S.form.c}}
-  S.note=NM+(AL?`${S.eff} codes ${AT.toLowerCase()} as ${S.form.c}${mccs(AL)[0]?' (MCC '+mccs(AL)[0]+')':''}, so ${S.eff} offers are not applied. This is how the merchant is set up in the app. Your bank may code it differently.`:IT?`${IT.c==='Gift Cards'?'Gift cards have their own category code, separate from wallet top-ups':IT.t+' usually counts as '+IT.c+(IT.mcc?' (MCC '+IT.mcc+')':'')+' whatever the store'}, so card offers for ${S.eff||q} still apply, except on cards that exclude ${IT.c}. This is a general rule. Your bank may code it differently.`:GN?'':r.m?'':(S.useOther&&S.other.mcc)?`${q} was treated as ${r.c} (MCC ${S.other.mcc} from the scanned QR code).`:r.hint?`${q} was treated as ${r.c}.`:`${q} was treated as ${r.c}${r.ai?' (AI guess)':' (best estimate)'}.`);S.conf=confCalc({r,q:S.eff||q,it0:IT0,it:IT,pu:PU,gn:GN,nm:!!NM,mcc:S.useOther?S.other.mcc:'',src:S.other.src,c:S.form.c});S.conf.t=Date.now();S.other.mcc='';S.other.src='';
+  if(IT&&!AL&&(IT.c===r.c||(IT.c===crn('Dining')&&r.c===crn('Food Delivery'))))IT=null;S.form.ov=!!(IT||AL);S.form.ova=!!AL;S.form.itc=!!(IT&&!AL);if(AL)S.form.c=CATS.includes(AL.c)?AL.c:'Other';else if(IT)S.form.c=IT.c;const AT=AL&&AL.t||(IT0&&IT0.t);{let dm=(S.useOther&&S.other.mcc)||mccs((MM[r.m]||[])[0])[0]||'';if(GN&&!dm)dm=String((MCCL.find(x=>x[2]===r.c)||[''])[0]);const it=PU?{t:PU.t,s:PU.s||PU.c,m:mccs(PU)[0]}:IT0&&!GN?{t:IT0.t,s:IT0.s||IT0.c,m:IT0.mcc}:{t:S.eff||q,s:(MCCT[dm]||[''])[0],m:dm};S.pur={...it,c:S.form.c}}
+  S.note=NM+(AL?`${S.eff} codes ${AT.toLowerCase()} as ${S.form.c}${mccs(AL)[0]?' (MCC '+mccs(AL)[0]+')':''}, so ${S.eff} offers are not applied. This is how the merchant is set up in the app. Your bank may code it differently.`:IT?`${IT.c===crn('Gift Cards')?'Gift cards have their own category code, separate from wallet top-ups':IT.t+' usually counts as '+IT.c+(IT.mcc?' (MCC '+IT.mcc+')':'')+' whatever the store'}, so card offers for ${S.eff||q} still apply, except on cards that exclude ${IT.c}. This is a general rule. Your bank may code it differently.`:GN?'':r.m?'':(S.useOther&&S.other.mcc)?`${q} was treated as ${r.c} (MCC ${S.other.mcc} from the scanned QR code).`:r.hint?`${q} was treated as ${r.c}.`:`${q} was treated as ${r.c}${r.ai?' (AI guess)':' (best estimate)'}.`);S.conf=confCalc({r,q:S.eff||q,it0:IT0,it:IT,pu:PU,gn:GN,nm:!!NM,mcc:S.useOther?S.other.mcc:'',src:S.other.src,c:S.form.c});S.conf.t=Date.now();S.other.mcc='';S.other.src='';
   S.loading=false;if(S.auth&&me()){rcAdd(S.useOther?S.other.n:S.q);S.res=recommend();adPick()}PKST='res';const g=pkGrab(),h=S.res&&S.res[0]?pkHand(S.res[0].c.id):null;S.fresh=!g;save();render();pkFly(g);pkDeal(h);if(scrollY>0)window.scrollTo({top:0,behavior:calm()?'auto':'smooth'})}
 const inr2=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const resLim=()=>S.res?S.res.length:0;
@@ -6233,7 +6260,7 @@ function addCat(){const v=$('newcat').value.trim();if(!v||CATS.includes(v))retur
 function editorHTML(){
   if(ED.detOnly)return detOnlyHTML();
   if(edPersonal())return personalHTML();
-  const c=ED.card,banks=[...new Set([...Object.keys(BL).filter(b=>b!=='Other'),...CARDS.map(x=>x.bank),'Other'])];
+  const c=ED.card,banks=[...new Set([...BKS.map(b=>b.n),...Object.keys(BL).filter(b=>b!=='Other'&&brn(b)===b),...CARDS.map(x=>x.bank),'Other'])];
   const gr=w=>CATS.map(k=>`<div class="cg2"><span>${esc(k)}${ED.z.includes(k)?' <small class="mu">excluded</small>':''}</span><input type="number" step="0.05" min="0" value="${ED[w][k]??''}" placeholder="${w==='catOn'?c.baseOn:c.baseOff}" data-c="${esc(k)}" oninput="crc('${w}',this.dataset.c,this.value)" aria-label="${w==='catOn'?'Online':'Offline'} reward percent for ${esc(k)}"></div>`).join('');
   const exg=CATS.map((k,i)=>{const on=ED.z.includes(k);return `<div class="exr"><input type="checkbox" id="ex${i}" data-c="${esc(k)}"${on?' checked':''} onchange="tz(this.dataset.c,this.checked)"><label for="ex${i}" style="margin:0;font-weight:${on?700:400}">${esc(k)}</label>${on?`<input type="number" step="0.05" min="0" value="${ED.o[k]||0}" data-c="${esc(k)}" oninput="ED.o[this.dataset.c]=+this.value" aria-label="Reward percent still earned on ${esc(k)}">`:'<span></span>'}</div>`}).join('');
   const adv=ED.adv.map((r,i)=>`<div class="rr"><label style="margin-top:0">Merchants (comma separated)</label><input type="text" list="ml" value="${esc(r.ms)}" oninput="ua(${i},'ms',this.value)">
@@ -6334,7 +6361,7 @@ function applyCat(x){
   if(Array.isArray(x.sparks))SPARKS=x.sparks;if(Array.isArray(x.notes))NOTES=x.notes;if(x.pusht&&typeof x.pusht==='object')PUSHT=x.pusht;
   if(x.rpdb&&x.rpdb.ok)RPDB={ok:x.rpdb.ok||{},no:x.rpdb.no||{}};
   SHU=x.logos&&typeof x.logos==='object'?x.logos:{};
-  bankNorm();try{applyArt(x.art)}catch(e){}saveDB()}
+  try{applyOwner(x)}catch(e){console.error('owner lists',e)}bankNorm();try{applyArt(x.art)}catch(e){}saveDB()}
 function applyShared(d){try{const x=JSON.parse(d.json);if(x&&Array.isArray(x.cards))applyCat(x)}catch(e){}}
 /* One database document can hold 256 KB, so the catalog is split: "main" holds the lists and names its parts; each part holds some cards. */
 function applyCatalog(docs){try{const m=docs.main;if(!m)return;if(!Array.isArray(m.parts))return applyShared(m);
@@ -6997,7 +7024,7 @@ function gvAnim(b,cb){let d=$('gvan');if(d)d.remove();d=document.createElement('
   document.body.appendChild(d);setTimeout(()=>{d.classList.add('out');cb();setTimeout(()=>d.remove(),420)},1750)}
 function gvUpd(){}
 function gvConfirm(){const g=S.gv,L=gvList(),x=L[g.sel];if(!x)return;const m=me(),t=Date.now();let first=null;
-  (x.items||[x]).forEach((it,k)=>{const b=String(it.b||g.b).trim();const e={id:uid(),ts:t+k,cid:x.c.id,who:m.name,m:b+' gift card',c:'Shopping',ch:'online',card:x.c.name,amt:it.a,rw:it.gross,d:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),hasT:true,pay:'due',gv:{b,bp:it.base||0,xp:it.xp||0,cb:it.cb||0,bc:it.bc||0,fee:it.fee||0,md:it.md,disc:it.disc||0}};S.hist.push(e);if(!first)first=e});
+  (x.items||[x]).forEach((it,k)=>{const b=String(it.b||g.b).trim();const e={id:uid(),ts:t+k,cid:x.c.id,who:m.name,m:b+' gift card',c:crn('Shopping'),ch:'online',card:x.c.name,amt:it.a,rw:it.gross,d:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),hasT:true,pay:'due',gv:{b,bp:it.base||0,xp:it.xp||0,cb:it.cb||0,bc:it.bc||0,fee:it.fee||0,md:it.md,disc:it.disc||0}};S.hist.push(e);if(!first)first=e});
   S.lastId=first.id;g.run=false;g.amt='';g.b='';g.items=null;g.cart=[];g.md=null;save();render();window.scrollTo({top:0,behavior:'instant'});payOpen(first.id,'done')}
 function gvStmt(){const g=S.gv,all=S.hist.filter(e=>e.gv),cur=mKey(Date.now()),ms=[...new Set([cur,...all.map(e=>mKey(e.ts))])].sort().reverse();
   const sel=ms.includes(g.mon)?g.mon:cur,L=all.filter(e=>mKey(e.ts)===sel).sort((a,b)=>b.ts-a.ts),n=v=>Math.round(v).toLocaleString('en-IN');
@@ -7750,7 +7777,7 @@ function faceImg(c){const f=FACEIMG[c.id];if(!f)return null;if(f.photo && !f.up 
   }
   if(f.photo)return `<svg viewBox="0 0 ${f.v?212:337} ${f.v?337:212}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image href="${f.src}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet"/></svg>`;const M=me()||{},v=(M.vault||{})[c.id],nm=String(M.name||'').toUpperCase().slice(0,22);
   const fill=f.fill||'#fff',tr=f.rot?` transform="rotate(${f.rot} ${f.nx} ${f.ny})"`:'';const l4=v&&v.l4?(f.lx!=null?`<text x="${f.lx}" y="${f.ly}" fill="${fill}" fill-opacity=".85" font-size="${f.lf||9}" letter-spacing="1.6">•••• •••• •••• ${esc(v.l4)}</text>`:f.nx?`<text x="${f.nx}" y="${f.ny-15}" fill="${fill}" fill-opacity=".8" font-size="9" letter-spacing="1.4"${tr}>•••• ${esc(v.l4)}</text>`:''):'';
-  const VW=f.square?212:f.v?212:337,VH=f.v?337:212;if(f.square)return `<svg class="pixel-square" viewBox="0 0 212 212" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image href="${f.src}" width="212" height="212" preserveAspectRatio="xMidYMid slice"/></svg>`;return `<svg viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid ${c.bank==='HDFC Bank'?'meet':'slice'}" aria-hidden="true" font-family="Arial,Helvetica,sans-serif"><image href="${f.src}" x="0" y="0" width="${VW}" height="${VH}" preserveAspectRatio="xMidYMid slice"/>${l4}${f.nx?`<text x="${f.nx}" y="${f.ny}" fill="${fill}" font-size="11.5" font-weight="600" letter-spacing="1.2"${tr}>${esc(nm||'YOUR NAME')}</text>`:''}</svg>`}
+  const VW=f.square?212:f.v?212:337,VH=f.v?337:212;if(f.square)return `<svg class="pixel-square" viewBox="0 0 212 212" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image href="${f.src}" width="212" height="212" preserveAspectRatio="xMidYMid slice"/></svg>`;return `<svg viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid ${bk0(c.bank)==='HDFC Bank'?'meet':'slice'}" aria-hidden="true" font-family="Arial,Helvetica,sans-serif"><image href="${f.src}" x="0" y="0" width="${VW}" height="${VH}" preserveAspectRatio="xMidYMid slice"/>${l4}${f.nx?`<text x="${f.nx}" y="${f.ny}" fill="${fill}" font-size="11.5" font-weight="600" letter-spacing="1.2"${tr}>${esc(nm||'YOUR NAME')}</text>`:''}</svg>`}
 function faceSVG(c){const fi=faceImg(c);if(fi)return fi;const f=FACE[c.id];let n=0;for(const ch of c.id)n=(n*31+ch.charCodeAt(0))%9973;const mot=f?f[0]:FACEK[n%FACEK.length];
   const h=/^#?([0-9a-f]{6})$/i.exec(c.col||'');const rgb=h?[0,2,4].map(i=>parseInt(h[1].substr(i,2),16)):[70,80,90];
   const mx=(k,t)=>'rgb('+rgb.map(v=>Math.round(v*(1-t)+k*t)).join(',')+')';
@@ -8533,7 +8560,7 @@ const MCCL=[
 [5511,'Car and truck dealers','Other'],[5533,'Auto parts stores','Other'],[7523,'Parking lots and garages','Other'],[7538,'Auto service shops','Other'],[7542,'Car washes','Other'],[7211,'Laundries','Other'],[7216,'Dry cleaners','Other'],[7349,'Cleaning and maintenance','Other'],[8398,'Charitable organisations','Other'],[8661,'Religious organisations','Other'],[8641,'Associations and clubs','Other'],[7995,'Betting and gambling','Other']];
 const MCCM=new Map(MCCL.map(([c,n,k])=>[c,[n,k]]));
 function mccInfo(mc){const n=+mc;let h=MCCM.get(n);if(h)return{name:h[0],cat:h[1]};
-  if(n>=3000&&n<=3299)return{name:'Airlines',cat:'Travel'};if(n>=3351&&n<=3500)return{name:'Car rental',cat:'Travel'};if(n>=3501&&n<=3999)return{name:'Hotels, motels and resorts',cat:'Travel'};
+  if(n>=3000&&n<=3299)return{name:'Airlines',cat:crn('Travel')};if(n>=3351&&n<=3500)return{name:'Car rental',cat:crn('Travel')};if(n>=3501&&n<=3999)return{name:'Hotels, motels and resorts',cat:crn('Travel')};
   return{name:'Not in the built-in list',cat:'Other'}}
 function parseUpi(t){t=String(t||'').trim();if(/^\d{4}$/.test(t))return{kind:'mcc',mc:t};
   const m=t.match(/^upi:\/\/pay\?(.*)$/i);if(!m)return{kind:'other',raw:t.slice(0,80)};
