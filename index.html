@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=391</script>
+<script>window.PIKA_V=392</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -3757,35 +3757,56 @@ button.pkcf:active{background:color-mix(in srgb,var(--tx) 5%,transparent)}
 .bxinfo{margin:0 0 16px;padding:16px;border-radius:20px;background:color-mix(in srgb,var(--tx) 6%,transparent);font-size:15px;line-height:1.5;color:var(--mu)}.bxinfo b{color:var(--tx)}
 .pkq[aria-expanded=true]{background:var(--tx);color:var(--bg)}.pkq{transition:background .25s ease,color .25s ease,transform .15s ease}.pkq:active{transform:scale(.92)}
 .vtbx .pkl-s{padding-right:12px}.vtbx .pkln input#dq{font-size:18px}.vtbx .pkln input#dq::placeholder{color:var(--mu);opacity:1;font-weight:500}
-.vtf{position:relative;border-color:transparent!important;background:none!important}.vtf[aria-expanded=true]{color:var(--ac)}
-.vtf::after{content:'';position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px var(--sf);transform:scale(0);transition:transform .3s cubic-bezier(.2,1.45,.4,1)}.vtf.on::after{transform:none}
 .bxsl{cursor:pointer}.bxsl .bxt{font-size:16px;color:var(--mu)}
 .pkbx .bxsl select,.bxsl select{-webkit-appearance:none;appearance:none;width:auto;max-width:56%;min-height:44px;margin:0;padding:0 4px 0 8px!important;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;color:var(--tx);font:inherit;font-size:16px;font-weight:700;text-align:right;text-align-last:right;outline:none;cursor:pointer}
 .bxsl select option{color:#111;background:#fff;font-weight:500}
-#dlist .covw{margin:16px 0 8px}
-.vtlst{margin-top:16px}.vtn{text-align:center}
-.vtr{position:relative;padding:4px 0 16px}
-.vtr+.vtr::before{content:'';position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--ln)}
-.vtm{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:12px 16px 8px;border:0;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.vtm .pp3d.c3p{width:84px;margin:0}.vtm .pp3d.c3p.v{width:44px;margin:0 20px}.vtm .pp3di{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.vtm:active .pp3di.adimg-in{transform:none!important}
-.vtx{flex:1;min-width:0;display:grid;gap:4px;justify-items:start}.vtx b{font-size:18px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}.vtx>span{font-size:14.5px;line-height:1.35;color:var(--mu)}
-.vtc{flex:none;color:var(--mu);display:grid}
-.vtl{padding:4px 16px 0}.vtl .gvlb{height:8px;margin:4px 0 0}
-.vtlt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.vtlt>span:first-child{min-width:0;font-size:14.5px;line-height:1.35;color:var(--mu)}.vtlt b{color:var(--tx);font-variant-numeric:tabular-nums}
-.vtp{display:flex;gap:8px;flex:none}
 .bxpill.sm{height:32px;padding:0 12px;font-size:13.5px}
-.vte>div{padding:0 16px}
+
 .bxin{display:flex;align-items:center;gap:8px;height:52px;margin:12px 0 0;padding:0 6px 0 16px;border-radius:16px;border:1.5px solid var(--ln2);background:var(--bg);transition:border-color .2s ease,box-shadow .2s ease}
 .bxin:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)}
 .bxin>span{font-size:18px;font-weight:700;color:var(--mu)}
 .bxin input{flex:1;min-width:0;width:auto;height:44px;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;outline:none;color:var(--tx);font:inherit;font-size:18px;font-weight:700}
 .bxin input::placeholder{font-weight:500;color:var(--mu)}
 .bxok{flex:none;height:40px;margin:0;padding:0 18px;border:0;border-radius:12px;background:var(--gold,var(--ac));color:var(--on);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:transform .15s ease}.bxok:active{transform:scale(.95)}
-.vtm:focus-visible,.bxok:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.bxok:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
 
-.vtlt small{display:block;margin-top:2px;font-size:13.5px}.vtlt b{font-size:15.5px}
-.vtl .gvlb{margin-top:10px}
 .pkbx.vtbx{border-width:1px;border-color:var(--ln)}.pkbx.vtbx:focus-within{border-color:var(--ac)}
+
+/* ---- filter buttons under the search box ---- */
+.vkbar{position:relative;z-index:30;margin:8px 0 0}.vkbs{display:flex;flex-wrap:wrap;gap:8px}
+.vkb{flex:1 1 auto;display:flex;align-items:center;gap:7px;min-width:0;height:46px;margin:0;padding:0 11px 0 14px;border:1px solid var(--ln);border-radius:16px;background:var(--sf);color:var(--tx);font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .22s ease,border-color .22s ease,transform .15s ease}
+.vkb>span:not(.vkav){flex:1;text-align:left;white-space:nowrap}.vkb>svg{flex:none;width:20px;height:20px;color:var(--mu)}.vkb>svg:last-child{width:18px;height:18px;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.vkbs:has(.vkav){gap:6px}.vkb:has(.vkav){gap:6px;padding:0 9px 0 8px}.vkb .vkav{width:24px;height:24px}@media (max-width:345px){.vkbs{gap:6px}.vkb{gap:4px;padding:0 8px 0 11px;font-size:14.5px}}.vkb.on{border-color:var(--ac)}.vkb[aria-expanded=true]{background:color-mix(in srgb,var(--tx) 9%,var(--sf))}.vkb[aria-expanded=true]>svg:last-child{transform:rotate(180deg);color:var(--ac)}.vkb:active{transform:scale(.97)}
+.vkav{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--gold,var(--ac));color:var(--on);font-size:12px;font-weight:700;line-height:1}.vkav img{width:100%;height:100%;object-fit:cover}.vkav.g{background:color-mix(in srgb,var(--tx) 10%,transparent);color:var(--tx)}.vkav svg{width:20px;height:20px}
+.vkm{position:absolute;left:0;right:0;border-radius:22px;border:1px solid var(--ln2,var(--ln));background:var(--sf);box-shadow:0 24px 60px -12px rgba(0,0,0,.6),0 4px 14px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(-10px) scale(.96);transform-origin:var(--ox,50%) 0;transition:opacity .18s ease,transform .22s cubic-bezier(.4,0,1,1),visibility 0s .22s}
+.vkm.open{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .34s cubic-bezier(.2,1.1,.3,1)}
+:root[data-theme=dark] .vkm{background:#191919}
+.vkm>div{max-height:336px;overflow-y:auto;overscroll-behavior:contain;padding:8px;scrollbar-width:none}.vkm>div::-webkit-scrollbar{display:none}
+.vko{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;margin:0;padding:8px 12px;border:0;border-radius:15px;background:none;color:var(--tx);font:inherit;font-size:16.5px;font-weight:600;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s ease}
+.vko .vkav{width:34px;height:34px;font-size:13px}.vko>span:not(.vkav){flex:1;min-width:0;overflow-wrap:anywhere}.vko em{font-style:normal;font-weight:500;color:var(--mu);font-variant-numeric:tabular-nums}
+.vko:active{background:color-mix(in srgb,var(--tx) 6%,transparent)}@media (hover:hover) and (pointer:fine){.vko:hover{background:color-mix(in srgb,var(--tx) 6%,transparent)}}.vko.on{background:color-mix(in srgb,var(--ac) 14%,transparent)}.vkt{flex:none;color:var(--ac);opacity:0;transform:scale(.5)}.vko.on .vkt{opacity:1;transform:none}
+.vko:focus-visible,.vkb:focus-visible,.vkc:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}.vko:focus:not(:focus-visible){outline:0}
+@media (prefers-reduced-motion:no-preference){.vkm.open .vko{animation:vkoi .34s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*22ms)}@keyframes vkoi{from{opacity:0;transform:translateY(-8px)}}}
+/* ---- the stack ---- */
+.vkd{position:relative;display:flow-root;width:100%;max-width:440px;margin:16px auto 12px}.vkd.no{display:none}
+.vksp{display:block;aspect-ratio:1.586;margin-top:var(--h,0);transition:margin-top .46s cubic-bezier(.2,.8,.2,1)}
+.vkc{position:absolute;left:0;top:0;width:100%;aspect-ratio:1.586;margin:0;padding:0;border:0;border-radius:5.2%/8.3%;background:#1a1a1a;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-y;user-select:none;-webkit-user-select:none;transform-origin:50% 0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0)) scale(var(--s,1));transition:transform .46s cubic-bezier(.2,.8,.2,1);box-shadow:0 -6px 18px -4px rgba(0,0,0,.55),0 10px 24px -12px rgba(0,0,0,.6)}
+.vkc::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.17);pointer-events:none}
+.vkc.dr{transition:none}.vkc.on{cursor:pointer}
+.vkf{position:absolute;inset:0;display:block;pointer-events:none}.vkf>*{display:block;width:100%!important;height:100%!important;border-radius:0!important}
+.vkc.v .vkf{inset:auto;left:50%;top:50%;width:63.05%;height:auto;aspect-ratio:1/1.586;transform:translate(-50%,-50%) rotate(-90deg)}
+:root:not([data-theme=dark]) .vkc{box-shadow:0 -4px 14px -4px rgba(20,30,40,.28),0 10px 22px -12px rgba(20,30,40,.3)}
+@media (prefers-reduced-motion:reduce){.vkc,.vksp,.vkm,.vkb,.vkb>svg{transition:none!important}}
+@media (prefers-reduced-motion:no-preference){#app.tabin .vkc{animation:vkin .56s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(60ms + min(var(--i,0),8)*38ms)}@keyframes vkin{from{opacity:0;transform:translateY(calc(var(--y,0px) + 90px)) scale(.94)}}}
+/* ---- the details under it ---- */
+.vtr{position:relative;padding:18px 16px 16px;overflow:hidden}.vkh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.vtx{flex:1;min-width:0;display:grid;gap:3px}.vtx b{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}.vtx>span{font-size:15px;line-height:1.35;color:var(--mu)}
+.vkw{flex:none;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px 0 4px;border-radius:99px;background:color-mix(in srgb,var(--tx) 8%,transparent);font-size:14.5px;font-weight:600}.vkao{margin:10px 0 0;font-size:14.5px;color:var(--mu)}
+.vtl:empty{display:none}.vtl{margin-top:16px}.vtl .gvlb{height:8px;margin:8px 0 0}.vtlt{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:15px;color:var(--mu);font-variant-numeric:tabular-nums}.vtlt b{font-size:19px;font-weight:700;color:var(--tx)}.vtlt small{font-size:14.5px}
+.vtp{display:flex;gap:8px;margin-top:16px}.vtp>button{flex:1 1 auto;justify-content:center;text-align:center;height:46px;border-radius:15px;padding:0 12px;font-size:15px;white-space:nowrap}
+.vtn{text-align:center;margin:14px 0 -6px}.vk0{display:grid;justify-items:center;gap:12px;padding:44px 0}.vk0 p{margin:0;color:var(--mu)}
+.vtbx .pkl-s{min-height:60px}
+@media (max-width:345px){.vtp{gap:6px}.vtp>button{padding:0 8px;font-size:14px}}
 
 /* Milestones */
 .msl .msr{min-height:80px;gap:16px}.msr .msart{flex:none;width:60px;height:auto;margin:0;border-radius:5px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.35)}.msr .msart svg,.msr .msart img{display:block;width:100%;height:auto}.msr .msart.v{width:32px;margin:0 14px}
@@ -7585,7 +7606,7 @@ function histBody(){const m=me(),mine=S.hist.filter(x=>x.who===m.name);
 function myCards(){return me().cards.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean)}
 /* add-ons spend on the main card's account, so lists show the main card only; its pop-up lists the add-ons under Card holders */
 function mainCards(){return aoUniqC(myCards())}
-function dRows(){let cs=mainCards();const q=(S.dq||'').trim().toLowerCase(),bk=S.dbank||'',so=S.dsort||'';
+function dRows(){let cs=mainCards();const q=(S.dq||'').trim().toLowerCase(),bk=S.dbank||'',so=S.dsort||'';if(S.dhold)cs=cs.filter(c=>vkHold(c).some(h=>h.k===S.dhold));
   if(bk)cs=cs.filter(c=>c.bank===bk);if(q)cs=cs.filter(c=>fz(q,c.bank+' '+c.name)>=0||fz(q,c.name+' '+c.bank)>=0);
   const la=c=>{const l=lim(c.id);return l?+l.a:null};
   if(so==='hi'||so==='lo')cs=[...cs].sort((a,b)=>{const x=la(a),y=la(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return so==='hi'?y-x:x-y});
@@ -7596,17 +7617,70 @@ const c3d=c=>`<div class="pp3d c3p${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" ari
 /* last 4 digits next to a card's name when its details are saved */
 const l4tag=id=>{const v=((me()||{}).vault||{})[id];return v&&v.l4?` <span class="l4tag" aria-label="card ending ${esc(v.l4)}">•••• ${esc(v.l4)}</span>`:''};
 function vtBar(l){const a=+l.a||0,left=Math.max(0,a-(+l.u||0)),f=a?left/a:0;return{left,f,html:`<span class="gvlb" aria-hidden="true"><i style="width:${Math.max(f?3:0,f*100).toFixed(1)}%;background:hsl(${Math.round(f*130)} 72% 48%)"></i></span>`}}
-function dRowHTML(c){const v=(me().vault||{})[c.id],l=lim(c.id),b=l&&vtBar(l);
-  return `<div class="vtr" data-id="${c.id}" style="--cc:${liftCol(glowOf(c))}"><button type="button" class="vtm" onclick="openPop('${c.id}')" aria-label="Open ${esc(cname(c))}">${c3d(c)}<span class="vtx"><b>${esc(c.name)}</b><span>${esc(c.bank)}${v?' · •••• '+esc(v.l4):''}</span>${ownTag(c.id)}</span><span class="vtc" aria-hidden="true">${BXI.chev}</span></button>
-  <div class="vtl">${l?b.html:''}<div class="vtlt"><span>${l?`<b>${inr(b.left)} left</b><small>of ${inr(l.a)}</small>`:'No limit added'}</span><span class="vtp">${ppOk(c)?`<button type="button" class="bxpill sm" onclick="ppOpen('${c.id}')">Pre-pay</button>`:''}<button type="button" class="bxpill sm" aria-expanded="false" onclick="dLim('${c.id}')">${l?'Update':'Add limit'}</button></span></div></div>
+/* ---- the Vault is a stack of cards: the front one in full, the tops of the others behind it, and the front one's details underneath ---- */
+/* everyone who holds a card: the primary holder, and people with an add-on on it */
+const vkMe=()=>SBU?SBU.id:'@me',vkKey=(u,n)=>u?(u==='@me'?vkMe():u):'n:'+String(n||'').trim().toLowerCase();
+function vkHold(c){const u=primU(c.id),o=((me()||{}).own||{})[aoBase(c.id)]||{},L=[{k:vkKey(u,o.n),u,n:aoPrim(c.id)}];(me().cards||[]).forEach(x=>{if(!isAO(x)||aoBase(x)!==c.id)return;const a=aoInfo(x);if(!a.u&&!a.n)return;const m=a.u&&famMem(a.u);L.push({k:vkKey(a.u,a.n),u:a.u||'',n:m?m.name:a.n,ao:1})});return L}
+const vkName=h=>h.k===vkMe()?'You':String(h.n||'Someone').trim().split(/\s+/)[0];
+function vkPeople(cs){const M=new Map();cs.forEach(c=>new Set(vkHold(c).map(h=>h.k)).forEach(k=>{const h=vkHold(c).find(x=>x.k===k),e=M.get(k);if(e)e.c++;else M.set(k,{...h,c:1})}));return[...M.values()].sort((a,b)=>(b.k===vkMe())-(a.k===vkMe())||b.c-a.c)}
+function vkBank(b){const[t0,c0]=BL[b]||[String(b),'#5b6b69'],x=bkO(b)||{},bc=BCOL[b]||c0,ini=x.s||String(t0).replace(/\b(BANK|CARD|CARDS|SMALL FINANCE|FINANCE)\b/gi,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()||String(b)[0];return `<span class="vkav" style="background:${x.l?'#fff':bc};color:${fg(bc)}" aria-hidden="true">${x.l?`<img src="${esc(x.l)}" alt="">`:esc(ini)}</span>`}
+/* the panel under the stack */
+function dRowHTML(c){const v=(me().vault||{})[c.id],l=lim(c.id),b=l&&vtBar(l),H=vkHold(c),h=H[0],ao=S.dhold&&h.k!==S.dhold&&H.find(x=>x.k===S.dhold),who=inFam()||H.length>1||h.k!==vkMe();
+  return `<div class="vtr bxl" data-id="${c.id}"><div class="vkh"><div class="vtx"><b>${esc(c.name)}</b><span>${esc(c.bank)}${v?' · •••• '+esc(v.l4):''}</span></div>${who?`<span class="vkw">${holdAv(h.u,h.n,'vkav')}${esc(vkName(h))}</span>`:''}</div>${ao?`<p class="vkao">${esc(vkName(ao))} ${ao.k===vkMe()?'have':'has'} an add-on of this card.</p>`:''}
+  <div class="vtl">${l?`<div class="vtlt"><span><b>${inr(b.left)}</b> left</span><small>of ${inr(l.a)}</small></div>${b.html}`:''}</div>
+  <div class="vtp"><button type="button" class="bxok" onclick="openPop('${c.id}')">Open card</button>${ppOk(c)?`<button type="button" class="bxpill" onclick="ppOpen('${c.id}')">Pre-pay</button>`:''}<button type="button" class="bxpill" aria-expanded="false" onclick="dLim('${c.id}')">${l?'Edit limit':'Add limit'}</button></div>
   <div class="bxfold vte"><div><div class="bxin"><span aria-hidden="true">₹</span><input type="text" id="dl-${c.id}" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(l?l.a:''))}" placeholder="Credit limit" aria-label="Credit limit for ${esc(c.name)}" oninput="nf(this)" onkeydown="if(event.key==='Enter')dSave('${c.id}')"><button type="button" class="bxok" onclick="dSave('${c.id}')">Save</button></div></div></div></div>`}
-function dListHTML(){const all=mainCards().length,cs=dRows();
-  return `${covHTML(cs)}${cs.length!==all?`<p class="bxnote vtn">${cs.length?cs.length+' of '+all+' cards':'No cards match. Clear the search or choose All banks.'}</p>`:''}${cs.length?`<div class="bxl vtlst">${cs.map(dRowHTML).join('')}</div>`:''}`}
-function dRefresh(){const l=$('dlist');if(l){l.innerHTML=dListHTML();cdFill()}}
+/* how far above the front card each one sits: the nearest three show their logos, deeper ones just an edge */
+const vkUpBy=i=>Math.min(i,3)*41+Math.max(0,i-3)*12,vkH=n=>vkUpBy(Math.max(0,n-1)),vkSt=(i,n)=>`--y:${vkH(n)-vkUpBy(i)}px;--s:${(1-Math.min(i,9)*.012).toFixed(3)};--i:${i};z-index:${n-i}`;
+const vkCard=(c,i=0,n=1)=>{const f=FACEIMG[c.id],v=f&&f.v;return `<button type="button" class="vkc${v?' v':''}${i?'':' on'}" data-id="${c.id}" style="${vkSt(i,n)};background-color:${glowOf(c)}" aria-label="${i?`Bring ${esc(cname(c))} to the front`:`Open ${esc(cname(c))}`}" onclick="vkTap(this)"><span class="vkf" aria-hidden="true">${faceSVG(c)}</span></button>`};
+const vkFilt=()=>!!(S.dhold||S.dbank||(S.dq||'').trim());
+function vkNote(n){const all=mainCards().length;return !vkFilt()?'':n?`<p class="bxnote vtn">${n} of ${all} cards</p>`:`<div class="vk0"><p>No cards match.</p><button type="button" class="bxpill" onclick="vkClear()">Show all cards</button></div>`}
+function dListHTML(){const cs=vkOrder(dRows());return `<div id="vkn">${vkNote(cs.length)}</div><div class="vkd${cs.length?'':' no'}" id="vkd" style="--h:${vkH(cs.length)}px">${cs.map((c,i)=>vkCard(c,i,cs.length)).join('')}<i class="vksp" aria-hidden="true"></i></div><div id="vkp">${cs.length?dRowHTML(cs[0]):''}</div>`}
+/* the order in the stack: as sorted, until someone pulls a card forward */
+let VKO=[],VKS='';
+function vkOrder(cs){const sg=cs.map(c=>c.id).join()+'|'+(S.dsort||'');if(sg!==VKS){VKS=sg;VKO=cs.map(c=>c.id)}return VKO.map(id=>cs.find(c=>c.id===id)).filter(Boolean)}
+/* put every card in its place: how far down it sits, how deep it is */
+function vkLay(){const d=$('vkd');if(!d)return;const n=VKO.length;d.style.setProperty('--h',vkH(n)+'px');d.classList.toggle('no',!n);
+  VKO.forEach((id,i)=>{const e=d.querySelector(`.vkc[data-id="${id}"]`);if(!e)return;const c=cardById(id);e.style.setProperty('--y',vkH(n)-vkUpBy(i)+'px');e.style.setProperty('--s',(1-Math.min(i,9)*.012).toFixed(3));e.style.setProperty('--i',i);e.style.zIndex=n-i;e.classList.toggle('on',!i);e.setAttribute('aria-label',i?`Bring ${cname(c)} to the front`:`Open ${cname(c)}`)})}
+const VKE='cubic-bezier(.2,.8,.2,1)';
+function vkPanel(){const p=$('vkp'),c=VKO.length&&cardById(VKO[0]);if(!p)return;const h=c?dRowHTML(c):'';if(p._h===h)return;const o=p.firstElementChild,same=o&&c&&o.dataset.id===c.id;p.innerHTML=h;p._h=h;cdFill();if(!same&&c&&!calm()){[...p.firstElementChild.children].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,delay:60+i*45,easing:VKE,fill:'backwards'}));const b=p.querySelector('.gvlb i');if(b)b.animate([{width:0},{width:b.style.width}],{duration:720,delay:140,easing:VKE,fill:'backwards'})}}
+/* pull a card out from behind and put it in front */
+function vkTap(e){if(VKX){VKX=0;return}const id=e.dataset.id;if(VKO[0]===id)return openPop(id);hap(0);const n=VKO.length,y0=getComputedStyle(e).transform;VKO=[id,...VKO.filter(x=>x!==id)];const z0=e.style.zIndex;vkLay();
+  if(!calm()){const up=-Math.min(96,e.offsetHeight*.42),y=parseFloat(e.style.getPropertyValue('--y'))||0,z1=e.style.zIndex;e.style.zIndex=z0;setTimeout(()=>{e.style.zIndex=VKO[0]===id?n:e.style.zIndex},190);e.animate([{transform:y0==='none'?'none':y0,easing:'cubic-bezier(.3,0,.3,1)'},{transform:`translateY(${up}px) scale(.985) rotate(-1.5deg)`,offset:.42,easing:VKE},{transform:`translateY(${y}px)`}],{duration:460})}vkPanel()}
+/* swipe the front card away: it goes to the back and the next one is in front */
+function vkNext(dir){if(VKO.length<2)return;const id=VKO[0],e=document.querySelector(`.vkc[data-id="${id}"]`),x0=e.style.getPropertyValue('--x')||'0px',r0=e.style.getPropertyValue('--r')||'0deg',y0=e.style.getPropertyValue('--y');VKO=[...VKO.slice(1),id];hap(0);const n=VKO.length;e.style.removeProperty('--x');e.style.removeProperty('--r');vkLay();
+  if(!calm()){const s=e.style.getPropertyValue('--s'),y=e.style.getPropertyValue('--y');e.style.zIndex=n+1;setTimeout(()=>{if(VKO[0]!==id)e.style.zIndex=n-VKO.indexOf(id)},200);e.animate([{transform:`translate(${x0},${y0}) rotate(${r0})`,easing:'cubic-bezier(.3,0,.6,1)'},{transform:`translate(${dir*108}%,calc(${y0} * .4)) rotate(${dir*7}deg) scale(.96)`,offset:.44,easing:VKE},{transform:`translate(0,${y}) scale(${s})`}],{duration:500})}vkPanel()}
+let VKX=0,VKG=null;
+document.addEventListener('pointerdown',e=>{VKX=0;const c=e.target.closest&&e.target.closest('.vkc.on');VKG=c&&!e.button&&VKO.length>1?{c,x:e.clientX,y:e.clientY,t:performance.now(),d:0,m:0}:null},{passive:true});
+document.addEventListener('pointermove',e=>{const g=VKG;if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.m){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>=Math.abs(dx)){VKG=null;return}g.m=1;g.c.classList.add('dr')}g.d=dx;g.c.style.setProperty('--x',dx+'px');g.c.style.setProperty('--r',(dx/26).toFixed(2)+'deg')},{passive:true});
+const vkUp=(e,no)=>{const g=VKG;VKG=null;if(!g||!g.m)return;VKX=1;setTimeout(()=>VKX=0,60);g.c.classList.remove('dr');const v=Math.abs(g.d)/Math.max(1,performance.now()-g.t);if(!no&&(Math.abs(g.d)>84||(v>.5&&Math.abs(g.d)>30)))vkNext(g.d<0?-1:1);else{g.c.style.removeProperty('--x');g.c.style.removeProperty('--r')}};
+document.addEventListener('pointerup',vkUp);document.addEventListener('pointercancel',e=>vkUp(e,1));
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.vkc');if(c&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();vkNext(e.key==='ArrowRight'?1:-1);const f=document.querySelector('.vkc.on');if(f)f.focus({preventScroll:true})}});
+/* search and filters change the cards in place: the ones that leave fade out, the rest close up */
+function dRefresh(){const d=$('vkd');if(!d)return;const cs=vkOrder(dRows()),ids=cs.map(c=>c.id),sp=d.querySelector('.vksp');d.querySelectorAll('.vkc').forEach(e=>{if(ids.includes(e.dataset.id)&&!e._go)return;if(e._go)return;if(calm()){e.remove();return}e._go=1;e.style.pointerEvents='none';e.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'}).onfinish=()=>e.remove()});
+  cs.forEach(c=>{if([...d.querySelectorAll('.vkc')].some(e=>e.dataset.id===c.id&&!e._go))return;const t=document.createElement('div');t.innerHTML=vkCard(c,VKO.indexOf(c.id),VKO.length);const e=t.firstElementChild;d.insertBefore(e,sp);if(!calm())e.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease'})});$('vkn').innerHTML=vkNote(cs.length);vkLay();vkPanel()}
+function vkClear(){S.dq='';S.dhold='';S.dbank='';const q=$('dq');if(q)q.value='';vkChips();dRefresh()}
+/* ---- filter buttons and their menus ---- */
+const vkOrd=[['','Wallet order'],['hi','Highest limit'],['lo','Lowest limit'],['bank','Bank A to Z']],vkCap={'':'Order',hi:'Highest',lo:'Lowest',bank:'A to Z'};
+const VKU=BXS('<circle cx="12" cy="8" r="3.600"/><path d="M5 20c.600-3.800 3.300-5.800 7-5.800s6.400 2 7 5.800"/>'),VKT='<svg class="vkt" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+function vkChipHTML(){const cs=mainCards(),P=vkPeople(cs),h=P.find(x=>x.k===S.dhold),bs=new Set(cs.map(c=>c.bank)),b=(k,ic,t,on)=>`<button type="button" class="vkb${on?' on':''}" data-k="${k}" aria-haspopup="listbox" aria-expanded="false" onclick="vkMenu('${k}')">${ic}<span>${esc(t)}</span>${BXI.down}</button>`;
+  return (P.length>1?b('hold',h?holdAv(h.u,h.n,'vkav'):'',h?vkName(h):'Holder',h):'')+(bs.size>1?b('bank',S.dbank?vkBank(S.dbank):'',S.dbank?bshort(S.dbank):'Bank',S.dbank):'')+(cs.length>1?b('sort','',vkCap[S.dsort||''],S.dsort):'')}
+function vkChips(){const e=$('vkbs');if(e)e.innerHTML=vkChipHTML()}
+const vkOf=k=>k==='hold'?'dhold':k==='bank'?'dbank':'dsort';
+function vkOpts(k){const cs=mainCards();if(k==='hold')return[['','Everyone',`<span class="vkav g" aria-hidden="true">${VKU}</span>`,cs.length],...vkPeople(cs).map(h=>[h.k,vkName(h),holdAv(h.u,h.n,'vkav'),h.c])];
+  if(k==='bank'){const n={};cs.forEach(c=>n[c.bank]=(n[c.bank]||0)+1);return[['','All banks',`<span class="vkav g" aria-hidden="true">${BXI.bank}</span>`,cs.length],...Object.keys(n).sort((a,b)=>a.localeCompare(b)).map(b=>[b,b,vkBank(b),n[b]])]}return vkOrd.map(([v,t])=>[v,t,'',''])}
+let VKM='';
+function vkShut(foc){const m=$('vkm'),k=VKM;VKM='';document.querySelectorAll('.vkb[aria-expanded=true]').forEach(b=>{b.setAttribute('aria-expanded',false);if(foc)b.focus({preventScroll:true})});if(!m||!k)return;m.classList.remove('open');setTimeout(()=>{if(!VKM)m.innerHTML=''},calm()?0:220)}
+function vkMenu(k){if(VKM===k)return vkShut();const was=VKM;vkShut();VKM=k;const m=$('vkm'),b=document.querySelector(`.vkb[data-k=${k}]`),cur=S[vkOf(k)]||'';b.setAttribute('aria-expanded',true);const br=b.getBoundingClientRect(),r=m.parentNode.getBoundingClientRect(),L=vkOpts(k);
+  m.style.setProperty('--ox',Math.round(br.left+br.width/2-r.left)+'px');m.style.top=Math.round(br.bottom-r.top+8)+'px';m.innerHTML=`<div role="listbox" aria-label="${k==='hold'?'Card holder':k==='bank'?'Bank':'Order'}">${L.map(([v,t,ic,n],i)=>`<button type="button" role="option" class="vko${v===cur?' on':''}" aria-selected="${v===cur}" data-v="${esc(v)}" style="--i:${Math.min(i,8)}" onclick="vkPick('${k}',this.dataset.v)">${ic}<span>${esc(t)}</span>${n!==''?`<em>${n}</em>`:''}${VKT}</button>`).join('')}</div>`;
+  if(was)m.classList.add('sw');else m.classList.remove('sw');m.offsetWidth;m.classList.add('open');const o=m.querySelector('.vko.on');if(o){o.focus({preventScroll:true});const x=m.firstElementChild;x.scrollTop=Math.max(0,o.offsetTop-x.clientHeight/2+26)}}
+function vkPick(k,v){S[vkOf(k)]=v;hap(0);vkShut(1);vkChips();dRefresh();const b=document.querySelector(`.vkb[data-k=${k}]`);if(b)b.focus({preventScroll:true})}
+document.addEventListener('pointerdown',e=>{if(VKM&&!(e.target.closest&&e.target.closest('#vkm,.vkb')))vkShut()},{passive:true});
+document.addEventListener('keydown',e=>{if(!VKM)return;if(e.key==='Escape'){e.preventDefault();return vkShut(1)}if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;const L=[...document.querySelectorAll('#vkm .vko')],i=L.indexOf(document.activeElement);e.preventDefault();const n=L[Math.max(0,Math.min(L.length-1,i+(e.key==='ArrowDown'?1:-1)))];if(n)n.focus()});
 function vtRow(id){return document.querySelector(`.vtr[data-id="${id}"]`)}
 function dLim(id){if(famGuard())return;document.querySelectorAll('.vtr .vte.open').forEach(f=>{const r=f.closest('.vtr');if(r.dataset.id!==id){bxFold(f,false);r.querySelector('.bxpill[aria-expanded]').setAttribute('aria-expanded',false)}});const r=vtRow(id);if(!r)return;const on=bxFold(r.querySelector('.vte'));r.querySelector('.bxpill[aria-expanded]').setAttribute('aria-expanded',on);S.dlim=on?id:null;if(on){const i=$('dl-'+id);i.focus({preventScroll:true});i.select()}}
 function dSave(id){if(famGuard())return;const i=$('dl-'+id);if(!i)return;const w0=(vtRow(id).querySelector('.gvlb i')||{style:{width:'0%'}}).style.width;setLimit(id,i.value);save();S.dlim=null;S.res=null;toast(i.value.trim()?'Credit limit updated.':'Credit limit removed.');const r=vtRow(id);bxFold(r.querySelector('.vte'),false);
-  setTimeout(()=>{if(!r.isConnected)return;const t=document.createElement('div');t.innerHTML=dRowHTML(CARDS.find(c=>c.id===id));r.replaceWith(t.firstElementChild);cdFill();const b=vtRow(id).querySelector('.gvlb i');if(b&&!calm())b.animate([{width:w0},{width:b.style.width}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'})},calm()?0:360)}
+  setTimeout(()=>{if(!r.isConnected)return;if(VKO[0]!==id)return;const p=$('vkp');p.innerHTML=p._h=dRowHTML(cardById(id));cdFill();const b=vtRow(id).querySelector('.gvlb i');if(b&&!calm())b.animate([{width:w0},{width:b.style.width}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'})},calm()?0:360)}
 /* small (i) that shows a note on hover, or on tap on phones */
 const vtip=(html,label)=>`<span class="vtip"><button type="button" class="vib" aria-label="${esc(label)}" aria-expanded="false" onclick="event.stopPropagation();vtipTog(this)">i</button><span class="vbub" role="tooltip">${html}</span></span>`;
 function vtipTog(b,on){const t=b.closest('.vtip'),o=on==null?!t.classList.contains('open'):on;document.querySelectorAll('.vtip.open').forEach(x=>{if(x!==t){x.classList.remove('open');x.querySelector('.vib').setAttribute('aria-expanded','false')}});t.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
@@ -7614,14 +7688,12 @@ document.addEventListener('click',e=>{if(!e.target.closest('.vtip'))document.que
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.vtip.open').forEach(x=>x.classList.remove('open'))});
 function detailsTab(){const cs=mainCards(),hd=bxHead(inFam()?'Family Vault':'Vault',cs.length?"this.setAttribute('aria-expanded',bxFold('vttip'))":'','About the Vault');
   if(!cs.length)return `<section class="pk2 vt">${hd}${bxEmpty(BXI.card,'No cards yet','Add the cards you own and they will be ready here.','Add cards',"S.side=true;S.sec='cards';renderSide()")}</section>`;
-  const banks=[...new Set(cs.map(c=>c.bank))].sort((a,b)=>a.localeCompare(b));if(S.dbank&&!banks.includes(S.dbank))S.dbank='';
-  const so=S.dsort||'',fo=!!(S.dbank||so),tip=`Your Vault keeps your card details safe and your cards ready for your next payment.${inFam()?` Cards in <b>${esc(famNm(FAM.family.name))}</b> are shared: anyone in the family can add and edit them. Card numbers stay on each person’s phone.`:' Card numbers stay encrypted on this phone.'}`;
-  const sel=(id,ic,t,fn,o)=>`<label class="pkln bxsl"><span class="pkci" aria-hidden="true">${ic}</span><span class="bxt">${t}</span><select id="${id}" onchange="${fn};vtDot();dRefresh()">${o}</select><span class="bxv" aria-hidden="true">${BXI.down}</span></label>`;
+  if(S.dbank&&!cs.some(c=>c.bank===S.dbank))S.dbank='';if(S.dhold&&!vkPeople(cs).some(h=>h.k===S.dhold))S.dhold='';VKM='';
+  const tip=`Your Vault keeps your card details safe and your cards ready for your next payment.${inFam()?` Cards in <b>${esc(famNm(FAM.family.name))}</b> are shared: anyone in the family can add and edit them. Card numbers stay on each person’s phone.`:' Card numbers stay encrypted on this phone.'}`;
   return `<section class="pk2 vt">${hd}<div class="bxfold" id="vttip"><div><p class="bxinfo">${tip}</p></div></div>
-  <div class="pkbx vtbx"><div class="pkln pkl-s pkm" onclick="if(event.target===this)$('dq').focus()"><span class="pkci" aria-hidden="true">${PKI.mag}</span><input type="text" id="dq" value="${esc(S.dq||'')}" placeholder="Search your cards" aria-label="Search cards" autocomplete="off" oninput="S.dq=this.value;dRefresh()"><button type="button" class="pkclr" aria-label="Clear" onclick="S.dq='';$('dq').value='';dRefresh();$('dq').focus()">${BXI.x}</button><button type="button" class="pkib vtf${fo?' on':''}" id="vtf" aria-label="Filter and sort" aria-expanded="${fo}" onclick="this.setAttribute('aria-expanded',bxFold('vtfl'))">${BXI.tune}</button></div>
-  <div class="bxfold bxln${fo?' open':''}" id="vtfl"><div>${sel('dbk',BXI.bank,'Bank','S.dbank=this.value',`<option value="">All banks</option>${banks.map(b=>`<option value="${esc(b)}"${S.dbank===b?' selected':''}>${esc(b)}</option>`).join('')}`)}${sel('dso',BXI.sort,'Order','S.dsort=this.value',`<option value="">Wallet order</option><option value="hi"${so==='hi'?' selected':''}>Highest limit</option><option value="lo"${so==='lo'?' selected':''}>Lowest limit</option><option value="bank"${so==='bank'?' selected':''}>Bank A to Z</option>`)}</div></div></div>
+  <div class="pkbx vtbx"><div class="pkln pkl-s pkm" onclick="if(event.target===this)$('dq').focus()"><span class="pkci" aria-hidden="true">${PKI.mag}</span><input type="text" id="dq" value="${esc(S.dq||'')}" placeholder="Search your cards" aria-label="Search cards" autocomplete="off" oninput="S.dq=this.value;dRefresh()"><button type="button" class="pkclr" aria-label="Clear" onclick="S.dq='';$('dq').value='';dRefresh();$('dq').focus()">${BXI.x}</button></div></div>
+  <div class="vkbar"><div class="vkbs" id="vkbs">${vkChipHTML()}</div><div class="vkm" id="vkm"></div></div>
   <div id="dlist">${dListHTML()}</div></section>`}
-function vtDot(){const b=$('vtf');if(b)b.classList.toggle('on',!!(S.dbank||S.dsort))}
 
 /* ---------- milestones tab ---------- */
 const UNITS=[['₹','₹ spend'],['points','Points'],['miles','Miles'],['count','Count']];
