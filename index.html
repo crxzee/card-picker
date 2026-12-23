@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=402</script>
+<script>window.PIKA_V=403</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -5582,7 +5582,7 @@ function score0(card,f){
   const B=f.ch==='online'?(card.baseOn??card.base):(card.baseOff??card.base);
   if(low)return low;if(best&&best.r>=B)return best;
   if(ex){const o=nx&&!e.z.includes(xc)?0:+e.o[xc]||0;return o>0?{r:o,n:bkSay(card,f,xc,o),...((e.oc||{})[xc]||{})}:{r:0,n:nx&&!e.z.includes(xc)?bkAs(nx,nx==='online gaming',0):bkSay(card,f,xc,0),x:true}}
-  return{r:B,n:'Base rewards on any spend'};
+  return{r:B,n:B>0?'Base rewards on any spend':'Rewards only on this card’s own offers'};
 }
 const CAPW={month:'monthly',year:'yearly',txn:'per-transaction',m:'monthly',q:'quarterly',y:'yearly',t:'per purchase'};
 const pval=c=>{const B=c.base||c.baseOff||c.baseOn||0;return c.pts&&+c.per>0&&B>0?B/100*c.per/c.pts:0};
@@ -6448,7 +6448,7 @@ function applyCat(x){
   if(Array.isArray(x.cats)&&x.cats.length)CATS.splice(0,CATS.length,...x.cats);
   if(Array.isArray(x.merch)&&x.merch.length)MERCH.splice(0,MERCH.length,...x.merch);
   if(x.mcat){Object.keys(MCAT).forEach(k=>delete MCAT[k]);Object.assign(MCAT,x.mcat);Object.keys(MM).forEach(k=>delete MM[k]);Object.assign(MM,x.mm||{});applyIM(x.im)}
-  try{snUp(x.sv)}catch(e){console.error('shops',e)}
+  try{snUp(x.sv)}catch(e){console.error('shops',e)}try{bkDec()}catch(e){console.error('rbl',e)}
   if(x.bcol)Object.assign(BCOL,x.bcol)
   if(x.mccx)applyMCCX(x.mccx);
   if(x.ads&&typeof x.ads==='object')ADS=Object.assign({},ADS,x.ads);
@@ -7129,6 +7129,11 @@ function snSplit(q){const w=snLow(q).trim().split(/\s+/);if(w.length<2||w.length
   for(let i=w.length-1;i>0;i--){const a=ok(nm(w.slice(0,i).join(' ')),w.slice(i).join(' '));if(a)return a}
   for(let i=1;i<w.length;i++){const a=ok(nm(w.slice(i).join(' ')),w.slice(0,i).join(' '));if(a)return a}return null}
 const snExact=(k,t)=>{const z=SENSE.key(t);return String((SENSE.B[k]||{}).x||'').split(',').some(a=>SENSE.key(a)===z)};
+/* RBL gives rewards on electricity, gas, water and rent again from 1 December 2026, on the cards whose own terms say so. A list that already knows this says it in the card's note, and is left alone */
+const RBLB='rblnova rblmaximaplus rblsafari rblicon xtra iocl rblapex rblduet rbltvsgold rbltvs rblblockbuster rblirctc rblshoprite rblsavemax rblsavemaxpro rblcookies'.split(' ');
+function bkDec(){CARDS.forEach(c=>{if(c.own||bkOld(c.bank)!=='RBL Bank'||/ on 1 Dec 2026/.test(c.note||''))return;c.note=String(c.note||'').replace(', utilities above ₹50,000 a month and education',' and education').replace('; these are fees, not reward changes.','; these are fees, not reward changes. Its 1% fees on rent and on utilities above ₹50,000 a month ended on 1 Dec 2026.');
+  const e=EXCL[c.id];if(!RBLB.includes(c.id)||!e||!e.z)return;e.z=e.z.filter(k=>k!==crn('Rent')&&k!==crn('Utilities & Bills'));c.note=c.note.replace(/Nothing on [^.]*\./,x=>x.replace('utilities, ','').replace(/, rent and /,' and ').replace('rent, ','')).replace('only railways, rent and','only railways and').replace('fuel, utilities, insurance, rent and wallets do not','fuel, insurance and wallets do not').replace(' Rates and exclusions are from CardAdvisor; RBL publishes no public terms for Nova.','')+' Since 1 Dec 2026, electricity, gas and water bills (MCC 4900) and rent (MCC 6513) earn rewards again and count towards milestones.'})}
+try{bkDec()}catch(e){}
 
 /* ---------- pinned and favourite cards ----------
    Kept with each person's own profile, so in a family everyone has their own. Only the ids of cards, never their numbers. */
