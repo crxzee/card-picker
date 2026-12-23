@@ -168,6 +168,6 @@ function login(m=''){$('app').innerHTML=`<div class="login"><img src="../icon-19
 async function start(){const back=/[?&](code|error)=/.test(location.search),{data:s}=await sb.auth.getSession();if(back)history.replaceState(null,'',location.pathname);if(!s||!s.session)return login(back?'Google sign-in didn’t finish. Try again.':'');const {data:a,error}=await sb.rpc('is_admin');
   if(error)return login('Couldn’t reach the server. Try again.');if(!a){await sb.auth.signOut({scope:'local'});return login((s.session.user.email||'This account')+' isn’t the admin account. Try another one.')}
   $('app').innerHTML='<p class="boot">Loading your app’s content…</p>';
-  const [c,d,r]=await Promise.all([sb.from('app_catalog').select('data,rev,published_at').eq('id',1).maybeSingle(),sb.from('app_draft').select('data,base_rev').eq('id',1).maybeSingle(),fetch('ref.json?v=400').then(x=>x.json()).catch(()=>null)]);
+  const [c,d,r]=await Promise.all([sb.from('app_catalog').select('data,rev,published_at').eq('id',1).maybeSingle(),sb.from('app_draft').select('data,base_rev').eq('id',1).maybeSingle(),fetch('ref.json?v=401').then(x=>x.json()).catch(()=>null)]);
   if(!c.data||!r)return login('Couldn’t load the content. Try again.');R=r;P=norm(c.data.data);REV=c.data.rev;PUBAT=c.data.published_at;D=d.data&&d.data.base_rev===REV?norm(d.data.data):clone(P);sb.rpc('admin_overview').then(({data})=>{if(data){OV=data;if(V.s==='home')draw(1)}});draw()}
 start();
