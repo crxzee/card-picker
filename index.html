@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=417</script>
+<script>window.PIKA_V=418</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -269,7 +269,7 @@ details.bank>summary{min-height:44px;padding:2px 0}
 #cam{background:#101412}
 /* side panel */
 #side{background:var(--sf);border-right:1px solid var(--ln);box-shadow:12px 0 40px var(--shade)}
-#scrim{background:var(--scrim);backdrop-filter:blur(2px)}
+#scrim{background:transparent}
 .mu{color:var(--mu)}
 .err{color:var(--err)}
 .sw{background:var(--sw);transition:background var(--tr)}.sw::after{background:#fff;transition:left var(--tr);box-shadow:0 1px 2px rgba(0,0,0,.25)}
@@ -325,7 +325,7 @@ details.bank>summary{min-height:44px;padding:2px 0}
 .covi .cart{margin:0;pointer-events:none}
 .covi .cart-t b{font-size:14px}.covi .cart-t small{font-size:9px}.covi .cart-b{font-size:11px}
 .covn{text-align:center;font-size:13px;color:var(--mu);min-height:18px}
-.popbg{position:fixed;inset:0;z-index:50;background:var(--scrim,rgba(0,0,0,.7));display:flex;align-items:flex-end;justify-content:center;overflow-y:auto;padding:12px}
+.popbg{position:fixed;inset:0;z-index:50;background:transparent;display:flex;align-items:flex-end;justify-content:center;overflow-y:auto;padding:12px}
 @media(min-width:560px){.popbg{align-items:center}}
 .popbox{position:relative;background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:28px;width:100%;max-width:400px;padding:16px 16px 16px;margin:auto 0}
 .poph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--ln);font-size:17px}
@@ -1836,10 +1836,10 @@ html.rail .airfab{bottom:24px}
 .cpy.icok{color:#1fb866}
 .popbg.in.fxx>.popbox{animation:none}
 .popbg.in.quick{animation:fadein .1s ease backwards}.popbg.in.quick>.popbox{animation:fadein .12s ease backwards}
-body.stg #app>*:not(.gnav):not(.gsp):not(.airfab){transition:transform .34s cubic-bezier(.2,.8,.2,1),filter .34s ease}
-body.stg .gnav,body.stg .airfab{transition:opacity .3s ease}
-body.staged #app>*:not(.gnav):not(.gsp):not(.airfab){transform:scale(.965);filter:brightness(.55) saturate(.7) blur(1.5px)}
-body.staged .gnav,body.staged .airfab{opacity:.25}
+body.stg #app>*:not(.gnav):not(.gsp):not(.airfab){transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+
+body.staged #app>*:not(.gnav):not(.gsp):not(.airfab){transform:scale(.965)}
+
 @keyframes mrev{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 :is(#app.tabin,.rin) .adimg-in>*:not(.adshine):not(.mdone){-webkit-mask-image:linear-gradient(100deg,#000 38%,transparent 62%);mask-image:linear-gradient(100deg,#000 38%,transparent 62%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:mrev .8s cubic-bezier(.3,.7,.2,1) .12s backwards}
 @media (prefers-reduced-motion:reduce){body.staged #app>*{transform:none!important;filter:brightness(.6)!important}}
@@ -2422,6 +2422,30 @@ html:root:not([data-theme=dark]) .ulkr{box-shadow:0 0 0 2px var(--ac),0 0 26px 4
 /* the glint would fade the corner of the bigger icon */
 .glens::after{display:none!important}
 #app.tabin .gnav .gpill>.gb.on:not(.wlpop) svg{animation:none}
+/* pop-ups stand out by their shadow, the page behind keeps its full strength */
+.popbg:not(.a2g)>.popbox{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 90px 10px rgba(0,0,0,.95),0 8px 30px rgba(0,0,0,.7)}
+html:root:not([data-theme=dark]) .popbg:not(.a2g)>.popbox{box-shadow:0 0 0 1px rgba(20,25,35,.05),0 30px 80px 4px rgba(20,25,35,.34),0 6px 24px rgba(20,25,35,.16)}
+/* To pay, day by day */
+.dug{overflow:clip}.dug .dur:first-child::before{display:none}
+.hxd+.hxg>.hxdy{margin-top:20px}
+/* the stack: the first card is in front at the top, the others look out from under it */
+.vkl.st .vke{transform-origin:50% 100%}
+.vkc{box-shadow:0 8px 20px -6px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.3)}
+html:root:not([data-theme=dark]) .vkc{box-shadow:0 7px 16px -5px rgba(20,30,40,.34),0 1px 4px rgba(20,30,40,.12)}
+@media (prefers-reduced-motion:no-preference){#app.tabin .vkl.st .vkx{animation-name:vkin2}@keyframes vkin2{from{opacity:0;transform:translateY(-46px) scale(.96)}}
+.vkl.go :is(.vtr,.vkgh){animation:vkd2 .4s ease .3s backwards}@keyframes vkd2{from{opacity:0}}
+.vkl.go .vke{animation:vkbg .5s ease .12s backwards}@keyframes vkbg{from{background-color:transparent;border-color:transparent;box-shadow:none}}}
+/* gift card details */
+.gv .gvmx.gvd{margin:16px 0 0;padding:16px;border:0;border-radius:20px;background:color-mix(in srgb,var(--tx) 4%,transparent)}
+.gvd b,.gvd small{display:block;font-variant-numeric:tabular-nums}
+.gvd small{font-size:14px;line-height:1.35;font-weight:400;color:var(--mu)}
+.gvdt{padding:4px 0 12px}
+.gvdt>b{margin:4px 0;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--tx)}
+.gvdr{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--tx) 8%,transparent)}
+.gvdn{flex:1;min-width:0}.gvdn>b{font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.gvdv{flex:none;text-align:right}.gvdv>b{font-size:16px;font-weight:700;line-height:1.3}
+.gvdl{flex:none;display:grid;width:40px;height:40px}.gvdl .shl{width:40px;height:40px;border-radius:12px}
+.gvd .gvdh{text-transform:none;letter-spacing:0;margin:20px 0 8px;font-size:16px;font-weight:700;line-height:1.3;color:var(--tx)}.gvdh+.gvdr{border-top:0}
 </style><style>
 .whl-c:has(.pixel-square){width:calc(var(--cw,150px)*.63);margin-left:calc(var(--cw,150px)*-.315)}
 .cart:has(.pixel-square) .cart-in{width:72%;aspect-ratio:1;margin:auto}
@@ -5436,7 +5460,7 @@ const hxLogo=(e,o,other)=>`<span class="hxl">${shLogo(e.m)}${other?`<span class=
 function dueRow(e,cn){const o=famOf(e),u=e.__u&&!e.__mine?e.__u:'',lt=u?(me().later2||{})[u+'|'+e.id]:e.later,late=lt&&lt<=Date.now(),act=canAct(e)&&!RQS,rk=rqKey(e),ask=rqAsked(e),
     tags=`${lt?`<em class="${late?'r':''}">${late?'Due now':'Pay '+laterLbl(lt).replace(/^T/,'t')}</em>`:''}${ask?`<em>Requested from ${esc(fnm(ask))}</em>`:''}`,open=`stOpen('${u||'me'}','${e.id}')`;
   return `<div class="dur${late?' late':''}${RQS?' pick'+(RQS.ids[rk]?' on':''):''}"${RQS||u?'':` data-sw="${esc(e.id)}"`}${RQS?` data-rk="${esc(rk)}" role="checkbox" tabindex="0" aria-checked="${!!RQS.ids[rk]}" onclick="rqsTog(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rqsTog(this)}"`:''}>
-    <div class="hxr"${RQS?'':` role="button" tabindex="0" onclick="${open}" onkeydown="if(event.key==='Enter'){${open}}"`}>${RQS?`<span class="dupk" aria-hidden="true">${svI(STRI.ok)}</span>`:''}${hxLogo(e,o,u)}<span class="hxx"><b>${esc(e.m)}</b><span>${u&&o?esc(fnm(o))+' · ':''}${esc(shortCard(cn(e)))} · ${esc(hxDay(e))}</span>${tags?`<span class="hxt">${tags}</span>`:''}</span><b class="hxa">${inr2(e.amt)}</b></div>
+    <div class="hxr"${RQS?'':` role="button" tabindex="0" onclick="${open}" onkeydown="if(event.key==='Enter'){${open}}"`}>${RQS?`<span class="dupk" aria-hidden="true">${svI(STRI.ok)}</span>`:''}${hxLogo(e,o,u)}<span class="hxx"><b>${esc(e.m)}</b><span>${u&&o?esc(fnm(o))+' · ':''}${esc(shortCard(cn(e)))}</span>${tags?`<span class="hxt">${tags}</span>`:''}</span><b class="hxa">${inr2(e.amt)}</b></div>
     ${act?`<div class="duact"><button type="button" class="bxpill dupd" aria-label="Mark ${esc(e.m)} as paid" onclick="${u?`famMark('${u}','${e.id}',true)`:`markPaid('${e.id}',true)`}">${svI(STRI.ok)}Paid</button><button type="button" class="bxok dupy" onclick="${u?`famPayOpen('${u}','${e.id}')`:`payOpen('${e.id}','pay')`}">Pay</button></div>`:''}</div>`}
 
 /* serious confirm for leaving, deleting a family or removing someone: explains everything, 10-second countdown */
@@ -7315,6 +7339,19 @@ function navFresh(n){clearTimeout(NAVT);const o=document.querySelector('.gnav:no
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)NAVT=setTimeout(navFresh,350)});addEventListener('pageshow',()=>{NAVT=setTimeout(navFresh,350)});
 {let t=0,w=innerWidth;addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(navFresh,500)})}
 
+function dueDays(due,cn){const dk=e=>new Date(e.ts).toDateString();return hxDays(due.slice().sort((a,b)=>b.ts-a.ts),dk).map(([j,L])=>`<div class="hxg"><div class="hxdy"><b>${stDay(j)}</b><span>${inr2(L.reduce((t,e)=>t+(+e.amt||0),0))}</span></div><div class="bxl dug">${L.map(e=>dueRow(e,cn)).join('')}</div></div>`).join('')}
+
+/* the tick above the iPhone keyboard sends no key at all, it only closes the keyboard. No touch on the page and no key
+   just before means it was the tick: go on to the next step, as the Next key does */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1)||window.__TICK){let t0=0;const mark=()=>{t0=performance.now()};['pointerdown','pointerup','touchstart','touchmove','touchend','keydown'].forEach(k=>document.addEventListener(k,mark,{capture:true,passive:true}));
+  const show=q=>{const e=typeof q==='string'?document.querySelector(q):q;if(e)setTimeout(()=>{if(e.isConnected)e.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'})},260)};
+  document.addEventListener('focusout',e=>{const i=e.target;if(!i.matches||!i.matches('input')||e.relatedTarget||performance.now()-t0<450||document.hidden||document.activeElement===i||!i.isConnected)return;
+    if(i.id==='mq'){const v=S.q.trim();if(!v)return pkDrop(false);if(pkMOk()){pkDrop(false);pkAmtFocus();return}const m=fzRank(MERCH.filter(x=>x!=='Other'),v.toLowerCase())[0];m?pickM(m):pkOwn();return}
+    if(i.id==='amt'){if(+S.amt>0)show('#pkch');return}
+    if(i.id==='spa'){const m=$('spm');if(+String(i.value).replace(/[^0-9.]/g,'')>0&&m&&!m.value){m.focus({preventScroll:true});spDrop(true)}return}
+    if(i.id==='spm'){spDrop(false);if(i.value.trim())show('#spcl');return}
+    if(i.closest('.popbox,#side')&&!i.closest('form')&&i.getAttribute('enterkeyhint')==='next'&&i.value.trim()){const w=i.closest('.popbox,#side'),L=[...w.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]):not([type=date]):not([type=color]):not([type=range])')].filter(x=>x.offsetWidth>0&&!x.readOnly&&!x.disabled),n=L[L.indexOf(i)+1];if(n&&!n.value)n.focus()}})}
+
 /* Picker's shop box: one search field. Tapping it lists recent shops, then all of them; typing narrows the list. */
 function sugHTML(){clearTimeout(SGT);const v=S.useOther?'':S.q.trim(),q=v.toLowerCase(),L=MERCH.filter(x=>x!=='Other').sort((a,b)=>a.localeCompare(b)),hit=L.find(x=>x.toLowerCase()===q),typed=q&&!hit;
   const row=x=>`<button type="button" role="option" class="stfo${x===hit?' on':''}" aria-selected="${x===hit}" data-m="${esc(x)}" onclick="pickM(this.dataset.m)">${shLogo(x)}<span class="stfn">${esc(x)}</span>${SPTK}</button>`;
@@ -7775,19 +7812,16 @@ function gvMDet(cid){const c=cardById(cid),R=GVR[cid];if(!c||!R)return'';const m
   const usedT=R.cb?mon.reduce((t,e)=>t+(e.gv.cb||0),0):mon.reduce((t,e)=>t+(e.gv.xp||0),0),used=usedT+adj,spent=mon.reduce((t,e)=>t+e.amt,0),eq=Math.min(cs,Math.round(used/rate)),leftSp=Math.max(0,cs-eq);
   const bar=(u,c2)=>{const f=c2?Math.max(0,Math.min(1,u/c2)):0;return `<span class="gvlb"><i style="width:${Math.max(f?3:0,f*100).toFixed(1)}%;background:hsl(${Math.round((1-f)*130)} 72% 48%)"></i></span>`};
   const brands={};mon.forEach(e=>{brands[e.gv.b]=(brands[e.gv.b]||0)+e.amt});
-  let h=`<div class="gvmx"><div class="gvmxh"><div><span>${R.cb?'Cashback-eligible spend':'5X spend used'}</span><b>${inr2(eq)} <i>of ≈ ${inr2(cs)}</i></b></div>${bar(eq,cs)}<p>${leftSp?`About <b>${inr2(leftSp)}</b> more of gift cards earns ${R.cb?R.cb+'% cashback':R.m+'X'} this month.`:`Cap reached. More gift cards earn ${R.cb?'no extra cashback':'1X'} until the 1st.`}</p></div>
-    <div class="gvmxs"><div><span>${R.cb?'Cashback used':'Bonus points used'}</span><b>${R.cb?inr2(used):n(used)} / ${R.cb?inr2(cap):n(cap)}</b></div>
-    ${adj?`<div><span>Of that, adjusted by you</span><b>${R.cb?inr2(adj):n(adj)}</b></div>`:''}
-    ${!R.cb&&R.dc?`<div><span>Bonus points left today</span><b>${n(Math.max(0,R.dc-today.reduce((t,e)=>t+(e.gv.xp||0),0)))} / ${n(R.dc)}</b></div>`:''}
-    ${!R.cb&&R.oc?`<div><span>SmartBuy monthly (flights, hotels too)</span><b>${n(Math.max(0,R.oc-used))} / ${n(R.oc)} left</b></div>`:''}
-    <div><span>Gift cards bought this month</span><b>${inr2(spent)}</b></div></div>
-    ${Object.keys(brands).length?`<div class="gvmxb"><div class="gvgh">Brand limits on this card</div>${Object.keys(brands).map(b=>{const L=gvLim(b);return L?gvLR(esc(b),'',Math.max(0,L-brands[b]),L,v=>inr2(v)):`<div class="gvlr"><div class="gvlh"><span>${esc(b)}</span><b>${inr2(brands[b])}<i> bought</i></b></div></div>`}).join('')}</div>`:''}
-    </div>`;return h}
+  const up=R.cb?R.cb+'% cashback':R.m+'X points',row=(t,s,v,of,pre='')=>`<div class="gvdr">${pre}<span class="gvdn"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="gvdv"><b>${v}</b>${of?`<small>${of}</small>`:''}</span></div>`,fm=v=>R.cb?inr2(v):n(v),dl=R.dc?Math.max(0,R.dc-today.reduce((t,e)=>t+(e.gv.xp||0),0)):0,ol=R.oc?Math.max(0,R.oc-used):0;
+  const B=Object.keys(brands).sort((a,b)=>brands[b]-brands[a]);
+  return `<div class="gvmx gvd"><div class="gvdt"><small>${leftSp?'You can still buy':'Limit reached'}</small><b>${leftSp?inr2(leftSp):up+' is used up'}</b><small>${leftSp?`at ${up} this month`:`More gift cards earn ${R.cb?'no extra cashback':'1X'} until the 1st`}</small></div>
+    ${!R.cb&&R.dc?row('Points left today','',n(dl),'of '+n(R.dc)):''}${!R.cb&&R.oc?row('All of SmartBuy','Flights, hotels too',n(ol),'of '+n(R.oc)+' left'):''}${adj?row('Changed by you','',fm(adj),R.cb?'used':'points used'):''}
+    ${B.length?`<h4 class="gvdh">Brands this month</h4>${B.map(b=>{const L=gvLim(b),l=L?Math.max(0,L-brands[b]):0;return row(esc(b),inr2(brands[b])+' bought',L?(l?inr2(l):'Used up'):'No limit',L?(l?'left':'until the 1st'):'',`<span class="gvdl">${shLogo(b)}</span>`)}).join('')}`:''}</div>`}
 function gvMx(cid){const row=document.querySelector(`.gvm2r[data-cid="${cid}"]`);if(!row)return;const t=row.querySelector('.gvm2t'),ex=row.querySelector('.gvmx'),pl=row.querySelector('.gvm2f .bxpill');S.gv.mx=S.gv.mx||{};if(pl)pl.setAttribute('aria-expanded',!ex);
   if(ex){delete S.gv.mx[cid];t.setAttribute('aria-expanded','false');row.classList.remove('open');if(calm())ex.remove();else{gvShut(ex,280);setTimeout(()=>ex.remove(),290)}return}
   S.gv.mx[cid]=1;t.setAttribute('aria-expanded','true');row.classList.add('open');row.querySelector('.gvm2f').insertAdjacentHTML('afterend',gvMDet(cid));const el=row.querySelector('.gvmx');
   if(!calm()){const h=el.offsetHeight;el.style.overflow='hidden';el.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:420,easing:EZ}).onfinish=()=>{el.style.overflow=''};
-    el.querySelectorAll('.gvmxh,.gvmxs>div,.gvmxb').forEach((x,k)=>x.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:360,delay:80+k*50,easing:EZ,fill:'backwards'}))}}
+    el.querySelectorAll('.gvdt,.gvdr,.gvdh').forEach((x,k)=>x.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:360,delay:80+k*50,easing:EZ,fill:'backwards'}))}}
 function gvAdjDel(id){const m=me(),L=m.gvAdjLog||[],a=L.find(x=>x.id===id);if(!a)return;const R=GVR[a.cid];
   const row=document.querySelector(`.gvm2r[data-cid="${a.cid}"]`),oldL=row?+row.dataset.left:null;
   if(mKey(a.ts)===mKey(Date.now())&&m.gvAdj&&m.gvAdj[a.cid]){m.gvAdj[a.cid].v=Math.max(0,(+m.gvAdj[a.cid].v||0)+a.d);if(!m.gvAdj[a.cid].v)delete m.gvAdj[a.cid]}
@@ -8241,7 +8275,7 @@ function historyTab(){const all=histAll(),months=histMonths(),cur=months[months.
   const chart=MD?MD.chart:halftoneChart(names.map((n,i)=>({n,col:colN(n),v:months.map(k=>(byM[k][n]||{v:0}).v)})),months,sel,mx);
   const brk=selRows.length?selRows.map(x=>`<div class="brow"><span class="sw2" style="background:${x.col}"></span><span class="bn">${esc(x.n)}</span><span class="bv">${inr2(x.v)}</span><span class="bp mu">${Math.round(x.v/selT*100)}%</span></div>`).join(''):'<p class="mu" style="margin:8px 0 0">No spend recorded in '+mLab(sel,1)+'.</p>';
   if(RQS&&!canRq())RQS=null;const rq=canRq()&&due.length,dueH=`<div class="bxl hxd${due.length?'':' none'}${RQS?' rqson':''}"><div class="hxdh"><span class="bxlab">${due.length?'Total due':'Nothing due'}</span><b class="bxbig"><small>₹</small><span class="hnum" data-v="${Math.round(dueT)}" data-f="inrn">${inr2(dueT||0).replace('₹','')}</span></b>
-    ${RQS&&!rq?'':`<div class="hxdb">${RQS?'':`<button type="button" class="bxpill hxbt" onclick="spAddOpen()">${BXI.plus}Add spend</button>`}${rq?`<button type="button" class="bxpill hxbt" onclick="${RQS?'rqsAll()':'rqsStart()'}">${RQS?'Select all':RQSI+'Request money'}</button>`:''}</div>`}</div>${due.map(e=>dueRow(e,cn)).join('')}</div>${RQS?rqsBarHTML():''}`;
+    ${RQS&&!rq?'':`<div class="hxdb">${RQS?'':`<button type="button" class="bxpill hxbt" onclick="spAddOpen()">${BXI.plus}Add spend</button>`}${rq?`<button type="button" class="bxpill hxbt" onclick="${RQS?'rqsAll()':'rqsStart()'}">${RQS?'Select all':RQSI+'Request money'}</button>`:''}</div>`}</div></div>${dueDays(due,cn)}${RQS?rqsBarHTML():''}`;
   const cards=[...new Set([...all,...ppl].map(cn))],fc=S.hc&&cards.includes(S.hc)?S.hc:'',fs=S.hs||'all';
   let list=all.filter(e=>(!fc||cn(e)===fc)&&hxHit(e,cn)&&(fs==='all'||(fs==='due'?e.pay==='due'&&e.amt>0:e.pay==='paid')));
   if(fs!=='due')list=list.concat(ppl.filter(e=>(!fc||cn(e)===fc)&&hxHit(e,cn))).sort((a,b)=>b.ts-a.ts);hxFit(list);const msum={},dsum={},dk=e=>new Date(e.ts).toDateString();list.forEach(e=>{const k=mKey(e.ts),j=dk(e),v=e.pp?0:+e.amt||0;msum[k]=(msum[k]||0)+v;dsum[j]=(dsum[j]||0)+v});let cut=Math.min(S.hn||HXN,list.length);while(cut&&cut<list.length&&dk(list[cut])===dk(list[cut-1]))cut++;const more=list.length>cut;list=list.slice(0,cut);
@@ -8297,16 +8331,19 @@ const vkUpBy=i=>Math.min(i,3)*41+Math.max(0,i-3)*12,vkH=n=>vkUpBy(Math.max(0,n-1
 let VKOP=false;
 function vkGroups(cs){const G=new Map();cs.forEach(c=>{const k=vkIsPin(c.id)?'*pin':c.bank;if(!G.has(k))G.set(k,[]);G.get(k).push(c)});return[...G]}
 function vkList(){const G=vkGroups(dRows()),flat=G.flatMap(g=>g[1]),ids=new Set(flat.map(c=>c.id)),top=flat.filter(c=>!isAO(c.id)||!ids.has(aoBase(c.id))),n=top.length;
-  const one=c=>{const f=FACEIMG[c.id],i=Math.max(0,top.indexOf(c.id&&(top.includes(c)?c:top.find(x=>x.id===aoBase(c.id))))),hid=!top.includes(c);return `<article class="vke${hid?' hid':''}" data-id="${c.id}" style="--y:${vkH(n)-vkUpBy(i)}px;--s:${(1-Math.min(i,9)*.012).toFixed(3)};--i:${i};--z:${(n-i)*2-(hid?1:0)}"><div class="vkx"><div class="vkq"><button type="button" class="vkc${f&&f.v?' v':''}" style="background-color:${glowOf(c)}" aria-label="Open ${esc(cname(c))}" onclick="vkTap('${c.id}')"><span class="vkf" aria-hidden="true">${faceSVG(c)}</span></button><div class="vkb2" style="--g:${glowOf(c)}" inert></div></div></div>${dRowHTML(c)}</article>`};
+  const one=c=>{const f=FACEIMG[c.id],i=Math.max(0,top.indexOf(c.id&&(top.includes(c)?c:top.find(x=>x.id===aoBase(c.id))))),hid=!top.includes(c);return `<article class="vke${hid?' hid':''}" data-id="${c.id}" style="--y:${vkUpBy(i)}px;--s:${(1-Math.min(i,9)*.012).toFixed(3)};--i:${i};--z:${(n-i)*2-(hid?1:0)}"><div class="vkx"><div class="vkq"><button type="button" class="vkc${f&&f.v?' v':''}" style="background-color:${glowOf(c)}" aria-label="Open ${esc(cname(c))}" onclick="vkTap('${c.id}')"><span class="vkf" aria-hidden="true">${faceSVG(c)}</span></button><div class="vkb2" style="--g:${glowOf(c)}" inert></div></div></div>${dRowHTML(c)}</article>`};
   return{n:flat.length,top:n,html:G.map(([b,L])=>`<section class="vkg"><h2 class="vkgh">${b==='*pin'?`<span class="vkav vkpn" aria-hidden="true">${VPIC.pin(22)}</span><span>Pinned</span>`:vkBank(b)+`<span>${esc(b)}</span>`}<em>${L.length} card${L.length===1?'':'s'}</em></h2>${L.map(one).join('')}</section>`).join('')}}
 function vkNote(n){const all=vkAll().length;return !vkFilt()?'':n?`<p class="bxnote vtn">${n} of ${all} cards</p>`:`<div class="vk0"><p>No cards match.</p><button type="button" class="bxpill" onclick="vkClear()">Show all cards</button></div>`}
 function dListHTML(){const x=vkList();if(x.n<2)VKOP=true;return `<div id="vkn">${vkNote(x.n)}</div><div class="vkl${VKOP?'':' st'}" id="vkl" style="--h:${vkH(x.top)}px">${x.html}<i class="vksp" aria-hidden="true"></i></div><div class="vkm2"><button type="button" class="bxpill" id="vkmore" onclick="${VKOP?'vkStack()':'vkOpen()'}"${x.n<2?' hidden':''}>${VKOP?'Back to the stack':'See all '+x.n+' cards'}</button></div>`}
 const VKE='cubic-bezier(.2,.8,.2,1)';
-/* move every card from where it is to where the change puts it */
-function vkMorph(change){const pos=()=>new Map([...document.querySelectorAll('.vke')].map(e=>{const x=e.querySelector('.vkx'),h=e.classList.contains('hid')&&!!e.closest('.st');return[e.dataset.id,{e,x,r:x.getBoundingClientRect(),h}]})),A=calm()?null:pos();change();if(!A)return;const H=innerHeight;let k=0;
-  pos().forEach((b,id)=>{const a=A.get(id);if(!a){if(b.r.top<H&&!b.h)b.x.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{duration:340,easing:VKE});return}
-    if((a.r.top>H&&b.r.top>H)||(a.r.bottom<0&&b.r.bottom<0))return;const s=a.r.width/b.r.width,cs=getComputedStyle(b.e).transform,m=cs==='none'?1:new DOMMatrix(cs).a,dx=(a.r.left-b.r.left)/m,dy=(a.r.top-b.r.top)/m;if(Math.abs(dy)<1&&Math.abs(dx)<1&&Math.abs(s-1)<.002&&a.h===b.h)return;
-    b.x.style.transformOrigin='0 0';b.x.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`,opacity:a.h?0:1},...(a.h?[{opacity:1,offset:.35}]:[]),...(b.h?[{opacity:1,offset:.6}]:[]),{transform:'none',opacity:b.h?0:1}],{duration:520,delay:Math.min(k++,8)*18,easing:VKE,fill:'backwards'}).onfinish=()=>b.x.style.transformOrigin=''})}
+/* move every card from where it is to where the change puts it. Everything is measured first, then every card sets off
+   together, and a card that ends far below the screen only travels as far as the edge */
+function vkMorph(change){const pos=()=>new Map([...document.querySelectorAll('.vke')].map(e=>{const x=e.querySelector('.vkx'),h=e.classList.contains('hid')&&!!e.closest('.st'),cs=getComputedStyle(e).transform;return[e.dataset.id,{e,x,r:x.getBoundingClientRect(),h,m:cs==='none'?1:new DOMMatrix(cs).a}]})),A=calm()?null:pos();change();if(!A)return;const H=innerHeight,E='cubic-bezier(.32,.72,0,1)',D=640,J=[];let far=0;
+  pos().forEach((b,id)=>{const a=A.get(id);if(!a){if(b.r.top<H&&!b.h)J.push([b.x,[{opacity:0,transform:'translate3d(0,16px,0) scale(.97)'},{opacity:1,transform:'none'}],340]);return}
+    if((a.r.top>H&&b.r.top>H)||(a.r.bottom<0&&b.r.bottom<0))return;const s=a.r.width/b.r.width,dx=(a.r.left-b.r.left)/b.m,dy=(a.r.top-b.r.top)/b.m;if(Math.abs(dy)<1&&Math.abs(dx)<1&&Math.abs(s-1)<.002&&a.h===b.h)return;
+    const over=b.r.top-(H+60+far*50),end=over>0?(far++,`translate3d(0,${-over/b.m}px,0) scale(1)`):'translate3d(0,0,0) scale(1)',u=a.r.top-(H+60),st=u>0?dy-u/b.m:dy;
+    J.push([b.x,[{transform:`translate3d(${dx}px,${st}px,0) scale(${s})`,opacity:a.h?0:1},...(a.h?[{opacity:1,offset:.3}]:[]),...(b.h?[{opacity:1,offset:.6}]:[]),{transform:end,opacity:b.h?0:1}],D])});
+  J.forEach(([x,k,t])=>{x.style.transformOrigin='0 0';x.animate(k,{duration:t,easing:E,fill:'backwards'}).onfinish=()=>x.style.transformOrigin=''})}
 function vkLab(){const b=$('vkmore');if(!b)return;const n=document.querySelectorAll('.vke').length;b.hidden=n<2;b.textContent=VKOP?'Back to the stack':'See all '+n+' cards';b.setAttribute('onclick',VKOP?'vkStack()':'vkOpen()')}
 /* spread the cards out; with a card, scroll to that one */
 function vkOpen(id){const l=$('vkl');if(!l||VKOP)return;VKOP=true;hap(0);l.classList.add('go');vkMorph(()=>{l.classList.remove('st');if(id){const e=l.querySelector(`.vke[data-id="${id}"]`),y=e.querySelector('.vkx').getBoundingClientRect().top+scrollY-((document.querySelector('.bar')||{}).offsetHeight||70)-16;if(y>scrollY)window.scrollTo({top:y,behavior:'instant'})}});vkLab();setTimeout(()=>l.classList.remove('go'),900)}
@@ -8350,7 +8387,7 @@ const vtip=(html,label)=>`<span class="vtip"><button type="button" class="vib" a
 function vtipTog(b,on){const t=b.closest('.vtip'),o=on==null?!t.classList.contains('open'):on;document.querySelectorAll('.vtip.open').forEach(x=>{if(x!==t){x.classList.remove('open');x.querySelector('.vib').setAttribute('aria-expanded','false')}});t.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
 document.addEventListener('click',e=>{if(!e.target.closest('.vtip'))document.querySelectorAll('.vtip.open').forEach(x=>{x.classList.remove('open');x.querySelector('.vib').setAttribute('aria-expanded','false')})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.vtip.open').forEach(x=>x.classList.remove('open'))});
-function detailsTab(){const cs=mainCards(),hd=bxHead('Card Vault',cs.length?"this.setAttribute('aria-expanded',bxFold('vttip'))":'','About the Vault');
+function detailsTab(){const cs=mainCards(),hd=bxHead('Your Card Vault.',cs.length?"this.setAttribute('aria-expanded',bxFold('vttip'))":'','About the Vault');
   if(!cs.length)return `<section class="pk2 vt">${hd}${bxEmpty(BXI.card,'No cards yet','Add the cards you own and they will be ready here.','Add cards',"S.side=true;S.sec='cards';renderSide()")}</section>`;
   if(S.dbank&&!cs.some(c=>c.bank===S.dbank))S.dbank='';if(S.dfav&&!vkFavN())S.dfav=false;if(S.dhold&&!vkPeople(vkAll(cs)).some(h=>h.k===S.dhold))S.dhold='';VKM='';
   const tip=`Your Vault keeps your card details safe and your cards ready for your next payment.${inFam()?` Cards in <b>${esc(famNm(FAM.family.name))}</b> are shared: anyone in the family can add and edit them. Card numbers stay on each person’s phone.`:' Card numbers stay encrypted on this phone.'} Press and hold a card to pin it to the top or mark it as a favourite.`;
@@ -10002,7 +10039,16 @@ document.addEventListener('focusout',e=>{if(A&&e.target===A.el)stop()},true);
 document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||t.closest('#haplab'))return;const b=t.closest('button,[role=button],[role=option],a[href],summary,select,input[type=checkbox],input[type=radio]');if(b&&!b.disabled)hap(0)},true);
 /* 3. swipe a spend left to delete it, with Undo */
 function toastUndo(t,fn){document.querySelectorAll('.undo').forEach(x=>x.remove());const d=document.createElement('div');d.className='undo';d.setAttribute('role','status');d.innerHTML='<span></span><button type="button">Undo</button>';d.firstChild.textContent=t;const end=()=>{clearTimeout(tm);d.remove()};d.lastChild.onclick=()=>{end();fn()};document.body.appendChild(d);const tm=setTimeout(end,6500)}
-function spRemove(id){const i=S.hist.findIndex(h=>h.id===id);if(i<0)return;const e=S.hist[i];S.hist=S.hist.filter(h=>h!==e);save();if($('sdov'))fxClose($('sdov'));render();toastUndo((e.m||'Spend')+' deleted.',()=>{if(S.hist.some(h=>h.id===e.id))return;S.hist.splice(Math.min(i,S.hist.length),0,e);save();render()})}
+/* fold one spend away. If it was the only one that day (or month), the date goes with it */
+const spLot=e=>{const g=e.closest('.hxg');if(!g||!e.closest('.hxp'))return[e];const only=g.querySelectorAll('.hxr').length<2;if(!only)return[e];const m=g.previousElementSibling,n=g.nextElementSibling;return m&&m.classList.contains('hxm')&&(!n||!n.classList.contains('hxg'))?[m,g]:[g]};
+const spFoldL=(L,open,end)=>{let k=L.length;L.forEach(e=>{const c=getComputedStyle(e),h=e.offsetHeight,q=v=>v+'px',A={height:q(h),marginTop:c.marginTop,marginBottom:c.marginBottom,paddingTop:c.paddingTop,paddingBottom:c.paddingBottom,minHeight:'0px',opacity:1},B={height:'0px',marginTop:'0px',marginBottom:'0px',paddingTop:'0px',paddingBottom:'0px',minHeight:'0px',opacity:0};
+  e.style.overflow='clip';e.style.boxSizing='border-box';const a=e.animate(open?[B,{opacity:.2,offset:.35},A]:[A,{opacity:0,offset:.6},B],{duration:open?380:320,easing:'cubic-bezier(.32,.72,0,1)',fill:open?'none':'forwards'});a.onfinish=a.oncancel=()=>{if(open){e.style.overflow='';e.style.boxSizing=''}if(!--k&&end)end()}})};
+function spFold(e,end){spFoldL(spLot(e),false,end)}
+/* draw the page again without it moving: the part the person is looking at stays exactly where it was */
+function spDraw(sec){const q=sec&&document.getElementById(sec),y=q?q.getBoundingClientRect().top:0;render();const n=q&&document.getElementById(sec);if(n){const d=n.getBoundingClientRect().top-y;if(Math.abs(d)>.5)window.scrollBy({top:d,behavior:'instant'})}}
+function spRemove(id,row){const i=S.hist.findIndex(h=>h.id===id);if(i<0)return;const e=S.hist[i],inSheet=!!$('sdov');if(!row&&S.tab==='history'){const t=innerHeight;row=[...document.querySelectorAll('.hxp [data-sw]')].find(x=>{const r=x.getBoundingClientRect();return x.dataset.sw===id&&r.bottom>0&&r.top<t})}
+  const box=row&&row.closest('.hsec'),sec=box&&box.getAttribute('aria-labelledby')||'',fin=()=>{S.hist=S.hist.filter(h=>h!==e);save();spDraw(sec);toastUndo((e.m||'Spend')+' deleted.',()=>{if(S.hist.some(h=>h.id===e.id))return;S.hist.splice(Math.min(i,S.hist.length),0,e);save();spDraw(sec);const b=[...document.querySelectorAll('.hxp [data-sw]')].find(x=>x.dataset.sw===e.id&&(!sec||x.closest('.hsec').getAttribute('aria-labelledby')===sec));if(b&&!calm()&&b.animate)spFoldL(spLot(b),true)})};
+  if(inSheet){fxClose($('sdov'));if(row&&!calm()&&row.animate)return void setTimeout(()=>row.isConnected?spFold(row,fin):fin(),160)}fin()}
 (()=>{const W=92;let r=null,x0=0,y0=0,ax=0,base=0,mv=0,sup=0,op=null,tap=0,sy=0;const T=[];
   /* the red part sits behind the row. The row only ever slides, so the page never has to move while a finger is down */
   const back=e=>{if(e._sw)return e._sw;const d=document.createElement('button'),P=e.parentNode;if(getComputedStyle(P).position==='static')P.style.position='relative';P.style.overflowX='clip';d.type='button';d.className='swdel';d.innerHTML='<span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Delete</span>';d.style.cssText=`left:${e.offsetLeft+1}px;top:${e.offsetTop+1}px;width:${e.offsetWidth-2}px;height:${e.offsetHeight-2}px;border-radius:${getComputedStyle(e).borderRadius}`;
@@ -10018,8 +10064,7 @@ function spRemove(id){const i=S.hist.findIndex(h=>h.id===id);if(i<0)return;const
     paint(e);if(more)need(e);else e._t=0}
   const go=(e,to,v,k,end)=>{e._to=to;e._v=v*1000;e._k=k||420;e._end=end||null;e._t=0;if(calm()){e._o=to;e._to=null;paint(e);end&&end();return}need(e)};
   const shut=(e,v)=>{if(op===e)op=null;if(!e._sw)return;e._qt=0;go(e,0,v||0,420,()=>clean(e))};
-  const gone=(e,v)=>{if(e._go)return;e._go=1;if(op===e)op=null;hap();const id=e.dataset.sw,d=e._sw,fin=()=>spRemove(id);if(calm()||!e.animate)return fin();e._qt=1;const h=e.offsetHeight,mb=parseFloat(getComputedStyle(e).marginBottom)||0;
-    go(e,-e.offsetWidth-26,Math.min(v,-1.2),150,null);setTimeout(()=>{if(d)d.animate([{opacity:1},{opacity:0}],{duration:170,delay:60,fill:'forwards'});const a=e.animate([{marginBottom:mb+'px'},{marginBottom:-h+'px'}],{duration:280,easing:'cubic-bezier(.3,.1,.2,1)',fill:'forwards'});a.onfinish=a.oncancel=fin},190)};
+  const gone=(e,v)=>{if(e._go)return;e._go=1;if(op===e)op=null;hap();const id=e.dataset.sw,d=e._sw,fin=()=>spRemove(id,e);if(calm()||!e.animate)return fin();e._qt=1;go(e,-e.offsetWidth-26,Math.min(v,-1.2),150,null);setTimeout(()=>{if(d)d.animate([{opacity:1},{opacity:0}],{duration:150,fill:'forwards'});spFold(e,fin)},170)};
   const vel=()=>{const n=performance.now(),L=T.filter(q=>n-q[0]<90);return L.length>1?(L[L.length-1][1]-L[0][1])/Math.max(8,L[L.length-1][0]-L[0][0]):0};
   document.addEventListener('pointerdown',e=>{const t=e.target,b=t.closest&&t.closest('.swdel'),e0=b?b._row:t.closest&&t.closest('[data-sw]');if(op&&op!==e0){shut(op);sup=Date.now()}r=null;if(!e0||e0._go||e.button||(t.closest('.duact')&&!b))return;r=e0;x0=e.clientX;y0=e.clientY;ax=0;tap=op===e0&&!b?1:0;T.length=0;
     /* catch a row that is still moving */
