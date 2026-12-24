@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=428</script>
+<script>window.PIKA_V=429</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -7723,7 +7723,7 @@ FEESC.yesreserv=FEESC.yesmarquee;{const F=FEES0['Kotak Bank'],v=(u,f)=>F.map(r=>
  const I=FEES0['IndusInd Bank'],w=(rent)=>I.filter(r=>rent||r[0]!=='6513').map(r=>r[0]===FFUEL?[r[0],1,{c:50000}]:r);['indavios','indcelesta'].forEach(k=>FEESC[k]=w(0));['indpinnacle','indeazydiner'].forEach(k=>FEESC[k]=w(1));
  FEESC.idfcgaj=FEES0['IDFC FIRST Bank'].map(r=>r[0].startsWith('4814')?[r[0],1,{c:50000}]:r);FEESC.auixigo=FEES0['AU Bank'].filter(r=>r[0]!=='4111 4112 4784');FEESC.bobhpcl=FEES0['BOB Card'].filter(r=>r[0]!==FFUEL);FEESC.bobirctc=FEES0['BOB Card'].filter(r=>r[0]!=='4112')}
 let FEESX={}; /* the admin's own table, when there is one */
-const feeRows=c=>{if(!c||c.own)return[];if(Array.isArray(c.fees))return c.fees;if(Array.isArray(FEESX[c.bank]))return FEESX[c.bank];const i=c.id;return FEESC[i]||FEES0[bkOld(c.bank)]||[]};
+const feeRows=c=>{if(!c||c.own)return[];if(Array.isArray(c.fees))return c.fees;if(FEESC[c.id])return FEESC[c.id];if(Array.isArray(FEESX[c.bank]))return FEESX[c.bank];return FEES0[bkOld(c.bank)]||[]};
 const feeMC=f=>{const m=String(f.mc||'');return/^\d{4}$/.test(m)?m:({Rent:'6513','Wallet Load':'6540',Tolls:'4784'})[unc(f.c)]||''};
 function feeOf(c,f0,a){const L=feeRows(c);if(!L.length)return 0;const f=snCode(f0),m=feeMC(f);if(!m)return 0;let T=0;const d=istDay();
   for(const [cd,p,o0] of L){const o=o0||{};if(o.on&&o.on>d||!cdSet(cd).has(m)||o.ap&&!FAPP.test(f.m||''))continue;

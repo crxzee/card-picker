@@ -13,7 +13,7 @@ const mccT=m=>{const r=mcc(m),n=+m;return r?r[2]:n>=3000&&n<=3299?'Airline':n>=3
 SENSE.host({item:k=>{if(!R.items[k]&&!D.itx[k])return null;const x=itGet(k);return{c:uncr(x.c),mcc:x.mcc}},cat:cfCat,items:()=>itAll().map(x=>x.k)});
 async function cfLoad(){const all=async(t,o)=>{let r=[],i=0;for(;;){const {data,error}=await sb.from(t).select('*').order(o).range(i,i+999);if(error)throw error;r=r.concat(data||[]);if((data||[]).length<1000)return r;i+=1000}};
   try{const [sh,se,b]=await Promise.all([all('mcc_shops','name'),all('mcc_seen','id'),sb.from('mcc_book').select('rev,data,built_at').eq('id',1).maybeSingle()]);if(b.error)throw b.error;CF={sh:new Map(sh.map(x=>[x.name,x])),se,at:b.data?b.data.built_at:'',data:b.data?b.data.data:{}}}catch(e){CF={err:1,sh:new Map(),se:[],data:{}}}
-  SENSE.load(CF.data,true);if(V.s==='conf')draw(1)}
+  SENSE.load(CF.data,true);if(P&&$('mn')&&(V.s==='conf'||V.s==='home'||(V.s==='shops'&&V.id==null&&!(document.activeElement&&document.activeElement.id==='q'))))draw(1);else if($('mn'))marks()}
 /* the same question the app asks */
 function cfAsk(n,it,ch){const L=D.mm[n]||[],e0=L[0]||{},c4=e=>(String(e&&e.m||'').match(/\d{4}/)||[])[0]||'',known=D.merch.includes(n)&&n!=='Local shop'&&n!=='Other',x=it?L.find((e,i)=>i&&e.i===it):null,q={m:known?n:'',name:n,c:known?uncr(D.mcat[n]||''):'',it:it||'',ch:ch||'online',gen:e0.g?1:0,mk:e0.k||''};
   if(x)return SENSE.rate({...q,fix:{c:uncr(x.c),m:c4(x),d:x.d}});let r=SENSE.rate(q);if(c4(e0)&&(!r.sep||e0.g))r=SENSE.rate({...q,fix:{c:uncr(e0.c||D.mcat[n]),m:c4(e0),main:1,d:e0.d}});return r}
