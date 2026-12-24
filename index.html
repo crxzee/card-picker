@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=403</script>
+<script>window.PIKA_V=404</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -4304,6 +4304,14 @@ html.kbd .gnav{opacity:0!important;visibility:hidden;transition:opacity .14s eas
 .swp .swt,.drag{touch-action:none!important}
 .pkct .pkw{display:inline-block;max-width:100%}
 @media (max-width:350px){.pkcl{gap:7px;white-space:nowrap}.pkcl .cfd{gap:3px}.pkcl .cfd i{width:11px}}
+/* ---- bottom bar: a finger on an icon belongs to the bar ---- */
+.gnav .gpill,.gnav .gpill *{touch-action:none!important}
+/* ---- light mode: containers lift off the page with one soft shadow instead of an outline; edges that mean something stay ---- */
+html:root:not([data-theme=dark]){--lift:2px 4px 12px rgba(0,0,0,.08);--lift2:2px 4px 16px rgba(0,0,0,.16)}
+html:root:not([data-theme=dark]) :is(.box,.qt,.htile,.res,.pkbx,.pkrc,.bxl,.scdemo,.stmt,.gt,.pfc,.mgrp,.pksum,.vkb,.popsec.cpsx):not(.hz,.pkold,:is(.box,.res,.pkbx,.pkrc,.bxl,.stmt,.pfc,.mgrp) *){box-shadow:var(--lift)!important}
+html:root:not([data-theme=dark]) :is(.box,.qt,.htile,.res,.pkbx,.pkrc,.bxl,.scdemo,.stmt,.gt,.pfc,.mgrp,.pksum,.vkb,.popsec.cpsx):not(.hz,.pkold,:is(.box,.res,.pkbx,.pkrc,.bxl,.stmt,.pfc,.mgrp) *):not(.sel,.on,.hxd:not(.none),:focus-within){border-color:transparent!important}
+html:root:not([data-theme=dark]) .pkbx:not(.hz,.pkold,:is(.box,.res,.pkbx,.pkrc,.bxl,.stmt,.pfc,.mgrp) *):focus-within{box-shadow:var(--lift),0 0 0 4px rgba(21,21,24,.06)!important}
+@media (hover:hover){html:root:not([data-theme=dark]) :is(.box,.qt,.htile,.res,.pkbx,.pkrc,.bxl,.scdemo,.stmt,.gt,.pfc,.mgrp,.pksum,.vkb,.popsec.cpsx):not(.hz,.pkold,:is(.box,.res,.pkbx,.pkrc,.bxl,.stmt,.pfc,.mgrp) *){transition:box-shadow .3s ease,border-color .2s ease,background-color .2s ease,transform .2s ease}html:root:not([data-theme=dark]) :is(.box,.qt,.htile,.res,.pkbx,.pkrc,.bxl,.scdemo,.stmt,.gt,.pfc,.mgrp,.pksum,.vkb,.popsec.cpsx):not(.hz,.pkold,:is(.box,.res,.pkbx,.pkrc,.bxl,.stmt,.pfc,.mgrp) *):not(:focus-within):hover{box-shadow:var(--lift2)!important}}
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
 <script>
@@ -4719,8 +4727,8 @@ const SEGP={};function segSync(){document.querySelectorAll('.pkseg').forEach((g,
     cl.querySelectorAll('.lens').forEach(x=>x.remove());cl.querySelectorAll('[onclick]').forEach(x=>x.removeAttribute('onclick'));cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
     cl.style.cssText='position:absolute;left:0;top:0;margin:0;width:'+r.width+'px;height:'+r.height+'px;max-width:none';
     inn.appendChild(cl);el.appendChild(inn);document.body.appendChild(el);p.classList.add('lgx-on');
-    return {p,r,vert,bs,el,inn,cl,w,h};};
-  const centre=(o,i)=>{const q=rectOf(o.bs[i]);return o.vert?q.top+q.height/2:q.left+q.width/2};
+    return {p,r,vert,bs,el,inn,cl,w,h,cs:bs.map(b=>{const q=rectOf(b);return vert?q.top+q.height/2:q.left+q.width/2})};};
+  const centre=(o,i)=>o.cs[i];
   const nearest=(o,a)=>{let best=0,bd=1e9;o.bs.forEach((b,i)=>{const d=Math.abs(centre(o,i)-a);if(d<bd){bd=d;best=i}});return best};
   const lim=o=>{const r=o.r,half=(o.vert?o.h:o.w)/2-2;return o.vert?[r.top+half,r.bottom-half]:[r.left+half,r.right-half]};
   /* draw: shell gets the stretch, the magnified content never does */
@@ -4735,7 +4743,7 @@ const SEGP={};function segSync(){document.querySelectorAll('.pkseg').forEach((g,
     if(o.m>0)s.borderRadius=(Math.min(W,H)/2*(1-o.m)+o.rad*o.m)+'px';
     const is=o.inn.style;is.left=(-(cx-W/2-r.left))+'px';is.top=(-(cy-H/2-r.top))+'px';is.width=r.width+'px';is.height=r.height+'px';
     const mag=1.08-.08*(o.m||0);o.cl.style.transformOrigin=(cx-r.left)+'px '+(cy-r.top)+'px';o.cl.style.transform='scale('+mag.toFixed(3)+')'};
-  const tick=now=>{const o=L;if(!o)return;const dt=Math.min(.032,(now-(o.t||now))/1000)||.016;o.t=now;
+  const tick=now=>{const o=L;if(!o)return;if(o.drag&&!o.p.isConnected){const n=document.querySelector('.gnav .gpill'),b=n?tabsOf(n):[];if(b.length===o.bs.length){o.p=n;o.bs=b;n.classList.add('lgx-on');try{n.setPointerCapture(o.id)}catch(x){}}}const dt=Math.min(.032,(now-(o.t||now))/1000)||.016;o.t=now;
     /* spring toward the target: a little overshoot, settles fast */
     const k=o.drag?900:620,cdamp=o.drag?52:30,acc=k*(o.T-o.x)-cdamp*o.v;o.v+=acc*dt;o.x+=o.v*dt;
     o.g+=((o.drag||!o.melting?1:1)-o.g)*Math.min(1,dt*18);
@@ -4758,10 +4766,10 @@ const SEGP={};function segSync(){document.querySelectorAll('.pkseg').forEach((g,
   const endHold=()=>{if(H){clearTimeout(H.t);H=null}};
   document.addEventListener('pointermove',e=>{if(H&&e.pointerId===H.id){H.a=H.vert?e.clientY:e.clientX;if(Math.hypot(e.clientX-H.sx,e.clientY-H.sy)>8){clearTimeout(H.t);const h=H;H=null;start(h.p,h.e,h.a)}}
     const o=L;if(!o||!o.drag||e.pointerId!==o.id)return;const a=o.vert?e.clientY:e.clientX,[a0,a1]=lim(o);o.pt=a;o.T=Math.max(a0,Math.min(a1,a))},{passive:true});
-  const release=(o,i)=>{o.drag=false;o.idx=i;sup=Date.now()+450;const k=(o.bs[i].getAttribute('onclick')||'').match(/tab\('(\w+)'\)/);
+  const release=(o,i)=>{o.drag=false;o.idx=i;sup=Date.now()+450;const k=(o.bs[i].getAttribute('onclick')||'').match(/(?:tab|navTap)\('(\w+)'\)/);
     o.T=centre(o,i);if(k&&S.tab!==k[1]){window.__lgxSnap=true;tab(k[1]);const np=document.querySelector('.gnav .gpill');if(np)np.classList.add('lgx-on')}};
   document.addEventListener('pointerup',e=>{endHold();const o=L;if(!o||!o.drag||e.pointerId!==o.id)return;release(o,nearest(o,o.vert?e.clientY:e.clientX))});
-  document.addEventListener('pointercancel',e=>{endHold();const o=L;if(!o||!o.drag)return;const cur=o.bs.findIndex(b=>b.classList.contains('on'));release(o,cur<0?0:cur)});
+  document.addEventListener('pointercancel',e=>{endHold();const o=L;if(!o||!o.drag||e.pointerId!==o.id)return;release(o,nearest(o,o.pt))});
   /* the lens already switched the tab, so swallow the click that follows */
   document.addEventListener('click',e=>{if(Date.now()<sup&&e.target.closest&&e.target.closest('.gnav .gpill')){e.stopPropagation();e.preventDefault();sup=0}},true);
 })();
