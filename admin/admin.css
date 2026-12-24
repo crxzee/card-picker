@@ -90,3 +90,6 @@ input[type=range]{width:100%;accent-color:var(--ac);height:32px;margin:0}
 .cfl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 0;border-top:1px solid var(--ln)}.cfl .x{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}.cfl small{display:block;color:var(--mu);font-size:14px}.cfl .acts{margin:0}.cfl.off .x{opacity:.45}
 .cfh{display:flex;align-items:center;gap:14px}.cps{min-width:0}.cpa{width:auto!important;max-width:104px!important;min-width:104px;min-height:38px!important;padding:4px 10px!important;border-radius:99px!important}
 @media(max-width:820px){.hd .cfe{justify-items:start}}
+
+/* popular cards */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 16px;align-items:start;margin-bottom:16px}.pg h2{margin:0 0 12px}.pr{min-height:90px}.pb{display:block;height:4px;border-radius:2px;background:var(--ln);margin-top:8px;overflow:hidden}.pb i{display:block;height:100%;border-radius:2px;background:var(--ac);transition:width .5s cubic-bezier(.2,.8,.2,1)}@media(prefers-reduced-motion:reduce){.pb i{transition:none}}
