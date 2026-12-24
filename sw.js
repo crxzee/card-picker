@@ -1,8 +1,8 @@
-const V='pika-v424';const SHELL=['./','./index.html','./catalog.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const V='pika-v425';const SHELL=['./','./index.html','./catalog.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='pika-photos'&&k!=='pika-hd1'&&k!=='pika-shops2').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
-  if(u.pathname.includes('/admin')||u.pathname.includes('/family/'))return;
+  if(u.pathname.includes('/admin')||u.pathname.includes('/family/')||u.pathname.endsWith('.mp4'))return;
   /* card photos added by the admin: each has its own file name, so a saved copy never goes stale */
   if(u.hostname.endsWith('.supabase.co')&&u.pathname.includes('/object/public/card-photos/')){e.respondWith(caches.open('pika-photos').then(c=>c.match(u.href).then(m=>m||fetch(u.href,{mode:'cors',credentials:'omit'}).then(res=>{if(res.ok)c.put(u.href,res.clone());return res}))));return}
   /* sharp card pictures: kept on the phone once seen */
