@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=418</script>
+<script>window.PIKA_V=419</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -2428,13 +2428,6 @@ html:root:not([data-theme=dark]) .popbg:not(.a2g)>.popbox{box-shadow:0 0 0 1px r
 /* To pay, day by day */
 .dug{overflow:clip}.dug .dur:first-child::before{display:none}
 .hxd+.hxg>.hxdy{margin-top:20px}
-/* the stack: the first card is in front at the top, the others look out from under it */
-.vkl.st .vke{transform-origin:50% 100%}
-.vkc{box-shadow:0 8px 20px -6px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.3)}
-html:root:not([data-theme=dark]) .vkc{box-shadow:0 7px 16px -5px rgba(20,30,40,.34),0 1px 4px rgba(20,30,40,.12)}
-@media (prefers-reduced-motion:no-preference){#app.tabin .vkl.st .vkx{animation-name:vkin2}@keyframes vkin2{from{opacity:0;transform:translateY(-46px) scale(.96)}}
-.vkl.go :is(.vtr,.vkgh){animation:vkd2 .4s ease .3s backwards}@keyframes vkd2{from{opacity:0}}
-.vkl.go .vke{animation:vkbg .5s ease .12s backwards}@keyframes vkbg{from{background-color:transparent;border-color:transparent;box-shadow:none}}}
 /* gift card details */
 .gv .gvmx.gvd{margin:16px 0 0;padding:16px;border:0;border-radius:20px;background:color-mix(in srgb,var(--tx) 4%,transparent)}
 .gvd b,.gvd small{display:block;font-variant-numeric:tabular-nums}
@@ -2446,6 +2439,43 @@ html:root:not([data-theme=dark]) .vkc{box-shadow:0 7px 16px -5px rgba(20,30,40,.
 .gvdv{flex:none;text-align:right}.gvdv>b{font-size:16px;font-weight:700;line-height:1.3}
 .gvdl{flex:none;display:grid;width:40px;height:40px}.gvdl .shl{width:40px;height:40px;border-radius:12px}
 .gvd .gvdh{text-transform:none;letter-spacing:0;margin:20px 0 8px;font-size:16px;font-weight:700;line-height:1.3;color:var(--tx)}.gvdh+.gvdr{border-top:0}
+.pkbx #iterr{margin:0;padding:0 16px 12px 60px}.pkbx #iterr:empty{display:none}
+/* ---- bigger screens ---- */
+html.wide main#app.hzon:not(.adm-on){width:100%!important;max-width:1080px!important;margin-left:auto!important;margin-right:auto!important;padding-left:max(24px,env(safe-area-inset-left,0px))!important;padding-right:max(24px,env(safe-area-inset-right,0px))!important}
+.wcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start;margin:0!important}
+.wcol{display:flow-root;min-width:0}.wcol>:first-child{margin-top:0!important}
+/* Home */
+html.wide .wcol>.hspend{margin-top:16px}html.wide .wcol>.qgrid{margin-top:0}
+/* the vault: search and filters on the left, the stack on the right. Spread out: filters beside the search, cards two by two */
+html.wide .vt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:stretch}
+html.wide .vt>*{grid-column:1/-1}html.wide .vt>.vtbx{grid-column:1}html.wide .vt>.vkbar{grid-column:2;margin:0}
+html.wide .vt:not(:has(.vkl.st))>.vkbar .vkbs{height:100%}html.wide .vt:not(:has(.vkl.st)) .vkb{height:auto;min-height:46px;border-radius:22px}
+html.wide .vkl{max-width:none}
+html.wide .vt:has(.vkl.st){grid-template-rows:auto auto auto 1fr}
+html.wide .vt:has(.vkl.st)>.vkbar{grid-column:1;margin-top:8px}
+html.wide .vt:has(.vkl.st)>#dlist{grid-column:2;grid-row:3/span 2;margin:0}html.wide .vt .vkl.st{margin-top:0;max-width:328px}
+html.wide .vkl:not(.st) .vkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px;align-items:start}
+html.wide .vkl:not(.st) .vkgh{grid-column:1/-1;margin:0}html.wide .vkl:not(.st) .vke{margin:0}
+/* Picker and Travel: the question on the left, your cards on the right */
+html.wide .pk2.pk0:not(.msp){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 24px;align-items:start}
+html.wide .pk2.pk0:not(.msp)>*{grid-column:1/-1}html.wide .pk2.pk0:not(.msp)>.pkbx{grid-column:1}
+html.wide .tvw{max-width:none}
+html.wide .pk2.pk0:not(.msp)>.pkfan{display:block;width:100%;grid-column:2;height:100%;min-height:348px;margin-bottom:0!important}
+html.wide .pk2.pk0:not(.msp)>.pkfan>.pkfw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;height:100%;--fw:176px}
+/* results: what you asked and the best card stay on the left, the others scroll on the right */
+@media (min-height:560px){html.wide .wl:has(>.pkrc){position:sticky;top:16px}}
+html.wide .wcol .pkrow>.pp3d.tvcard:not(.v){width:108px!important}
+html.wide .wl>.pkdiv{margin:20px 0 0}html.wide .wl>.pkrw{margin-top:12px}
+/* History */
+html.wide .hxp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 24px;align-items:start}
+html.wide .hxp>*{grid-column:1/-1}html.wide .hxp>.hxh{grid-column:1;grid-row:2}html.wide .hxp>[aria-labelledby=h-card]{grid-column:1;grid-row:3}
+html.wide .hxp>[aria-labelledby=h-due]{grid-column:2;grid-row:2/span 2}html.wide .hxp>[aria-labelledby=h-due]>.bxhr{margin-top:0}
+html.wide .hxp>[aria-labelledby=h-st]{grid-row:4}
+/* Milestones and Help */
+html.wide .msl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+html.wide #hpls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}html.wide #hpls>.hps>.pkrw{margin-top:24px}html.wide #hpls>:not(.hps){grid-column:1/-1}
+html.wide .wcol>#scdemo{width:min(300px,calc(100vh - 380px));min-width:220px;height:auto;aspect-ratio:1}html.wide .wcol>#camb{margin-top:16px}
+@media (min-height:760px){html.wide .vt .vkl.st{max-width:440px}}
 </style><style>
 .whl-c:has(.pixel-square){width:calc(var(--cw,150px)*.63);margin-left:calc(var(--cw,150px)*-.315)}
 .cart:has(.pixel-square) .cart-in{width:72%;aspect-ratio:1;margin:auto}
@@ -4780,10 +4810,10 @@ async function calcSub(t,m){const code=(String(m||'').match(/\d{4}/)||[])[0],loc
   if(loc)return{s:loc[0],c:okCat(loc[1])?loc[1]:'Other'};
   const f=itemFind(t)[0];if(f)return{s:ITEMS[f].s||ITEMS[f].c,c:ITEMS[f].c};return{s:'Other',c:'Other'}}
 const effM=()=>S.form.ova?'Item purchase':(S.eff||S.form.m);
-function itemType(v){S.iq=v;const k=itKeys().find(x=>ITEMS[x].t.toLowerCase()===v.trim().toLowerCase());if(k)S.form.i=k;else delete S.form.i;const e=$('isug');if(e)e.innerHTML=itemSug(1);save()}
-function itemPick(k){S.iq=ITEMS[k].t;S.form.i=k;const i=$('itq');if(i)i.value=S.iq;const e=$('isug');if(e)e.innerHTML='';save()}
+function itemType(v){S.iq=v;if(v.trim())err('','iterr');const k=itKeys().find(x=>ITEMS[x].t.toLowerCase()===v.trim().toLowerCase());if(k)S.form.i=k;else delete S.form.i;const e=$('isug');if(e)e.innerHTML=itemSug(1);save()}
+function itemPick(k){S.iq=ITEMS[k].t;S.form.i=k;const i=$('itq');if(i)i.value=S.iq;const e=$('isug');if(e)e.innerHTML='';err('','iterr');pkSteps();save()}
 function itFocus(on){const e=$('isug'),i=$('itq');if(!e||!i||i.value.trim())return;if(on)e.innerHTML=itemSug();}function itBlur(){const e=$('isug'),i=$('itq');setTimeout(()=>{if(!e||!i||document.activeElement===i)return;const v=i.value.trim().toLowerCase(),k=S.form.i;if(!v||(k&&ITEMS[k]&&ITEMS[k].t.toLowerCase()===v))e.innerHTML=''},160)}
-function itemSug(ty){const q=String(S.iq||'').trim();if(!q){const i=$('itq'),L=i&&document.activeElement===i?itTied().slice(0,8):[];return L.length?`<div class="sugl" role="listbox" aria-label="Sold at this shop" onmousedown="event.preventDefault()">${L.map(k=>`<button type="button" role="option" class="sgr" onclick="itemPick('${k}');$('itq').blur()">${esc(ITEMS[k].t)} <span class="mu">${esc(ITEMS[k].s||ITEMS[k].c)}</span></button>`).join('')}</div>`:''}const pk=S.form.i&&ITEMS[S.form.i]&&ITEMS[S.form.i].t.toLowerCase()===q.toLowerCase()?S.form.i:'';if(pk&&!ty)return'';
+function itemSug(ty){const q=String(S.iq||'').trim();if(!q){const i=$('itq'),L=i&&document.activeElement===i?[...new Set([...itTied(),...itShopTop(itShop()||pkShop())])].slice(0,8):[];return L.length?`<div class="sugl" role="listbox" aria-label="Often bought here" onmousedown="event.preventDefault()">${L.map(k=>`<button type="button" role="option" class="sgr" onclick="itemPick('${k}');pkSteps();$('itq').blur()">${esc(ITEMS[k].t)} <span class="mu">${esc(ITEMS[k].s||ITEMS[k].c)}</span></button>`).join('')}</div>`:''}const pk=S.form.i&&ITEMS[S.form.i]&&ITEMS[S.form.i].t.toLowerCase()===q.toLowerCase()?S.form.i:'';if(pk&&!ty)return'';
   const n=pkShop(),r=itemFind(q).slice(0,14).map((k,i)=>[k,i,ITEMS[k].on?2:snFit(n,k)?1:0]).sort((a,b)=>b[2]-a[2]||a[1]-b[1]).slice(0,8);if(!r.length)return'';
   return `<div class="sugl" role="listbox" aria-label="Matching items">${r.map(([k])=>`<button type="button" role="option" class="sgr${k===pk?' on':''}" aria-selected="${k===pk}" onclick="itemPick('${k}')">${esc(ITEMS[k].t)} <span class="mu">${k===pk?'Selected':esc(ITEMS[k].s||ITEMS[k].c)}</span></button>`).join('')}</div>`}
 const $=id=>document.getElementById(id);
@@ -5667,7 +5697,7 @@ function psList(){const l=$('plist');if(!l)return;const h=cardPicker(S.pick||[],
   l.querySelectorAll('.chk input').forEach(i=>i.onchange=()=>{S.pick=i.checked?[...new Set([...(S.pick||[]),i.value])]:(S.pick||[]).filter(x=>x!==i.value);pc();const r=i.closest('.crow');if(r){const ex=r.querySelector('.aost'),na=(S.pick||[]).filter(x=>isAO(x)&&aoBase(x)===i.value).length;if(i.checked&&!ex){r.insertAdjacentHTML('beforeend',`<div class="aost" style="animation:frin .3s both"><span>Add-on cards</span><button type="button" onclick="aoStep('${i.value}',-1)" aria-label="One less add-on" disabled>−</button><b aria-live="polite">0</b><button type="button" onclick="aoStep('${i.value}',1)" aria-label="Add an add-on">+</button></div>`)}else if(!i.checked&&ex&&!na)ex.remove()}});pc()}
 function pc(){const n=(S.pick||[]).length,e=$('pcnt');document.querySelectorAll('.ptile').forEach(t=>{const on=(S.pick||[]).includes(t.dataset.id);t.classList.toggle('on',on);t.setAttribute('aria-pressed',on)});if(e){e.textContent=n+' selected';e.classList.toggle('on',n>0)}const f=$('pfin');if(f&&me()&&me().setup)f.textContent=n?`Continue with ${n} card${n>1?'s':''}`:'Continue';
   document.querySelectorAll('details.bk2').forEach(d=>{const k=[...d.querySelectorAll('input.ckb')].filter(i=>i.checked).length,sm=d.querySelector('summary'),b=sm.querySelector('.bksel');if(k){if(b)b.textContent=k+' selected';else sm.querySelector('.bkchev').insertAdjacentHTML('beforebegin',`<span class="bksel">${k} selected</span>`)}else if(b)b.remove()})}
-function finishSetup(){if(!(S.pick||[]).length)return err('Pick at least one card.','pmsg');const m=me();coachEnd(true);m.cards=[...S.pick];delete m.setup;delete m.intro;S.pick=null;S.psq='';S.res=null;if(!m.toured){m.toured=1;m.det=1;S.tab='pick';S.q='Swiggy';S.amt='500';S.iq='';S.form.ch='online';S.tryIt=1}const ids=[...m.cards];save();if(!calm()&&!S.editId)wlRun(ids);else{render();window.scrollTo({top:0})}}
+function finishSetup(){if(!(S.pick||[]).length)return err('Pick at least one card.','pmsg');const m=me();coachEnd(true);m.cards=[...S.pick];delete m.setup;delete m.intro;S.pick=null;S.psq='';S.res=null;if(!m.toured){m.toured=1;m.det=1;S.tab='pick';S.q='Swiggy';S.amt='500';S.form.ch='online';{const k=itShopTop('Swiggy')[0];S.form.i=k||'';S.iq=k?ITEMS[k].t:'Food'}S.tryIt=1}const ids=[...m.cards];save();if(!calm()&&!S.editId)wlRun(ids);else{render();window.scrollTo({top:0})}}
 /* smooth fold/unfold of the Picker and Travel forms */
 function pkSnap(){const sec=document.querySelector('.pk2');if(!sec||calm())return null;const r=sec.getBoundingClientRect(),g=sec.cloneNode(true);g.removeAttribute('id');g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return {h:r.height,g}}
 function pkMorph(sn){return;const sec=document.querySelector('.pk2');if(!sec||!sec.animate)return;const h1=sec.getBoundingClientRect().height;if(Math.abs(h1-sn.h)<4)return;
@@ -6158,7 +6188,7 @@ function render(){{const _a=document.getElementById('app');if(_a)_a.classList.re
   if(S.tab==='travel')h+=travelTab();
   if(S.tab==='gv')h+=gvTab();
   if(S.tab==='scan')h+=scanTab();
-  h+=navHTML();navPut(a,h);segSync();try{heroMark()}catch(e){}
+  h+=navHTML();navPut(a,h);wideLay();segSync();try{heroMark()}catch(e){}
   const mq=$('mq');if(mq)mq.oninput=()=>{S.q=mq.value;S.useOther=false;err('','qerr');upd();const l=$('sug');l.innerHTML=sugHTML();l.scrollTop=0;pkDrop(true)};
   const cc=$('c');if(cc)cc.onchange=()=>S.form.c=cc.value;
   pkRoom();swInit();S.fresh=false;if(PKST){const m=PKST;PKST=0;pkStag(m)}renderSide();scrubInit();wheelInit();adFit();requestAnimationFrame(adFit);
@@ -6245,16 +6275,19 @@ function rcClear(){const m=me();m.rcs=[];m.rcx=Date.now();save();$('sug').innerH
 async function go(){if(S.loading)return;clearCd();let q=S.q.trim(),hint='';if(!S.useOther&&!q&&$('mq')){$('mq').focus({preventScroll:true});setTimeout(()=>pkDrop(true));return}
   if(S.useOther){q=S.other.n.trim();hint=S.other.c.trim();if(!q)return err('Enter the shop name.','qerr')}
   else{if(!q)return err('Type a merchant name first.','qerr');let k=MERCH.find(x=>x!=='Other'&&x.toLowerCase()===q.toLowerCase());if(!k&&!S.form.i&&!String(S.iq||'').trim()){const sp=snSplit(q);if(sp){k=sp.m;if(sp.it){S.form.i=sp.it;S.iq=ITEMS[sp.it].t}S.q=k;const mi=$('mq'),ii=$('itq');if(mi)mi.value=k;if(ii)ii.value=S.iq;pkDrop(false);q=k}}if(!k){const fb=SENSE.famous(q);k=snFind(q)||(fb&&fb.all?'':snNear(q));if(k==='?'&&!fb){err('Which one? Choose it from the list.','qerr');$('mq').focus({preventScroll:true});pkDrop(true);const l=$('sug');l.innerHTML=sugHTML();l.scrollTop=0;return}if(k==='?')k='';if(k){S.q=k;const mi=$('mq');if(mi)mi.value=k;pkDrop(false)}else{const sp=fb?null:snSpell(q);if(fb&&fb.all)q=fb.n;else if(sp)q=sp.n}}if(k)q=k;else{q=q.slice(0,60);S.useOther=true;S.q='Other';S.other={n:q,c:'',mcc:''};pkDrop(false)}}
+  if(!pkItOk()){if(S.useOther||S.form.m!==S.q)upd();return pkItAsk()}
   if(S.tryIt===1)S.tryIt=2;me().tried=1;S.pkEd=0;S.loading=true;S.res=null;S.resAll=0;S.pur=null;S.saved=false;S.note='';S.sel=0;S.amtUsed=Math.max(0,parseFloat(S.amt)||0);{const b=document.querySelector('.pkgo');if(b){b.disabled=true;b.classList.add('busy');b.innerHTML='<span class="spin sm" aria-hidden="true"></span>Checking your cards…'}else render()}
   pkPack();const wait=new Promise(r=>setTimeout(r,330));
   const[r]=await Promise.all([guessCat(q,hint),wait]);const QR=S.useOther&&/^\d{4}$/.test(S.other.mcc||'')&&S.other.mcc!=='0000'?S.other.mcc:'';if(QR&&CATS.includes(hint))r.c=hint;S.form.m=r.m||'Other';S.eff=r.m||q;const iq=String(S.iq||'').trim(),nt=x=>String(x||'').toLowerCase().trim();let NM=0;if(!S.form.i&&!iq&&S.useOther&&S.other.src!=='qr'&&!snKnown(r.m)&&SENSE.kinds(q).s<1.5){const f=snThing(q);if(f)S.form.i=f}if(!S.form.i&&iq){const f=itemFind(iq)[0];if(f)S.form.i=f;else NM=1}
   const IT=ITEMS[S.form.i]||null,PU=(!QR&&r.m&&(MM[r.m]||[]).find((e,k)=>k&&((e.i&&e.i===S.form.i)||(nt(e.t)&&(nt(e.t)===nt(IT&&IT.t)||nt(e.t)===nt(iq))))))||(!QR&&r.m&&IT&&IT.on&&IT.on.includes(r.m)?{t:IT.t,i:S.form.i,c:IT.c,m:IT.mcc||'',s:IT.s}:null);if(PU&&!IT)NM=0;
   const N=snAsk(r.m,q,IT?S.form.i:'',{txt:NM?iq:'',mcc:QR,src:S.other.src,amt:S.amtUsed}),AL=PU&&PU.c!==r.c?PU:null;let c=N.c,l=N.l,k=N.k;
   if(PU){c=CATS.includes(PU.c)||PU.c===crn('Gift Cards')?PU.c:'Other';l=5;k='entry'}else if(!QR&&r.hint&&r.c!=='Other'&&N.fit!==0){c=r.c;l=3;k='pick'}else if(!QR&&r.ai&&k==='none'){c=r.c;l=2;k='ai'}
+  /* the item was picked on purpose, so an odd one is still taken at its word: its own category and code, at very low confidence */
+  const ODD=!PU&&!QR&&!!IT&&k==='nofit';if(ODD){c=CATS.includes(IT.c)||IT.c===crn('Gift Cards')?IT.c:'Other';l=1}
   /* a thing that runs under its own code brings its own category. Everything else is filed the way the shop is */
-  const own=!PU&&!QR&&!!IT&&k!=='nofit'&&N.sep&&c!==N.main,pm=PU?mccs(PU)[0]||'':'',mc=PU?pm:QR||(l>=4&&N.ms?N.mcc:''),IN=!!(PU||(IT&&k!=='nofit'&&!QR)),w0=PU?[c,...(PU.s&&!snDup(PU.s,c)?[PU.s]:[])]:k==='pick'||k==='ai'?[c]:snWords({...N,c},!!mc);
-  S.form.c=c;S.form.mc=PU?pm:k==='pick'||k==='ai'?'':QR||N.mcc;S.form.kd=N.kd;S.form.ds=PU||QR||N.ms||k==='pick'||k==='ai'?null:N.dist;S.form.gc=S.form.i==='gift'||N.kd==='giftcards'?1:0;S.form.nm=S.form.m==='Other'?String(q||'').slice(0,60):'';S.form.ova=!!AL;S.form.itc=own;S.form.ov=!!(AL||own);
-  S.pur={t:PU?PU.t||(IT&&IT.t):IN?IT.t:S.eff||q,w:IN&&!PU?w0.filter((x,i)=>!i||/^billed as/.test(x)):w0,m:mc,c};
+  const own=!PU&&!QR&&!!IT&&k!=='nofit'&&N.sep&&c!==N.main,pm=PU?mccs(PU)[0]||'':'',mc=PU?pm:ODD?String(IT.mcc||''):QR||(l>=4&&N.ms?N.mcc:''),IN=!!(PU||(IT&&!QR)),w0=ODD?[c]:PU?[c,...(PU.s&&!snDup(PU.s,c)?[PU.s]:[])]:k==='pick'||k==='ai'?[c]:snWords({...N,c},!!mc);
+  S.form.c=c;S.form.mc=PU?pm:ODD?mc:k==='pick'||k==='ai'?'':QR||N.mcc;S.form.kd=ODD?'':N.kd;S.form.ds=PU||ODD||QR||N.ms||k==='pick'||k==='ai'?null:N.dist;S.form.gc=S.form.i==='gift'||N.kd==='giftcards'?1:0;S.form.nm=S.form.m==='Other'?String(q||'').slice(0,60):'';S.form.ova=!!AL||ODD;S.form.itc=own;S.form.ov=!!(AL||own||ODD);
+  S.pur={t:PU?PU.t||(IT&&IT.t):IN?IT.t:NM&&iq?iq.slice(0,40):S.eff||q,w:IN&&!PU?w0.filter((x,i)=>!i||/^billed as/.test(x)):w0,m:mc,c};
   S.conf={m:S.eff||q,c,c0:r.c,it:PU?PU.t||(IT&&IT.t)||'':IT?IT.t:'',iq:NM?iq:'',l,k,mcc:mc,fit:N.fit,alt:PU||QR?[]:N.alt,dist:PU||QR||k==='pick'||k==='ai'?[]:N.dist,mx:N.mx||0,old:N.old||0,kn:!!snKnown(r.m),br:N.br||'',pr:N.cost==null?1:N.cost,cx:N.chx||0,t:Date.now()};
   if(QR&&S.other.src==='qr')snLearn(q,'',QR,2.5);
   S.loading=false;if(S.auth&&me()){rcAdd(S.useOther?S.other.n:S.q);S.res=recommend();snThink();adPick()}PKST='res';const g=pkGrab(),h=S.res&&S.res[0]?pkHand(S.res[0].c.id):null;S.fresh=!g;save();render();pkFly(g);pkDeal(h);if(scrollY>0)window.scrollTo({top:0,behavior:calm()?'auto':'smooth'})}
@@ -7347,10 +7380,30 @@ if(/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'
   const show=q=>{const e=typeof q==='string'?document.querySelector(q):q;if(e)setTimeout(()=>{if(e.isConnected)e.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'})},260)};
   document.addEventListener('focusout',e=>{const i=e.target;if(!i.matches||!i.matches('input')||e.relatedTarget||performance.now()-t0<450||document.hidden||document.activeElement===i||!i.isConnected)return;
     if(i.id==='mq'){const v=S.q.trim();if(!v)return pkDrop(false);if(pkMOk()){pkDrop(false);pkAmtFocus();return}const m=fzRank(MERCH.filter(x=>x!=='Other'),v.toLowerCase())[0];m?pickM(m):pkOwn();return}
-    if(i.id==='amt'){if(+S.amt>0)show('#pkch');return}
+    if(i.id==='amt'){const q=$('itq');if(+S.amt>0&&q&&!q.value.trim())q.focus({preventScroll:true});show('#pkch');return}
+    if(i.id==='itq'){if(i.value.trim())show('.pkgor');return}
     if(i.id==='spa'){const m=$('spm');if(+String(i.value).replace(/[^0-9.]/g,'')>0&&m&&!m.value){m.focus({preventScroll:true});spDrop(true)}return}
     if(i.id==='spm'){spDrop(false);if(i.value.trim())show('#spcl');return}
     if(i.closest('.popbox,#side')&&!i.closest('form')&&i.getAttribute('enterkeyhint')==='next'&&i.value.trim()){const w=i.closest('.popbox,#side'),L=[...w.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]):not([type=date]):not([type=color]):not([type=range])')].filter(x=>x.offsetWidth>0&&!x.readOnly&&!x.disabled),n=L[L.indexOf(i)+1];if(n&&!n.value)n.focus()}})}
+
+/* what is being bought. A scanned QR already says it all */
+const pkItOk=()=>!!(S.form.i||String(S.iq||'').trim()||(S.useOther&&S.other.src==='qr'));
+/* the things people mostly buy at a shop, most usual first */
+const ITST={};function itShopTop(n){n=n&&(MCAT[n]!=null?n:snFind(n))||'';if(!n||n==='Local shop')return[];if(ITST[n])return ITST[n];const K=Object.keys(ITEMS).filter(k=>!ITEMS[k].on),f=v=>K.filter(k=>snFit(n,k)===v),a=f(3);const o=(a.length?a:f(2)),mine=k=>ITEMS[k].c===MCAT[n]?0:1;return ITST[n]=o.map((k,i)=>[k,i]).sort((x,y)=>mine(x[0])-mine(y[0])||x[1]-y[1]).map(x=>x[0]).slice(0,8)}
+function pkItAsk(){const i=$('itq');err('Add what you’re buying.','iterr');if(!i)return;i.focus({preventScroll:true});itFocus(1);const r=i.closest('.pkln');if(r){if(!calm())r.animate([{transform:'none'},{transform:'translateX(-6px)'},{transform:'translateX(5px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:320,easing:'ease-out'});r.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'})}}
+
+/* ---- bigger screens, like an open iPhone Duo or a tablet: the page uses the whole width, in two columns ---- */
+const wideIs=()=>innerWidth>=760&&!matchMedia('(horizontal-viewport-segments:2)').matches&&!matchMedia('(spanning:single-fold-vertical)').matches;
+document.documentElement.classList.toggle('wide',wideIs());
+function wideLay(){const a=$('app');if(!a)return;a.querySelectorAll('.wcols').forEach(w=>{[...w.children].flatMap(c=>[...c.childNodes]).sort((x,y)=>x._wi-y._wi).forEach(n=>w.before(n));w.remove()});
+  if(!document.documentElement.classList.contains('wide')||!S.auth||!me()||S.tab==='admin')return;
+  const put=(L,Q,at)=>{L=L.filter(Boolean);Q=Q.filter(Boolean);if(!L.length||!Q.length)return;const w=document.createElement('div'),l=document.createElement('div'),r=document.createElement('div');w.className='wcols pk2';l.className='wcol wl';r.className='wcol wr';const all=[...L,...Q],P=all[0].parentNode,I=[...P.childNodes];all.forEach(e=>e._wi=I.indexOf(e));const f=I.find(e=>all.includes(e));f.before(w);l.append(...L);r.append(...Q);w.append(l,r)},q=s=>a.querySelector(s),sib=(e,t)=>{const o=[];for(;e&&!(t&&t(e));e=e.nextElementSibling)o.push(e);return o};
+  if(S.tab==='home'&&q('.hmp'))put([q('.hmp>.whlbox'),q('.hmp>.hspend')],[q('.hmp>.ptools'),q('.hmp>.qgrid')]);
+  else if(S.tab==='gv'&&q('.gv>.gvm2')){const g=q('.gv>.gvm2'),h=g.previousElementSibling,R0=[h&&h.classList.contains('pkrw')?h:null,g],H=q('.gv>header');put([...q('.gv').children].filter(e=>e!==H&&!R0.includes(e)),R0)}
+  else if(S.tab==='scan'&&q('.scn>.scl')){const s=q('.scn>.scl');put(sib(q('.scn>header').nextElementSibling,e=>e===s),sib(s))}
+  else if(S.tab==='pick'&&q('#app>.res')){const s=q('#app>.pk2'),c=s&&s.querySelector('.pkrc'),t=q('#app>.res');if(!c)return;const d=t.nextElementSibling,L=[...sib(s.nextElementSibling,e=>e===t),t];let e=d;while(e&&(e.classList.contains('cddrop')||e.classList.contains('swp')||e.classList.contains('famask'))){L.push(e);e=e.nextElementSibling}
+    const Q=sib(e,x=>x.classList.contains('gsp')||x.classList.contains('gnav'));if(!Q.length)return;put(L,Q);const l=q('.wl');if(l){c._wh=s;l.prepend(c);c._wi=-1}}}
+{let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const w=wideIs(),h=document.documentElement;if(h.classList.contains('wide')===w)return;h.classList.toggle('wide',w);if(!S.auth||!me()||S.tab==='admin')return;const e=document.activeElement;if(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)||document.querySelector('.popbg'))wideLay();else render()},60)})}
 
 /* Picker's shop box: one search field. Tapping it lists recent shops, then all of them; typing narrows the list. */
 function sugHTML(){clearTimeout(SGT);const v=S.useOther?'':S.q.trim(),q=v.toLowerCase(),L=MERCH.filter(x=>x!=='Other').sort((a,b)=>a.localeCompare(b)),hit=L.find(x=>x.toLowerCase()===q),typed=q&&!hit;
@@ -7388,9 +7441,9 @@ function pkFormHTML(){const n=pkShop(),ch=(v,ic,t)=>`<button type="button" role=
     <div class="pkrest"><div>
     <div class="pkln pkl-a" onclick="$('amt').focus()"><span class="pkci pkrs" aria-hidden="true">₹</span><input type="text" inputmode="decimal" autocomplete="off" id="amt" value="${esc(fmtRaw(S.amt))}" placeholder=" " oninput="S.amt=nf(this);pkSteps()" onkeydown="if(event.key==='Enter')go()" aria-label="How much? Amount in rupees"><span class="pkph" aria-hidden="true">How much?</span></div>
     <div class="pkln pkl-c" id="pkch" role="radiogroup" aria-label="How are you paying?">${ch('online',PKI.web,'Online')}${ch('offline',PKI.shop,'In-store')}</div>
-    <div class="pkln pkl-i"><span class="pkci" aria-hidden="true">${PKI.bag}</span><input type="text" id="itq" value="${esc(S.iq||'')}" placeholder="What are you buying?" aria-label="What are you buying? Optional" autocomplete="off" oninput="itemType(this.value);pkSteps()" onfocus="itFocus(1)" onblur="itBlur()" onkeydown="if(event.key==='Enter')go()"><span class="pkopt" aria-hidden="true">Optional</span><button type="button" class="pkinfo" aria-label="Why this matters" aria-expanded="false" onclick="const h=$('ihelp');h.hidden=!h.hidden;this.setAttribute('aria-expanded',!h.hidden)">i</button></div>
-    <div id="ihelp" class="ihelp" hidden><b>Example: a gold coin on Zepto</b><br>Zepto is a grocery app, so normally grocery offers apply. But a gold coin is coded as jewellery (MCC 5094), so grocery offers do not apply and many cards pay 0% on jewellery. Type "gold coin" here to see which card still earns on it.</div><div id="isug" class="isug">${itemSug()}</div>
-    <div class="pkgor"><button class="btn pkgo${n?'':' off'}" onclick="go()"${S.loading?' disabled':''}>${S.loading?'Checking…':PKI.go}</button><button type="button" class="btn ghost pkrz" aria-label="Start again" title="Start again" onclick="resetForm()">${PKI.rst(22)}</button></div>
+    <div class="pkln pkl-i"><span class="pkci" aria-hidden="true">${PKI.bag}</span><input type="text" id="itq" value="${esc(S.iq||'')}" placeholder="What are you buying?" aria-label="What are you buying?" aria-required="true" autocomplete="off" oninput="itemType(this.value);pkSteps()" onfocus="itFocus(1)" onblur="itBlur()" onkeydown="if(event.key==='Enter')go()"><button type="button" class="pkinfo" aria-label="Why this matters" aria-expanded="false" onclick="const h=$('ihelp');h.hidden=!h.hidden;this.setAttribute('aria-expanded',!h.hidden)">i</button></div>
+    <div id="ihelp" class="ihelp" hidden><b>Example: a gold coin on Zepto</b><br>Zepto is a grocery app, so normally grocery offers apply. But a gold coin is coded as jewellery (MCC 5094), so grocery offers do not apply and many cards pay 0% on jewellery. Type "gold coin" here to see which card still earns on it.</div><p class="err" id="iterr" role="alert"></p><div id="isug" class="isug">${itemSug()}</div>
+    <div class="pkgor"><button class="btn pkgo${n&&pkItOk()?'':' off'}" onclick="go()"${S.loading?' disabled':''}>${S.loading?'Checking…':PKI.go}</button><button type="button" class="btn ghost pkrz" aria-label="Start again" title="Start again" onclick="resetForm()">${PKI.rst(22)}</button></div>
     </div></div></div>${S.loading?'':pkFanHTML()}`}
 /* the cards being compared, held like a hand. Only cards switched on for results are counted. */
 function pkIds(){const m=me();return aoUniq((m.cards||[]).filter(id=>!(m.off||[]).includes(id))).filter(id=>CARDS.some(c=>c.id===id))}
@@ -7418,7 +7471,7 @@ function pkSumHTML(){const n=S.eff||S.q||'Your spend',P=S.pur,f=S.conf,pt=[];
   return `<div class="pkrc"><div class="pkrt">${shLogo(n)}<div class="pkrn"><b class="${n.length>22?'lg':''}">${esc(n)}</b><span>${S.amtUsed?`<em>${esc(inr2(S.amtUsed))}</em> · `:''}${S.form.ch==='offline'?'In-store':'Online'}</span></div><button type="button" class="pkib pkeb" aria-label="Edit" title="Edit" onclick="pkEdit()">${PKI.pen}</button><button type="button" class="pkib pkrb" aria-label="Start again" title="Start again" onclick="resetForm()">${PKI.rst(18)}</button></div>${
     ok?`<button type="button" class="pkcf cl${f.l}${in1}" onclick="confOpen()" aria-label="${cat}. Confidence: ${CFL[f.l]}. Tap to see why."><span class="pkct"><b>${catH}</b><span class="pkcl">${cfDash(f.l)}<span><b>${CFL[f.l]}</b> confidence</span></span></span><svg class="cfch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`:cat?`<div class="pkcf"><span class="pkct"><b>${catH}</b></span></div>`:''}</div>`}
 /* keep the box in step with what has been filled in, without redrawing it */
-function pkSteps(){itDrop();const f=$('pkbx');if(!f)return;const n=pkShop(),i=$('pksi'),b=f.querySelector('.pkgo');f.dataset.s=pkStage();$('mq').classList.toggle('ln',n.length>20);f.classList.toggle('used',!!(S.q||S.amt||S.iq));if(b)b.classList.toggle('off',!n);
+function pkSteps(){itDrop();const f=$('pkbx');if(!f)return;const n=pkShop(),i=$('pksi'),b=f.querySelector('.pkgo');f.dataset.s=pkStage();$('mq').classList.toggle('ln',n.length>20);f.classList.toggle('used',!!(S.q||S.amt||S.iq));if(b)b.classList.toggle('off',!n||!pkItOk());
   if(i&&i.dataset.n!==n){i.dataset.n=n;i.innerHTML=n?shLogo(n):PKI.mag;const g=i.firstElementChild;if(g&&g.animate&&!calm())g.animate([{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.2,1.45,.4,1)'})}}
 /* the search screen is exactly as tall as the phone, so it never scrolls for nothing */
 function pkRoom(){const e=document.querySelector('.pk2.pk0');if(!e)return;const H=innerHeight;e.style.minHeight=H+'px';const r=e.getBoundingClientRect(),z=document.documentElement.getBoundingClientRect();e.style.minHeight=Math.max(0,Math.floor(H-(r.top-z.top)-(z.bottom-r.bottom)))+'px';
@@ -8331,19 +8384,16 @@ const vkUpBy=i=>Math.min(i,3)*41+Math.max(0,i-3)*12,vkH=n=>vkUpBy(Math.max(0,n-1
 let VKOP=false;
 function vkGroups(cs){const G=new Map();cs.forEach(c=>{const k=vkIsPin(c.id)?'*pin':c.bank;if(!G.has(k))G.set(k,[]);G.get(k).push(c)});return[...G]}
 function vkList(){const G=vkGroups(dRows()),flat=G.flatMap(g=>g[1]),ids=new Set(flat.map(c=>c.id)),top=flat.filter(c=>!isAO(c.id)||!ids.has(aoBase(c.id))),n=top.length;
-  const one=c=>{const f=FACEIMG[c.id],i=Math.max(0,top.indexOf(c.id&&(top.includes(c)?c:top.find(x=>x.id===aoBase(c.id))))),hid=!top.includes(c);return `<article class="vke${hid?' hid':''}" data-id="${c.id}" style="--y:${vkUpBy(i)}px;--s:${(1-Math.min(i,9)*.012).toFixed(3)};--i:${i};--z:${(n-i)*2-(hid?1:0)}"><div class="vkx"><div class="vkq"><button type="button" class="vkc${f&&f.v?' v':''}" style="background-color:${glowOf(c)}" aria-label="Open ${esc(cname(c))}" onclick="vkTap('${c.id}')"><span class="vkf" aria-hidden="true">${faceSVG(c)}</span></button><div class="vkb2" style="--g:${glowOf(c)}" inert></div></div></div>${dRowHTML(c)}</article>`};
+  const one=c=>{const f=FACEIMG[c.id],i=Math.max(0,top.indexOf(c.id&&(top.includes(c)?c:top.find(x=>x.id===aoBase(c.id))))),hid=!top.includes(c);return `<article class="vke${hid?' hid':''}" data-id="${c.id}" style="--y:${vkH(n)-vkUpBy(i)}px;--s:${(1-Math.min(i,9)*.012).toFixed(3)};--i:${i};--z:${(n-i)*2-(hid?1:0)}"><div class="vkx"><div class="vkq"><button type="button" class="vkc${f&&f.v?' v':''}" style="background-color:${glowOf(c)}" aria-label="Open ${esc(cname(c))}" onclick="vkTap('${c.id}')"><span class="vkf" aria-hidden="true">${faceSVG(c)}</span></button><div class="vkb2" style="--g:${glowOf(c)}" inert></div></div></div>${dRowHTML(c)}</article>`};
   return{n:flat.length,top:n,html:G.map(([b,L])=>`<section class="vkg"><h2 class="vkgh">${b==='*pin'?`<span class="vkav vkpn" aria-hidden="true">${VPIC.pin(22)}</span><span>Pinned</span>`:vkBank(b)+`<span>${esc(b)}</span>`}<em>${L.length} card${L.length===1?'':'s'}</em></h2>${L.map(one).join('')}</section>`).join('')}}
 function vkNote(n){const all=vkAll().length;return !vkFilt()?'':n?`<p class="bxnote vtn">${n} of ${all} cards</p>`:`<div class="vk0"><p>No cards match.</p><button type="button" class="bxpill" onclick="vkClear()">Show all cards</button></div>`}
 function dListHTML(){const x=vkList();if(x.n<2)VKOP=true;return `<div id="vkn">${vkNote(x.n)}</div><div class="vkl${VKOP?'':' st'}" id="vkl" style="--h:${vkH(x.top)}px">${x.html}<i class="vksp" aria-hidden="true"></i></div><div class="vkm2"><button type="button" class="bxpill" id="vkmore" onclick="${VKOP?'vkStack()':'vkOpen()'}"${x.n<2?' hidden':''}>${VKOP?'Back to the stack':'See all '+x.n+' cards'}</button></div>`}
 const VKE='cubic-bezier(.2,.8,.2,1)';
-/* move every card from where it is to where the change puts it. Everything is measured first, then every card sets off
-   together, and a card that ends far below the screen only travels as far as the edge */
-function vkMorph(change){const pos=()=>new Map([...document.querySelectorAll('.vke')].map(e=>{const x=e.querySelector('.vkx'),h=e.classList.contains('hid')&&!!e.closest('.st'),cs=getComputedStyle(e).transform;return[e.dataset.id,{e,x,r:x.getBoundingClientRect(),h,m:cs==='none'?1:new DOMMatrix(cs).a}]})),A=calm()?null:pos();change();if(!A)return;const H=innerHeight,E='cubic-bezier(.32,.72,0,1)',D=640,J=[];let far=0;
-  pos().forEach((b,id)=>{const a=A.get(id);if(!a){if(b.r.top<H&&!b.h)J.push([b.x,[{opacity:0,transform:'translate3d(0,16px,0) scale(.97)'},{opacity:1,transform:'none'}],340]);return}
-    if((a.r.top>H&&b.r.top>H)||(a.r.bottom<0&&b.r.bottom<0))return;const s=a.r.width/b.r.width,dx=(a.r.left-b.r.left)/b.m,dy=(a.r.top-b.r.top)/b.m;if(Math.abs(dy)<1&&Math.abs(dx)<1&&Math.abs(s-1)<.002&&a.h===b.h)return;
-    const over=b.r.top-(H+60+far*50),end=over>0?(far++,`translate3d(0,${-over/b.m}px,0) scale(1)`):'translate3d(0,0,0) scale(1)',u=a.r.top-(H+60),st=u>0?dy-u/b.m:dy;
-    J.push([b.x,[{transform:`translate3d(${dx}px,${st}px,0) scale(${s})`,opacity:a.h?0:1},...(a.h?[{opacity:1,offset:.3}]:[]),...(b.h?[{opacity:1,offset:.6}]:[]),{transform:end,opacity:b.h?0:1}],D])});
-  J.forEach(([x,k,t])=>{x.style.transformOrigin='0 0';x.animate(k,{duration:t,easing:E,fill:'backwards'}).onfinish=()=>x.style.transformOrigin=''})}
+/* move every card from where it is to where the change puts it */
+function vkMorph(change){const pos=()=>new Map([...document.querySelectorAll('.vke')].map(e=>{const x=e.querySelector('.vkx'),h=e.classList.contains('hid')&&!!e.closest('.st');return[e.dataset.id,{e,x,r:x.getBoundingClientRect(),h}]})),A=calm()?null:pos();change();if(!A)return;const H=innerHeight;let k=0;
+  pos().forEach((b,id)=>{const a=A.get(id);if(!a){if(b.r.top<H&&!b.h)b.x.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{duration:340,easing:VKE});return}
+    if((a.r.top>H&&b.r.top>H)||(a.r.bottom<0&&b.r.bottom<0))return;const s=a.r.width/b.r.width,cs=getComputedStyle(b.e).transform,m=cs==='none'?1:new DOMMatrix(cs).a,dx=(a.r.left-b.r.left)/m,dy=(a.r.top-b.r.top)/m;if(Math.abs(dy)<1&&Math.abs(dx)<1&&Math.abs(s-1)<.002&&a.h===b.h)return;
+    b.x.style.transformOrigin='0 0';b.x.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`,opacity:a.h?0:1},...(a.h?[{opacity:1,offset:.35}]:[]),...(b.h?[{opacity:1,offset:.6}]:[]),{transform:'none',opacity:b.h?0:1}],{duration:520,delay:Math.min(k++,8)*18,easing:VKE,fill:'backwards'}).onfinish=()=>b.x.style.transformOrigin=''})}
 function vkLab(){const b=$('vkmore');if(!b)return;const n=document.querySelectorAll('.vke').length;b.hidden=n<2;b.textContent=VKOP?'Back to the stack':'See all '+n+' cards';b.setAttribute('onclick',VKOP?'vkStack()':'vkOpen()')}
 /* spread the cards out; with a card, scroll to that one */
 function vkOpen(id){const l=$('vkl');if(!l||VKOP)return;VKOP=true;hap(0);l.classList.add('go');vkMorph(()=>{l.classList.remove('st');if(id){const e=l.querySelector(`.vke[data-id="${id}"]`),y=e.querySelector('.vkx').getBoundingClientRect().top+scrollY-((document.querySelector('.bar')||{}).offsetHeight||70)-16;if(y>scrollY)window.scrollTo({top:y,behavior:'instant'})}});vkLab();setTimeout(()=>l.classList.remove('go'),900)}
@@ -8660,7 +8710,7 @@ const MAIN_STEPS=[
 {sel:'.pkl-s',t:'Where are you paying?',d:'Tap here and choose your shop, or start typing its name.'},
 {sel:'.pkl-a',t:'Add the amount',d:'With an amount you see the rewards in rupees, limits are checked, and you can track paying the card back later.'},
 {sel:()=>{const b=document.querySelector("button[onclick=\"setCh('online')\"]");return b&&b.parentElement},t:'Online or in a shop',d:'Some cards pay more online than offline, so tell the app how you are paying.'},
-{sel:'.pkl-i',t:'What are you buying? (optional)',d:'Some things, like gold coins or phones, are coded differently by the shop\'s bank. Add the item and the app uses the right category for it.'},
+{sel:'.pkl-i',t:'What are you buying?',d:'Some things, like gold coins or phones, are coded differently by the shop\'s bank. Add the item and the app uses the right category for it.'},
 {sel:'button.btn[onclick="go()"]',t:'Find best card',d:'Your cards are ranked by what they earn on this purchase. Swipe the bar under the winner once you have paid with it.'},
 {sel:'.gpill',t:'Your tabs',d:'Home is your start page. Vault keeps card numbers and limits. Picker finds the best card for a spend. Family is where you share cards. History has your statement, charts and To pay.'},
 {sel:'.gmc',t:'Menu',d:'Travel, the SmartBuy Tracker, Milestones and more.'},
@@ -9237,7 +9287,7 @@ const PTUT=[
    <text x="46" y="105" font-size="13" font-weight="800" style="fill:var(--tx)">Blinkit</text><text x="46" y="120" font-size="10.5" style="fill:var(--mu)">Grocery</text>
    <text x="46" y="149" font-size="13" font-weight="700" style="fill:var(--mu)">BigBasket</text><text x="46" y="164" font-size="10.5" style="fill:var(--mu)">Grocery</text>
    <g class="q1p"><g transform="translate(240 112)"><circle r="13" fill="#fff" fill-opacity=".85" stroke="#111" stroke-opacity=".35" stroke-width="2"/></g></g></g></svg>`},
- {t:'What are you buying? (optional)',d:'Some things are coded differently from the shop, like snacks bought at a petrol pump, which count as fuel. Add the item and PiKa uses the right category for it.',v:`<svg viewBox="0 0 300 220" font-family="inherit"><rect width="300" height="220" style="fill:var(--sf)"/>
+ {t:'What are you buying?',d:'Some things are coded differently from the shop, like snacks bought at a petrol pump, which count as fuel. Add the item and PiKa uses the right category for it.',v:`<svg viewBox="0 0 300 220" font-family="inherit"><rect width="300" height="220" style="fill:var(--sf)"/>
   <rect x="30" y="20" width="240" height="30" rx="15" style="fill:var(--bg);stroke:var(--ln2)"/><text x="150" y="39.5" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:var(--mu)">Indian Oil petrol pump · Fuel</text>
   <text x="30" y="72" font-size="11" font-weight="800" style="fill:var(--tx)">What are you buying?</text><rect x="30" y="80" width="240" height="38" rx="10" style="fill:var(--rs);stroke:var(--ln2)"/><g class="q2t"><text x="44" y="104" font-size="14" font-weight="700" style="fill:var(--tx)">Snacks</text></g><rect class="q2c" x="44" y="90" width="2" height="18" style="fill:var(--ac)"/>
   <g class="q2a"><path d="M150 126v20" style="stroke:var(--ac)" stroke-width="2.5"/><path d="M144 140l6 7 6-7" fill="none" style="stroke:var(--ac)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
