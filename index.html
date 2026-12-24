@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=413</script>
+<script>window.PIKA_V=414</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -5996,7 +5996,7 @@ function unlockFx(go){if(calm())return go();let d=$('ulk');if(d)d.remove();d=doc
     const t0=performance.now(),D=640,R0=50,M=Math.hypot(innerWidth,innerHeight)*0.55;const f=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3),r=R0+e*(M-R0);d.style.setProperty('--r',r.toFixed(1)+'px');if(k<1)requestAnimationFrame(f);else d.remove()};requestAnimationFrame(f)},720)}
 /* bottom bar and Air button rise in with the unlock */
 function ulkDock(){const sp='cubic-bezier(.3,1.35,.45,1)';
-  document.querySelectorAll('.gnav').forEach(n=>{n.animate([{translate:'0 160px'},{translate:'0 0'}],{duration:720,delay:260,easing:sp,fill:'backwards'});
+  document.querySelectorAll('.gnav').forEach(n=>{[...n.children].forEach(c=>c.animate([{translate:'0 160px'},{translate:'0 0'}],{duration:720,delay:260,easing:sp,fill:'backwards'}));setTimeout(navFresh,1300);
     [...n.querySelectorAll('button,a')].forEach((b,k)=>b.animate([{opacity:0,translate:'0 14px',scale:'.7'},{opacity:1,translate:'0 0',scale:'1'}],{duration:480,delay:420+k*45,easing:sp,fill:'backwards'}))});
   document.querySelectorAll('.airfab').forEach(f=>f.animate([{translate:'160px 0'},{translate:'0 0'}],{duration:620,delay:700,easing:sp,fill:'backwards'}))}
 async function doLogin(){const i=+$('lu').value,m=S.members[i],pw=$('lp').value;
@@ -6039,9 +6039,9 @@ const _setTheme=setTheme;
 setTheme=function(t,sw){const R=document.documentElement,cur=R.getAttribute('data-theme')==='dark'?'dark':'light',nxt=(t==='dark'||t==='royal')?'dark':'light';
   if(cur===nxt||calm()){_setTheme(t);thMetaNow();return}
   const p=THPT||{x:innerWidth/2,y:innerHeight/2},far=Math.hypot(Math.max(p.x,innerWidth-p.x),p.y),rad=Math.hypot(Math.max(p.x,innerWidth-p.x),Math.max(p.y,innerHeight-p.y)),from=thNow(),E=thEase(.65,.35);
-  if(sw&&document.startViewTransition){R.classList.add('thday');const end=()=>R.classList.remove('thday');try{let go;const vt=document.startViewTransition(()=>{_setTheme(t);sw.swap();go=thBar(from,THD,u=>thS(u))});vt.ready.then(()=>{go&&go();sw.go()}).catch(()=>{go&&go();sw.go()});vt.finished.then(end,end);return}catch(e){end()}}
+  if(sw&&document.startViewTransition){R.classList.add('thday');const end=()=>{R.classList.remove('thday');navFresh()};try{let go;const vt=document.startViewTransition(()=>{_setTheme(t);sw.swap();go=thBar(from,THD,u=>thS(u))});vt.ready.then(()=>{go&&go();sw.go()}).catch(()=>{go&&go();sw.go()});vt.finished.then(end,end);return}catch(e){end()}}
   if(document.startViewTransition&&!sw){try{let go;const vt=document.startViewTransition(()=>{_setTheme(t);go=thBar(from,700,u=>(E(u)*rad-p.y)/Math.max(1,far-p.y))});
-      vt.ready.then(()=>{R.animate({clipPath:[`circle(0px at ${p.x}px ${p.y}px)`,`circle(${rad}px at ${p.x}px ${p.y}px)`]},{duration:700,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});go&&go()}).catch(()=>{go&&go()});return}catch(e){}}
+      vt.finished.then(()=>navFresh(),()=>navFresh());vt.ready.then(()=>{R.animate({clipPath:[`circle(0px at ${p.x}px ${p.y}px)`,`circle(${rad}px at ${p.x}px ${p.y}px)`]},{duration:700,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});go&&go()}).catch(()=>{go&&go()});return}catch(e){}}
   const f=document.createElement('div');f.className='thfade';f.style.background=cur==='dark'?'#000':'#fff';document.body.appendChild(f);_setTheme(t);thBar(from,480,u=>u)();if(sw){sw.swap();sw.go()}setTimeout(()=>f.remove(),520)};
 setTimeout(thMetaNow,0);
 /* ---------- fingerprint / Face ID (device lock; the password still protects saved card numbers) ---------- */
@@ -7275,6 +7275,13 @@ const LDC=()=>`<div class="ldc" aria-hidden="true">${[0,1,2].map(i=>`<div class=
 /* things tied to a shop that match what was typed in the shop box. x: only a full match of its name or its other words */
 function itShopHits(q,x){q=String(q||'').toLowerCase().trim();if(q.length<3)return[];const w=q.split(/\s+/),out=[];Object.keys(ITEMS).forEach(k=>{const i=ITEMS[k];if(!i.on)return;const m=i.on.find(n=>MCAT[n]!=null);if(!m)return;const t=i.t.toLowerCase(),o=i.kw.slice(t.length).trim(),W=i.kw.split(/\s+/);if(x?(q===t||q===o||q===t.replace(/[^a-z0-9 ]+/g,'').trim()):(t.startsWith(q)||w.every(a=>W.some(b=>b.startsWith(a)))))out.push([k,m,t===q?0:t.startsWith(q)?1:2])});return out.sort((a,b)=>a[2]-b[2]).slice(0,3)}
 function itAtShop(k,m){pickM(m);if(ITEMS[k])itemPick(k)}
+
+/* a new copy of the bottom bar in the same place, never while a finger is on it */
+let NAVDN=0,NAVT=0;addEventListener('pointerdown',e=>{NAVDN=!!(e.target.closest&&e.target.closest('.gnav'))},true);['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{NAVDN=0},true));
+function navFresh(n){clearTimeout(NAVT);const o=document.querySelector('.gnav:not(.glens-in)');if(!o)return;n=+n||0;if(NAVDN||o.querySelector('.lgx-on')||(n<8&&o.getAnimations({subtree:true}).some(a=>a.playState==='running'))){if(n<40)NAVT=setTimeout(()=>navFresh(n+1),400);return}
+  const c=o.cloneNode(true);c.querySelectorAll('.lens,.glens').forEach(e=>e.remove());c.querySelectorAll('.lg-on').forEach(e=>e.classList.remove('lg-on'));c.style.transform='';const f=o.contains(document.activeElement)?[...o.querySelectorAll('button,a')].indexOf(document.activeElement):-1;o.replaceWith(c);if(f>=0){const b=c.querySelectorAll('button,a')[f];if(b)b.focus({preventScroll:true})}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)NAVT=setTimeout(navFresh,350)});addEventListener('pageshow',()=>{NAVT=setTimeout(navFresh,350)});
+{let t=0,w=innerWidth;addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(navFresh,500)})}
 
 /* Picker's shop box: one search field. Tapping it lists recent shops, then all of them; typing narrows the list. */
 function sugHTML(){clearTimeout(SGT);const v=S.useOther?'':S.q.trim(),q=v.toLowerCase(),L=MERCH.filter(x=>x!=='Other').sort((a,b)=>a.localeCompare(b)),hit=L.find(x=>x.toLowerCase()===q),typed=q&&!hit;
@@ -9366,7 +9373,7 @@ async function camToggle(){if(CAMS){stopCam();return}
   v.ontouchmove=e=>{if(e.touches.length===2&&pd){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoomSet(pz*d/pd)}};v.ontouchend=()=>{pd=0}}
 bankNorm();if(ON){S.auth=false;S.members=[];S.hist=[];S.sbst='load';if(document.readyState==='complete')setTimeout(sbBoot,0);else addEventListener('load',()=>sbBoot())}render();
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>initShared());else initShared();
-</script><script>(function(){const vv=window.visualViewport,R=document.documentElement,TALL=130;
+</script><script>(function(){let NAVK=false;const NAVIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);const vv=window.visualViewport,R=document.documentElement,TALL=130;
 /* While someone types, the bottom bar steps aside. A keyboard takes far more room than a browser's toolbar (TALL), so the two are told apart by height. */
 const touch=()=>navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches,
   field=e=>!!e&&!!e.matches&&!e.readOnly&&!e.disabled&&(e.matches('textarea,[contenteditable=""],[contenteditable=true]')||e.matches('input')&&!/^(button|submit|reset|checkbox|radio|range|color|file|image|date|month|week|time|datetime-local)$/.test(e.type)),
@@ -9376,11 +9383,11 @@ const up=()=>Math.max(h0,innerHeight)-seen()>TALL;
 function typing(){const on=field(document.activeElement),was=R.classList.contains('kbd');
   /* the phone was turned: measure again, and if someone was typing the keyboard is still up */
   if(innerWidth!==w0){w0=innerWidth;h0=was&&on?seen()+TALL+1:0}h0=Math.max(h0,seen());const open=up();if(on&&open)hard=false;
-  const now=touch()&&!R.classList.contains('rail')&&(on?open||!!wait:open&&Date.now()-left<700);if(now===was)return;R.classList.toggle('kbd',now);if(!now&&typeof pkRoom==='function')pkRoom()}
+  const now=touch()&&!R.classList.contains('rail')&&(on?open||!!wait:open&&Date.now()-left<700);if(now===was)return;R.classList.toggle('kbd',now);if(!now)setTimeout(()=>{if(typeof navFresh==='function'&&!R.classList.contains('kbd'))navFresh()},800);if(!now&&typeof pkRoom==='function')pkRoom()}
 /* it goes as soon as a box is tapped, before the keyboard is even up. If no keyboard comes (a real one is connected), it returns and stays next time */
 addEventListener('focusin',e=>{if(!touch()||!field(e.target))return;if(!hard){clearTimeout(wait);wait=setTimeout(()=>{wait=0;if(!up())hard=true;typing()},900)}typing()});
 addEventListener('focusout',()=>{left=Date.now();setTimeout(typing,60);setTimeout(typing,720);setTimeout(()=>{if(!field(document.activeElement))h0=seen()},1300)});
-function fix(){typing();const n=document.querySelector('.gnav');if(!n)return;let off=0;if(vv&&!R.classList.contains('kbd')&&!R.classList.contains('rail')){off=window.innerHeight-vv.height-vv.offsetTop;if(off<0||off>((vv.scale||1)>1.01?window.innerHeight*.6:TALL))off=0}n.style.transform=off?`translateY(${-off}px)`:'';const mx=document.documentElement.scrollHeight-window.innerHeight;if(window.scrollY>mx+2)window.scrollTo(0,Math.max(0,mx))}let t=0;function q(){cancelAnimationFrame(t);t=requestAnimationFrame(fix)}if(vv){vv.addEventListener('resize',q);vv.addEventListener('scroll',q)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('focusout',()=>setTimeout(()=>{fix();window.scrollBy(0,0)},120));new MutationObserver(q).observe(document.body,{childList:true,subtree:false})})()
+function fix(){typing();const n=document.querySelector('.gnav');if(!n)return;let off=0;if(vv&&!R.classList.contains('kbd')&&!R.classList.contains('rail')){off=window.innerHeight-vv.height-vv.offsetTop;if(off<0||off>((vv.scale||1)>1.01?window.innerHeight*.6:TALL))off=0}n.style.transform=off?`translateY(${-off}px)`:NAVIOS?((NAVK=!NAVK)?'translateY(.01px)':'translateY(0)'):'';const mx=document.documentElement.scrollHeight-window.innerHeight;if(window.scrollY>mx+2)window.scrollTo(0,Math.max(0,mx))}let t=0;function q(){cancelAnimationFrame(t);t=requestAnimationFrame(fix)}if(vv){vv.addEventListener('resize',q);vv.addEventListener('scroll',q)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('focusout',()=>setTimeout(()=>{fix();window.scrollBy(0,0)},120));new MutationObserver(q).observe(document.body,{childList:true,subtree:false})})()
 /* Liquid glass pull: hold a button and drag; it follows a little way through a rubber band, stretches along the pull and springs back. */
 ;(()=>{const SEL='.btn,.popx,.mpill,.mpen,.mpromo button,.cdb';let el=null,x0=0,y0=0,r=null,small=false;
   const band=(d,m)=>m*Math.tanh(d/(m*2.2));
