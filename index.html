@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=419</script>
+<script>window.PIKA_V=420</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -2476,6 +2476,14 @@ html.wide .msl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);al
 html.wide #hpls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}html.wide #hpls>.hps>.pkrw{margin-top:24px}html.wide #hpls>:not(.hps){grid-column:1/-1}
 html.wide .wcol>#scdemo{width:min(300px,calc(100vh - 380px));min-width:220px;height:auto;aspect-ratio:1}html.wide .wcol>#camb{margin-top:16px}
 @media (min-height:760px){html.wide .vt .vkl.st{max-width:440px}}
+/* card networks */
+.vtnw{margin-bottom:8px}
+.vko[data-v*="|"]{min-height:46px;padding-left:32px;font-weight:500}
+.nwbt{width:100%;justify-content:space-between;padding:0 14px 0 16px;margin:0 0 8px!important}.nwbt svg{color:var(--mu)}.vkpf:has(+.nwbt){margin-bottom:8px!important}
+.nwbox{max-width:380px;overflow:hidden}.nwbox .poph{margin-bottom:0;padding-bottom:0;border:0}.nwbox .poph>b{flex:1;font-size:20px;font-weight:700;text-align:center}.nwbox .poph>b.l{text-align:left;padding-left:12px}
+.nwbox .nwc{margin:4px 12px 12px;font-size:15px}.nwbox:has(.poph>.popx:first-child) .nwc{text-align:center}
+#nwl{position:relative}#nwl>div.out{position:absolute;left:0;right:0;top:0}
+.nwbox .vko{min-height:54px}.nwbox .vko em{font-size:15px}.nwbox .nwch{flex:none;color:var(--mu)}.nwbox .vko.q>span{color:var(--mu);font-weight:500}
 </style><style>
 .whl-c:has(.pixel-square){width:calc(var(--cw,150px)*.63);margin-left:calc(var(--cw,150px)*-.315)}
 .cart:has(.pixel-square) .cart-in{width:72%;aspect-ratio:1;margin:auto}
@@ -5830,7 +5838,7 @@ async function detSave(){const m=me(),D=S.det||{};let bad=null,saved=0;
     const n=String(d.n||'').replace(/\D/g,''),e=String(d.e||'').trim(),c=String(d.c||'').trim(),why=n||e||c?(!/^\d{13,19}$/.test(n)?'Enter the full card number (13 to 19 digits).':!/^(0[1-9]|1[0-2])\/\d{2}$/.test(e)?'Enter the expiry as MM/YY.':c&&!/^\d{3,4}$/.test(c)?'CVV must be 3 or 4 digits.':''):'';
     if(why){bad=bad||id;d.open=true;d.err=why;if(ex)ex.textContent=why;continue}
     if(d.l){setLimit(id,d.l);const l=m.limits&&m.limits[aoBase(id)];if(l){l.u=Math.min(+String(d.u||0).replace(/[^0-9.]/g,'')||0,l.a);l.t=Date.now()}saved++}
-    if(n){try{if(!(await askPw()))throw 0;const v=await vlock(PW,{n,e,c});v.l4=n.slice(-4);m.vault=m.vault||{};m.vault[id]=v;d.n='';d.e='';d.c='';saved++}catch(x){bad=bad||id;d.err='Could not save the card details. Try again.';if(ex)ex.textContent=d.err}}}
+    if(n){try{if(!(await askPw()))throw 0;const v=await vlock(PW,{n,e,c});v.l4=n.slice(-4);m.vault=m.vault||{};m.vault[id]=v;nwSee(id,n);d.n='';d.e='';d.c='';saved++}catch(x){bad=bad||id;d.err='Could not save the card details. Try again.';if(ex)ex.textContent=d.err}}}
   save();if(bad){detRefresh();const e=$('dtc_'+bad);if(e)e.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});return}detDone(true)}
 function detDone(did){dwOpen()}
 function dwOpen(){let d=$('dwov');if(d)d.remove();d=document.createElement('div');d.id='dwov';d.className='popbg';
@@ -6838,7 +6846,7 @@ function addDet(id){if(famGuard())return;const c=cardById(id);if(!c)return;const
 function dnFmt(i){const at=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length,v=i.value.replace(/\D/g,'').slice(0,19).replace(/(.{4})(?=.)/g,'$1 ');if(v===i.value)return;i.value=v;let k=0,n=0;while(k<v.length&&n<at){if(/\d/.test(v[k]))n++;k++}i.setSelectionRange(k,k)}
 async function dnSave(id){const n=$('dnn').value.replace(/\D/g,''),e=$('dne').value.trim(),c=$('dnc').value.trim(),no=(t,f)=>{$('dnm').textContent=t;$(f).focus()};
   if(!/^\d{13,19}$/.test(n))return no('Enter the full card number (13 to 19 digits).','dnn');if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(e))return no('Enter the expiry as MM/YY.','dne');if(c&&!/^\d{3,4}$/.test(c))return no('CVV must be 3 or 4 digits.','dnc');
-  const b=$('dngo');b.disabled=true;try{const m=me(),v=await vlock(PW,{n,e,c});v.l4=n.slice(-4);m.vault=m.vault||{};m.vault[id]=v;save();fxClose($('dnov'));toast('Card number saved.');if(S.tab==='details'&&!S.side)dRefresh();else render();if(S.pop)popRender()}catch(x){b.disabled=false;$('dnm').textContent='Couldn’t save it. Try again.'}}
+  const b=$('dngo');b.disabled=true;try{const m=me(),v=await vlock(PW,{n,e,c});v.l4=n.slice(-4);m.vault=m.vault||{};m.vault[id]=v;nwSee(id,n);save();fxClose($('dnov'));toast('Card number saved.');if(S.tab==='details'&&!S.side)dRefresh();else render();if(S.pop)popRender()}catch(x){b.disabled=false;$('dnm').textContent='Couldn’t save it. Try again.'}}
 /* the app's PIN screen, with the reason it is asked and a way out. Gives back the PIN typed, '' for Face ID, or false. */
 const pinAsk=(why,nobio)=>new Promise(r=>pinShow('lock',v=>r(v||''),{why,nobio,cancel:()=>r(false)}));
 function pinCancel(){const d=$('pinov'),c=d&&d._st.o.cancel;pinClose();if(c)c()}
@@ -7207,7 +7215,7 @@ const VPIC={pin:(w=20)=>BXS('<path d="M12 17v5M9 10.760a2 2 0 0 1-1.110 1.790l-1
   star:(w=20)=>BXS('<path d="M12 3.200l2.700 5.500 6 .900-4.350 4.250 1.030 6L12 17l-5.380 2.850 1.030-6L3.300 9.600l6-.900z"/>',w)};
 const vkL=k=>{const m=me()||{};return Array.isArray(m[k])?m[k]:[]},vkIsPin=id=>vkL('pins').includes(id),vkIsFav=id=>vkL('favs').includes(id);
 const vkPF=id=>[['favs','star','Favourite','Favourite',vkIsFav(id)],['pins','pin','Pin to top','Pinned',vkIsPin(id)]].map(([k,ic,a,b,on])=>`<button type="button" class="vkmk${on?' on':''}" data-k="${k}" aria-pressed="${on}" onclick="vkMark('${k}','${id}')">${VPIC[ic]()}<span>${on?b:a}</span></button>`).join('');
-const vkMarks=id=>`<div class="vkpf" data-id="${id}">${vkPF(id)}</div>`;
+const vkMarks=id=>`<div class="vkpf" data-id="${id}">${vkPF(id)}</div>${nwBtn(id)}`;
 function vkMark(k,id){const m=me();if(!m)return;const on=!vkL(k).includes(id);m[k]=on?[...vkL(k),id]:vkL(k).filter(x=>x!==id);save();hap(on?1:0);
   document.querySelectorAll(`.vkpf[data-id="${id}"]`).forEach(e=>{e.innerHTML=vkPF(id);const s=on&&!calm()&&e.querySelector(`[data-k=${k}] svg`);if(s)s.animate(k==='favs'?[{transform:'scale(.4) rotate(-40deg)'},{transform:'scale(1.28) rotate(8deg)',offset:.55},{transform:'none'}]:[{transform:'translateY(-9px) rotate(18deg)'},{transform:'translateY(2px)',offset:.6},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)'})});
   if(k==='favs'){if(S.dfav&&!vkFavN()){S.dfav=false;dRefresh()}else if(S.dfav)dRefresh();else{const r=vtRow(id);if(r)r.querySelector('.vtx b').innerHTML=vkNm(cardById(id))}vkChips()}else if($('vkl'))dRefresh();
@@ -7404,6 +7412,38 @@ function wideLay(){const a=$('app');if(!a)return;a.querySelectorAll('.wcols').fo
   else if(S.tab==='pick'&&q('#app>.res')){const s=q('#app>.pk2'),c=s&&s.querySelector('.pkrc'),t=q('#app>.res');if(!c)return;const d=t.nextElementSibling,L=[...sib(s.nextElementSibling,e=>e===t),t];let e=d;while(e&&(e.classList.contains('cddrop')||e.classList.contains('swp')||e.classList.contains('famask'))){L.push(e);e=e.nextElementSibling}
     const Q=sib(e,x=>x.classList.contains('gsp')||x.classList.contains('gnav'));if(!Q.length)return;put(L,Q);const l=q('.wl');if(l){c._wh=s;l.prepend(c);c._wi=-1}}}
 {let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const w=wideIs(),h=document.documentElement;if(h.classList.contains('wide')===w)return;h.classList.toggle('wide',w);if(!S.auth||!me()||S.tab==='admin')return;const e=document.activeElement;if(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)||document.querySelector('.popbg'))wideLay();else render()},60)})}
+
+/* ---- card networks, and the variants each one has in India (Dec 2026), lowest first ---- */
+const NW={visa:['Visa',['Classic','Gold','Platinum','Signature','Infinite','Infinite Privilege','Infinite Private']],mc:['Mastercard',['Standard','Gold','Titanium','Platinum','World','World Elite']],rupay:['RuPay',['Classic','Platinum','Select','EKAA']],amex:['American Express',[]],diners:['Diners Club',[]]};
+/* me().net[card]=[network,variant]. Without one, a card whose name says it ("RuPay Platinum", "Diners Club Black") is taken at its word */
+const nwSet=id=>{const x=((me()||{}).net||{})[aoBase(id)];return x&&NW[x[0]]?x[0]:''};
+function nwOf(id){const b=aoBase(id),x=((me()||{}).net||{})[b];if(x)return NW[x[0]]?x:null;const c=cardById(b);if(!c)return null;const n=c.name||'',k=/rupay/i.test(n)||((me()||{}).rupay||{})[b]===true?'rupay':/american express|amex/i.test(c.bank+' '+n)?'amex':/diners/i.test(n)?'diners':/world elite|mastercard/i.test(n)?'mc':/\bvisa\b|\bsignature\b|\binfinite\b/i.test(n)?'visa':'';if(!k)return null;const v=[...NW[k][1]].reverse().find(t=>(' '+n+' ').toLowerCase().includes(' '+t.toLowerCase()+' '));return[k,v||'']}
+const nwTxt=x=>x?NW[x[0]][0]+(x[1]?' '+x[1]:''):'';
+const nwHit=id=>{const x=nwOf(id),[k,v]=String(S.dnet).split('|');return k==='none'?!x:!!x&&x[0]===k&&(!v||x[1]===v)};
+const nwFind=(q,id)=>{const t=nwTxt(nwOf(id)).toLowerCase();return q.length>1&&!!t&&t.split(' ').concat(t).some(w=>w.startsWith(q))};
+/* from the first digits of a full number. Only fills in what the person has not chosen */
+function nwBin(n){n=String(n||'').replace(/\D/g,'');const a=+n.slice(0,2),b=+n.slice(0,3),c=+n.slice(0,4);return a===34||a===37?'amex':a===36||a===38||a===39||(b>=300&&b<=305)||c===3095?'diners':n[0]==='4'?'visa':(a>=51&&a<=55)||(c>=2221&&c<=2720)?'mc':a===60||a===65||a===81||a===82||b===508||b===353||b===356?'rupay':''}
+function nwSee(id,n){const b=aoBase(id),k=nwBin(n),m=me();if(!k||!m||(m.net||{})[b])return;const o=nwOf(b);m.net=m.net||{};m.net[b]=[k,o&&o[0]===k?o[1]:'']}
+const nwRow=id=>{const x=nwOf(id);return `<div class="vtl vtnw"><div class="vtlt"><span>${x?`<b>${esc(nwTxt(x))}</b>`:'No network added'}</span><button type="button" class="bxpill sm" aria-label="${x?'Change':'Add'} the network of ${esc(cname(cardById(id)))}" onclick="nwOpen('${id}')">${x?'Edit':'Add network'}</button></div></div>`};
+const nwBtnIn=id=>{const x=nwOf(id);return `<span>${x?esc(nwTxt(x)):'Add network'}</span>${BXS('<path d="M9 6l6 6-6 6"/>',20)}`};
+const nwBtn=id=>`<button type="button" class="vkmk nwbt" data-nw="${esc(aoBase(id))}" aria-label="Card network" onclick="nwOpen('${aoBase(id)}')">${nwBtnIn(id)}</button>`;
+/* pick the network, then its variant */
+const NWT='<svg class="vkt" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',NWC='<svg class="nwch" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+function nwStepHTML(id,k){const x=nwOf(id),b=(js,t,on,go,cl='')=>`<button type="button" class="vko${on?' on':''}${cl}" onclick="${js}"${on?' aria-current="true"':''}><span>${esc(t)}</span>${go?(on?`<em>${esc((x&&x[1])||'')}</em>`:'')+NWC:NWT}</button>`;
+  if(!k)return Object.keys(NW).map(q=>b(NW[q][1].length?`nwGo('${id}','${q}')`:`nwSave('${id}','${q}','')`,NW[q][0],!!x&&x[0]===q,NW[q][1].length>0)).join('');
+  return NW[k][1].map(v=>b(`nwSave('${id}','${k}','${v}')`,v,!!x&&x[0]===k&&x[1]===v,0)).join('')+b(`nwSave('${id}','${k}','')`,'I’m not sure',!!x&&x[0]===k&&!x[1],0,' q')}
+const nwHead=(id,k)=>k?`<button type="button" class="popx popbk" aria-label="Back to networks" onclick="nwGo('${id}','')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><b id="nwt">${esc(NW[k][0])} variant</b>${popX("fxClose($('nwov'))")}`:`<b id="nwt" class="l">Card network</b>${popX("fxClose($('nwov'))")}`;
+function nwOpen(id){id=aoBase(id);const c=cardById(id);if(!c||$('nwov'))return;const d=document.createElement('div');d.className='popbg popmid';d.id='nwov';d.onclick=e=>{if(e.target===d)fxClose(d)};
+  d.innerHTML=`<div class="popbox nwbox" role="dialog" aria-modal="true" aria-labelledby="nwt"><div class="poph" id="nwh">${nwHead(id,'')}</div><p class="mu nwc">${esc(cname(c))}</p><div id="nwl"><div>${nwStepHTML(id,'')}</div></div></div>`;document.body.appendChild(d)}
+function nwGo(id,k){const l=$('nwl');if(!l)return;hap(0);const o=l.firstElementChild,h0=l.offsetHeight,E='cubic-bezier(.32,.72,0,1)',s=k?1:-1;$('nwh').innerHTML=nwHead(id,k);const n=document.createElement('div');n.innerHTML=nwStepHTML(id,k);l.querySelectorAll('.out').forEach(e=>e.remove());l.appendChild(n);const f=n.querySelector('.on')||n.querySelector('button');if(f)f.focus({preventScroll:true});
+  if(calm()||!l.animate){o.remove();return}o.classList.add('out');o.inert=true;const h1=n.offsetHeight;l.animate([{height:h0+'px'},{height:h1+'px'}],{duration:360,easing:E});o.animate([{transform:'none',opacity:1},{transform:`translateX(${-28*s}%)`,opacity:0}],{duration:260,easing:E,fill:'forwards'}).onfinish=()=>o.remove();n.animate([{transform:`translateX(${40*s}%)`,opacity:0},{transform:'none',opacity:1}],{duration:360,easing:E})}
+function nwSave(id,k,v){const m=me();if(!m||!NW[k])return;const was=nwOf(id);m.net=m.net||{};m.net[id]=[k,v];if(k==='rupay'){m.rupay=m.rupay||{};m.rupay[id]=true}else if(was&&was[0]==='rupay'&&m.rupay)m.rupay[id]=false;save();hap(1);
+  document.querySelectorAll('.nwbt').forEach(b=>{if(b.dataset.nw===id)b.innerHTML=nwBtnIn(id)});const d=$('nwov');if(d)fxClose(d);if(S.tab==='details'&&$('vkl')){if(S.dnet&&!vkAll().some(c=>nwHit(c.id)))S.dnet='';vkChips();const r=vtRow(id);if(S.dnet)dRefresh();else if(r)r.outerHTML=dRowHTML(cardById(id))}toast(nwTxt([k,v])+' saved.')}
+/* the filter: networks first, then the variants of the one that is picked */
+const nwVars=k=>{const L=vkAll().map(c=>nwOf(c.id)).filter(x=>x&&x[0]===k&&x[1]).map(x=>x[1]);return NW[k]?NW[k][1].filter(v=>L.includes(v)):[]};
+const nwCap=()=>{const[k,v]=String(S.dnet||'').split('|');return!k?'Network':k==='none'?'Not added':v||NW[k][0]};
+function nwOpts(cs){const N=cs.map(c=>nwOf(c.id)),n=f=>N.filter(f).length,p=String(S.dnet||'').split('|')[0],o=[['','All networks','',cs.length]];Object.keys(NW).forEach(k=>{const t=n(x=>x&&x[0]===k);if(!t)return;o.push([k,NW[k][0],'',t]);if(k===p)nwVars(k).forEach(v=>o.push([k+'|'+v,v,'',n(x=>x&&x[0]===k&&x[1]===v)]))});const z=n(x=>!x);if(z)o.push(['none','Not added','',z]);return o}
+function nwStep(k){S.dnet=k;hap(0);vkChips();dRefresh();VKM='net-';vkMenu('net');const L=[...document.querySelectorAll('#vkm .vko')].filter(b=>b.dataset.v.startsWith(k+'|'));if(!calm())L.forEach((b,i)=>b.animate([{opacity:0,height:'0px',minHeight:'0px',paddingTop:0,paddingBottom:0},{opacity:1}],{duration:300,delay:i*30,easing:'cubic-bezier(.32,.72,0,1)',fill:'backwards'}))}
 
 /* Picker's shop box: one search field. Tapping it lists recent shops, then all of them; typing narrows the list. */
 function sugHTML(){clearTimeout(SGT);const v=S.useOther?'':S.q.trim(),q=v.toLowerCase(),L=MERCH.filter(x=>x!=='Other').sort((a,b)=>a.localeCompare(b)),hit=L.find(x=>x.toLowerCase()===q),typed=q&&!hit;
@@ -7634,7 +7674,7 @@ async function saveDetails(id){const d=ED.cd||{},n=(d.n||'').replace(/\s/g,''),e
   if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(e))return err('Enter the expiry as MM/YY.','em'),false;
   if(c&&!/^\d{3,4}$/.test(c))return err('CVV must be 3 or 4 digits.','em'),false;
   if(!(window.crypto&&crypto.subtle))return err('Secure storage is not available in this browser, so nothing was saved.','em'),false;
-  try{const m=me();m.vault=m.vault||{};const v=await vlock(PW,{n,e,c});v.l4=n.slice(-4);m.vault[id]=v;save();ED.cd={n:'',e:'',c:'',pw:''};return true}catch(x){return err('Could not save the details. Try again.','em'),false}}
+  try{const m=me();m.vault=m.vault||{};const v=await vlock(PW,{n,e,c});v.l4=n.slice(-4);m.vault[id]=v;nwSee(id,n);save();ED.cd={n:'',e:'',c:'',pw:''};return true}catch(x){return err('Could not save the details. Try again.','em'),false}}
 function expFmt(i,e){let d=i.value.replace(/\D/g,'').slice(0,4);const del=e&&e.inputType&&e.inputType.startsWith('delete');if(d.length===1&&+d>1&&!del)d='0'+d;i.value=d.length>2||(d.length===2&&!del)?d.slice(0,2)+'/'+d.slice(2):d;return i.value}
 async function saveDet(){const pc=pvSave(),r=await saveDetails(ED.card.id);if(r===false)return;if(r===''&&!pc){err('Enter the card details or a point value first.','em');return}S.editId=null;ED=null;S.res=null;renderSide();render();toast(r===''?'Point value saved.':'Card details saved.')}
 function rmDet(id){const m=me();if(m.vault)delete m.vault[id];save();ED.cd={n:'',e:'',c:'',pw:''};renderSide();toast('Saved details removed.')}
@@ -8355,7 +8395,7 @@ function mainCards(){return aoUniqC(myCards())}
 function dRows(){let cs=mainCards();const q=(S.dq||'').trim().toLowerCase(),bk=S.dbank||'',so=S.dsort||'',la=c=>{const l=lim(c.id);return l?+l.a:null};
   if(so==='hi'||so==='lo')cs=[...cs].sort((a,b)=>{const x=la(a),y=la(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return so==='hi'?y-x:x-y});
   else if(so==='bank')cs=[...cs].sort((a,b)=>a.bank.localeCompare(b.bank)||a.name.localeCompare(b.name));
-  const L=vkAll(cs).filter(c=>{const h=vkWho(c);return(!S.dfav||vkIsFav(c.id))&&(!bk||c.bank===bk)&&(!S.dhold||(h&&h.k===S.dhold))&&(!q||fz(q,c.bank+' '+c.name)>=0||fz(q,c.name+' '+c.bank)>=0||!!(h&&h.n&&fz(q,h.n)>=0))}),P=vkL('pins').map(id=>L.find(c=>c.id===id)).filter(Boolean);return P.length?[...P,...L.filter(c=>!P.includes(c))]:L}
+  const L=vkAll(cs).filter(c=>{const h=vkWho(c);return(!S.dnet||nwHit(c.id))&&(!S.dfav||vkIsFav(c.id))&&(!bk||c.bank===bk)&&(!S.dhold||(h&&h.k===S.dhold))&&(!q||nwFind(q,c.id)||fz(q,c.bank+' '+c.name)>=0||fz(q,c.name+' '+c.bank)>=0||!!(h&&h.n&&fz(q,h.n)>=0))}),P=vkL('pins').map(id=>L.find(c=>c.id===id)).filter(Boolean);return P.length?[...P,...L.filter(c=>!P.includes(c))]:L}
 /* a small tilted 3D card picture with a soft glow in the card's colour, as in the spend list */
 const c3d=c=>`<div class="pp3d c3p${FACEIMG[c.id]&&FACEIMG[c.id].v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(c)}</div></div>`;
 /* last 4 digits next to a card's name when its details are saved */
@@ -8370,11 +8410,11 @@ const vkName=h=>h.k===vkMe()?'You':String(h.n||'Someone').trim().split(/\s+/)[0]
 function vkAll(cs){const out=[];(cs||mainCards()).forEach(c=>{out.push(c);(me().cards||[]).forEach(x=>{if(x!==c.id&&isAO(x)&&aoBase(x)===c.id){const a=cardById(x);if(a)out.push(a)}})});return out}
 function vkPeople(cs){const M=new Map();cs.forEach(c=>{const h=vkWho(c);if(!h)return;const e=M.get(h.k);if(e)e.c++;else M.set(h.k,{...h,c:1})});return[...M.values()].sort((a,b)=>(b.k===vkMe())-(a.k===vkMe())||b.c-a.c)}
 function vkBank(b){const[t0,c0]=BL[b]||[String(b),'#5b6b69'],x=bkO(b)||{},bc=BCOL[b]||c0,ini=x.s||String(t0).replace(/\b(BANK|CARD|CARDS|SMALL FINANCE|FINANCE)\b/gi,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()||String(b)[0];return `<span class="vkav" style="background:${x.l?'#fff':bc};color:${fg(bc)}" aria-hidden="true">${x.l?`<img src="${esc(x.l)}" alt="">`:esc(ini)}</span>`}
-const vkFilt=()=>!!(S.dhold||S.dbank||S.dfav||(S.dq||'').trim());
+const vkFilt=()=>!!(S.dhold||S.dnet||S.dbank||S.dfav||(S.dq||'').trim());
 /* name, holder, eye and limit under a card */
 function dRowHTML(c){const v=(me().vault||{})[c.id],ao=isAO(c.id),l=ao?null:lim(c.id),b=l&&vtBar(l),h=vkWho(c),on=S.cd&&S.cd.id===c.id&&S.cd.st==='show',nm=ao?(cardById(aoBase(c.id))||c).name:c.name,sub=[h?esc(vkName(h)):'',ao?'Add-on card':'',v?'•••• '+esc(v.l4):'No number'].filter(Boolean).join(' · ');
   return `<div class="vtr" data-id="${c.id}"><div class="vkh">${h?holdAv(h.u,h.n,'vkav'):''}<div class="vtx"><b>${vkNm(c)}</b><span>${sub}</span></div>${!ao&&ppOk(c)?`<button type="button" class="bxpill sm" onclick="ppOpen('${c.id}')">Pre-pay</button>`:''}${v?`<button type="button" class="vkeye${on?' on':''}" aria-pressed="${!!on}" aria-label="${on?'Hide':'Show'} the number of ${esc(cname(c))}" onclick="vkEye('${c.id}')">${on?EYEX:EYE}</button>`:`<button type="button" class="vkeye" aria-label="Add the number of ${esc(cname(c))}" onclick="addDet('${c.id}')">${BXI.plus}</button>`}</div>
-  ${ao?'':`<div class="vtl">${l?`<div class="vtlt"><span><b>${inr(b.left)}</b> left of ${inr(l.a)}</span><button type="button" class="bxpill sm" aria-expanded="false" onclick="dLim('${c.id}')">Edit</button></div>${b.html}`:`<div class="vtlt"><span>No limit added</span><button type="button" class="bxpill sm" aria-expanded="false" onclick="dLim('${c.id}')">Add limit</button></div>`}</div>
+  ${ao?'':nwRow(c.id)}${ao?'':`<div class="vtl">${l?`<div class="vtlt"><span><b>${inr(b.left)}</b> left of ${inr(l.a)}</span><button type="button" class="bxpill sm" aria-expanded="false" onclick="dLim('${c.id}')">Edit</button></div>${b.html}`:`<div class="vtlt"><span>No limit added</span><button type="button" class="bxpill sm" aria-expanded="false" onclick="dLim('${c.id}')">Add limit</button></div>`}</div>
   <div class="bxfold vte"><div><div class="bxin"><span aria-hidden="true">₹</span><input type="text" id="dl-${c.id}" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(l?l.a:''))}" placeholder="Credit limit" aria-label="Credit limit for ${esc(c.name)}" oninput="nf(this)" onkeydown="if(event.key==='Enter')dSave('${c.id}')"><button type="button" class="bxok" onclick="dSave('${c.id}')">Save</button></div></div></div>`}</div>`}
 /* the back of a card, with its number */
 function vkBack(c){const d=S.cd.d,r=(k,l,t)=>`<div><small>${l}</small><span><b>${esc(t)}</b>${CPB(k,l.toLowerCase())}</span></div>`;return `<div class="vkbt"><b>${esc(cname(cardById(aoBase(c.id))||c))}</b><small>Hides in <span id="cdt">${S.cd.left}</span>s</small></div>${r('n','Card number',fmtN(d.n))}<div class="vkbr">${r('e','Expiry',d.e)}${d.c?r('c','CVV',d.c):''}</div>`}
@@ -8410,22 +8450,22 @@ function vkEye(id){if(S.cd&&S.cd.id===id&&S.cd.st==='show')return hideCd();showC
 function vkCdFill(){document.querySelectorAll('.vke').forEach(e=>{const id=e.dataset.id,on=!!(S.cd&&S.cd.id===id&&S.cd.st==='show'&&S.pop!==id),q=e.querySelector('.vkq'),b=e.querySelector('.vkb2');if(on===q.classList.contains('fl'))return;if(on)b.innerHTML=vkBack(cardById(id));else setTimeout(()=>{if(!q.classList.contains('fl'))b.innerHTML=''},calm()?0:420);q.classList.toggle('fl',on);b.inert=!on;e.querySelector('.vkc').inert=on;const y=e.querySelector('.vkeye');if(y){y.classList.toggle('on',on);y.innerHTML=on?EYEX:EYE;y.setAttribute('aria-pressed',on);y.setAttribute('aria-label',(on?'Hide':'Show')+' the number of '+cname(cardById(id)))}})}
 /* search and filters: the cards that fit move into place */
 function dRefresh(){const l=$('vkl');if(!l)return;if(vkFilt())VKOP=true;vkMorph(()=>{const x=vkList();l.classList.toggle('st',!VKOP);l.style.setProperty('--h',vkH(x.top)+'px');l.innerHTML=x.html+'<i class="vksp" aria-hidden="true"></i>';$('vkn').innerHTML=vkNote(x.n)});vkLab();vkCdFill()}
-function vkClear(){S.dq='';S.dhold='';S.dbank='';S.dfav=false;const q=$('dq');if(q)q.value='';vkChips();dRefresh()}
+function vkClear(){S.dq='';S.dhold='';S.dnet='';S.dbank='';S.dfav=false;const q=$('dq');if(q)q.value='';vkChips();dRefresh()}
 /* ---- filter buttons and their menus ---- */
 const vkOrd=[['','Wallet order'],['hi','Highest limit'],['lo','Lowest limit'],['bank','Bank A to Z']],vkCap={'':'Order',hi:'Highest',lo:'Lowest',bank:'A to Z'};
 const VKU=BXS('<circle cx="12" cy="8" r="3.600"/><path d="M5 20c.600-3.800 3.300-5.800 7-5.800s6.400 2 7 5.800"/>'),VKT='<svg class="vkt" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
 function vkChipHTML(){const cs=vkAll(),P=vkPeople(cs),h=P.find(x=>x.k===S.dhold),bs=new Set(cs.map(c=>c.bank)),b=(k,ic,t,on)=>`<button type="button" class="vkb${on?' on':''}" data-k="${k}" aria-haspopup="listbox" aria-expanded="false" onclick="vkMenu('${k}')">${ic}<span>${esc(t)}</span>${BXI.down}</button>`;
-  return (P.length>1?b('hold',h?holdAv(h.u,h.n,'vkav'):'',h?vkName(h):'Holder',h):'')+(bs.size>1?b('bank',S.dbank?vkBank(S.dbank):'',S.dbank?bshort(S.dbank):'Bank',S.dbank):'')+(cs.length>1?b('sort','',vkCap[S.dsort||''],S.dsort):'')+(cs.some(c=>vkIsFav(c.id))?`<button type="button" class="vkb vkfo${S.dfav?' on':''}" aria-pressed="${!!S.dfav}" aria-label="Show favourites only" onclick="vkFavOnly()">${VPIC.star(21)}</button>`:'')}
+  return (P.length>1?b('hold',h?holdAv(h.u,h.n,'vkav'):'',h?vkName(h):'Holder',h):'')+(bs.size>1?b('bank',S.dbank?vkBank(S.dbank):'',S.dbank?bshort(S.dbank):'Bank',S.dbank):'')+(cs.some(c=>nwOf(c.id))?b('net','',nwCap(),S.dnet):'')+(cs.length>1?b('sort','',vkCap[S.dsort||''],S.dsort):'')+(cs.some(c=>vkIsFav(c.id))?`<button type="button" class="vkb vkfo${S.dfav?' on':''}" aria-pressed="${!!S.dfav}" aria-label="Show favourites only" onclick="vkFavOnly()">${VPIC.star(21)}</button>`:'')}
 function vkChips(){const e=$('vkbs');if(e)e.innerHTML=vkChipHTML()}
-const vkOf=k=>k==='hold'?'dhold':k==='bank'?'dbank':'dsort';
-function vkOpts(k){const cs=vkAll();if(k==='hold')return[['','Everyone',`<span class="vkav g" aria-hidden="true">${VKU}</span>`,cs.length],...vkPeople(cs).map(h=>[h.k,vkName(h),holdAv(h.u,h.n,'vkav'),h.c])];
+const vkOf=k=>k==='net'?'dnet':k==='hold'?'dhold':k==='bank'?'dbank':'dsort';
+function vkOpts(k){const cs=vkAll();if(k==='net')return nwOpts(cs);if(k==='hold')return[['','Everyone',`<span class="vkav g" aria-hidden="true">${VKU}</span>`,cs.length],...vkPeople(cs).map(h=>[h.k,vkName(h),holdAv(h.u,h.n,'vkav'),h.c])];
   if(k==='bank'){const n={};cs.forEach(c=>n[c.bank]=(n[c.bank]||0)+1);return[['','All banks',`<span class="vkav g" aria-hidden="true">${BXI.bank}</span>`,cs.length],...Object.keys(n).sort((a,b)=>a.localeCompare(b)).map(b=>[b,b,vkBank(b),n[b]])]}return vkOrd.map(([v,t])=>[v,t,'',''])}
 let VKM='';
 function vkShut(foc){const m=$('vkm'),k=VKM;VKM='';document.querySelectorAll('.vkb[aria-expanded=true]').forEach(b=>{b.setAttribute('aria-expanded',false);if(foc)b.focus({preventScroll:true})});if(!m||!k)return;m.classList.remove('open');setTimeout(()=>{if(!VKM)m.innerHTML=''},calm()?0:220)}
 function vkMenu(k){if(VKM===k)return vkShut();const was=VKM;vkShut();VKM=k;const m=$('vkm'),b=document.querySelector(`.vkb[data-k=${k}]`),cur=S[vkOf(k)]||'';b.setAttribute('aria-expanded',true);const br=b.getBoundingClientRect(),r=m.parentNode.getBoundingClientRect(),L=vkOpts(k);
-  m.style.setProperty('--ox',Math.round(br.left+br.width/2-r.left)+'px');m.style.top=Math.round(br.bottom-r.top+8)+'px';m.innerHTML=`<div role="listbox" aria-label="${k==='hold'?'Card holder':k==='bank'?'Bank':'Order'}">${L.map(([v,t,ic,n],i)=>`<button type="button" role="option" class="vko${v===cur?' on':''}" aria-selected="${v===cur}" data-v="${esc(v)}" style="--i:${Math.min(i,8)}" onclick="vkPick('${k}',this.dataset.v)">${ic}<span>${esc(t)}</span>${n!==''?`<em>${n}</em>`:''}${VKT}</button>`).join('')}</div>`;
-  if(was)m.classList.add('sw');else m.classList.remove('sw');m.offsetWidth;m.classList.add('open');const o=m.querySelector('.vko.on');if(o){o.focus({preventScroll:true});const x=m.firstElementChild;x.scrollTop=Math.max(0,o.offsetTop-x.clientHeight/2+26)}}
-function vkPick(k,v){S[vkOf(k)]=v;hap(0);vkShut(1);vkChips();dRefresh();const b=document.querySelector(`.vkb[data-k=${k}]`);if(b)b.focus({preventScroll:true})}
+  m.style.setProperty('--ox',Math.round(br.left+br.width/2-r.left)+'px');m.style.top=Math.round(br.bottom-r.top+8)+'px';m.innerHTML=`<div role="listbox" aria-label="${k==='net'?'Card network':k==='hold'?'Card holder':k==='bank'?'Bank':'Order'}">${L.map(([v,t,ic,n],i)=>`<button type="button" role="option" class="vko${v===cur?' on':''}" aria-selected="${v===cur}" data-v="${esc(v)}" style="--i:${Math.min(i,8)}" onclick="vkPick('${k}',this.dataset.v)">${ic}<span>${esc(t)}</span>${n!==''?`<em>${n}</em>`:''}${VKT}</button>`).join('')}</div>`;
+  if(was)m.classList.add('vksw');else m.classList.remove('vksw');m.offsetWidth;m.classList.add('open');const o=m.querySelector('.vko.on');if(o){o.focus({preventScroll:true});const x=m.firstElementChild;x.scrollTop=Math.max(0,o.offsetTop-x.clientHeight/2+26)}}
+function vkPick(k,v){if(k==='net'&&v&&S.dnet!==v&&!v.includes('|')&&nwVars(v).length)return nwStep(v);S[vkOf(k)]=v;hap(0);vkShut(1);vkChips();dRefresh();const b=document.querySelector(`.vkb[data-k=${k}]`);if(b)b.focus({preventScroll:true})}
 document.addEventListener('pointerdown',e=>{if(VKM&&!(e.target.closest&&e.target.closest('#vkm,.vkb')))vkShut()},{passive:true});
 document.addEventListener('keydown',e=>{if(!VKM)return;if(e.key==='Escape'){e.preventDefault();return vkShut(1)}if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;const L=[...document.querySelectorAll('#vkm .vko')],i=L.indexOf(document.activeElement);e.preventDefault();const n=L[Math.max(0,Math.min(L.length-1,i+(e.key==='ArrowDown'?1:-1)))];if(n)n.focus()});
 function vtRow(id){return document.querySelector(`.vtr[data-id="${id}"]`)}
@@ -8439,7 +8479,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.vtip'))document.que
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.vtip.open').forEach(x=>x.classList.remove('open'))});
 function detailsTab(){const cs=mainCards(),hd=bxHead('Your Card Vault.',cs.length?"this.setAttribute('aria-expanded',bxFold('vttip'))":'','About the Vault');
   if(!cs.length)return `<section class="pk2 vt">${hd}${bxEmpty(BXI.card,'No cards yet','Add the cards you own and they will be ready here.','Add cards',"S.side=true;S.sec='cards';renderSide()")}</section>`;
-  if(S.dbank&&!cs.some(c=>c.bank===S.dbank))S.dbank='';if(S.dfav&&!vkFavN())S.dfav=false;if(S.dhold&&!vkPeople(vkAll(cs)).some(h=>h.k===S.dhold))S.dhold='';VKM='';
+  if(S.dbank&&!cs.some(c=>c.bank===S.dbank))S.dbank='';if(S.dfav&&!vkFavN())S.dfav=false;if(S.dhold&&!vkPeople(vkAll(cs)).some(h=>h.k===S.dhold))S.dhold='';if(S.dnet&&!vkAll(cs).some(c=>nwHit(c.id)))S.dnet='';VKM='';
   const tip=`Your Vault keeps your card details safe and your cards ready for your next payment.${inFam()?` Cards in <b>${esc(famNm(FAM.family.name))}</b> are shared: anyone in the family can add and edit them. Card numbers stay on each person’s phone.`:' Card numbers stay encrypted on this phone.'} Press and hold a card to pin it to the top or mark it as a favourite.`;
   return `<section class="pk2 vt">${hd}<div class="bxfold" id="vttip"><div><p class="bxinfo">${tip}</p></div></div>
   <div class="pkbx vtbx"><div class="pkln pkl-s pkm" onclick="if(event.target===this)$('dq').focus()"><span class="pkci" aria-hidden="true">${PKI.mag}</span><input type="text" id="dq" value="${esc(S.dq||'')}" placeholder="Search your cards" aria-label="Search cards" autocomplete="off" oninput="S.dq=this.value;dRefresh()"><button type="button" class="pkclr" aria-label="Clear" onclick="S.dq='';$('dq').value='';dRefresh();$('dq').focus()">${BXI.x}</button></div></div>
@@ -8843,7 +8883,7 @@ function bkList(inp,all){const l=$('bkl');if(!l)return;const q=all?'':String(inp
 function bkPick(b){if(ED&&ED.card)ED.card.bank=b;const i=$('ebank');if(i)i.value=b;bkHide()}
 function bkHide(){const l=$('bkl');if(l)l.hidden=true}
 /* ---------- scan & pay with a RuPay credit card on UPI ---------- */
-const isRupay=c=>{if(!c)return false;const o=(me()||{}).rupay||{};if(c.id in o)return!!o[c.id];return /rupay/i.test(c.name+' '+(c.note||''))};
+const isRupay=c=>{if(!c)return false;const o=(me()||{}).rupay||{};if(c.id in o)return!!o[c.id];if(nwSet(c.id)==='rupay')return true;return /rupay/i.test(c.name+' '+(c.note||''))};
 function scanList(r,i){const cat=i&&okCat(i.cat)?i.cat:'Other',a=+S.scanAmt>0?+S.scanAmt:0,f={m:r.pn||'',c:cat,ch:'offline',mc:/^\d{4}$/.test(r.mc||'')&&r.mc!=='0000'?r.mc:''};
   return aoUniqC(myCards()).filter(c=>!(me().off||[]).includes(c.id)&&isRupay(c)).map(c=>{const x=score(c,f),u=upiRate(c);let r=+x.r||0,n=x.n;if(u.r!=null&&!x.x&&r>0){r=+u.r;n=rr(r)+'% on UPI'+(u.own?' (your setting)':'')}if(u.min>0&&a&&a<u.min){r=0;n='Earns nothing on UPI under '+inr2(u.min)}else if(u.min>0)n+=' · from '+inr2(u.min);return{c,r,n,v:a?earn(c,r,a).v:null}}).sort((p,q)=>q.r-p.r)}
 /* UPI reward rate for a RuPay card: your own setting, else the card's shared setting, else a built-in default; null means same as the card's normal rate */
