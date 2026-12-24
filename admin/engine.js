@@ -59,10 +59,11 @@ const RS={};`fooddel kitchen 40 12000;qcom 10 30000;grocer 5 80000;dairy 5 10000
  elec 10 2000000;mob 10 40000;net 40 60000;water 10 300000;lpg 100 25000;i_ott 9 9000;i_cab 10 30000;n_metro 5 8000;mov 40 25000;i_fuel 10 50000;air 150 4000000;train 10 150000;i_bus 8 80000;i_toll 10 60000;n_park 5 6000;gcoin 400 10000000;gbar 2000 100000000;phone 400 500000;lap 3000 1500000;tv 2500 2500000;appl 200 2000000;rentp 300 3000000;n_cafe 10 25000;fast 10 30000;n_food 30 30000;rest 20 300000;n_dairy 5 20000;n_veg 5 40000;n_veh 200 100000000;n_laund 15 25000;groc 5 150000;med 3 300000;n_gym 40 300000;i_hotel 80 4000000;n_cycle 500 2000000`.split(';').forEach(s=>{const v=W(s),hi=+v.pop(),lo=+v.pop();v.forEach(k=>RS[k]=[lo,hi])});
 function price(k,it,a){if(!(a>0))return 1;const r=(it&&(RS['i_'+it]||(!K[it]?RS[it]:null)))||(it?null:RS[k]);if(!r)return 1;const x=a>r[1]?a/r[1]:a<r[0]?r[0]/a:1;return x<=1?1:a<r[0]?(x>8?.45:.8):x<=2?.86:x<=6?.6:x<=15?.34:0}
 const put=(o,m,w)=>{if(w>0)o[m]=(o[m]||0)+w},sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
-const cls=m=>{const c=m[0]==='@'?m.slice(1):H.cat(m);return FOOD.includes(c)?'Dining':PLAIN.has(c)?'Other':c};
-let NOW=0;const HALF=12,mon=d=>/^\d{4}$/.test(d||'')?+d.slice(0,2)*12+ +d.slice(2):0,nowM=()=>{if(NOW)return NOW;const d=new Date();return(d.getFullYear()-2000)*12+d.getMonth()+1},ageOf=d=>mon(d)?Math.max(0,nowM()-mon(d)):0;
+const RAIL=new Set(['4011','4111','4112']),cls=m=>{if(RAIL.has(m))return'Rail';const c=m[0]==='@'?m.slice(1):H.cat(m);return FOOD.includes(c)?'Dining':PLAIN.has(c)?'Other':c};
+let NOW=0;const HALF=24,mon=d=>/^\d{4}$/.test(d||'')?+d.slice(0,2)*12+ +d.slice(2):0,nowM=()=>{if(NOW)return NOW;const d=new Date();return(d.getFullYear()-2000)*12+d.getMonth()+1},ageOf=d=>mon(d)?Math.max(0,nowM()-mon(d)):0;
 function rate(q){const o=weigh(q);if(o.l<5&&o.l>1&&!q.fresh){const f=weigh(Object.assign({},q,{fresh:1}));if(f.l>o.l||f.s-o.s>.12)o.old=1}return o}
 const ONL=W('fooddel kitchen qcom market epharm ott music appstore software cloud ads payapp dth isp power insurer ota giftcards fantasy games match jobs invest'),OFL=W('fuel parking liquor bar arcade');
+const OTAI=new Set(['air','hotel','pack','n_tour']);
 const NET=new Set(W('ott music appstore software cloud ads match jobs fantasy'));
 function weigh(q){const shop=q.m||'',it=q.it||'',x=B[shop]||{},io=it?H.item(it):null,ch=q.ch==='offline'?'store':'online',o={fit:3,k:'',alt:[],lb:'',kd:''};
   let parts=[],strong=0;const known=!!shop,nk=known?null:kinds(q.name||''),br=!!(nk&&nk.br);
@@ -78,7 +79,7 @@ function weigh(q){const shop=q.m||'',it=q.it||'',x=B[shop]||{},io=it?H.item(it):
   if(known&&q.pin&&cat&&!PLAIN.has(cat))put(M,Object.keys(M).filter(m=>m[0]!=='@'&&cls(m)===cls('@'+cat)).sort((a,b)=>M[b]-M[a])[0]||'@'+cat,1.6);
   if(!known&&!parts.length&&!E.length&&q.c)put(M,'@'+q.c,.5);
   let lam=0;const I={};let iw=0;
-  if(it&&io){const nat=String(io.mcc||'').match(/\d{4}/),nm=nat?nat[0]:'@'+io.c,ds=D_OF[it]||[],de=known?C.filter(e=>e[2]&&ds.includes(e[2])).map(e=>[e[0],e[1]*(e[3]&&e[3]!==ch?.3:1)]):[],oe=(q.own||[]).filter(e=>e[2]&&(e[2]===it||ds.includes(e[2])));
+  if(it&&io){const nat=String(io.mcc||'').match(/\d{4}/),nm=kd==='ota'&&OTAI.has(it)?z0.top:nat?nat[0]:'@'+io.c,ds=D_OF[it]||[],de=known?C.filter(e=>e[2]&&ds.includes(e[2])).map(e=>[e[0],e[1]*(e[3]&&e[3]!==ch?.3:1)]):[],oe=(q.own||[]).filter(e=>e[2]&&(e[2]===it||ds.includes(e[2])));
     const s=SEP[it]!=null?SEP[it]:.12;iw=s>=.6?1.5:.9;put(I,nm,iw);de.concat(oe).forEach(e=>{put(I,e[0],e[1]*1.25);iw+=e[1]});
     if(known||br){const k0=K[kd]||{mix:.5},z=x.o||q.mk==='one'?{mix:.15}:q.mk==='mix'?Object.assign({},k0,{mix:1}):k0,t=z.s||{};lam=t[it]!=null?t[it]:t['*']!=null?Math.max(t['*'],s):o.fit===3&&z.mix<1?s*z.mix*.5:s*z.mix;if(de.length||oe.length)lam=Math.max(lam,s>=.5?.92:.82)}
     else lam=parts.length&&nk.s>=2?(o.fit>=2?(parts.length>1?.55:.35):.2):.95;
