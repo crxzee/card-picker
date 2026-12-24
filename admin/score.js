@@ -387,7 +387,7 @@ function score0(card,f){
   const B=f.ch==='online'?(card.baseOn??card.base):(card.baseOff??card.base);
   if(low)return low;if(best&&best.r>=B)return best;
   if(cz&&!e.z.includes(xc))return{r:0,n:bkAs((mccSh(String(f.mc))||'these shops').toLowerCase(),false,0),x:true};if(ex){const o=nx&&!e.z.includes(xc)||cz?0:+e.o[xc]||0;return o>0?{r:o,n:bkSay(card,f,xc,o),...((e.oc||{})[xc]||{})}:{r:0,n:nx&&!e.z.includes(xc)?bkAs(nx,nx==='online gaming',0):bkSay(card,f,xc,0),x:true}}
-  return{r:B,n:B>0?'Base rewards on any spend':'Rewards only on this card’s own offers',bs:1,...(card.bc&&+card.bc.v>0&&B>0?{cp:+card.bc.v,cr:card.bc.cr||'m',ca:0,kc:'base'}:{})};
+  return{r:B,n:B>0?(card.baseOn!=null&&card.baseOff!=null&&+card.baseOn!==+card.baseOff?(f.ch==='offline'?'Its usual rate in shops':'Its usual rate online'):'Its usual rate on everyday spends'):'Rewards only on this card’s own offers',bs:1,...(card.bc&&+card.bc.v>0&&B>0?{cp:+card.bc.v,cr:card.bc.cr||'m',ca:0,kc:'base'}:{})};
 }
 const CAPW={month:'monthly',year:'yearly',txn:'per-transaction',m:'monthly',q:'quarterly',y:'yearly',t:'per purchase'};
 const pval=c=>{const B=c.base||c.baseOff||c.baseOn||0;return c.pts&&+c.per>0&&B>0?B/100*c.per/c.pts:0};
@@ -498,7 +498,7 @@ const NXW=[[/railway|\brail\b/,'4011 4112','train tickets'],[/\bbus\b/,'4131','b
 const NXM=new Map();
 function nxRead(c){const t=String(c.note||'');let e=NXM.get(c.id);if(e&&e.t===t)return e.m;const m=new Map();
   const put=p=>NXW.forEach(([re,cd,w])=>{if(re.test(p))cd.split(' ').forEach(x=>{if(!m.has(x))m.set(x,w)})});
-  t.split(/(?<=[a-z0-9%)])\.\s+(?=[A-Z₹0-9])/).forEach(s=>{const dt=s.match(/^(?:From|Since) (\d{1,2} [A-Z][a-z]{2} \d{4}),? /);if(dt){if(!(Date.parse(dt[1])<=Date.now()))return;s=s.slice(dt[0].length)}
+  t.split(/(?<=[A-Za-z0-9%)’”\"])\.\s+(?=[(A-Z₹0-9“\"])/).forEach(s=>{const dt=s.match(/^(?:From|Since) (\d{1,2} [A-Z][a-z]{2} \d{4}),? /);if(dt){if(!(Date.parse(dt[1])<=Date.now()))return;s=s.slice(dt[0].length)}
     s.split(/;\s*|, and (?=[^,;]* earns? nothing)/).forEach(q=>{const a=q.match(/^(?:Nothing|No (?:reward )?(?:points|cashback|rewards|miles|BluChips|credits)) on (.+)$/i),b=a?null:q.match(/^(.+?)(?: also)? earns? nothing\b/i),l=a?a[1]:b&&!/₹|above|under|over|below|spends? (?:of|up)/i.test(b[1])?b[1]:'';if(!l)return;
       const br=!a&&l.match(/spends \(([^)]+)\)$/);(br?br[1]:l.replace(/\([^)]*\)/g,'')).split(/,| and | or /).map(x=>x.trim().toLowerCase().replace(/ spends?$/,'').replace(/\.$/,'')).filter(Boolean).forEach(p=>{if(!/^other government payments?$/.test(p)&&(p.split(' ').length>5||/third-party|outside|other |through|not covered/.test(p)))return;put(p)})})});
   NXM.set(c.id,{t,m});return m}
