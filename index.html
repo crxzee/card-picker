@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=412</script>
+<script>window.PIKA_V=413</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -6499,6 +6499,7 @@ let SH={on:false,admin:false,db:null,pushing:false,pend:null,parts:'',stale:''};
 const canEd=c=>!!c.own||!SH.on||SH.admin;
 function toast(t){const d=document.createElement('div');d.textContent=t;if(/(saved|copied|added|updated|done|paid|turned on|restored|deleted|removed|sent)\b/i.test(t)&&!/could not|not /i.test(t)){d.className='tok';d.insertAdjacentHTML('afterbegin','<span class="tokc" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>')}d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);'+(document.querySelector('.popbg.popmid')?'top:calc(16px + env(safe-area-inset-top,0px))':'bottom:calc(108px + env(safe-area-inset-bottom,0px))')+';background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:80;font-size:14px'+(calm()?'':';animation:toastk 3.2s ease both');document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 const GONE=['kmyntra']; /* discontinued cards, removed everywhere */
+let OWNE=0;
 function applyCat(x){
   const mine=CARDS.filter(c=>c.own),ow={};mine.forEach(c=>{if(EXCL[c.id])ow[c.id]=EXCL[c.id]});
   CARDS.splice(0,CARDS.length,...x.cards.filter(c=>!GONE.includes(c.id)),...mine);(S.members||[]).forEach(m=>{if(m.cards)m.cards=m.cards.filter(id=>!GONE.includes(aoBase(id)))});Object.keys(EXCL).forEach(k=>delete EXCL[k]);Object.assign(EXCL,x.excl||{},ow);
@@ -6512,7 +6513,7 @@ function applyCat(x){
   if(Array.isArray(x.sparks))SPARKS=x.sparks;if(Array.isArray(x.notes))NOTES=x.notes;if(x.pusht&&typeof x.pusht==='object')PUSHT=x.pusht;
   if(x.rpdb&&x.rpdb.ok)RPDB={ok:x.rpdb.ok||{},no:x.rpdb.no||{}};
   SHU=x.logos&&typeof x.logos==='object'?x.logos:{};
-  try{applyOwner(x)}catch(e){console.error('owner lists',e)}bankNorm();try{applyArt(x.art)}catch(e){}saveDB()}
+  try{applyOwner(x);OWNE=0}catch(e){OWNE=1;console.error('owner lists',e)}bankNorm();try{applyArt(x.art)}catch(e){}saveDB()}
 function applyShared(d){try{const x=JSON.parse(d.json);if(x&&Array.isArray(x.cards))applyCat(x)}catch(e){}}
 /* One database document can hold 256 KB, so the catalog is split: "main" holds the lists and names its parts; each part holds some cards. */
 function applyCatalog(docs){try{const m=docs.main;if(!m)return;if(!Array.isArray(m.parts))return applyShared(m);
@@ -6550,10 +6551,10 @@ async function pushShared(){if(!SH.db||!SH.admin)return false;
    The last copy is kept on the phone, so the app opens at once and works offline; catalog.json is the fallback. */
 let CATREV=0,CATAT=0;
 async function catSync(){if(!ON)return false;CATAT=Date.now();bookSync();const u=PIKA_SUPA.url+'/rest/v1/app_catalog?id=eq.1&select=',h={apikey:PIKA_SUPA.key},get=async q=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u+q,{headers:h,signal:c.signal,cache:'no-store'});return r.ok?(await r.json())[0]:null}finally{clearTimeout(t)}};
-  try{const a=await get('rev');if(!a)return false;if(a.rev===CATREV)return true;const b=await get('rev,data');if(!b||!b.data||!Array.isArray(b.data.cards))return false;applyCat(b.data);CATREV=b.rev;try{localStorage.setItem('pika_cat',JSON.stringify({rev:b.rev,data:b.data}))}catch(e){}
+  try{const a=await get('rev');if(!a)return false;if(a.rev===CATREV)return true;const b=await get('rev,data');if(!b||!b.data||!Array.isArray(b.data.cards))return false;applyCat(b.data);CATREV=OWNE?0:b.rev;try{localStorage.setItem('pika_cat',JSON.stringify({rev:b.rev,data:b.data}))}catch(e){}
     /* never redraw under someone's fingers: the new content is used from the next screen */
     const el=document.activeElement;if(!(el&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))&&!S.res&&!document.querySelector('.popbox'))render();return true}catch(e){return false}}
-async function catBoot(){let has=0;try{const c=JSON.parse(localStorage.getItem('pika_cat')||'null');if(c&&c.data&&Array.isArray(c.data.cards)){applyCat(c.data);CATREV=c.rev;has=1;render()}}catch(e){}
+async function catBoot(){let has=0;try{const c=JSON.parse(localStorage.getItem('pika_cat')||'null');if(c&&c.data&&Array.isArray(c.data.cards)){applyCat(c.data);CATREV=OWNE?0:c.rev;has=1;render()}}catch(e){}
   if(await catSync()||has)return;try{const r=await fetch('catalog.json',{cache:'no-cache'});if(r.ok){applyCatalog(await r.json());render()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ON&&!window.claude&&Date.now()-CATAT>15e3)catSync()});
 setInterval(()=>{if(!document.hidden&&ON&&!window.claude&&navigator.onLine!==false&&Date.now()-CATAT>55e3)catSync()},2e4);
@@ -9364,7 +9365,7 @@ async function camToggle(){if(CAMS){stopCam();return}
   let pd=0,pz=1;v.ontouchstart=e=>{if(e.touches.length===2){pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pz=CZ.z}};
   v.ontouchmove=e=>{if(e.touches.length===2&&pd){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoomSet(pz*d/pd)}};v.ontouchend=()=>{pd=0}}
 bankNorm();if(ON){S.auth=false;S.members=[];S.hist=[];S.sbst='load';if(document.readyState==='complete')setTimeout(sbBoot,0);else addEventListener('load',()=>sbBoot())}render();
-initShared();
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>initShared());else initShared();
 </script><script>(function(){const vv=window.visualViewport,R=document.documentElement,TALL=130;
 /* While someone types, the bottom bar steps aside. A keyboard takes far more room than a browser's toolbar (TALL), so the two are told apart by height. */
 const touch=()=>navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches,
