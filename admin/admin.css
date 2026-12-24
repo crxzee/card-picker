@@ -93,3 +93,4 @@ input[type=range]{width:100%;accent-color:var(--ac);height:32px;margin:0}
 
 /* popular cards */
 .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 16px;align-items:start;margin-bottom:16px}.pg h2{margin:0 0 12px}.pr{min-height:90px}.pb{display:block;height:4px;border-radius:2px;background:var(--ln);margin-top:8px;overflow:hidden}.pb i{display:block;height:100%;border-radius:2px;background:var(--ac);transition:width .5s cubic-bezier(.2,.8,.2,1)}@media(prefers-reduced-motion:reduce){.pb i{transition:none}}
+@media(max-width:600px){.scr{flex-wrap:wrap}.scr>.b.t{order:3;flex:0 0 calc(100% - 52px);margin-left:52px}}

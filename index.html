@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=405</script>
+<script>window.PIKA_V=406</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -7195,6 +7195,14 @@ function tvRun(b,cb){const p=b.querySelector('.tvpl'),r=b.getBoundingClientRect(
   const a=p.animate([{transform:'none',easing:'cubic-bezier(.4,0,.2,1)'},{transform:`translateX(${x0}px) rotate(45deg)`,offset:.36,easing:'cubic-bezier(.55,.02,.95,.62)'},{transform:`translateX(${x1}px) rotate(39deg)`}],{duration:D,fill:'forwards'});
   let done=0;const end=()=>{if(done)return;done=1;const z=b.isConnected?b.getBoundingClientRect():r;cb();if(S.tab==='travel')tvTake(z.right-34,z.top+z.height/2)};a.onfinish=a.oncancel=end;setTimeout(end,D+120)}
 
+/* scanned shops: kept on the phone until they get through, then removed from it */
+const QSK='pika_qs';let QSB=0,QSL='',QSLT=0;
+function qsGet(){try{const q=JSON.parse(localStorage.getItem(QSK)||'[]');return Array.isArray(q)?q:[]}catch(e){return[]}}
+function qsSet(q){try{localStorage.setItem(QSK,JSON.stringify(q.slice(-100)))}catch(e){}}
+function qrSend(r){if(!ON||!r||r.kind!=='upi'||!/^[^@\s]+@[^@\s]+$/.test(r.pa||'')||!/^\d{4}$/.test(r.mc||'')||r.mc==='0000')return;const k=r.pa.toLowerCase()+r.mc;if(k===QSL&&Date.now()-QSLT<60000)return;QSL=k;QSLT=Date.now();qsSet([...qsGet(),{pa:r.pa,n:r.pn||'',mc:r.mc}]);qrFlush()}
+async function qrFlush(){if(QSB||!SB||!SBU)return;QSB=1;try{for(let q=qsGet();q.length;q=qsGet()){const x=q[0]||{},{error}=await SB.rpc('qr_seen',{p_pa:x.pa,p_pn:x.n,p_mc:x.mc});if(error&&(!error.code||/^PGRST[03]0/.test(error.code)))break;qsSet(qsGet().slice(1))}}catch(e){}QSB=0}
+addEventListener('online',()=>qrFlush());document.addEventListener('visibilitychange',()=>{if(!document.hidden)qrFlush()});setTimeout(()=>qrFlush(),9000);
+
 /* Picker's shop box: one search field. Tapping it lists recent shops, then all of them; typing narrows the list. */
 function sugHTML(){clearTimeout(SGT);const v=S.useOther?'':S.q.trim(),q=v.toLowerCase(),L=MERCH.filter(x=>x!=='Other').sort((a,b)=>a.localeCompare(b)),hit=L.find(x=>x.toLowerCase()===q),typed=q&&!hit;
   const row=x=>`<button type="button" role="option" class="stfo${x===hit?' on':''}" aria-selected="${x===hit}" data-m="${esc(x)}" onclick="pickM(this.dataset.m)">${shLogo(x)}<span class="stfn">${esc(x)}</span>${SPTK}</button>`;
@@ -8979,7 +8987,7 @@ const FAQ=[
   ['Are the rewards shown exact?','They’re close estimates based on each bank’s published rates. Banks change their terms and some have caps or special rules, so always check your bank’s terms for big purchases. If a rate looks wrong, tell us below.'],
   ['Can I change a card’s reward rates?','Yes. Menu → Cards, then tap the gear next to the card. You can set its rates, limits, exclusions and its rate on UPI.']]],
  ['Scan QR and UPI',[
-  ['What happens when I scan a QR?','The QR is read on your phone. PiKa shows the shop’s name, its category and the amount if the QR has one, then lists your best cards. Lite shows just the basics; Pro shows the UPI ID, MCC and business type.'],
+  ['What happens when I scan a QR?','The QR is read on your phone. PiKa shows the shop’s name, its category and the amount if the QR has one, then lists your best cards. Lite shows just the basics; Pro shows the UPI ID, MCC and business type. If the QR has an MCC, the shop’s name, UPI ID and MCC are added to PiKa’s shop list, which helps everyone get better picks. Who scanned it and the amount are never saved there.'],
   ['What’s the difference between Swipe / Tap CC and UPI CC?','Swipe / Tap CC is for paying with your card at the shop’s card machine. It shows all your cards at their normal rates. UPI CC is for paying by scanning the QR with a RuPay credit card linked to a UPI app. It shows only your RuPay cards, at their UPI rates.'],
   ['Which should I use?','Pay by card whenever there’s a card machine, because cards usually earn the most that way. If there’s no machine, pay with your best RuPay credit card on UPI.'],
   ['Why are only RuPay cards shown on UPI?','In India, only RuPay credit cards can be linked to UPI apps. Visa, Mastercard and Amex cards can’t be used to pay a QR.'],
@@ -9233,7 +9241,7 @@ function scanRes0(r){
    :has?`<button type="button" class="btn scgo2" onclick="scanUse()">Find best card for this</button>`:'')}
 /* only the cards change when the amount or the way to pay changes */
 function scList(an){const e=$('scls'),r=S.scan;if(!e||!r)return;e.innerHTML=scanCards(r,scInfo(r).i);swInit();if(an)bxStag('#scls>.res,#scls>.swp,#scls>.pkrw')}
-function qrDone(t){const r=parseUpi(t);if(r&&r.kind!=='other'){S.lockT=Date.now();lockFx()}else hap();S.scan=r;S.scanMsg='';S.scSel=0;S.scanAmt=r&&+r.am>0?String(r.am):'';const e=$('scres');if(e){e.innerHTML=scanRes();swInit();scGot(1);bxStag('#scres>.pkrc,#scres>.bxl,#scres>.scbx,#scls>*,#scres>.btn',1)}const m=$('scm');if(m)m.textContent='';window.scrollTo({top:0,behavior:calm()?'auto':'smooth'})}
+function qrDone(t,cam){const r=parseUpi(t);if(cam)qrSend(r);if(r&&r.kind!=='other'){S.lockT=Date.now();lockFx()}else hap();S.scan=r;S.scanMsg='';S.scSel=0;S.scanAmt=r&&+r.am>0?String(r.am):'';const e=$('scres');if(e){e.innerHTML=scanRes();swInit();scGot(1);bxStag('#scres>.pkrc,#scres>.bxl,#scres>.scbx,#scls>*,#scres>.btn',1)}const m=$('scm');if(m)m.textContent='';window.scrollTo({top:0,behavior:calm()?'auto':'smooth'})}
 function qrText(){const v=($('qrt')||{}).value;if(!v||!v.trim()){err('Paste a UPI link or type a 4-digit MCC.','scm');return}stopCam();qrDone(v)}
 function scanUse(){const r=S.scan;if(!r||!r.mc)return;const i=mccInfo(r.mc),cat=CATS.includes(i.cat)?i.cat:'Other';
   stopCam();S.useOther=true;S.q='Other';S.other={n:(r.pn||'UPI merchant').slice(0,60),c:cat,mcc:r.mc,src:r.kind==='mcc'?'typed':'qr'};S.form.ch='offline';if(+r.am>0)S.amt=String(r.am);S.tab='pick';S.res=null;S.note='';render();go()}
@@ -9256,7 +9264,7 @@ async function decodeCanvas(cv){
 async function qrFile(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)return;stopCam();err('Reading the photo…','scm');
   try{const bmp=await createImageBitmap(f);let found=null;
     for(const w of [2000,1280,800,500]){const sc=Math.min(1,w/Math.max(bmp.width,bmp.height)),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*sc);cv.height=Math.round(bmp.height*sc);cv.getContext('2d',{willReadFrequently:true}).drawImage(bmp,0,0,cv.width,cv.height);found=await decodeCanvas(cv);if(found)break}
-    if(found)qrDone(found);else err(LIBFAIL&&!('BarcodeDetector' in window)?'This browser can’t read QR codes here: the scanner library failed to load. Paste the UPI link instead, or scan with your phone’s camera app and paste what it shows.':'No QR code found in that photo. Try again with the code filling the frame, or paste the link instead.','scm')}
+    if(found)qrDone(found,1);else err(LIBFAIL&&!('BarcodeDetector' in window)?'This browser can’t read QR codes here: the scanner library failed to load. Paste the UPI link instead, or scan with your phone’s camera app and paste what it shows.':'No QR code found in that photo. Try again with the code filling the frame, or paste the link instead.','scm')}
   catch(e){err('Could not read that image. Try another photo or paste the link.','scm')}}
 let CAMS=null,CAMT=null,CAMB=false,CZ={z:1,hw:false,min:1,max:4,step:.1},CTRY=0;
 function stopCam(){if(CAMT){clearInterval(CAMT);CAMT=null}if(CAMS){CAMS.getTracks().forEach(t=>t.stop());CAMS=null}const v=$('cam');if(v){v.srcObject=null;v.style.display='none';v.style.transform=''}{const dm=$('scdemo');if(dm)dm.classList.remove('camon')}const zw=$('zoomw');if(zw)zw.hidden=true;const b=$('camb');if(b)b.textContent='Scan with camera'}
@@ -9279,7 +9287,7 @@ async function camToggle(){if(CAMS){stopCam();return}
     let sw=W/dz,sh=H/dz;if(mode===1){const m=Math.min(sw,sh)*.7;sw=m;sh=m}
     const sx=(W-sw)/2,sy=(H-sh)/2,lim=mode===2?900:1600,sc=Math.min(mode===1?2:1.5,lim/Math.max(sw,sh));
     cv.width=Math.round(sw*sc);cv.height=Math.round(sh*sc);ctx.imageSmoothingEnabled=sc<1;ctx.drawImage(v,sx,sy,sw,sh,0,0,cv.width,cv.height);
-    const t=await decodeCanvas(cv);if(t){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}stopCam();qrDone(t)}}finally{CAMB=false}},260);
+    const t=await decodeCanvas(cv);if(t){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}stopCam();qrDone(t,1)}}finally{CAMB=false}},260);
   /* pinch to zoom on the camera view */
   let pd=0,pz=1;v.ontouchstart=e=>{if(e.touches.length===2){pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pz=CZ.z}};
   v.ontouchmove=e=>{if(e.touches.length===2&&pd){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoomSet(pz*d/pd)}};v.ontouchend=()=>{pd=0}}
