@@ -185,4 +185,9 @@ async function start(){const back=/[?&](code|error)=/.test(location.search),{dat
   $('app').innerHTML='<p class="boot">Loading your app’s content…</p>';
   const [c,d,r]=await Promise.all([sb.from('app_catalog').select('data,rev,published_at').eq('id',1).maybeSingle(),sb.from('app_draft').select('data,base_rev').eq('id',1).maybeSingle(),fetch('ref.json?v=406').then(x=>x.json()).catch(()=>null)]);
   if(!c.data||!r)return login('Couldn’t load the content. Try again.');R=r;P=norm(c.data.data);REV=c.data.rev;PUBAT=c.data.published_at;D=d.data&&d.data.base_rev===REV?norm(d.data.data):clone(P);sb.rpc('admin_overview').then(({data})=>{if(data){OV=data;if(V.s==='home')draw(1)}});draw()}
-start();
+/* start once every file of the page is in, even on a slow line */
+document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start();
+/* a tab left open picks up a newer admin by itself. Unpublished work is already saved as a draft, but wait until it's published or discarded */
+const ADMV=+((document.querySelector('script[src*="admin.js?v="]')||{src:''}).src.match(/v=(\d+)/)||[])[1]||0;let ADMT=Date.now();
+async function admFresh(){if(document.hidden||!ADMV||Date.now()-ADMT<6e4)return;ADMT=Date.now();try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+((await r.text()).match(/admin\.js\?v=(\d+)/)||[])[1]||0;if(v<=ADMV)return;const a=document.activeElement;if((D&&Object.keys(diff()).length)||document.querySelector('dialog[open]')||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return toast('The admin was updated. Refresh this page when you’re done.');location.reload()}catch(e){}}
+document.addEventListener('visibilitychange',admFresh);setInterval(admFresh,3e5);
