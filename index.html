@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=443</script>
+<script>window.PIKA_V=444</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -2443,8 +2443,7 @@ html.wide .hspend:has(.mdr){display:grid;grid-template-columns:minmax(0,1fr) min
 html.wide .hspend>.mdz{grid-column:1;grid-row:1/span 6;align-self:center}html.wide .hspend>.mdr,html.wide .hspend>.hmore{grid-column:2;margin-left:0;margin-right:0}html.wide .hspend>.mdr{padding-left:0;padding-right:0}
 html.wide .hspend:has(.mdr~.mdr~.mdr~.mdr)>.mdz,html.wide .hspend:has(.mdr~.mdr~.mdr~.mdr)>.hmore{grid-column:1/-1;grid-row:auto}html.wide .hspend:has(.mdr~.mdr~.mdr~.mdr)>.mdr{grid-column:auto}html.wide .hspend:has(.mdr~.mdr~.mdr~.mdr)>.mdr::before{left:0}
 /* the vault: search beside the filters, two stacks, then cards two by two */
-html.wide .vkl{max-width:none}html.wide .vkl{--cw:calc(50% - 12px)}@media (max-height:759px){html.wide .vkl{--cw:min(296px,calc(50% - 12px))}}
-html.wide .vkl.st .vke{width:var(--cw);left:calc((50% - 12px - var(--cw))/2 + var(--x,0)*(50% + 12px))}html.wide .vkl.st .vksp{width:var(--cw)}
+html.wide .vkl{max-width:none}
 html.wide .vkl:not(.st) .vkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px;align-items:start}
 html.wide .vkl:not(.st) .vkgh{grid-column:1/-1;margin:0}html.wide .vkl:not(.st) .vke{margin:0}
 /* Picker and Travel: the question on the left, your cards on the right */
@@ -4007,10 +4006,8 @@ button.pkcf:active{background:color-mix(in srgb,var(--tx) 5%,transparent)}
 @media (prefers-reduced-motion:no-preference){.vkm.open .vko{animation:vkoi .34s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*22ms)}@keyframes vkoi{from{opacity:0;transform:translateY(-8px)}}}
 /* ---- the cards: stacked (.st), or spread out bank by bank ---- */
 .vkl{position:relative;isolation:isolate;width:100%;max-width:440px;margin:16px auto 0;overflow-anchor:none}
-.vksp{display:none}.vkl.st{display:flow-root}.vkl.st .vksp{display:block;aspect-ratio:1.586;margin-top:var(--h,0)}
-.vke{position:relative;z-index:var(--z,1);margin:0;padding:12px 12px 16px;border:1px solid var(--ln);border-radius:28px;background:var(--sf)}.vke+.vke{margin-top:12px}.vkg+.vkg{margin-top:40px}
-.vkl.st .vkg{margin:0}.vkl.st .vke{position:absolute;left:0;top:0;width:100%;margin:0;padding:0;border:0;border-radius:0;background:none;transform:translateY(var(--y,0)) scale(var(--s,1));transform-origin:50% 0}.vkl.st .hid{pointer-events:none}.vkl.st .hid .vkx{opacity:0}
-.vkl.st :is(.vkgh,.vtr){display:none}.vkg{display:block}
+.vke{position:relative;z-index:var(--z,1);margin:0 0 14px}.vkg+.vkg{margin-top:40px}
+.vkg{display:block}
 .vkgh{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:0 0 16px;border-bottom:1px solid var(--ln2,var(--ln));font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em}.vkgh .vkav{width:44px;height:44px;font-size:16px;letter-spacing:0}.vkgh span:not(.vkav){flex:1;min-width:0;overflow-wrap:anywhere}.vkgh em{font-style:normal;font-size:15px;font-weight:500;letter-spacing:0;color:var(--mu)}
 .vkx{perspective:1400px;will-change:transform}.vkq{position:relative;aspect-ratio:1.586;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.3,.9,.3,1)}.vkq.fl{transform:rotateY(180deg)}
 .vkc,.vkb2{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:5.2%/8.3%;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
@@ -4036,13 +4033,13 @@ button.pkcf:active{background:color-mix(in srgb,var(--tx) 5%,transparent)}
 @media (max-width:345px){.vkh{gap:9px}.vkh>.vkav{width:32px;height:32px}.vtx b{font-size:16.5px}}
 @media (prefers-reduced-motion:reduce){.vkq,.vkm,.vkb,.vkb>svg,.vkeye{transition:none!important}}
 @media (prefers-reduced-motion:no-preference){
-#app.tabin .vkl.st .vkx{animation:vkin .56s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(60ms + min(var(--i,0),8)*38ms)}@keyframes vkin{from{opacity:0;transform:translateY(90px) scale(.94)}}
+#app.tabin .vkl.st{animation:vkin .56s cubic-bezier(.2,.8,.2,1) backwards}@keyframes vkin{from{opacity:0;transform:translateY(60px)}}
 .vkl.go :is(.vtr,.vkgh){animation:vkd .42s ease .22s backwards}@keyframes vkd{from{opacity:0;transform:translateY(10px)}}}
 @media (max-width:345px){.vkb2{padding:12px 14px}.vkb2>div:nth-child(2) b{font-size:17px;letter-spacing:0}.vkb2 span>b{font-size:17px}.vkb2 .cpy{width:34px;height:34px}.vkbr{gap:18px}}
 
 .vkl:not(.st){margin-top:24px}
 .pinbt{display:flex;justify-content:center;gap:8px}
-@media (max-width:345px){.vkgh{font-size:24px}.vkgh .vkav{width:38px;height:38px}.vke{padding:10px 10px 14px;border-radius:26px}}
+@media (max-width:345px){.vkgh{font-size:24px}.vkgh .vkav{width:38px;height:38px}.vkbx{padding:10px 10px 14px;border-radius:26px}}
 #pshb:empty{display:none}
 /* add card number */
 .dnh{display:flex;align-items:center;gap:12px;margin:0 0 12px}.dnh b{font-size:18px;font-weight:700}.dnart{position:relative;flex:none;width:76px;aspect-ratio:1.586;border-radius:7px;overflow:hidden}.dnart>svg{display:block;position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0!important}
@@ -4680,7 +4677,7 @@ html:root:root[data-theme=dark] :is(.payfc,.payfc.land,.payghost) .pp3di.adimg-i
 html:root:root[data-theme=dark] :is(.res,.res.sel,.res.tvr.sel,.pkrow,.tvr,.adres) .pp3di.adimg-in{box-shadow:-12px 20px 30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)!important}
 .obcd.big{box-shadow:0 26px 50px rgba(0,0,0,.45)}
 /* ================= 442: the Vault's pack ================= */
-.vkw.on>.vkp{position:sticky}.vkfl{display:block}.vkl.st .vke{will-change:transform}
+.vkw.on>.vkp{position:sticky}.vkfl{display:block}
 .vkfly{position:fixed;z-index:70;overflow:hidden;border-radius:5.2%/8.3%;pointer-events:none;will-change:transform;box-shadow:0 26px 60px -18px rgba(0,0,0,.75)}.vkfly::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}.vkfly.v .vkf{inset:auto;left:50%;top:50%;width:63.05%;height:auto;aspect-ratio:1/1.586;transform:translate(-50%,-50%) rotate(-90deg)}
 @media (max-width:430px) and (max-height:700px){.vt>.pkhd{margin-bottom:16px}.vksr .pkln{min-height:60px}.vkdv{margin-top:14px}.vkdv~div .vkl.st{margin-top:14px}}
 /* ================= 442: a QR is read ================= */
@@ -4748,12 +4745,7 @@ html.wide .scn.got #scres:has(#scls){display:grid;grid-template-columns:minmax(0
 html.wide .scn.got #scres>.scshop{grid-area:1/1}html.wide .scn.got #scres>.scbx{grid-area:2/1}html.wide .scn.got #scres>#scls{grid-area:1/2/4/3}html.wide .scn.got #scls>.pkrw:first-child{display:none}html.wide .scn.got #scls>.res:nth-child(2){margin-top:0}
 html.wide .scn.got #scres:not(:has(#scls)){max-width:560px;margin:0 auto}
 html.wide .scn.got #scls .pkrow>.pp3d.tvcard:not(.v){width:108px!important;margin:4px 12px 4px -4px!important}html.wide .scn.got #scls .pkrow>.pp3d.tvcard.v{width:62px!important;margin:4px 22px 4px 26px!important}
-/* ================= 443: the Vault's pack is held by the browser, not by code ================= */
-.vkw.on>.vkp{position:static;transform:none}
-.vkl.st{display:flex;flex-flow:column-reverse wrap;align-content:stretch;box-sizing:border-box;padding-bottom:calc(var(--H,220px) - var(--G,90px))}
-.vkl.st .vkg{display:contents}.vkl.st .vke{position:sticky;left:auto;top:auto;bottom:var(--b,0px);flex:none;align-self:center;width:100%;margin:0 0 calc(var(--G,90px) - var(--H,220px));transform:none;will-change:transform}.vkl.st .vke.hid{margin-bottom:calc(0px - var(--H,220px))}
-html.wide .vkl.st .vke{width:var(--cw);left:auto}
-@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){.vkl.st .vke{animation:vktp linear both;animation-timeline:scroll(root block);animation-range:0px var(--l,1px)}}}@keyframes vktp{from{scale:var(--s,1)}to{scale:1}}
+
 /* ================= 443: after a swipe ================= */
 .hsec[hidden],.stchips[hidden]{display:none!important}
 .swok{margin-top:16px}.swokb{position:relative;display:grid;place-items:center;height:60px;border-radius:999px;border:1px solid color-mix(in srgb,#34b45f 60%,transparent);background:color-mix(in srgb,#34b45f 15%,transparent);color:#6fdc92;font-size:17px;font-weight:700;box-sizing:border-box}:root:not([data-theme=dark]) .swokb{color:#157a3c}
@@ -4787,6 +4779,43 @@ html:root:root:not([data-theme=dark]) .sfg{--o1:.6;--o2:.4}html:root:root:not([d
 /* ================= 443: the first pages ================= */
 .ob{overflow-x:hidden;overflow-x:clip}.obtp .obsb{flex:1;margin:0!important;width:auto;padding-right:4px;opacity:0;transition:opacity .3s ease}.obtp[data-k=show] .obsb{opacity:1}.obtp .obsb i{height:5px}
 @media (min-width:760px){.obtp .obsb{max-width:520px;margin:0 auto!important;padding-right:60px}}
+/* ================= 444: the Vault as a pile of boxes, like notifications ================= */
+.vkw.on>.vkp{position:static;transform:none}.vke[hidden]{display:none}
+.vkbx{position:relative;z-index:1;padding:12px 12px 14px;border:1px solid var(--ln);border-radius:28px;background:var(--vkb);box-sizing:border-box}:root{--vkb:#fff}:root[data-theme=dark]{--vkb:#101010}
+:root:not([data-theme=dark]) .vkbx{border-color:transparent;box-shadow:0 1px 2px rgba(20,24,32,.06),0 8px 20px -10px rgba(20,24,32,.2)}html:root:root[data-theme=dark] .vkbx{border-color:rgba(255,255,255,.13)}
+/* in the pile the boxes are plain: texture and wide shadows are drawn anew at every size and cost pictures while scrolling */
+:root:not([data-theme=dark]) .vkl.st .vkbx{border-color:rgba(20,24,32,.09);box-shadow:0 1px 3px rgba(20,24,32,.09)}html:root:root .vkl.st .vkc{box-shadow:none}
+/* behind each box a piece of the page: what waits further back cannot be seen in the gap above it */
+.vkcv{display:none}.vkl.st .vkcv{display:block;position:absolute;left:-2px;right:-2px;top:-14px;height:52px;background:var(--page);z-index:0;pointer-events:none}.vkl.st .vkg:first-child>.vke:first-of-type .vkcv{display:none}
+.vkl.st{display:flex;flex-direction:column}.vkl.st .vkg{display:contents}.vkl.st .vkgh{display:none}
+.vkl.st .vke{position:sticky;bottom:var(--b,0px);flex:none;transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){.vkl.st .vke{position:relative;bottom:auto}}
+@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){.vkl.st .vke:not(.vkgo){animation:vkpl linear both;animation-timeline:scroll(root block);animation-range:var(--f,0px) var(--l,1px)}.vkl.st .vke.tl:not(.vkgo){animation:vkpl linear both,vkcu linear backwards;animation-timeline:scroll(root block),scroll(root block);animation-range:var(--f,0px) var(--l,1px),var(--cf,0px) var(--ct,1px)}.vkl.st .vke.dp:not(.vkgo){animation:vkpl linear both,vkcu linear backwards,vkhd linear backwards;animation-timeline:scroll(root block),scroll(root block),scroll(root block);animation-range:var(--f,0px) var(--l,1px),var(--cf,0px) var(--ct,1px),0px var(--g0,1px)}.vkl.st .vke.dp:not(.tl):not(.vkgo){animation-name:vkpl,none,vkhd}}}
+/* deeper than four boxes nothing can be seen: not drawn at all */
+@keyframes vkhd{from,to{visibility:hidden}}@keyframes vkcu{from{clip-path:inset(0 13px var(--c,0px) 13px round 26px)}to{clip-path:inset(0 13px 0 13px round 26px)}}
+@keyframes vkpl{from{scale:var(--s,1);translate:0 var(--y,0)}to{scale:1;translate:0 0}}
+html.wide .vkl.st{flex-flow:row wrap;column-gap:24px;align-items:flex-start}html.wide .vkl.st .vke{width:calc(50% - 12px)}html.wide .vkl:not(.st) .vke{margin:0}
+/* add-on cards: a strip that looks out from under the box */
+.vkmo{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;gap:6px;width:calc(100% - 28px);height:68px;margin:-26px 14px 0;padding:26px 16px 0;border:1px solid var(--ln);border-radius:0 0 24px 24px;background:var(--vkm1);color:var(--tx);font:inherit;font-size:15px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}:root{--vkm1:#f6f6f8;--vkm2:#ececf0}:root[data-theme=dark]{--vkm1:#1a1a1a;--vkm2:#141414}
+.vkmo svg{width:18px;height:18px;color:var(--ac);transition:transform .34s cubic-bezier(.2,.8,.2,1)}.vkmo[aria-expanded=true] svg{transform:rotate(180deg)}.vkmo:active span{opacity:.7}.vkmo:focus-visible{outline:2px solid var(--ac);outline-offset:-3px}
+html:root:root[data-theme=dark] .vkmo{border-color:rgba(255,255,255,.13)}
+.vke.h2:not(.op)::after{content:"";position:absolute;z-index:-1;left:28px;right:28px;bottom:-7px;height:40px;border-radius:0 0 22px 22px;background:var(--vkm2);border:1px solid var(--ln);box-sizing:border-box}.vke.h2:not(.op){margin-bottom:21px}
+.vkmo::before{content:"";position:absolute;inset:0 0 auto;height:26px}
+/* no page wider than the screen */
+#app{overflow-x:clip}
+/* ================= 444: signing in comes up as one ================= */
+@media (prefers-reduced-motion:no-preference){.obl:not(.still) :is(.oblh .obtx,.lgf>*,.obsafe,.oblt>*){animation:obup .62s cubic-bezier(.2,.8,.2,1) var(--dl,0s) backwards}.obl:not(.still) .oblg>b{animation-delay:.04s}.oblh .obtx{--dl:.09s}.lgf>*{--dl:.15s}.lgf>:nth-child(2){--dl:.19s}.lgf>:nth-child(3){--dl:.23s}.lgf>:nth-child(n+4){--dl:.27s}.obl .obsafe{--dl:.33s}
+@media (max-width:759px) and (max-height:719px){.oblh .obtx{--dl:0s}.lgf>*{--dl:.05s}.lgf>:nth-child(2){--dl:.08s}.lgf>:nth-child(3){--dl:.11s}.lgf>:nth-child(n+4){--dl:.14s}.obl .obsafe{--dl:.18s}}}/* what rises in from below never makes the page longer for a moment */
+.ob.obl{overflow:clip}
+@keyframes obup{from{opacity:0;transform:translateY(22px)}}
+/* ================= 444: what a QR says ================= */
+.scway{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 14px}.scway>div{position:relative;min-width:0}
+.scway [role=radio]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-height:86px;margin:0;padding:12px 8px;border:1.5px solid var(--ln);border-radius:18px;background:none;color:var(--mu);font:inherit;font-size:16.5px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent;transition:border-color .24s ease,background .24s ease,color .24s ease,transform .15s ease}
+.scway [role=radio] svg{width:28px;height:28px;transition:color .24s ease}.scway [role=radio]:active{transform:scale(.98)}.scway [role=radio]:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.scway [role=radio].on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 11%,transparent);color:var(--tx)}.scway .on svg{color:var(--ac)}
+.scib{position:absolute;right:0;top:0;width:40px;height:40px;margin:0;padding:0;border:0;background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}.scib i{display:grid;place-items:center;width:21px;height:21px;border:1.5px solid currentColor;border-radius:50%;font:700 13px/1 inherit;font-family:inherit;font-style:normal;box-sizing:border-box}.scib:focus-visible{outline:2px solid var(--ac);outline-offset:-4px;border-radius:14px}
+.pkbx.scbx .bxl1::before{left:12px;right:12px}
+.schr{display:flex;align-items:flex-start;gap:14px;padding:16px}.schr+.schr{border-top:1px solid var(--ln)}.schr>span{flex:none;color:var(--ac)}.schr svg{width:28px;height:28px;display:block}.schr b{font-size:17px;font-weight:700}.schr p{margin:3px 0 0;font-size:16px;line-height:1.4;color:var(--mu)}.schb:focus{outline:0}.schb .btn.btn{width:100%;margin:16px 0 0}
 
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
@@ -8061,7 +8090,7 @@ gv:['Extra points on gift cards',[['<path d="M4 9h16v3H4zM5.500 12v8h13v-8M12 9v
 ms:['Hit your spend goals',[['<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/>','Set a goal for a card'],['<path d="M4 19h16M6 15l4-5 3 3 5-7"/>','PiKa counts every spend'],['<path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8.500 20h7"/>','Get the bonus or fee waiver']]],
 fam:['One wallet for the family',[['<path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>','Send one link to invite'],['<rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18"/>','Everyone sees the same cards'],['<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>','Ask for money back in a tap']]]};
 /* the clips: s small phones, n phones, w wide screens; how long each one is and when its three steps start, in seconds */
-const CLP={"pick":{"n":[9.68,[0,5.28,6.8]],"s":[9.72,[0,5.2,6.84]],"w":[8.88,[0,5.28,6]]},"scan":{"n":[8.84,[0,4.84,7.4]],"s":[8.56,[0,4.84,7.12]],"w":[8.2,[0,4.84,6.76]]},"travel":{"n":[7.92,[0,2.56,6.44]],"s":[7.92,[0,2.56,6.44]],"w":[7.92,[0,2.56,6.44]]},"details":{"n":[5.8,[0,2.44,4.56]],"s":[5.8,[0,2.44,4.56]],"w":[5.8,[0,2.44,4.56]]},"history":{"n":[6.52,[0,1,2.88]],"s":[7.4,[0,1.88,3.76]],"w":[6.52,[0,1,2.88]]},"gv":{"n":[10.32,[0,6.4,9.08]],"s":[10.32,[0,6.4,9.08]],"w":[8.64,[0,6.4,7.6]]}},CLR={s:1.0625,n:.6978,w:1.6522};
+const CLP={"pick":{"n":[9.68,[0,5.28,6.8]],"s":[9.72,[0,5.2,6.84]],"w":[8.88,[0,5.28,6]]},"scan":{"n":[8.84,[0,4.84,7.4]],"s":[8.56,[0,4.84,7.12]],"w":[8.2,[0,4.84,6.76]]},"travel":{"n":[7.92,[0,2.56,6.44]],"s":[7.92,[0,2.56,6.44]],"w":[7.92,[0,2.56,6.44]]},"details":{"n":[6.56,[0,3.2,5.32]],"s":[6.56,[0,3.2,5.32]],"w":[6.56,[0,3.2,5.32]]},"history":{"n":[6.52,[0,1,2.88]],"s":[7.4,[0,1.88,3.76]],"w":[6.52,[0,1,2.88]]},"gv":{"n":[10.32,[0,6.4,9.08]],"s":[10.32,[0,6.4,9.08]],"w":[8.64,[0,6.4,7.6]]}},CLR={s:1.0625,n:.6978,w:1.6522};
 const TPV=['pick','scan','travel','details','history','gv'],TPN={pick:'Picker',scan:'Scan QR',travel:'Travel',details:'Vault',history:'History',gv:'SmartBuy',ms:'Milestones',fam:'Family'};
 /* which size of a clip fits: g = inside a pop-up, which needs more room around it */
 const obSz=g=>innerWidth>=760?'w':innerHeight>=(g?800:700)?'n':'s';
@@ -9666,59 +9695,61 @@ const vkName=h=>h.k===vkMe()?'You':String(h.n||'Someone').trim().split(/\s+/)[0]
 /* every card in the wallet, add-ons right after their main card */
 function vkAll(cs){const out=[];(cs||mainCards()).forEach(c=>{out.push(c);(me().cards||[]).forEach(x=>{if(x!==c.id&&isAO(x)&&aoBase(x)===c.id){const a=cardById(x);if(a)out.push(a)}})});return out}
 function vkPeople(cs){const M=new Map();cs.forEach(c=>{const h=vkWho(c);if(!h)return;const e=M.get(h.k);if(e)e.c++;else M.set(h.k,{...h,c:1})});return[...M.values()].sort((a,b)=>(b.k===vkMe())-(a.k===vkMe())||b.c-a.c)}
-function vkBank(b){const[t0,c0]=BL[b]||[String(b),'#5b6b69'],x=bkO(b)||{},bc=BCOL[b]||c0,ini=x.s||String(t0).replace(/\b(BANK|CARD|CARDS|SMALL FINANCE|FINANCE)\b/gi,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()||String(b)[0];return `<span class="vkav" style="background:${x.l?'#fff':bc};color:${fg(bc)}" aria-hidden="true">${x.l?`<img src="${esc(x.l)}" alt="">`:esc(ini)}</span>`}
+function vkBank(b){const[t0,c0]=BL[b]||[String(b),'#5b6b69'],x=bkO(b)||{},bi=x.l?'':BKIC[b]||BKIC[bk0(b)]||'',bc=BCOL[b]||c0,ini=x.s||String(t0).replace(/\b(BANK|CARD|CARDS|SMALL FINANCE|FINANCE)\b/gi,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()||String(b)[0];return `<span class="vkav" style="background:${x.l?'#fff':bc};color:${fg(bc)}" aria-hidden="true">${x.l?`<img src="${esc(x.l)}" alt="">`:bi?`<img class="bki" src="${bi}" alt="">`:esc(ini)}</span>`}
 const vkFilt=()=>!!(S.dhold||S.dnet||S.dbank||S.dfav||(S.dq||'').trim());
 /* name, holder, eye and limit under a card */
 function dRowHTML(c){const v=(me().vault||{})[c.id],ao=isAO(c.id),l=ao?null:lim(c.id),b=l&&vtBar(l),h=vkWho(c),on=S.cd&&S.cd.id===c.id&&S.cd.st==='show',nm=ao?(cardById(aoBase(c.id))||c).name:c.name,sub=[h?esc(vkName(h)):'',ao?'Add-on card':'',v?'•••• '+esc(v.l4):'No number'].filter(Boolean).join(' · ');
   return `<div class="vtr" data-id="${c.id}"><div class="vkh">${h?holdAv(h.u,h.n,'vkav'):''}<div class="vtx"><b>${vkNm(c)}</b><span>${sub}</span></div>${!ao&&ppOk(c)?`<button type="button" class="bxpill sm" onclick="ppOpen('${c.id}')">Pre-pay</button>`:''}${v?`<button type="button" class="vkeye${on?' on':''}" aria-pressed="${!!on}" aria-label="${on?'Hide':'Show'} the number of ${esc(cname(c))}" onclick="vkEye('${c.id}')">${on?EYEX:EYE}</button>`:`<button type="button" class="vkeye" aria-label="Add the number of ${esc(cname(c))}" onclick="addDet('${c.id}')">${BXI.plus}</button>`}</div>
-  ${ao?'':nwRow(c.id)}${ao?'':`<div class="vtl">${l?`<div class="vtlt"><span><b>${inr(b.left)}</b> left of ${inr(l.a)}</span><button type="button" class="bxpill sm" aria-expanded="false" onclick="dLim('${c.id}')">Edit</button></div>${b.html}`:`<div class="vtlt"><span>No limit added</span><button type="button" class="bxpill sm" aria-expanded="false" onclick="dLim('${c.id}')">Add limit</button></div>`}</div>
+  ${ao?`<div class="vtl"><div class="vtlt"><span>Shares the limit of ${esc(shortCard(nm))}</span></div></div>`:nwRow(c.id)}${ao?'':`<div class="vtl">${l?`<div class="vtlt"><span><b>${inr(b.left)}</b> left of ${inr(l.a)}</span><button type="button" class="bxpill sm" aria-expanded="false" onclick="dLim('${c.id}')">Edit</button></div>${b.html}`:`<div class="vtlt"><span>No limit added</span><button type="button" class="bxpill sm" aria-expanded="false" onclick="dLim('${c.id}')">Add limit</button></div>`}</div>
   <div class="bxfold vte"><div><div class="bxin"><span aria-hidden="true">₹</span><input type="text" id="dl-${c.id}" inputmode="decimal" autocomplete="off" value="${esc(fmtRaw(l?l.a:''))}" placeholder="Credit limit" aria-label="Credit limit for ${esc(c.name)}" oninput="nf(this)" onkeydown="if(event.key==='Enter')dSave('${c.id}')"><button type="button" class="bxok" onclick="dSave('${c.id}')">Save</button></div></div></div>`}</div>`}
 /* the back of a card, with its number */
 function vkBack(c){const d=S.cd.d,r=(k,l,t)=>`<div><small>${l}</small><span><b>${esc(t)}</b>${CPB(k,l.toLowerCase())}</span></div>`;return `<div class="vkbt"><b>${esc(cname(cardById(aoBase(c.id))||c))}</b><small>Hides in <span id="cdt">${S.cd.left}</span>s</small></div>${r('n','Card number',fmtN(d.n))}<div class="vkbr">${r('e','Expiry',d.e)}${d.c?r('c','CVV',d.c):''}</div>`}
-/* where each card sits in the stack: the nearest three show their logos, deeper ones just an edge */
-const VKG=[13,11,9,7,5],vkUpBy=i=>{let s=0;for(let k=0;k<i;k++)s+=VKG[k]||0;return s},vkH=n=>vkUpBy(Math.max(0,n-1)),vkSc=i=>1-.2*(1-Math.pow(.78,i));
+/* main cards whose add-on cards are shown; a search shows them anyway */
+const VKX=new Set(),vkFindg=()=>!!(S.dhold||(S.dq||'').trim()),vkShown=id=>VKX.has(id)||vkFindg();
 /* on the page at the moment: spread out or stacked */
 let VKOP=false;
 function vkGroups(cs){const G=new Map();cs.forEach(c=>{const k=vkIsPin(c.id)?'*pin':c.bank;if(!G.has(k))G.set(k,[]);G.get(k).push(c)});return[...G]}
-function vkList(){const G=vkGroups(dRows()),flat=G.flatMap(g=>g[1]),ids=new Set(flat.map(c=>c.id)),top=flat.filter(c=>!isAO(c.id)||!ids.has(aoBase(c.id))),n=top.length,hf=vkHf(n);
-  const one=c=>{const f=FACEIMG[c.id],i=Math.max(0,top.indexOf(c.id&&(top.includes(c)?c:top.find(x=>x.id===aoBase(c.id))))),hid=!top.includes(c);return `<article class="vke${hid?' hid':''}" data-id="${c.id}" style="--x:${Math.floor(i/hf)};--y:${vkH(hf)-vkUpBy(i%hf)}px;--s:${vkSc(i%hf).toFixed(4)};--i:${i%hf};--z:${(n-i)*2-(hid?1:0)}"><div class="vkx"><div class="vkq"><button type="button" class="vkc${f&&f.v?' v':''}" style="background-color:${glowOf(c)}" aria-label="Open ${esc(cname(c))}" onclick="vkTap('${c.id}')"><span class="vkf" aria-hidden="true">${faceSVG(c)}</span></button><div class="vkb2" style="--g:${glowOf(c)}" inert></div></div></div>${dRowHTML(c)}</article>`};
-  return{n:flat.length,top:n,html:G.map(([b,L])=>`<section class="vkg"><h2 class="vkgh">${b==='*pin'?`<span class="vkav vkpn" aria-hidden="true">${VPIC.pin(22)}</span><span>Pinned</span>`:vkBank(b)+`<span>${esc(b)}</span>`}<em>${L.length} card${L.length===1?'':'s'}</em></h2>${L.map(one).join('')}</section>`).join('')}}
+function vkList(){const flat0=dRows(),ids=new Set(flat0.map(c=>c.id)),kid=c=>isAO(c.id)&&!vkIsPin(c.id)&&ids.has(aoBase(c.id)),kids=id=>flat0.filter(c=>kid(c)&&aoBase(c.id)===id),G=vkGroups(flat0.filter(c=>!kid(c))),n=flat0.length;let z=n+1;
+  const one=(c,m)=>{const f=FACEIMG[c.id],K=m?[]:kids(c.id),op=vkShown(m||c.id);return `<article class="vke${m?' ao':''}${K.length?' has':''}${K.length>1?' h2':''}${op&&K.length?' op':''}" data-id="${c.id}"${m?` data-m="${m}"${op?'':' hidden'}`:''} style="--z:${z--}"><i class="vkcv" aria-hidden="true"></i><div class="vkbx"><div class="vkx"><div class="vkq"><button type="button" class="vkc${f&&f.v?' v':''}" style="background-color:${glowOf(c)}" aria-label="Open ${esc(cname(c))}" onclick="vkTap('${c.id}')"><span class="vkf" aria-hidden="true">${faceSVG(c)}</span></button><div class="vkb2" style="--g:${glowOf(c)}" inert></div></div></div>${dRowHTML(c)}</div>${K.length&&!vkFindg()?`<button type="button" class="vkmo" aria-expanded="${op}" onclick="vkTog('${c.id}')">${vkMoT(K.length,op)}</button>`:''}</article>${K.map(k=>one(k,c.id)).join('')}`};
+  return{n,html:G.map(([b,L])=>{const k=L.reduce((a,c)=>a+1+kids(c.id).length,0);return `<section class="vkg"><h2 class="vkgh">${b==='*pin'?`<span class="vkav vkpn" aria-hidden="true">${VPIC.pin(22)}</span><span>Pinned</span>`:vkBank(b)+`<span>${esc(b)}</span>`}<em>${k} card${k===1?'':'s'}</em></h2>${L.map(c=>one(c)).join('')}</section>`}).join('')}}
+const vkMoT=(n,op)=>`<span>${op?'Hide':n} add-on card${n>1?'s':''}</span>${BXI.down}`;
+/* the add-on cards slide out from under their main card, or back under it */
+function vkTog(id){const l=$('vkl'),q=()=>[...l.querySelectorAll(`.vke[data-m="${CSS.escape(id)}"]`)],e=l&&l.querySelector(`.vke[data-id="${CSS.escape(id)}"]`);if(!e)return;const op=!VKX.has(id),K=q(),b=e.querySelector('.vkmo'),lr=l.getBoundingClientRect(),old=op||calm()?[]:K.map(k=>({k,r:k.getBoundingClientRect()}));hap(0);
+  vkMorph(()=>{VKX[op?'add':'delete'](id);e.classList.toggle('op',op);K.forEach(k=>k.hidden=!op);b.setAttribute('aria-expanded',op);b.innerHTML=vkMoT(K.length,op);vkFit()},{from:id});
+  const er=e.getBoundingClientRect(),nr=l.getBoundingClientRect();old.forEach(({k,r})=>{if(r.top>innerHeight)return;const c=k.cloneNode(true);c.hidden=false;c.className='vke ao vkgo';c.removeAttribute('data-id');c.setAttribute('aria-hidden','true');c.inert=true;c.style.cssText=`--z:0;position:absolute;left:${r.left-nr.left}px;top:${r.top-nr.top}px;width:${r.width}px;margin:0;animation:none;bottom:auto`;l.appendChild(c);c.animate([{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:`translateY(${(er.bottom-r.bottom).toFixed(1)}px) scale(.94)`,opacity:0}],{duration:420,easing:VKS,fill:'forwards'}).onfinish=()=>c.remove()})}
 function vkNote(n){return n||!vkFilt()?'':'<div class="vk0"><p>No cards match.</p></div>'}
-function dListHTML(){const x=vkList();if(x.n<2)VKOP=true;return `<div id="vkn">${vkNote(x.n)}</div><div class="vkw${VKOP?'':' on'}" id="vkw"><div class="vkp"><div class="vkl${VKOP?'':' st'}" id="vkl">${x.html}</div><div class="vkm2"><button type="button" class="bxpill" id="vkmore" onclick="${VKOP?'vkStack()':'vkOpen()'}"${x.n<2?' hidden':''}>${VKOP?'Back to the stack':'Show as a list'}</button></div></div></div><i class="vkfl" id="vkfl" aria-hidden="true"></i>`}
+function dListHTML(){const x=vkList();if(x.n<2)VKOP=true;return `<div id="vkn">${vkNote(x.n)}</div><div class="vkw${VKOP?'':' on'}" id="vkw"><div class="vkp"><div class="vkl${VKOP?'':' st'}" id="vkl">${x.html}</div><div class="vkm2"><button type="button" class="bxpill" id="vkmore" onclick="${VKOP?'vkStack()':'vkOpen()'}"${x.n<2?' hidden':''}>${VKOP?'Back to the stack':'Show as a list'}</button></div></div></div>`}
 const VKE='cubic-bezier(.2,.8,.2,1)';
 /* move every card from where it is to where the change puts it */
 /* a soft spring without a bounce: starts gently, never jumps */
 const VKS=(()=>{const n=24,w=7.2,f=t=>1-(1+w*t)*Math.exp(-w*t),e=f(1);try{const s='linear('+Array.from({length:n+1},(_,i)=>(f(i/n)/e).toFixed(4)).join(',')+')';return CSS.supports('transition-timing-function',s)?s:'cubic-bezier(.35,.1,.15,1)'}catch(x){return'cubic-bezier(.35,.1,.15,1)'}})(),VKMS=780;
 /* move every card from where it is to where the change puts it. With led, a finger sets the pace first */
-function vkMorph(change,o){o=o||{};const pos=()=>new Map([...document.querySelectorAll('.vke')].map(e=>{const x=e.querySelector('.vkx'),h=e.classList.contains('hid')&&!!e.closest('.st');return[e.dataset.id,{e,x,r:x.getBoundingClientRect(),h}]})),A=calm()?null:pos();change();if(!A)return[];const H=innerHeight,L=[],run=(e,k,p)=>{const a=e.animate(k,{duration:o.ms||620,easing:VKS,fill:'backwards',...p});L.push(a);return a};let k=0;
-  pos().forEach((b,id)=>{const a=A.get(id);if(!a){if(b.r.top<H&&!b.h)run(b.x,[{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}]);return}
-    if((a.r.top>H&&b.r.top>H)||(a.r.bottom<0&&b.r.bottom<0))return;const m=b.r.width/(b.x.offsetWidth||b.r.width)||1,s=a.r.width/b.r.width,far=H*1.35,ty=o.spread&&b.r.top>far?far-b.r.top:0,dx=(a.r.left+a.r.width/2-b.r.left-b.r.width/2)/m,dy=(a.r.top-b.r.top)/m;if(Math.abs(dy)<1&&Math.abs(dx)<1&&Math.abs(s-1)<.002&&a.h===b.h)return;
-    const n=k++,t=(x,y,r,z)=>`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1100px) rotateX(${r}deg) scale(${z.toFixed(4)})`,up=dy>0,tilt=o.spread?(up?7:-15):0,mid=.42,y1=ty/m;b.x.style.transformOrigin='50% 0';
-    run(b.x,[{transform:t(dx,dy,0,s),opacity:a.h?0:1},{offset:mid,transform:t(dx*(1-mid),dy+(y1-dy)*mid,tilt,s+(1-s)*mid),opacity:1},{transform:t(0,y1,0,1),opacity:b.h?0:1}],{delay:Math.min(n,7)*(o.spread?26:12)}).onfinish=()=>{b.x.style.transformOrigin=''};
-    /* its box and its details arrive after the card */
-    if(o.spread&&b.r.top<far){const c=getComputedStyle(b.e),q=b.e.querySelector('.vtr');run(b.e,[{backgroundColor:'transparent',borderColor:'transparent',boxShadow:'none'},{offset:.7,backgroundColor:'transparent',borderColor:'transparent',boxShadow:'none'},{backgroundColor:c.backgroundColor,borderColor:c.borderTopColor}],{composite:'replace'});if(q)run(q,[{opacity:0,transform:'translateY(14px)'},{offset:.74,opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{delay:Math.min(n,7)*26})}});
-  if(o.spread)document.querySelectorAll('.vkgh').forEach(e=>{if(e.getBoundingClientRect().top<H)run(e,[{opacity:0,transform:'translateY(-10px)'},{offset:.45,opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}])});return L}
-function vkLab(){const b=$('vkmore');if(!b)return;const n=document.querySelectorAll('.vke').length;b.hidden=n<2;b.textContent=VKOP?'Back to the stack':'Show as a list';b.setAttribute('onclick',VKOP?'vkStack()':'vkOpen()')}
+function vkMorph(change,o){o=o||{};const pos=()=>new Map([...document.querySelectorAll('.vke[data-id]')].filter(e=>e.offsetWidth).map(e=>[e.dataset.id,{e,r:e.getBoundingClientRect()}])),A=calm()?null:pos();change();if(!A)return;const H=innerHeight,B=pos(),F=o.from&&B.get(o.from);let k=0;
+  B.forEach((b,id)=>{const a=A.get(id),m=b.r.width/(b.e.offsetWidth||1)||1,run=(K,p)=>b.e.animate(K,{duration:o.ms||620,easing:VKS,fill:'backwards',...p});if(b.r.top>H)return;
+    if(!a){if(F&&b.e.dataset.m===o.from)run([{transform:`translateY(${((F.r.bottom-b.r.bottom)/m).toFixed(1)}px) scale(.94)`},{transform:'none'}]);else run([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{delay:Math.min(k++,7)*16});return}
+    if(b.r.bottom<0&&a.r.bottom<0)return;const far=H*1.3,dy=Math.max(-far,Math.min(far,a.r.bottom-b.r.bottom))/m,dx=(a.r.left+a.r.width/2-b.r.left-b.r.width/2)/m,s=a.r.width/b.r.width;if(Math.abs(dy)<1&&Math.abs(dx)<1&&Math.abs(s-1)<.002)return;run([{transform:`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${s.toFixed(4)})`},{transform:'none'}],{delay:o.from?0:Math.min(k++,7)*12})});
+  if(o.spread)document.querySelectorAll('.vkgh').forEach(e=>{if(e.getBoundingClientRect().top<H)e.animate([{opacity:0,transform:'translateY(-10px)'},{offset:.45,opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:o.ms||620,easing:VKS,fill:'backwards'})})}
+function vkLab(){const b=$('vkmore');if(!b)return;const n=document.querySelectorAll('.vke[data-id]').length;b.hidden=n<2;b.textContent=VKOP?'Back to the stack':'Show as a list';b.setAttribute('onclick',VKOP?'vkStack()':'vkOpen()')}
 /* the list: every card with its details, bank by bank */
-function vkMode(){const w=$('vkw'),l=$('vkl');l.classList.toggle('st',!VKOP);w.classList.toggle('on',!VKOP);if(VKOP){VK=null;$('vkfl').style.height='';l.style.height=''}}
-function vkOpen(id){const l=$('vkl');if(!l||VKOP)return;VKOP=true;hap(0);vkMorph(()=>{const top=$('vkw').getBoundingClientRect().top+scrollY;vkMode();const e=id&&l.querySelector(`.vke[data-id="${id}"]`),y=e?e.querySelector('.vkx').getBoundingClientRect().top+scrollY-16:Math.max(0,top-96);if(e?y>scrollY:scrollY>y)window.scrollTo({top:y,behavior:'instant'})},{spread:1,ms:VKMS});vkLab()}
+function vkMode(){const w=$('vkw'),l=$('vkl');l.classList.toggle('st',!VKOP);w.classList.toggle('on',!VKOP);if(VKOP)VK=null}
+function vkOpen(id){const l=$('vkl');if(!l||VKOP)return;VKOP=true;hap(0);vkMorph(()=>{const top=$('vkw').getBoundingClientRect().top+scrollY;vkMode();const e=id&&l.querySelector(`.vke[data-id="${id}"]`),y=e?e.getBoundingClientRect().top+scrollY-16:Math.max(0,top-96);if(e?y>scrollY:scrollY>y)window.scrollTo({top:y,behavior:'instant'})},{spread:1,ms:VKMS});vkLab()}
 function vkStack(){const l=$('vkl');if(!l||!VKOP)return;VKOP=false;if(S.cd&&S.cd.st==='show')hideCd();vkMorph(()=>{vkMode();window.scrollTo({top:0,behavior:'instant'});vkFit()});vkLab()}
-/* ---- the pack: vkFit only says where each card may be held (--b, from the bottom of the window) and after how much scrolling it lets go (--l). The browser does the rest ---- */
-let VK=null,VKP=null,VKLV=0;
-function vkLvh(){const d=document.createElement('i');d.style.cssText='position:fixed;left:0;top:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';document.body.appendChild(d);const h=d.offsetHeight;d.remove();return Math.max(h,innerHeight)}
-function vkFit(){const l=$('vkl'),fl=$('vkfl');VK=null;if(!l||!fl||VKOP||!l.classList.contains('st'))return;const L=[...l.querySelectorAll('.vke')],x0=L[0]&&L[0].querySelector('.vkx');if(!x0)return;
-  const n=L.map(e=>+e.style.getPropertyValue('--i')||0),m=Math.max(...n),W=x0.offsetWidth,H=W/1.586,still=calm(),G=Math.round(Math.max(58,Math.min(92,H*.41))),E=vkUpBy(m),cl=i=>vkUpBy(i),gap=getComputedStyle(l);
-  l.style.setProperty('--G',G+'px');l.style.setProperty('--H',H.toFixed(2)+'px');l.style.height=((m+1)*G+1+H-G).toFixed(1)+'px';
-  const top=l.getBoundingClientRect().top+scrollY,vh=innerHeight;VKLV=vkLvh();const D=still?0:m*G-E;
-  L.forEach((e,k)=>{const i=n[k],P=E-cl(i),N=(m-i)*G;e.style.setProperty('--b',still?'-9999px':(vh-top-P-H).toFixed(1)+'px');e.style.setProperty('--l',Math.max(1,top>0?N-P:1).toFixed(0)+'px')});
-  const doc=document.documentElement.scrollHeight-fl.offsetHeight;fl.style.height=(D>0?Math.max(0,Math.ceil(VKLV+D+8-doc)):0)+'px';VK={m,G,E,D}}
-{let t=0,W0=innerWidth,H0=innerHeight;addEventListener('resize',()=>{if(innerWidth===W0&&Math.abs(innerHeight-H0)<130)return;clearTimeout(t);t=setTimeout(()=>{W0=innerWidth;H0=innerHeight;if(VK)vkFit()},140)})}
-/* deal them all out by itself: a tap on the closed pack */
-function vkFan(){const K=VK;if(!K||!K.D)return;hap(0);const y0=scrollY,y1=Math.max(y0,K.D),t0=performance.now(),T=Math.min(950,460+(y1-y0)*.9);let go=1;const stop=()=>{go=0};['touchstart','wheel'].forEach(t=>addEventListener(t,stop,{once:true,passive:true}));
-  const e1=1-8.2*Math.exp(-7.2),f=t=>{if(!go||VK!==K)return;const k=Math.max(0,Math.min(1,(t-t0)/T));window.scrollTo({top:y0+(y1-y0)*(1-(1+7.2*k)*Math.exp(-7.2*k))/e1,behavior:'instant'});if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-/* how much of a card can be seen: the strip up to the card in front of it */
-function vkTap(id){const K=VK;if(!VKOP&&K&&K.D){const u=scrollY/K.D,e=document.querySelector(`.vke[data-id="${id}"]`),i=+e.style.getPropertyValue('--i')||0,x=e.style.getPropertyValue('--x'),f=i&&[...document.querySelectorAll('.vkl.st .vke:not(.hid)')].find(q=>+q.style.getPropertyValue('--i')===i-1&&q.style.getPropertyValue('--x')===x),o=f?(f.getBoundingClientRect().top-e.getBoundingClientRect().top)/K.G:0;if(!(u>.92||(i?o>.6:u>.3)))return vkFan()}vkLift(id)}
-document.addEventListener('focusin',e=>{const c=VK&&VK.D&&scrollY<VK.D*.9&&e.target.closest&&e.target.closest('.vkl.st .vkc');if(c&&c.matches(':focus-visible'))vkFan()});
+/* ---- the pile: vkFit says where the line is (--b, from the bottom of the window) and between which scroll positions a box comes from the pile to its place. The browser does the rest ---- */
+let VK=null,VKP=null;const VKE1=7,VKS1=.035;
+function vkFit(){const l=$('vkl');VK=null;if(!l||VKOP||!l.classList.contains('st'))return;const L=[...l.querySelectorAll('.vke[data-id]')].filter(e=>!e.hidden);if(!L.length)return;const vh=innerHeight,nv=document.querySelector('.gnav'),nt=nv&&nv.getBoundingClientRect().top,B=(nt>vh*.5&&nt<vh?vh-nt+10:20)+VKE1*3,two=L.length>1&&L[0].offsetTop===L[1].offsetTop&&L[0].offsetWidth<l.clientWidth*.7,line=vh-B;
+  l.style.setProperty('--b',B+'px');let y=l.getBoundingClientRect().top+scrollY;const W=[],P=[];for(let i=0;i<L.length;i+=two?2:1){const r=L.slice(i,i+(two?2:1)),h=r.map(e=>e.offsetHeight),g=Math.max(...r.map(e=>parseFloat(getComputedStyle(e).marginBottom)||0));W.push({r,s:y+Math.max(...h)-line});y+=Math.max(...h)+g}
+  /* how many boxes lie in front at scroll position s */
+  const dp=(k,s)=>{let j=k;while(j>0&&W[j-1].s>s)j--;return j===0||W[k].s<=s?(W[k].s<=s?0:k):k-j+Math.min(1,(W[j].s-s)/Math.max(1,W[j].s-W[j-1].s))};
+  W.forEach((w,k)=>{const a=Math.max(0,W[0].s,k>=3?W[k-3].s:0),q=k?Math.min(3,dp(k,a)):0;w.r.forEach(e=>{const st=e.style;st.setProperty('--s',(1-VKS1*q).toFixed(4));st.setProperty('--y',(VKE1*q).toFixed(1)+'px');st.setProperty('--f',a.toFixed(0)+'px');const g=k>3?W[k-3].s-(W[k-3].s-W[k-4].s)*.8:0;e.classList.toggle('dp',g>0);st.setProperty('--g0',Math.max(1,g).toFixed(0)+'px');st.setProperty('--l',Math.max(a+1,w.s).toFixed(0)+'px')});/* before the first box is free, a taller one behind it would stick out below: that much is cut off, less and less */
+    w.r.forEach((e,i)=>{const h0=(W[0].r[i]||W[0].r[0]).offsetHeight,x=k?e.offsetHeight-h0:0,b=W[0].s+x,c=Math.max(0,W[0].s),on=x>1&&b>0;e.classList.toggle('tl',on);if(on){e.style.setProperty('--c',((b-c)/(1-VKS1*q)).toFixed(1)+'px');e.style.setProperty('--cf',c.toFixed(0)+'px');e.style.setProperty('--ct',b.toFixed(0)+'px')}P.push([e.dataset.id,w.s])})});VK={B,P:new Map(P),n:W.length}}
+{let t=0,W0=innerWidth,H0=innerHeight;addEventListener('resize',()=>{if(innerWidth===W0&&Math.abs(innerHeight-H0)<130)return;clearTimeout(t);t=setTimeout(()=>{W0=innerWidth;H0=innerHeight;if(!VKOP)vkFit()},140)})}
+/* a box that still waits in the pile comes out first; one in full view opens */
+const vkIn=id=>!VKOP&&VK&&VK.P.has(id)&&VK.P.get(id)-scrollY>120;
+function vkShow(id){window.scrollTo({top:Math.ceil(VK.P.get(id)),behavior:calm()?'instant':'smooth'})}
+function vkTap(id){const K=VK&&VK.P;if(vkIn(id)&&[...K.keys()][0]!==id){hap(0);return vkShow(id)}vkLift(id)}
+document.addEventListener('focusin',e=>{const c=VK&&!VKOP&&e.target.closest&&e.target.closest('.vkl.st .vke[data-id]');if(c&&e.target.matches(':focus-visible')&&vkIn(c.dataset.id))vkShow(c.dataset.id)});
+/* the card's glow comes up softly once the card has landed */
+function vkGlow(ct){[ct,...ct.querySelectorAll('*')].forEach(e=>{const s1=getComputedStyle(e).boxShadow;if(!s1||s1==='none')return;const v=e.style.getPropertyValue('--glow');e.style.setProperty('--glow','transparent');const s0=getComputedStyle(e).boxShadow;if(v)e.style.setProperty('--glow',v);else e.style.removeProperty('--glow');if(s0!==s1)e.animate([{boxShadow:s0},{boxShadow:s1}],{duration:900,easing:'cubic-bezier(.3,0,.3,1)'})})}
 /* ---- one card out of the pack: it lifts and becomes its page, the others drop to the bottom edge; back again on closing ---- */
 const vkArt=d=>{const c=d&&d.querySelector('.popbox .cart');return c&&(c.querySelector('.cart-face')||c)};
 /* from box a to box b; a card that stands upright on its page turns on the way */
@@ -9729,10 +9760,8 @@ const vkSrc=id=>document.querySelector(`.vke[data-id="${id}"] .vkc`);
 function vkLift(id){const s=vkSrc(id);if(calm()||!s||!s.animate||document.hidden||VKP)return openPop(id);const v=s.classList.contains('v'),x=s.closest('.vkx'),e=s.closest('.vke'),r=s.getBoundingClientRect(),z=r.width/(s.offsetWidth||r.width);hap(0);openPop(id);
   const d=$('pop'),b=d&&d.querySelector('.popbox'),f=vkArt(d);if(!f)return;d.classList.add('vkz');const t=f.getBoundingClientRect(),K=vkPath(r,t,v),o={duration:640,easing:VKS},L=[],ct=f.closest('.cart');
   ct.style.visibility='hidden';d.animate([{opacity:0},{opacity:0,offset:.44},{opacity:1}],{duration:450,fill:'backwards'});[...b.children].forEach((c,i)=>{if(c!==ct)c.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:480,delay:210+Math.min(i,7)*34,easing:VKS,fill:'backwards'})});
-  /* the others: the one in front goes first */
-  if(e.closest('.st')){const H=innerHeight;let n=0;[...document.querySelectorAll('.vkl.st .vke')].filter(q=>q!==e).sort((a,c)=>a.style.getPropertyValue('--i')-c.style.getPropertyValue('--i')).forEach(q=>{const c=q.getBoundingClientRect();if(q.classList.contains('hid')||c.top>H)return;const y=H-14-Math.min(n,3)*8-c.top;L.push(q.animate([{transform:'none'},{transform:`translate3d(0,${y.toFixed(1)}px,0) scale(${(.96-Math.min(n,3)*.03).toFixed(3)})`}],{duration:520,delay:Math.min(n,6)*20,easing:'cubic-bezier(.45,0,.15,1)',fill:'both'}));n++})}
   /* the card itself first, still among the others; then its copy above the page that opens */
-  const a=x.animate(vkPath(r,t,v,z),o),c=vkFly(s,r);c.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1,offset:.31},{opacity:1}],{duration:640});const P=VKP={id,d,L};c.animate(K,{...o,fill:'forwards'}).onfinish=()=>{ct.style.visibility='';c.remove();a.cancel();if(VKP===P&&e.isConnected)e.style.visibility='hidden'}}
+  const a=x.animate(vkPath(r,t,v,z),o),c=vkFly(s,r);c.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1,offset:.31},{opacity:1}],{duration:640});const P=VKP={id,d,L};c.animate(K,{...o,fill:'forwards'}).onfinish=()=>{ct.style.visibility='';vkGlow(ct);c.remove();a.cancel();if(VKP===P&&e.isConnected)e.style.visibility='hidden'}}
 function vkRest(P){P.L.forEach(a=>{try{a.playbackRate=1.15;a.reverse();a.onfinish=()=>a.cancel()}catch(e){}})}
 function vkHome(d,id){const P=VKP;if(!P||P.d!==d)return false;VKP=null;vkRest(P);const s=vkSrc(id),f=vkArt(d),e=s&&s.closest('.vke');if(e)e.style.visibility='';document.querySelectorAll('.vkfly').forEach(q=>q.remove());if(!s||!f||calm())return false;const t=f.getBoundingClientRect(),r=s.getBoundingClientRect();if(!t.width||t.bottom<40||t.top>innerHeight-40||!r.width)return false;
   const v=s.classList.contains('v'),x=s.closest('.vkx'),z=r.width/(s.offsetWidth||r.width),o={duration:560,easing:VKS,direction:'reverse'},ct=f.closest('.cart'),c=vkFly(s,r);ct.style.visibility='hidden';d.style.pointerEvents='none';d.classList.add('closing');fxStage();
@@ -9743,7 +9772,7 @@ function vkHome(d,id){const P=VKP;if(!P||P.d!==d)return false;VKP=null;vkRest(P)
 function vkEye(id){if(S.cd&&S.cd.id===id&&S.cd.st==='show')return hideCd();showCd(id)}
 function vkCdFill(){document.querySelectorAll('.vke').forEach(e=>{const id=e.dataset.id,on=!!(S.cd&&S.cd.id===id&&S.cd.st==='show'&&S.pop!==id),q=e.querySelector('.vkq'),b=e.querySelector('.vkb2');if(on===q.classList.contains('fl'))return;if(on)b.innerHTML=vkBack(cardById(id));else setTimeout(()=>{if(!q.classList.contains('fl'))b.innerHTML=''},calm()?0:420);q.classList.toggle('fl',on);b.inert=!on;e.querySelector('.vkc').inert=on;const y=e.querySelector('.vkeye');if(y){y.classList.toggle('on',on);y.innerHTML=on?EYEX:EYE;y.setAttribute('aria-pressed',on);y.setAttribute('aria-label',(on?'Hide':'Show')+' the number of '+cname(cardById(id)))}})}
 /* search and filters: the cards that fit move into place */
-function dRefresh(){const l=$('vkl');if(!l)return;vkTools();if(vkFilt())VKOP=true;vkMorph(()=>{const x=vkList();l.innerHTML=x.html;$('vkn').innerHTML=vkNote(x.n);vkMode();vkFit()});vkLab();vkCdFill()}
+function dRefresh(){const l=$('vkl');if(!l)return;vkTools();vkMorph(()=>{const x=vkList();l.innerHTML=x.html;$('vkn').innerHTML=vkNote(x.n);vkMode();vkFit()});vkLab();vkCdFill()}
 function vkClear(){S.dq='';S.dhold='';S.dnet='';S.dbank='';S.dfav=false;S.dsort='';vkShut();const q=$('dq');if(q)q.value='';vkChips();dRefresh()}
 /* ---- filter buttons and their menus ---- */
 const vkOrd=[['','Wallet order'],['hi','Highest limit'],['lo','Lowest limit'],['bank','Bank A to Z']],vkCap={'':'Order',hi:'Highest',lo:'Lowest',bank:'A to Z'};
@@ -10302,6 +10331,7 @@ function scanFx(nm,show){const o=$('scfx');if(o)o.remove();hap(2);const H0=docum
     c.restore();requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* "MAXIMIZEPAYSOLUTIONSPRIVATELIMITED": some codes give the shop's name as one word */
 const pnNice=n=>{n=String(n||'').trim();if(/\s/.test(n)||n.length<16||!/^[A-Za-z&.]+$/.test(n))return n;return n.replace(/(SOLUTIONS?|SERVICES|TECHNOLOGIES|TECHNOLOGY|ENTERPRISES?|INTERNATIONAL|INDUSTRIES|RESTAURANTS?|MARKETING|TRADERS|PRIVATE|PVT|LIMITED|LTD)/gi,' $1 ').replace(/\s+/g,' ').trim()};
+const pnShort=n=>{const a=pnNice(n);if(/@|^MCC /.test(a))return a;const b=a.replace(/[\s,]+(private|pvt\.?|p)?[\s,]*(limited|ltd\.?)\s*$/i,'').replace(/\s+(llp|private|pvt\.?)\s*$/i,'').trim()||a;return /[a-z]/.test(b)||b.length<5?b:b.split(' ').map(w=>w.length<4||/[^A-Z]/.test(w)?w:w[0]+w.slice(1).toLowerCase()).join(' ')};
 function scanCards(r,i){const md=scMode(),L=md==='tap'?tapList(r,i):scanList(r,i);if(S.scSel==null||S.scSel>=L.length)S.scSel=0;
   return `${rpNotice(r)}<div class="pkrw scrw"><h2 class="pkrh">${md==='tap'?'Best cards to swipe or tap':'Best RuPay cards on UPI'}</h2></div>
    ${L.length?L.map((x,k)=>`<div class="res scr2${k===S.scSel?' sel':''}" role="button" tabindex="0" aria-pressed="${k===S.scSel}" onclick="if(S.scSel!==${k}){S.scSel=${k};scList()}" onkeydown="if(event.target===this&&event.key==='Enter'){S.scSel=${k};scList()}"><div class="band" style="background:${x.c.col}"></div><div class="in"><div class="trow">${k===0?recTag(x):''}${typeBadge(x.c)}</div><div class="row pkrow"><div class="pp3d tvcard${FACEIMG[x.c.id]&&FACEIMG[x.c.id].v?' v':''}" aria-hidden="true"><div class="adimg-in pp3di">${faceSVG(x.c)}<span class="adshine"></span></div></div><div class="pktx"><b>${esc(cname(x.c))}</b>${l4tag(x.c.id)}${ownTag(x.c.id)}<div class="mu">${esc(whyS(x.n))}</div>${msTag(x)}</div><div class="rwd"><div class="rate">${rr(x.r)}%</div>${x.v!=null?`<div class="gain">${inr2(x.v)}</div>`:''}${feeTag(x)}</div></div>${msPopHTML(x)}</div></div>${k===S.scSel?`<div class="swp" id="swp" data-act="${md==='tap'?'scantap':'scan'}"><span class="swl" id="swl">${md==='tap'?'Swipe after you’ve paid':'Swipe to open UPI app'}</span><button type="button" class="swt" id="swt" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="${md==='tap'?'Swipe right to log that you paid with '+esc(cname(x.c)):'Swipe right to pay with '+esc(cname(x.c))+' in a UPI app'}. Press Enter to continue." onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowRight'){event.preventDefault();swDone()}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`:''}`).join('')
@@ -10815,19 +10845,19 @@ function scanReset(){stopCam();S.scan=null;S.scanAmt='';S.scSel=0;S.scanMsg='';c
 /* the shop behind the QR, if PiKa knows its logo */
 const scShop=n=>snFind(n);
 function scInfo(r){const has=!!(r.mc&&/^\d{4}$/.test(r.mc)&&r.mc!=='0000'),i=has?mccInfo(r.mc):null;return{has,i,cat:has?(okCat(i.cat)?i.cat:'Other'):''}}
-function scMore(b){const on=bxFold(b.nextElementSibling);b.setAttribute('aria-expanded',on);me().scanPro=on?1:0;save()}
 function scanRes0(r){
   if(r.kind==='other')return `<div class="bxl bxempty"><span class="bxei" aria-hidden="true">${BXI.link}</span><b>That isn’t a UPI payment QR</b><p style="overflow-wrap:anywhere">It reads: ${esc(r.raw)}</p><button type="button" class="btn" onclick="scanReset()">Scan again</button></div>`;
-  const {has,i,cat}=scInfo(r),upi=r.kind==='upi',nm=upi?(r.pn||r.pa||'Unknown shop'):'MCC '+r.mc,op=!!me().scanPro,
-    D=[...(upi&&r.pa?[['UPI ID',r.pa]]:[]),...(has?[]:[['MCC','Not in this QR']]),...(has?[['Business type',i.name]]:[])],
-    why=has?'':r.mc==='0000'?'The code is 0000, which usually means a personal account with no business category.':'This QR has no merchant category. Personal QR codes often leave it out.';
-  return bxCard({cls:'scshop',logo:upi?shLogo(scShop(nm)||nm):bxTile(BXI.tag),name:pnNice(nm),meta:esc(upi?(r.am?inr2(r.am)+' in the QR':'UPI QR code'):i?i.name:''),reset:'scanReset()',
-    foot:`<button type="button" class="pkcf" aria-expanded="${op}" onclick="scMore(this)"><span class="pkct"><b>${esc(cat||'No category in this QR')}</b><span class="pkcl">${has?'MCC '+esc(r.mc):'Cards use their normal rate'}</span></span><span class="bxv" aria-hidden="true">${BXI.down}</span></button><div class="bxfold bxmore${op?' open':''}"><div><dl class="bxdl">${D.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${why?`<p class="bxdn">${why}</p>`:''}</div></div>`})
-   +(upi&&r.pa?`<div class="pkbx scbx" data-s="3">${bxTwo('scmd','How you’ll pay',[['tap',BXI.card,'Swipe or tap'],['upi',SIC.upi,'UPI']],scMode(),'scModeSet')}<div class="pkln pkl-a bxl1" onclick="$('scam').focus()"><span class="pkci pkrs" aria-hidden="true">₹</span><input type="text" class="bxamt" inputmode="decimal" id="scam" autocomplete="off" value="${esc(fmtRaw(S.scanAmt??''))}" placeholder=" " aria-label="Amount in rupees" oninput="S.scanAmt=nf(this);scList()"><span class="pkph" aria-hidden="true">How much?</span></div></div><div id="scls">${scanCards(r,i)}</div>`
+  const {has,i,cat}=scInfo(r),upi=r.kind==='upi',nm=upi?(r.pn||r.pa||'Unknown shop'):'MCC '+r.mc,l=has?5:1,w=has?[cat,...(upi?['MCC '+r.mc]:[])]:['No MCC in this QR'];
+  return bxCard({cls:'scshop',logo:upi?shLogo(scShop(nm)||nm):bxTile(BXI.tag),name:pnShort(nm),meta:upi?(+r.am>0?`<em>${esc(inr2(+r.am))}</em> · `:'')+'UPI QR':esc(i?i.name:''),reset:'scanReset()',
+    foot:`<div class="pkcf cl${l}${calm()?'':' rin'}" role="group" aria-label="${esc(w.join(', '))}. Confidence: ${CFL[l]}"><span class="pkct"><b><span class="pkws"><span>${w.map(x=>`<span class="pkw">${esc(x)}</span>`).join('')}</span></span></b><span class="pkcl">${cfDash(l)}<span><b>${CFL[l]}</b> confidence</span></span></span></div>`})
+   +(upi&&r.pa?`<div class="pkbx scbx" data-s="3"><div class="scway" id="scmd" role="radiogroup" aria-label="How you’ll pay">${[['tap',BXI.card,'Swipe or tap'],['upi',SIC.upi,'UPI']].map(([v,ic,t])=>`<div><button type="button" role="radio" data-o="${v}" class="${scMode()===v?'on':''}" aria-checked="${scMode()===v}" onclick="scModeSet('${v}')">${ic}<span>${t}</span></button>${v==='tap'?'<button type="button" class="scib" aria-label="What Swipe or tap and UPI mean" onclick="scHow()"><i aria-hidden="true">i</i></button>':''}</div>`).join('')}</div><div class="pkln pkl-a bxl1" onclick="$('scam').focus()"><span class="pkci pkrs" aria-hidden="true">₹</span><input type="text" class="bxamt" inputmode="decimal" id="scam" autocomplete="off" value="${esc(fmtRaw(S.scanAmt??''))}" placeholder=" " aria-label="Amount in rupees" oninput="S.scanAmt=nf(this);scList()"><span class="pkph" aria-hidden="true">How much?</span></div></div><div id="scls">${scanCards(r,i)}</div>`
    :has?`<button type="button" class="btn scgo2" onclick="scanUse()">Find best card for this</button>`:'')}
+/* the two ways to pay, in a few words */
+function scHow(){if($('schow'))return;const d=document.createElement('div'),X="fxClose($('schow'))";d.className='popbg popmid';d.id='schow';d.onclick=e=>{if(e.target===d)fxClose(d)};
+  d.innerHTML=`<div class="popbox schb" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="scht"><div class="poph"><b id="scht">Two ways to pay</b>${popX(X)}</div><div class="bxl">${[[BXI.card,'Swipe or tap','Your card goes on the shop’s card machine. Any card works.'],[SIC.upi,'UPI','You scan the QR with a UPI app. Only RuPay credit cards work.']].map(([ic,t,p])=>`<div class="schr"><span aria-hidden="true">${ic}</span><div><b>${t}</b><p>${p}</p></div></div>`).join('')}</div><button type="button" class="btn" onclick="${X}">Got it</button></div>`;document.body.appendChild(d);d.firstElementChild.focus({preventScroll:true})}
 /* only the cards change when the amount or the way to pay changes */
 function scList(an){const e=$('scls'),r=S.scan;if(!e||!r)return;e.innerHTML=scanCards(r,scInfo(r).i);swInit();if(an)bxStag('#scls>.res,#scls>.swp,#scls>.pkrw')}
-function qrDone(t,cam){const r=parseUpi(t),ok=r&&r.kind!=='other';if(cam)qrSend(r);S.scan=r;S.scanMsg='';S.scSel=0;S.scanAmt=r&&+r.am>0?String(r.am):'';const m=$('scm');if(m)m.textContent='';const show=()=>{const e=$('scres');if(!e||S.scan!==r)return;e.innerHTML=scanRes();swInit();scGot(1);bxStag('#scres>.pkrc,#scres>.bxl,#scres>.scbx,#scls>*,#scres>.btn',1);window.scrollTo({top:0,behavior:ok||calm()?'auto':'smooth'})};if(ok)scanFx(r.kind==='mcc'?'MCC '+r.mc:(pnNice(r.pn)||r.pa||'UPI QR code'),show);else{hap();show()}}
+function qrDone(t,cam){const r=parseUpi(t),ok=r&&r.kind!=='other';if(cam)qrSend(r);S.scan=r;S.scanMsg='';S.scSel=0;S.scanAmt=r&&+r.am>0?String(+r.am):'';const m=$('scm');if(m)m.textContent='';const show=()=>{const e=$('scres');if(!e||S.scan!==r)return;e.innerHTML=scanRes();swInit();scGot(1);bxStag('#scres>.pkrc,#scres>.bxl,#scres>.scbx,#scls>*,#scres>.btn',1);window.scrollTo({top:0,behavior:ok||calm()?'auto':'smooth'})};if(ok)scanFx(r.kind==='mcc'?'MCC '+r.mc:(pnShort(r.pn)||r.pa||'UPI QR code'),show);else{hap();show()}}
 function qrText(){const v=($('qrt')||{}).value;if(!v||!v.trim()){err('Paste a UPI link or type a 4-digit MCC.','scm');return}stopCam();qrDone(v)}
 function scanUse(){const r=S.scan;if(!r||!r.mc)return;const i=mccInfo(r.mc),cat=CATS.includes(i.cat)?i.cat:'Other';
   stopCam();S.useOther=true;S.q='Other';S.other={n:(r.pn||'UPI merchant').slice(0,60),c:cat,mcc:r.mc,src:r.kind==='mcc'?'typed':'qr'};S.form.ch='offline';if(+r.am>0)S.amt=String(r.am);S.tab='pick';S.res=null;S.note='';render();go()}
