@@ -362,6 +362,9 @@ const TYPES={atlas:'miles',magnus:'miles',burgundy:'miles',c1795443162442:'miles
 const typeOf=c=>c.type!==undefined?c.type:(TYPES[c.id]||'');
 const MM={};
 const mccs=e=>String(e&&e.m||'').match(/\d{4}/g)||[];
+let FAM=null,FST=null;
+const inFam=()=>!!(ON&&FAM&&FAM.family);
+let FHIST=[],TXPULL=0;
 const earn=(c,r,a)=>{const p=+c.per>0?+c.per:0,v=p?Math.floor(a/p)*p*r/100:a*r/100,B=c.base||c.baseOff||c.baseOn||0;let pt=null;if(p&&+c.pts>0&&B>0)pt=v/pvU(c);return{v,pt}};
 const ptu=c=>typeOf(c)==='miles'?'miles':'points';
 const fpt=n=>(Math.round(n*100)/100).toLocaleString('en-IN');
@@ -408,8 +411,14 @@ function capApply(c0,x,a,v,f,nt){const k=pk(c0),c=k===1?c0:{...c0,base:c0.base*k
     else if(v>d.v){const v0=v,af=Math.min(+d.ca||0,v/a*100),sp=d.v/(v/a),nv=d.v+Math.max(0,a-sp)*af/100;
       nt.push(d.u?'Capped at the '+inr2(d.v)+' '+w+' reward limit ('+inr2(v0)+' without it)':'Card limit reached: rewards stop at '+inr2(d.v)+' '+w+(af>0?', then '+rr(af)+'%':''));v=nv;if(d.per!=='t')per=true}}
   return v}
-const MS_RES=false;
-const msElig=id=>(me().ms||[]).filter(t=>t.card===aoBase(id)&&t.unit==='₹'&&t.show!==false&&+t.rw>0&&+(t.marks[0]||{}).t>0).map(t=>{const g=+t.marks[0].t,rw=+t.rw,c=Math.min(Math.max(+t.cur||0,0),g);return{t,g,rw,left:rw*(1-c/g),rem:g-c}}).filter(e=>e.left>0).sort((a,b)=>a.rem-b.rem||(b.rw/b.g)-(a.rw/a.g));
+const MS_RES=true,msT=s=>Date.parse(s+'T00:00:00+05:30');
+function msSpan(t,d=istDay()){const from=t.from||'',to=t.to||'',on=(y,m,q)=>{const L=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(q,L))).toISOString().slice(0,10)},prev=s=>new Date(Date.parse(s+'T00:00:00Z')-864e5).toISOString().slice(0,10);
+  let a=from,b=to,rep=0;if((t.per==='month'||t.per==='year'&&from)&&d>=from){const [y,m]=d.split('-').map(Number),q=from?+from.slice(8):1,k=t.per==='month'?y*12+m-1:y*12+ +from.slice(5,7)-1,st=t.per==='month'?1:12,at=i=>on(Math.floor(i/12),i%12,q),i=at(k)>d?k-st:k;a=at(i);b=prev(at(i+st));if(to&&to<b)b=to;rep=1}
+  return{a,b,rep,over:!!to&&d>to,soon:!!from&&d<from}}
+const msSpent=(id,a,b)=>{let v=0,n=0;const nm=(me()||{}).name,f=e=>{if(!(+e.amt>0)||e.id==='__gvtmp'||(e.cid?aoBase(e.cid):(CARDS.find(c=>c.name===e.card)||{}).id)!==id)return;const t=entTs(e);if(t>a&&t<=b){v+=+e.amt;n++}};(S.hist||[]).forEach(e=>{if(e.who===nm)f(e)});if(ON&&inFam())FHIST.forEach(f);return{v,n}};
+function msNow(t){const base=Math.max(0,+t.cur||0);if(t.unit!=='₹')return{v:base,n:0,add:0};const P=msSpan(t),a=P.a?msT(P.a):0,b=P.b?msT(P.b)+864e5-1:Infinity,u=+t.upd||0,x=msSpent(t.card,Math.max(u,a-1),b);return{v:Math.round(((P.rep&&u<a?0:base)+x.v)*100)/100,n:x.n,add:x.v}}
+const msCur=t=>msNow(t).v,msLive=t=>{const P=msSpan(t);return!P.over&&!P.soon};
+const msElig=id=>(me().ms||[]).filter(t=>t.card===aoBase(id)&&t.unit==='₹'&&t.show!==false&&+t.rw>0&&+(t.marks[0]||{}).t>0&&msLive(t)).map(t=>{const g=+t.marks[0].t,rw=+t.rw,c=Math.min(msCur(t),g);return{t,g,rw,left:rw*(1-c/g),rem:g-c}}).filter(e=>e.left>0).sort((a,b)=>a.rem-b.rem||(b.rw/b.g)-(a.rw/a.g));
 const msBonus=(id,a)=>{const o={pct:0,b:0,left:0,rw:0,names:[],more:0,id:null},L=msElig(id);if(!L.length)return o;const e=L[0];o.id=e.t.id;o.more=L.length-1;o.names.push(e.t.name);o.pct=e.rw/e.g*100;o.rw=e.rw;o.left=e.left;o.b=a>0?Math.min(e.rw/e.g*a,e.left):0;return o};
 const recommend=()=>{const m=me(),pr=m.prio!==false,ids=aoUniq(m.cards.filter(id=>!(m.off||[]).includes(id))),a=S.amtUsed>0?S.amtUsed:0;const L=ids.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean).map(c=>{const x={c,...score(c,{...S.form,m:effM(),am:a})},nt=[];
   const r0=x.r;let rb=r0;
@@ -417,8 +426,8 @@ const recommend=()=>{const m=me(),pr=m.prio!==false,ids=aoUniq(m.cards.filter(id
     if(!x.x&&r0>0){const v1=capApply(c,x,a,v,f,nt);if(Math.abs(v1-v)>1e-9){v=v1;rb=v/a*100;const pv=pval(c);pt=pv>0?v/pv:(pt!=null&&e0.v>0?pt*v/e0.v:pt)}}
     x.v=v;x.pt=pt}
   if(MS_RES&&m.msOn!==false&&!x.x){const b=msBonus(c.id,a);
-    if(b.names.length&&(a>0?b.b>0:b.pct>0)){const bp=a>0?b.b/a*100:b.pct;rb+=bp;x.ms=bp;x.msn=b.names.join(' and ');x.msb=b.b;x.msleft=b.left;x.msrw=b.rw;x.msmore=b.more;if(a>0)x.v+=b.b;
-      nt.push(a>0?'Includes '+inr2(b.b)+' from '+x.msn+' ('+inr2(Math.max(0,b.left-b.b))+' of the '+inr2(b.rw)+' milestone reward left after this)':'Includes up to +'+rr(bp)+'% from '+x.msn+' (a '+inr2(b.rw)+' reward in total)')}}
+    if(b.names.length&&(a>0?b.b>0:b.pct>0)){const bp=a>0?b.b/a*100:b.pct;rb+=bp;x.ms=bp;x.msid=b.id;x.msn=b.names.join(' and ');x.msb=b.b;x.msleft=b.left;x.msrw=b.rw;x.msmore=b.more;if(a>0)x.v+=b.b;
+      nt.push('Includes '+rr(bp)+'% from your goal '+x.msn)}}
   if(!x.x){const sp=sparkBonus(c.id,effM(),a);if(sp){rb+=sp.bp;x.sp=sp;if(a>0)x.v+=sp.b}}
   {const F=feeOf(c,{...S.form,m:effM()},a);if(a>0?F>=1:F>0){x.fee=F;x.fa=a>0}x.nr=+(rb-(F>0?(a>0?F/a*100:F):0)).toFixed(4)}if(x.op&&!opSaved(c)&&!opG(c).some(g=>(g.d||[]).includes(x.op)))nt.push('Choose your offers in the card’s settings');x.r=+rb.toFixed(4);if(nt.length)x.n=(x.n?x.n.replace(/[.\s]+$/,'')+'. ':'')+nt.join('. ');
   return x});
