@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=435</script>
+<script>window.PIKA_V=436</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -4561,6 +4561,7 @@ html:root:not([data-theme=dark]) .pkbx:not(.hz,.pkold,:is(.box,.res,.pkbx,.pkrc,
 
 input,select,textarea,button{font-family:inherit}
 .mpn b{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+html.gst .fmid{display:none}
 
 </style></head>
 <body><main id="app"></main><div id="scrim" onclick="closeSide()"></div><aside id="side" aria-label="Menu"></aside>
@@ -5010,13 +5011,23 @@ const me=()=>S.members[S.active];
 /* ---------- Online accounts (Supabase). On only when the Netlify build sets window.PIKA_SUPA = {url, key}. ---------- */
 const ON=!!(window.PIKA_SUPA&&PIKA_SUPA.url&&PIKA_SUPA.key);let SB=null,SBU=null,SBP=null,SBT=null,SBBUSY=0,SBERR='';
 const sbLib=()=>new Promise((ok,no)=>{if(window.supabase&&supabase.createClient)return ok();const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';t.onload=()=>ok();t.onerror=()=>no(new Error('lib'));document.head.appendChild(t)});
+let GUEST=0;const GKEY='pika_guest';
+function guestSave(){if(!GUEST||!me())return;try{localStorage.setItem(GKEY,JSON.stringify({member:me(),hist:S.hist||[]}))}catch(e){}}
+function guestGet(){try{const g=JSON.parse(localStorage.getItem(GKEY)||'null');return g&&g.member?g:null}catch(e){return null}}
+function guestIn(g,nw){GUEST=1;document.documentElement.classList.add('gst');const m=g.member;S.members=[m];S.active=0;S.hist=Array.isArray(g.hist)?g.hist:[];S.auth=true;S.sbst='';S.msg='';SBERR='';OBERR='';S.sbRetry=0;PW=null;S.tab='home';
+  if(nw){delete m.intro;m.toured=1;const L=OB.cards.filter(id=>cardById(id));if(L.length){m.cards=L;delete m.setup;OBAP=1}try{sessionStorage.setItem('pika_new','1')}catch(e){}}
+  authReset();guestSave();unlockFx(()=>{render();if(nw)obLanded();goDeep()})}
+function obSkip(){const i=$('sn'),n=((i&&i.value)||OB.nm||'').trim().replace(/\s+/g,' ')||'You';guestIn({member:{id:'guest',name:n,cards:[],setup:true,intro:1},hist:[]},1)}
+function guestOut(){GUEST=0;document.documentElement.classList.remove('gst');try{localStorage.removeItem(GKEY);localStorage.removeItem('pika_known')}catch(e){}clearCd();stopCam();OB={s:'wel',goal:'',cards:[],shops:[],md:'',em:'',nm:'',done:0};OBERR='';obSave();sbClear();window.scrollTo(0,0)}
+const guestNo=()=>{if(GUEST)toast('This needs an account. You’re in the demo.');return GUEST};
+const obSkipB=()=>obInv()?'':'<button type="button" class="btn ghost" id="obskp" onclick="obSkip()">Skip for now</button>';
 async function sbBoot(){S.sbst='load';try{await sbLib();SB=supabase.createClient(PIKA_SUPA.url,PIKA_SUPA.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    SB.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY'){sbNewPw();return}if(ev==='SIGNED_OUT'){sbClear();return}if(ses&&ses.user&&(!SBU||SBU.id!==ses.user.id))sbLoad(ses.user)});
-    const {data}=await SB.auth.getSession();if(data&&data.session)await sbLoad(data.session.user);else{S.sbst='';render()}}
-  catch(e){S.sbst='';SBERR='Can’t reach PiKa’s servers. Check your internet and try again.';S.sbRetry=1;render()}}
+    SB.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY'){sbNewPw();return}if(ev==='SIGNED_OUT'){if(!GUEST)sbClear();return}if(ses&&ses.user&&(!SBU||SBU.id!==ses.user.id))sbLoad(ses.user)});
+    const {data}=await SB.auth.getSession();if(data&&data.session)await sbLoad(data.session.user);else{const g=guestGet();if(g)guestIn(g);else{S.sbst='';render()}}}
+  catch(e){{const g=guestGet();if(g&&!SBU)return guestIn(g)}S.sbst='';SBERR='Can’t reach PiKa’s servers. Check your internet and try again.';S.sbRetry=1;render()}}
 const vKey=()=>'pika_vault_'+(SBU&&SBU.id);
 const vLoad=()=>{try{return JSON.parse(localStorage.getItem(vKey())||'{}')}catch(e){return{}}};
-async function sbLoad(u){if(SBBUSY)return;SBBUSY=1;S.sbst='load';render();try{SBU=u;
+async function sbLoad(u){if(SBBUSY)return;SBBUSY=1;GUEST=0;document.documentElement.classList.remove('gst');try{localStorage.removeItem(GKEY)}catch(e){}S.sbst='load';render();try{SBU=u;
     let {data:pf,error:pe}=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle();if(pe)throw pe;
     for(let i=0;!pf&&i<4;i++){await new Promise(r=>setTimeout(r,600));({data:pf}=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle())}
     SBP=pf||{display_name:(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'',username:'',tag:''};
@@ -5030,7 +5041,7 @@ async function sbLoad(u){if(SBBUSY)return;SBBUSY=1;S.sbst='load';render();try{SB
     S.members=[m];S.active=0;S.hist=Array.isArray(d.hist)?d.hist:[];await famLoad(m);S.auth=true;S.sbst='';S.msg='';SBERR='';S.sbRetry=0;PW=null;obApply(m,!!(m.setup&&m.intro));S.tab='home';if(famRO())delete m.setup;authReset();
     if(!d.member)sbSave(1);setTimeout(rpFlush,1500);pinGate(()=>unlockFx(()=>{render();famJoinCheck();obLanded();reqDeep();goDeep();pushCheck()}))}
   catch(e){SBU=null;S.sbst='';S.sbRetry=1;SBERR='Couldn’t load your account. Try again in a moment.'+(e&&(e.message||e.code)?' ('+String(e.code?e.code+': ':'')+String(e.message||'').slice(0,120)+')':'');try{console.error('sbLoad',e)}catch(x){}render()}finally{SBBUSY=0}}
-function sbSave(now){const m=me();if(!SB||!SBU||!m||!S.auth)return;
+function sbSave(now){if(GUEST)return guestSave();const m=me();if(!SB||!SBU||!m||!S.auth)return;
   try{localStorage.setItem(vKey(),JSON.stringify({vault:m.vault||{},s:m.s,h:m.h}))}catch(e){}
   clearTimeout(SBT);SBT=setTimeout(sbPush,now?0:900)}
 async function sbPush(){const m=me();if(!SB||!SBU||!m)return;const mm={...m};['vault','s','h','bio','uname','utag','email'].forEach(k=>delete mm[k]);
@@ -5063,10 +5074,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ON&&S.aut
 setInterval(()=>{if(ON&&S.auth&&!document.hidden)famRefresh()},20000);
 const FERR={no_such_user:'No one has that PiKa ID. Check the name and the 4 digits.',already_in_family:'They’re already in a family.',is_you:'That’s your own PiKa ID.',not_head:'Only the family manager can do that.',bad_code:'That invite link has expired or is wrong.',head_has_members:'Remove the other members first, then you can delete the family.',no_invite:'That invite is no longer open.'};
 const ferr=e=>{const k=Object.keys(FERR).find(k=>String(e&&e.message||'').includes(k));return k?FERR[k]:'Something went wrong. Check your internet and try again.'};
-async function famCall(fn,args,ok){if(!SB)return null;const {data,error}=await SB.rpc(fn,args||{});if(error){toast(ferr(error));return null}if(ok)toast(ok);return data===null||data===undefined?true:data}
+async function famCall(fn,args,ok){if(!SB||guestNo())return null;const {data,error}=await SB.rpc(fn,args||{});if(error){toast(ferr(error));return null}if(ok)toast(ok);return data===null||data===undefined?true:data}
 const famNm=n=>{const b=String(n||'').trim().replace(/\s+family$/i,'').replace(/^the\s+/i,'').replace(/[’']s$/,'');return b?'The '+b+'’s':'your family'};
 const famLink=()=>FAM&&FAM.family&&FAM.family.code?new URL('family/?join='+FAM.family.code,location.origin+location.pathname.replace(/[^/]*$/,'')).href:'';
-async function famCreate(){const n=(($('fmn')||{}).value||'').trim()||((me().name||'').split(' ').slice(-1)[0]+' family');const b=$('fmcb');if(b){b.disabled=true;b.textContent='Creating…'}
+async function famCreate(){if(guestNo())return;const n=(($('fmn')||{}).value||'').trim()||((me().name||'').split(' ').slice(-1)[0]+' family');const b=$('fmcb');if(b){b.disabled=true;b.textContent='Creating…'}
   await sbPush();const r=await famCall('family_create',{p_name:n});if(r){await famLoad(me());save();render();confetti();toast('Family created. Invite your family next.')}else if(b){b.disabled=false;b.textContent='Create family'}}
 async function famInvite(){const v=(($('fmi')||{}).value||'').trim().replace(/^@/,''),mm=v.match(/^(.+)#(\d{4})$/);if(!mm)return err('Type their PiKa ID, like name#1234.','fmie');
   const r=await famCall('family_invite',{p_username:mm[1],p_tag:mm[2]});if(r){toast('Invite sent to '+(r.name||mm[1])+'.');await famLoad(me());render()}}
@@ -6198,7 +6209,7 @@ async function bioLogin(){const i=+$('lu').value,m=S.members[i];if(!m)return;if(
   if(!a)throw 0;authReset();PW=null;S.active=i;S.auth=true;S.tab='home';S.msg='';save();unlockFx(render)}catch(e){err(bioMsg(e))}}
 /* after a fingerprint login the password is not in memory, so saved card numbers ask for it once */
 function authReset(){S.prof=false;S.pop=null;S.popEd=false;S.side=false;S.editId=null;S.coS=0;['prof','pop','airov','ntov','bioov'].forEach(k=>{const d=$(k);if(d)d.remove()});document.querySelectorAll('.popbg').forEach(d=>d.remove())}
-function logout(){if(ON)return sbOut();authReset();clearCd();stopCam();PW=null;S.auth=false;S.side=false;S.res=null;S.editId=null;S.mode='login';save();render()}
+function logout(){if(GUEST)return guestOut();if(ON)return sbOut();authReset();clearCd();stopCam();PW=null;S.auth=false;S.side=false;S.res=null;S.editId=null;S.mode='login';save();render()}
 async function chgPw(){const cp=$('cp').value,p=$('np').value;if(!(await okPw(cp)))return err('Current password is wrong.','pm');
   if(p.length<4)return err('Use a password of at least 4 characters.','pm');
   const m=me(),nv={};try{for(const id of Object.keys(m.vault||{})){const o=await vopen(cp,m.vault[id]),v=await vlock(p,o);v.l4=m.vault[id].l4;nv[id]=v}}catch(e){return err('Could not re-lock your saved card details, so the password was not changed.','pm')}
@@ -6458,15 +6469,15 @@ function profBody(m){const nc=aoUniq(m.cards).length;
   ${pfcard('Account',`<div class="pfr pfname">${pfi('user')}<span class="pft"><label for="pn">Name</label><input type="text" id="pn" value="${esc(m.name)}" autocomplete="off" maxlength="30" oninput="pnBtn()" onkeydown="if(event.key==='Enter'){if(pnNew())saveName();else this.blur()}"></span><button type="button" class="pfb pnb" id="pnb" aria-label="Edit name" onclick="pnGo()"><span>Edit</span></button></div><p class="err" id="pnm" role="alert"></p>
   ${ON&&m.uname?`<div class="pfr">${pfi('at')}<span class="pft">${esc(m.uname)}#${esc(m.utag)}<small>PiKa ID, for family invites</small></span><button type="button" class="pfb" onclick="pkidCopy()">Copy</button></div>`:''}
   ${m.pic?pfrow('trash','Remove photo','','picDel()'):''}
-  ${ON?pfrow('mail','Reset password',esc(m.email||''),'sbResetMe()'):`<details class="pfd"><summary class="pfr">${pfi('lock')}<span class="pft">Change password</span>${PFCH}</summary><div class="pfdb"><label for="cp">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button type="button" class="btn ghost" onclick="chgPw()">Update password</button></div></details>`}`)}
+  ${GUEST?'':ON?pfrow('mail','Reset password',esc(m.email||''),'sbResetMe()'):`<details class="pfd"><summary class="pfr">${pfi('lock')}<span class="pft">Change password</span>${PFCH}</summary><div class="pfdb"><label for="cp">Current password</label><input type="password" id="cp" autocomplete="current-password"><label for="np">New password</label><input type="password" id="np" autocomplete="new-password"><p class="err" id="pm"></p><button type="button" class="btn ghost" onclick="chgPw()">Update password</button></div></details>`}`)}
   ${pfcard('Preferences',`<div class="pfr">${pfi('moon')}<span class="pft">Appearance</span>${thSw()}</div>
   ${pfsw('card','Pay card later','Ask after you confirm a spend','plsw',m.payLater!==false,"me().payLater=this.checked;save();toast(this.checked?'Pay card later is on.':'Pay card later is off.')")}
   ${pfsw('finger','Vibrate on taps','','hpsw',!m.hapOff,"if(this.checked)delete me().hapOff;else me().hapOff=1;save()")}${tsRow()}`)}
-  ${ON?alrCard(m):''}
-  ${pfcard('Security',ON?pinSecHTML():pfsw('finger','Log in with '+esc(BIOK.l),'Works on this device only','bsw',m.bio,'bioTog(this)'))}
+  ${ON&&!GUEST?alrCard(m):''}
+  ${GUEST?'':pfcard('Security',ON?pinSecHTML():pfsw('finger','Log in with '+esc(BIOK.l),'Works on this device only','bsw',m.bio,'bioTog(this)'))}
   ${pfcard('App',pfrow('tour','Replay tour','','closeProfTour()'))}
-  ${pfcard('',pfrow('out','Log out','','logout()'))}
-  ${pfcard('',pfrow('trash',ON?'Delete my account':'Delete my profile','',"delOpen('me')",'pfred'))}
+  ${pfcard('',GUEST?pfrow('out','End demo','Starts again from the beginning','logout()'):pfrow('out','Log out','','logout()'))}
+  ${GUEST?'':pfcard('',pfrow('trash',ON?'Delete my account':'Delete my profile','',"delOpen('me')",'pfred'))}
   <p class="pfver">PiKa Miles, version ${window.PIKA_V||'test'}</p></div>`}
 function saveName(){const m=me(),v=$('pn').value.trim().replace(/\s+/g,' ');if(!v)return err('Enter a name.','pnm');
   if(S.members.some(x=>x!==m&&x.name.toLowerCase()===v.toLowerCase()))return err('Someone else already uses that name.','pnm');
@@ -7753,9 +7764,9 @@ const obInApp=()=>a2hInApp();
 function obLogin(){const inv=!!obInv(),md=OB.md||(inv||!obKnown()?'new':'in'),nw=md==='new',er=esc(OBERR||SBERR||S.msg||''),ic=(d)=>`<svg class="pwlk" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,mail=ic('<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 6.500l8.500 6.500 8.500-6.500"/>');
   const T=md==='code'?['Enter your code',`We sent it to <b>${esc(OB.em)}</b>`]:inv?['You’re invited to a family','Sign up and you’re in.']:nw?[OB.cards.length?'Save your cards':'Create your account',OB.cards.length?`Your ${OB.cards.length} card${OB.cards.length>1?'s are':' is'} ready.`:'It takes a few seconds.']:['Welcome back','Log in to your cards.'];
   const g=obInApp()?`<p class="obna">Google needs your browser. Open this page in Safari or Chrome, or use email.</p>`:`<button type="button" class="btn sbgoog" onclick="sbGoogle()">${GOOGI}<span>Continue with Google</span></button><div class="lgor"><span>or</span></div>`;
-  const f=md==='code'?`<div class="obot"><input type="text" id="obo" inputmode="numeric" autocomplete="one-time-code" maxlength="10" aria-label="Code from your email" oninput="obOtp()"><div class="obob" aria-hidden="true">${'<i></i>'.repeat(6)}</div></div><p class="err" id="amsg" role="alert">${er}</p><button type="button" class="btn ghost" id="obrs" onclick="obSend(1)">Send a new code</button><button type="button" class="btn ghost" onclick="OB.md='';OBERR='';render()">Use another email</button><p class="obhl">Not there? Check spam. Got a link instead? Just tap it.</p>`
+  const f=md==='code'?`<div class="obot"><input type="text" id="obo" inputmode="numeric" autocomplete="one-time-code" maxlength="10" aria-label="Code from your email" oninput="obOtp()"><div class="obob" aria-hidden="true">${'<i></i>'.repeat(6)}</div></div><p class="err" id="amsg" role="alert">${er}</p><button type="button" class="btn ghost" id="obrs" onclick="obSend(1)">Send a new code</button><button type="button" class="btn ghost" onclick="OB.md='';OBERR='';render()">Use another email</button>${obSkipB()}<p class="obhl">Not there? Check spam. Got a link instead? Just tap it.</p>`
    :md==='pw'?`<div class="pwf">${mail}<input type="email" id="se" placeholder="Email" aria-label="Email" autocomplete="email" inputmode="email" value="${esc(OB.em||S.sbem||'')}"></div><div class="pwf">${ic('<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/>')}<input type="password" id="sp" placeholder="Password" aria-label="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')sbEmail()"><button type="button" class="pweye" aria-label="Show password" aria-pressed="false" onclick="pwEye(this)">${EYEI}</button></div><p class="err" id="amsg" role="alert">${er}</p><button type="button" class="btn lgbtn" id="sbgo" onclick="sbEmail()">Log in</button><button type="button" class="btn ghost" onclick="obLog('in')">Email me a code instead</button>`
-   :`${g}${nw?`<div class="pwf">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')}<input type="text" id="sn" maxlength="30" autocomplete="name" placeholder="Your name" aria-label="Your name" value="${esc(OB.nm)}" enterkeyhint="next"></div>`:''}<div class="pwf">${mail}<input type="email" id="se" placeholder="Email" aria-label="Email" autocomplete="email" inputmode="email" enterkeyhint="go" value="${esc(OB.em||S.sbem||'')}" onkeydown="if(event.key==='Enter')obSend()"></div><p class="err" id="amsg" role="alert">${er}</p>${SBERR&&S.sbRetry?'<button type="button" class="btn rtry" onclick="sbRetry()">Try again</button>':''}<button type="button" class="btn lgbtn" id="sbgo" onclick="obSend()">Email me a code</button>${nw?'':`<button type="button" class="btn ghost" onclick="obLog('pw')">Use my password</button>`}<button type="button" class="btn ghost${nw?' sbsw':''}" onclick="obLog('${nw?'in':'new'}')">${nw?'I already have an account':'Create an account'}</button>`;
+   :`${g}${nw?`<div class="pwf">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')}<input type="text" id="sn" maxlength="30" autocomplete="name" placeholder="Your name" aria-label="Your name" value="${esc(OB.nm)}" enterkeyhint="next"></div>`:''}<div class="pwf">${mail}<input type="email" id="se" placeholder="Email" aria-label="Email" autocomplete="email" inputmode="email" enterkeyhint="go" value="${esc(OB.em||S.sbem||'')}" onkeydown="if(event.key==='Enter')obSend()"></div><p class="err" id="amsg" role="alert">${er}</p>${SBERR&&S.sbRetry?'<button type="button" class="btn rtry" onclick="sbRetry()">Try again</button>':''}<button type="button" class="btn lgbtn" id="sbgo" onclick="obSend()">Email me a code</button>${nw?'':`<button type="button" class="btn ghost" onclick="obLog('pw')">Use my password</button>`}<button type="button" class="btn ghost${nw?' sbsw':''}" onclick="obLog('${nw?'in':'new'}')">${nw?'I already have an account':'Create an account'}</button>${nw?obSkipB():''}`;
   return `<div class="ob obl" id="ob" data-k="log-${md}"><div class="obph obld${md==='code'||md==='pw'?' sm':''}">${obVid('login')}</div><div class="obin ob-log">${md==='new'&&!inv&&!obKnown()||md!=='new'?`<button type="button" class="pkib oblb" onclick="obLogBack()" aria-label="Back">${BXS('<path d="M15 5l-7 7 7 7"/>',20,2.4)}</button>`:''}<div class="obtx"><h1>${T[0]}</h1><p>${T[1]}</p></div><div class="lgf sgf">${f}</div><p class="lgsafe">${BXS('<path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/>',15,2)}Card numbers stay locked on your phone.</p></div></div>`}
 function obLogBack(){OBERR='';SBERR='';S.msg='';if(OB.md==='code'||OB.md==='pw'){OB.md=OB.md==='pw'?'in':OB.nm?'new':'in';render();return}OB.md='';OB.s=OB.done||OB.goal||OB.cards.length?'show':'wel';if(obInv())OB.s='log';obSave();render()}
 const obErr=e=>{const m=String(e&&e.message||e||'');return/signups? not allowed|not found/i.test(m)?'No account with that email yet. Tap Create an account.':/rate|second|too many/i.test(m)?'Too many tries. Wait a minute, then try again.':/authori[sz]ed|sending|smtp|hook/i.test(m)?'We couldn’t send the code. Continue with Google instead.':/expired|invalid/i.test(m)?'That code didn’t work. Check it, or get a new one.':'Something went wrong. Try again.'};
