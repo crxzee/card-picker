@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(sessionStorage.getItem('pika_adm')&&/[?&](code|error)=/.test(location.search)){sessionStorage.removeItem('pika_adm');location.replace('admin/'+location.search)}}catch(e){}</script>
 <title>PiKa Miles</title>
-<script>window.PIKA_V=437</script>
+<script>window.PIKA_V=438</script>
 <script>window.PIKA_SUPA={"url": "https://bzbxzafrlkbtbvxndvvs.supabase.co", "key": "sb_publishable_NDGdzG9cg_i2sEVnyO-1yg_Jv6PypiB"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -9508,7 +9508,7 @@ const SIC={store:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" st
 /* haptic tap: vibrate where supported (Android); on iPhone Safari 18+, toggling a hidden switch gives a light system haptic */
 let HAPT=0;
 function hap(n){n=n===0?0:n||1;const m=me();if(m&&m.hapOff)return;if(n<2&&Date.now()-HAPT<80)return;HAPT=Date.now();try{if(navigator.vibrate&&navigator.vibrate(n>1?[18,70,28]:n?22:9))return}catch(e){}
-  try{let l=document.getElementById('haplab');if(!l){l=document.createElement('label');l.id='haplab';l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;overflow:hidden';l.innerHTML='<input type="checkbox" switch tabindex="-1">';l.addEventListener('click',e=>e.stopPropagation());document.body.appendChild(l)}l.click();if(n>1)setTimeout(()=>l.click(),110)}catch(e){}}
+  try{let l=document.getElementById('haplab');if(!l){l=document.createElement('label');l.id='haplab';l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;overflow:hidden';l.innerHTML='<input type="checkbox" switch tabindex="-1">';l.addEventListener('click',e=>e.stopPropagation());document.body.appendChild(l)}const i=l.firstChild,a=document.activeElement,k=a&&a!==i&&a.matches('textarea,[contenteditable],input:not([type]),input[type=text],input[type=search],input[type=number],input[type=tel],input[type=email],input[type=password],input[type=url]'),go=()=>{if(!k)i.removeAttribute('tabindex');l.click();i.tabIndex=-1};go();if(n>1)setTimeout(go,110)}catch(e){}}
 function lockFx(){const o=document.getElementById('lockfx');if(o)o.remove();const d=document.createElement('div');d.id='lockfx';d.setAttribute('aria-hidden','true');d.innerHTML='<i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><b></b>';document.body.appendChild(d);hap(2);setTimeout(()=>d.remove(),1300)}
 function scanCards(r,i){const md=scMode(),L=md==='tap'?tapList(r,i):scanList(r,i);if(S.scSel==null||S.scSel>=L.length)S.scSel=0;
   return `${rpNotice(r)}<div class="pkrw scrw"><h2 class="pkrh">${md==='tap'?'Best cards to swipe or tap':'Best RuPay cards on UPI'}</h2></div>
