@@ -118,3 +118,6 @@ input[type=range]{width:100%;accent-color:var(--ac);height:32px;margin:0}
 @media(min-width:821px){.sh{display:none}}
 @media(max-width:600px){.rw>.tg.n{display:none}.scr{flex-wrap:wrap}.scr>.b.t{order:3;flex:0 0 calc(100% - 52px);margin-left:52px}.fd kbd{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.glh{display:flex;align-items:center;gap:16px}.glh .ca{flex:none}
+
+.stp{margin:0;padding-left:20px;display:grid;gap:10px;line-height:1.5}.stp b{overflow-wrap:anywhere}

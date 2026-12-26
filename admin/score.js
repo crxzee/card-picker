@@ -412,10 +412,11 @@ function capApply(c0,x,a,v,f,nt){const k=pk(c0),c=k===1?c0:{...c0,base:c0.base*k
       nt.push(d.u?'Capped at the '+inr2(d.v)+' '+w+' reward limit ('+inr2(v0)+' without it)':'Card limit reached: rewards stop at '+inr2(d.v)+' '+w+(af>0?', then '+rr(af)+'%':''));v=nv;if(d.per!=='t')per=true}}
   return v}
 const MS_RES=true,msT=s=>Date.parse(s+'T00:00:00+05:30');
+const MSK={month:1,quarter:3,year:12,fy:12},MSPN={month:'this month',quarter:'this quarter',year:'this year',fy:'this financial year'},MSEV={month:'a month',quarter:'a quarter',year:'a year',fy:'a financial year',once:'in total'};
 function msSpan(t,d=istDay()){const from=t.from||'',to=t.to||'',on=(y,m,q)=>{const L=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(q,L))).toISOString().slice(0,10)},prev=s=>new Date(Date.parse(s+'T00:00:00Z')-864e5).toISOString().slice(0,10);
-  let a=from,b=to,rep=0;if((t.per==='month'||t.per==='year'&&from)&&d>=from){const [y,m]=d.split('-').map(Number),q=from?+from.slice(8):1,k=t.per==='month'?y*12+m-1:y*12+ +from.slice(5,7)-1,st=t.per==='month'?1:12,at=i=>on(Math.floor(i/12),i%12,q),i=at(k)>d?k-st:k;a=at(i);b=prev(at(i+st));if(to&&to<b)b=to;rep=1}
+  let a=from,b=to,rep=0;const K=MSK[t.per];if(K&&(t.per!=='year'||from)&&(d>=from||t.per==='fy')){const F=t.per!=='fy'&&from,[y,m]=d.split('-').map(Number),q=F?+from.slice(8):1,A=t.per==='fy'?3:F?+from.slice(0,4)*12+ +from.slice(5,7)-1:0,n=y*12+m-1,k=A+Math.floor((n-A)/K)*K,at=i=>on(Math.floor(i/12),i%12,q),i=at(k)>d?k-K:k;a=at(i);b=prev(at(i+K));if(to&&to<b)b=to;rep=1}
   return{a,b,rep,over:!!to&&d>to,soon:!!from&&d<from}}
-const msSpent=(id,a,b)=>{let v=0,n=0;const nm=(me()||{}).name,f=e=>{if(!(+e.amt>0)||e.id==='__gvtmp'||(e.cid?aoBase(e.cid):(CARDS.find(c=>c.name===e.card)||{}).id)!==id)return;const t=entTs(e);if(t>a&&t<=b){v+=+e.amt;n++}};(S.hist||[]).forEach(e=>{if(e.who===nm)f(e)});if(ON&&inFam())FHIST.forEach(f);return{v,n}};
+const msSpent=(id,a,b)=>{let v=0,n=0;const nm=(me()||{}).name,Z=stAll().filter(s=>s.card===id),f=e=>{if(!(+e.amt>0)||e.id==='__gvtmp'||(e.cid?aoBase(e.cid):(CARDS.find(c=>c.name===e.card)||{}).id)!==id)return;const t=entTs(e);if(Z.length){const k=new Date(t+IST).toISOString().slice(0,10);if(Z.some(s=>k>=s.a&&k<=s.b))return}if(t>a&&t<=b){v+=+e.amt;n++}};(S.hist||[]).forEach(e=>{if(e.who===nm)f(e)});if(ON&&inFam())FHIST.forEach(f);Z.forEach(s=>Object.keys(s.d).forEach(k=>{const t=msT(k)+432e5;if(t>a&&t<=b){v+=s.d[k][0];n+=s.d[k][1]}}));return{v,n}};
 function msNow(t){const base=Math.max(0,+t.cur||0);if(t.unit!=='₹')return{v:base,n:0,add:0};const P=msSpan(t),a=P.a?msT(P.a):0,b=P.b?msT(P.b)+864e5-1:Infinity,u=+t.upd||0,x=msSpent(t.card,Math.max(u,a-1),b);return{v:Math.round(((P.rep&&u<a?0:base)+x.v)*100)/100,n:x.n,add:x.v}}
 const msCur=t=>msNow(t).v,msLive=t=>{const P=msSpan(t);return!P.over&&!P.soon};
 const msElig=id=>(me().ms||[]).filter(t=>t.card===aoBase(id)&&t.unit==='₹'&&t.show!==false&&+t.rw>0&&+(t.marks[0]||{}).t>0&&msLive(t)).map(t=>{const g=+t.marks[0].t,rw=+t.rw,c=Math.min(msCur(t),g);return{t,g,rw,left:rw*(1-c/g),rem:g-c}}).filter(e=>e.left>0).sort((a,b)=>a.rem-b.rem||(b.rw/b.g)-(a.rw/a.g));
@@ -429,6 +430,7 @@ const recommend=()=>{const m=me(),pr=m.prio!==false,ids=aoUniq(m.cards.filter(id
     if(b.names.length&&(a>0?b.b>0:b.pct>0)){const bp=a>0?b.b/a*100:b.pct;rb+=bp;x.ms=bp;x.msid=b.id;x.msn=b.names.join(' and ');x.msb=b.b;x.msleft=b.left;x.msrw=b.rw;x.msmore=b.more;if(a>0)x.v+=b.b;
       nt.push('Includes '+rr(bp)+'% from your goal '+x.msn)}}
   if(!x.x){const sp=sparkBonus(c.id,effM(),a);if(sp){rb+=sp.bp;x.sp=sp;if(a>0)x.v+=sp.b}}
+  if(a>0){const v=slOver(c.id,a);if(v)x.lm=v}
   {const F=feeOf(c,{...S.form,m:effM()},a);if(a>0?F>=1:F>0){x.fee=F;x.fa=a>0}x.nr=+(rb-(F>0?(a>0?F/a*100:F):0)).toFixed(4)}if(x.op&&!opSaved(c)&&!opG(c).some(g=>(g.d||[]).includes(x.op)))nt.push('Choose your offers in the card’s settings');x.r=+rb.toFixed(4);if(nt.length)x.n=(x.n?x.n.replace(/[.\s]+$/,'')+'. ':'')+nt.join('. ');
   return x});
   const pos=x=>ids.indexOf(x.c.id);
@@ -595,6 +597,14 @@ const opPick=c=>{const v=((me()||{}).opk||{})[c&&c.id];return opG(c).flatMap(g=>
 const opOn=(c,k)=>{if(opPick(c).includes(k))return true;if(opSaved(c))return false;const g=opG(c).find(g=>g.l.some(y=>y[0]===k));return !!g&&!(g.d&&g.d.length)};
 function pkShop(){if(S.useOther)return String(S.other.n||'').trim();const q=String(S.q||'').trim().toLowerCase();return q&&MERCH.find(x=>x!=='Other'&&x.toLowerCase()===q)||''}
 function entTs(x){if(x.ts)return x.ts;const y=new Date().getFullYear();let t=Date.parse(x.d+' '+y);if(isNaN(t))return Date.now();if(t>Date.now()+864e5)t=Date.parse(x.d+' '+(y-1));return t}
+function myCards(){return me().cards.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean)}
+function mainCards(){return aoUniqC(myCards())}
+const STMM={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12},stAll=()=>((me()||{}).stm||[]).filter(s=>s&&s.a&&s.b&&s.d),
+ stIso=(y,m,d)=>{y=+y;if(y<100)y+=2000;m=+m;d=+d;return m>=1&&m<=12&&d>=1&&d<=31&&y>2015&&y<2060?`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:''},stAdd1=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10),stDt=s=>new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const slAll=()=>((me()||{}).sl||[]).filter(l=>l&&+l.a>0&&(l.s==='a'||slIds(l).length)),slIds=l=>l.s==='c'?mainCards().some(c=>c.id===l.k)?[l.k]:[]:mainCards().filter(c=>l.s==='a'||c.bank===l.k).map(c=>c.id),
+ slSpan=(l,d)=>msSpan({per:l.per,from:l.per==='year'?'2000-01-01':''},d);
+function slNow(l){const P=slSpan(l),a=msT(P.a),b=msT(P.b)+864e5-1,u=+l.upd||0,fr=Math.max(u,a-1);let v=u<a?0:Math.max(0,+l.cur||0),n=0;[...new Set(slIds(l).map(aoBase))].forEach(id=>{const x=msSpent(id,fr,b);v+=x.v;n+=x.n});v=Math.round(v*100)/100;return{v,n,f:l.a>0?v/l.a:0,P}}
+function slOver(id,amt){let r=null;slAll().forEach(l=>{if(!slIds(l).includes(aoBase(id)))return;const o=Math.round(slNow(l).v+amt-l.a);if(o>0&&(!r||o>r.o))r={l,o}});return r}
 function cardById(id){return CARDS.find(c=>c.id===id)||(isAO(id)?aoMake(id):undefined)}
 var AOX={},AOK=new Set();
 function aoBase(id){return String(id==null?'':id).split('~')[0]}
@@ -604,6 +614,7 @@ function aoLabel(id){const a=aoInfo(id);if(a.k)return String(a.k);if(a.n)return 
 function aoMake(id){if(!isAO(id))return null;const bid=aoBase(id),b=Array.prototype.find.call(CARDS,c=>c.id===bid);if(!b)return null;AOK.add(id);
   const lb=aoLabel(id),k=lb+'|'+b.name;let o=AOX[id];if(!o||o._b!==b||o._k!==k){o=Object.assign({},b,{id,aob:bid,addon:true,name:b.name+' · '+lb});Object.defineProperty(o,'_b',{value:b});Object.defineProperty(o,'_k',{value:k});AOX[id]=o}return o}
 function aoUniq(ids){const p={};ids.forEach(id=>{const b=aoBase(id);if(p[b]===undefined||id===b)p[b]=id});return ids.filter(id=>p[aoBase(id)]===id)}
+function aoUniqC(cs){const ids=aoUniq(cs.map(c=>c.id));return cs.filter(c=>ids.includes(c.id))}
 const MCCL=MCCD.map(r=>[+r[0],r[1],r[3]]);
 const MCCM=new Map(MCCL.map(([c,n,k])=>[c,[n,k]]));
 function mccInfo(mc){const n=+mc;let h=MCCM.get(n);if(h)return{name:h[0],cat:h[1]};
