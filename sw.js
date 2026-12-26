@@ -1,4 +1,4 @@
-const V='pika-v445';const SHELL=['./','./index.html','./catalog.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const V='pika-v446';const SHELL=['./','./index.html','./catalog.json','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 /* card pictures: their names change only when a picture does, so an update leaves them alone */
 const FACES=['./faces-a-53785fa4.js','./faces-b-cb6ff59d.js'];
 const F0=f=>new URL(f,self.registration.scope).href;
