@@ -419,7 +419,8 @@ function msSpan(t,d=istDay()){const from=t.from||'',to=t.to||'',on=(y,m,q)=>{con
 const msSpent=(id,a,b)=>{let v=0,n=0;const nm=(me()||{}).name,Z=stAll().filter(s=>s.card===id),f=e=>{if(!(+e.amt>0)||e.id==='__gvtmp'||(e.cid?aoBase(e.cid):(CARDS.find(c=>c.name===e.card)||{}).id)!==id)return;const t=entTs(e);if(Z.length){const k=new Date(t+IST).toISOString().slice(0,10);if(Z.some(s=>k>=s.a&&k<=s.b))return}if(t>a&&t<=b){v+=+e.amt;n++}};(S.hist||[]).forEach(e=>{if(e.who===nm)f(e)});if(ON&&inFam())FHIST.forEach(f);Z.forEach(s=>Object.keys(s.d).forEach(k=>{const t=msT(k)+432e5;if(t>a&&t<=b){v+=s.d[k][0];n+=s.d[k][1]}}));return{v,n}};
 function msNow(t){const base=Math.max(0,+t.cur||0);if(t.unit!=='₹')return{v:base,n:0,add:0};const P=msSpan(t),a=P.a?msT(P.a):0,b=P.b?msT(P.b)+864e5-1:Infinity,u=+t.upd||0,x=msSpent(t.card,Math.max(u,a-1),b);return{v:Math.round(((P.rep&&u<a?0:base)+x.v)*100)/100,n:x.n,add:x.v}}
 const msCur=t=>msNow(t).v,msLive=t=>{const P=msSpan(t);return!P.over&&!P.soon};
-const msElig=id=>(me().ms||[]).filter(t=>t.card===aoBase(id)&&t.unit==='₹'&&t.show!==false&&+t.rw>0&&+(t.marks[0]||{}).t>0&&msLive(t)).map(t=>{const g=+t.marks[0].t,rw=+t.rw,c=Math.min(msCur(t),g);return{t,g,rw,left:rw*(1-c/g),rem:g-c}}).filter(e=>e.left>0).sort((a,b)=>a.rem-b.rem||(b.rw/b.g)-(a.rw/a.g));
+const msFee=t=>/\bfees?\b|waiv/i.test((t&&t.name)||'');
+const msElig=id=>(me().ms||[]).filter(t=>t.card===aoBase(id)&&!msFee(t)&&t.unit==='₹'&&t.show!==false&&+t.rw>0&&+(t.marks[0]||{}).t>0&&msLive(t)).map(t=>{const g=+t.marks[0].t,rw=+t.rw,c=Math.min(msCur(t),g);return{t,g,rw,left:rw*(1-c/g),rem:g-c}}).filter(e=>e.left>0).sort((a,b)=>a.rem-b.rem||(b.rw/b.g)-(a.rw/a.g));
 const msBonus=(id,a)=>{const o={pct:0,b:0,left:0,rw:0,names:[],more:0,id:null},L=msElig(id);if(!L.length)return o;const e=L[0];o.id=e.t.id;o.more=L.length-1;o.names.push(e.t.name);o.pct=e.rw/e.g*100;o.rw=e.rw;o.left=e.left;o.b=a>0?Math.min(e.rw/e.g*a,e.left):0;return o};
 const recommend=()=>{const m=me(),pr=m.prio!==false,ids=aoUniq(m.cards.filter(id=>!(m.off||[]).includes(id))),a=S.amtUsed>0?S.amtUsed:0;const L=ids.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean).map(c=>{const x={c,...score(c,{...S.form,m:effM(),am:a})},nt=[];
   const r0=x.r;let rb=r0;
@@ -596,14 +597,18 @@ const opG=c=>c&&c.op?[].concat(c.op).filter(g=>g&&Array.isArray(g.l)):[],opSaved
 const opPick=c=>{const v=((me()||{}).opk||{})[c&&c.id];return opG(c).flatMap(g=>Array.isArray(v)?v.filter(x=>g.l.some(y=>y[0]===x)).slice(0,g.n||1):(g.d||[]))};
 const opOn=(c,k)=>{if(opPick(c).includes(k))return true;if(opSaved(c))return false;const g=opG(c).find(g=>g.l.some(y=>y[0]===k));return !!g&&!(g.d&&g.d.length)};
 function pkShop(){if(S.useOther)return String(S.other.n||'').trim();const q=String(S.q||'').trim().toLowerCase();return q&&MERCH.find(x=>x!=='Other'&&x.toLowerCase()===q)||''}
+const tpOn=()=>{const m=me()||{};return m.toPay!=null?!!m.toPay:m.payLater!==false},canLater=()=>tpOn()&&me().payLater!==false,canNow=()=>tpOn()&&me().payNow!==false,isDue=e=>e.pay==='due'&&e.amt>0&&tpOn(),payNew=a=>a&&canLater()?'due':'';
 function entTs(x){if(x.ts)return x.ts;const y=new Date().getFullYear();let t=Date.parse(x.d+' '+y);if(isNaN(t))return Date.now();if(t>Date.now()+864e5)t=Date.parse(x.d+' '+(y-1));return t}
 function myCards(){return me().cards.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean)}
 function mainCards(){return aoUniqC(myCards())}
 const STMM={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12},stAll=()=>((me()||{}).stm||[]).filter(s=>s&&s.a&&s.b&&s.d),
  stIso=(y,m,d)=>{y=+y;if(y<100)y+=2000;m=+m;d=+d;return m>=1&&m<=12&&d>=1&&d<=31&&y>2015&&y<2060?`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:''},stAdd1=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10),stDt=s=>new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const slPaid=(id,a,b)=>{let v=0,n=0;const nm=(me()||{}).name,Z=stAll().filter(s=>s.card===id&&s.p),f=e=>{if(!(+e.amt>0)||e.id==='__gvtmp'||isDue(e)||(e.cid?aoBase(e.cid):(CARDS.find(c=>c.name===e.card)||{}).id)!==id)return;const t=e.pay==='paid'&&+e.paidAt||entTs(e),k=new Date(t+IST).toISOString().slice(0,10);if(Z.some(s=>k>=s.a&&k<=s.b))return;if(t>a&&t<=b){v+=+e.amt;n++}};(S.hist||[]).forEach(e=>{if(e.who===nm)f(e)});if(ON&&inFam())FHIST.forEach(f);Z.forEach(s=>Object.keys(s.p).forEach(k=>{const t=msT(k)+432e5;if(t>a&&t<=b){v+=s.p[k][0];n+=s.p[k][1]}}));return{v,n}};
+const slB=l=>[...new Set(slIds(l).map(aoBase))];
+const slAu=l=>{if(l.au)return true;if(l.rp)return false;const a=msT(slSpan(l,new Date((+l.upd||0)+IST).toISOString().slice(0,10)).a),c=+l.cur||0,k=slB(l).reduce((s,i)=>s+msSpent(i,a-1,+l.upd||0).v,0);return Math.abs(k-c)<1};
 const slAll=()=>((me()||{}).sl||[]).filter(l=>l&&+l.a>0&&(l.s==='a'||slIds(l).length)),slIds=l=>l.s==='c'?mainCards().some(c=>c.id===l.k)?[l.k]:[]:mainCards().filter(c=>l.s==='a'||c.bank===l.k).map(c=>c.id),
  slSpan=(l,d)=>msSpan({per:l.per,from:l.per==='year'?'2000-01-01':''},d);
-function slNow(l){const P=slSpan(l),a=msT(P.a),b=msT(P.b)+864e5-1,u=+l.upd||0,fr=Math.max(u,a-1);let v=u<a?0:Math.max(0,+l.cur||0),n=0;[...new Set(slIds(l).map(aoBase))].forEach(id=>{const x=msSpent(id,fr,b);v+=x.v;n+=x.n});v=Math.round(v*100)/100;return{v,n,f:l.a>0?v/l.a:0,P}}
+function slNow(l){const P=slSpan(l),a=msT(P.a),b=msT(P.b)+864e5-1,u=slAu(l)?0:+l.upd||0,fr=Math.max(u,a-1);let v=u<a?0:Math.max(0,+l.cur||0),n=0;slB(l).forEach(id=>{const x=slPaid(id,fr,b);v+=x.v;n+=x.n});v=Math.round(v*100)/100;return{v,n,f:l.a>0?v/l.a:0,P}}
 function slOver(id,amt){let r=null;slAll().forEach(l=>{if(!slIds(l).includes(aoBase(id)))return;const o=Math.round(slNow(l).v+amt-l.a);if(o>0&&(!r||o>r.o))r={l,o}});return r}
 function cardById(id){return CARDS.find(c=>c.id===id)||(isAO(id)?aoMake(id):undefined)}
 var AOX={},AOK=new Set();
